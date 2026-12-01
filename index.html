@@ -31,7 +31,16 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 .diagnostic-promo h2{margin:2px 0 4px;font-size:21px}.diagnostic-promo p{margin:0;color:#52627a;font-size:14px}
 .diagnostic-button{display:inline-block;background:#1d4ed8;color:white;text-decoration:none;font-weight:750;padding:12px 16px;border-radius:11px;white-space:nowrap}
 @media(max-width:650px){.diagnostic-promo{align-items:flex-start;flex-wrap:wrap}.diagnostic-button{width:100%;text-align:center}}
-\n</style>
+
+
+.apps-promo{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#ecfdf5,#f4fbf7);border:1px solid #bcebd2;border-radius:18px;padding:22px;margin:0 0 30px}
+.apps-promo-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;background:#fff;border-radius:16px;font-size:30px}
+.apps-promo-copy{flex:1}.apps-label{font-size:11px;letter-spacing:.08em;color:#087443;font-weight:800}
+.apps-promo h2{margin:2px 0 4px;font-size:21px}.apps-promo p{margin:0;color:#52627a;font-size:14px}
+.apps-button{display:inline-block;background:#087443;color:white;text-decoration:none;font-weight:750;padding:12px 16px;border-radius:11px;white-space:nowrap}
+@media(max-width:650px){.apps-promo{align-items:flex-start;flex-wrap:wrap}.apps-button{width:100%;text-align:center}}
+
+</style>
 </head>
 <body>
 <header>
@@ -52,6 +61,16 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
     <p>Ответь на несколько вопросов — TechПомощник подберёт безопасные первые шаги для проверки устройства.</p>
   </div>
   <a class="diagnostic-button" href="diagnostics.html">Начать диагностику →</a>
+</section>
+
+<section class="apps-promo" aria-labelledby="apps-title">
+  <div class="apps-promo-icon">🧰</div>
+  <div class="apps-promo-copy">
+    <span class="apps-label">КАТАЛОГ ПРИЛОЖЕНИЙ</span>
+    <h2 id="apps-title">Подбери полезные программы</h2>
+    <p>Подборка приложений для Android, Windows и умных часов со ссылками на официальные сайты.</p>
+  </div>
+  <a class="apps-button" href="apps.html">Открыть каталог →</a>
 </section>
 
  <div class="section-head" id="topics"><h2>Популярные инструкции</h2><span class="hint" id="count"></span></div>

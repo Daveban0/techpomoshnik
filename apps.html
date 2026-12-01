@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Подборка полезных приложений для Android, Windows и Wear OS. Поиск, категории и ссылки на официальные сайты разработчиков.">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/apps.html">
+<meta property="og:title" content="Каталог приложений — TechПомощник">
+<meta property="og:description" content="Полезные программы для телефона, компьютера и умных часов.">
+<meta property="og:type" content="website">
+<title>Каталог приложений — TechПомощник</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--blue:#2563eb;--line:#e4eaf2;--soft:#eaf1ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:0 18px}
+header{background:linear-gradient(125deg,#10234c,#087443);color:white;padding:22px 0 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:800;font-size:21px;color:white;text-decoration:none}
+nav a{color:#e5edff;text-decoration:none;margin-left:14px;font-size:14px}
+h1{font-size:clamp(30px,5vw,43px);line-height:1.12;margin:28px 0 8px}.lead{max-width:700px;color:#dceee5}
+main{padding:28px 0 55px}.search{display:flex;gap:9px;margin:18px 0 14px}.search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:14px 15px;font:inherit;background:white}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.filter{border:1px solid var(--line);background:white;color:var(--ink);border-radius:30px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.filter.active{background:var(--soft);border-color:#a9c4ff;color:#1d4ed8;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;display:flex;flex-direction:column;min-height:230px;box-shadow:0 5px 18px #1c31500a}
+.card-top{display:flex;align-items:center;gap:12px}.app-icon{width:45px;height:45px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px}
+.card h2{font-size:18px;line-height:1.25;margin:0}.category{font-size:12px;color:#2563eb;font-weight:800;margin:15px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:14px}.platforms{font-size:12px;color:#475569;margin-top:10px}
+.app-link{display:inline-block;margin-top:auto;padding-top:17px;color:#1d4ed8;font-weight:750;text-decoration:none;font-size:14px}
+.empty{display:none;background:white;border:1px dashed #cbd5e1;border-radius:14px;padding:25px;text-align:center;color:var(--muted)}
+.note{margin-top:28px;background:#fff7e6;border:1px solid #f5dfad;border-radius:14px;padding:16px;color:#684b10;font-size:14px}
+.back{display:inline-block;margin-top:22px;color:#1d4ed8;text-decoration:none;font-weight:750}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.top nav a{font-size:12px;margin-left:8px}.search{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><a class="logo" href="index.html">⚡ TechПомощник</a><nav><a href="index.html">Главная</a><a href="diagnostics.html">Диагностика</a></nav></div>
+  <h1>Каталог полезных приложений</h1>
+  <p class="lead">Подборка программ для телефона, компьютера и умных часов. Ищи по названию или выбери категорию.</p>
+</div></header>
+<main class="wrap">
+  <div class="search"><input id="search" type="search" placeholder="Например: передача файлов, архиватор…" aria-label="Поиск приложений"></div>
+  <div class="filters" role="group" aria-label="Категории приложений">
+    <button class="filter active" data-filter="Все">Все</button>
+    <button class="filter" data-filter="Android">Android</button>
+    <button class="filter" data-filter="Windows">Windows</button>
+    <button class="filter" data-filter="Wear OS">Wear OS</button>
+    <button class="filter" data-filter="Для нескольких устройств">Для нескольких устройств</button>
+  </div>
+  <p id="count" style="color:#64748b;font-size:13px"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Ничего не найдено. Попробуй другое название или категорию.</div>
+  <div class="note"><strong>Безопасность:</strong> переходи на сайт разработчика или в официальный магазин приложений. Перед установкой проверь имя разработчика, совместимость и разрешения. Наличие приложения в магазине зависит от региона и модели устройства.</div>
+  <a class="back" href="index.html">← Вернуться на главную</a>
+</main>
+<footer><div class="wrap">© 2026 TechПомощник · Каталог носит информационный характер. Названия программ и товарные знаки принадлежат их владельцам.</div></footer>
+<script>
+const apps = [
+ {name:"Files by Google",icon:"📂",cat:"Файлы и очистка",platform:"Android",desc:"Файловый менеджер для просмотра, поиска и организации файлов.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files"},
+ {name:"VLC",icon:"🎬",cat:"Медиа",platform:"Для нескольких устройств",desc:"Медиаплеер с поддержкой множества распространённых аудио- и видеоформатов.",url:"https://www.videolan.org/vlc/"},
+ {name:"LocalSend",icon:"🔁",cat:"Передача файлов",platform:"Для нескольких устройств",desc:"Передача файлов между устройствами в одной локальной сети.",url:"https://localsend.org/"},
+ {name:"KDE Connect",icon:"🔗",cat:"Связь устройств",platform:"Для нескольких устройств",desc:"Связывает телефон и компьютер: уведомления, обмен файлами и другие функции.",url:"https://kdeconnect.kde.org/"},
+ {name:"Bitwarden",icon:"🔐",cat:"Безопасность",platform:"Для нескольких устройств",desc:"Менеджер паролей с приложениями и расширениями для разных платформ.",url:"https://bitwarden.com/"},
+ {name:"Google Keep",icon:"📝",cat:"Заметки",platform:"Android",desc:"Заметки, списки и напоминания с синхронизацией через аккаунт Google.",url:"https://keep.google.com/"},
+ {name:"Microsoft PowerToys",icon:"🛠️",cat:"Настройка системы",platform:"Windows",desc:"Набор дополнительных инструментов для настройки рабочего процесса Windows.",url:"https://learn.microsoft.com/windows/powertoys/"},
+ {name:"7-Zip",icon:"🗜️",cat:"Архиваторы",platform:"Windows",desc:"Бесплатный архиватор для создания и распаковки архивов.",url:"https://www.7-zip.org/"},
+ {name:"ShareX",icon:"📸",cat:"Скриншоты",platform:"Windows",desc:"Инструмент для создания снимков экрана и записи выбранной области.",url:"https://getsharex.com/"},
+ {name:"Mozilla Firefox",icon:"🦊",cat:"Браузеры",platform:"Для нескольких устройств",desc:"Веб-браузер с настройками приватности и синхронизацией между устройствами.",url:"https://www.mozilla.org/firefox/"},
+ {name:"Google Maps",icon:"🗺️",cat:"Карты",platform:"Android",desc:"Карты, поиск мест и построение маршрутов.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.maps"},
+ {name:"Google Home",icon:"🏠",cat:"Умный дом",platform:"Android",desc:"Управление совместимыми устройствами умного дома Google Home.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.chromecast.app"},
+ {name:"Todoist",icon:"☑️",cat:"Планирование",platform:"Для нескольких устройств",desc:"Списки задач и планирование дел на разных устройствах.",url:"https://todoist.com/"},
+ {name:"SimpleWear",icon:"⌚",cat:"Управление часами",platform:"Wear OS",desc:"Дополнительные быстрые действия и управление функциями телефона с часов. Проверь совместимость перед установкой.",url:"https://play.google.com/store/search?q=SimpleWear&c=apps"},
+ {name:"Wear Installer 2",icon:"📦",cat:"Инструменты для часов",platform:"Wear OS",desc:"Вспомогательный инструмент для установки совместимых приложений на Wear OS. Используй только если понимаешь назначение и источник APK.",url:"https://play.google.com/store/search?q=Wear%20Installer%202&c=apps"},
+ {name:"Google Keep для Wear OS",icon:"⌚",cat:"Заметки на часах",platform:"Wear OS",desc:"Заметки и списки на совместимых часах Wear OS.",url:"https://play.google.com/store/search?q=Google%20Keep&c=apps"}
+];
+const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty");
+let category="Все";
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const found=apps.filter(a=>(category==="Все"||a.platform===category)&&[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q));
+ grid.innerHTML="";
+ found.forEach(a=>{
+  const card=document.createElement("article");card.className="card";
+  const top=document.createElement("div");top.className="card-top";
+  const icon=document.createElement("div");icon.className="app-icon";icon.textContent=a.icon;
+  const title=document.createElement("h2");title.textContent=a.name;top.append(icon,title);
+  const cat=document.createElement("div");cat.className="category";cat.textContent=a.cat;
+  const desc=document.createElement("p");desc.textContent=a.desc;
+  const platform=document.createElement("div");platform.className="platforms";platform.textContent="Платформа: "+a.platform;
+  const link=document.createElement("a");link.className="app-link";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Официальный источник →";
+  card.append(top,cat,desc,platform,link);grid.append(card);
+ });
+ count.textContent=found.length+" приложений";
+ empty.style.display=found.length?"none":"block";
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");category=b.dataset.filter;render();}));
+search.addEventListener("input",render);render();
+</script>
+</body></html>
