@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://daveban0.github.io/techpomoshnik/sitemap.xml
