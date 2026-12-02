@@ -1,19 +1,9 @@
-TECHПОМОЩНИК 3.1 — ИНТЕРАКТИВНАЯ ДИАГНОСТИКА
+TechПомощник / Tech Helper
 
-Что добавлено:
-- diagnostics.html — интерактивный мастер диагностики Android, Windows и умных часов.
-- Главная страница содержит ссылку на диагностику.
-- Мастер задаёт два вопроса и показывает безопасные первые шаги для выбранной проблемы.
-- Работает локально в браузере, не отправляет ответы на сервер и не требует регистрации.
+Upload the CONTENTS of this folder to the root of the GitHub Pages repository. Keep the en folder in the root.
+Russian homepage: index.html
+English homepage: en/index.html
+Apps catalogue: apps.html (Russian)
+Troubleshooting: diagnostics.html (Russian)
 
-Публикация на GitHub Pages:
-1. Распакуйте архив.
-2. Откройте репозиторий Daveban0/techpomoshnik.
-3. Add file → Upload files.
-4. Загрузите index.html, diagnostics.html и остальные файлы из архива в корень репозитория. Можно загрузить весь набор повторно.
-5. Нажмите Commit changes.
-6. Дождитесь зелёного статуса github-pages в Deployments.
-7. Откройте https://daveban0.github.io/techpomoshnik/diagnostics.html
-
-Важно:
-Рекомендации являются общими первыми проверками, а не автоматическим определением точной неисправности. Не выполняйте сброс устройства, вскрытие корпуса или другие рискованные действия без помощи специалиста. До монетизации проверьте возрастные и платёжные правила сервисов вместе с родителем.
+The English homepage currently contains 10 translated starter guides. The existing 32-guide Russian library remains unchanged.
