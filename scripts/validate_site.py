@@ -393,7 +393,7 @@ def check_diagnostics() -> None:
                 fail(f"{path}: missing interactive diagnostics component {marker}")
         if "function renderIssues()" not in content or "function renderDetail()" not in content:
             fail(f"{path}: missing diagnostics rendering logic")
-        if "issue-search" not in content or "addEventListener('input'" not in content:
+        if "issue-search" not in content or not re.search(r"""addEventListener\(["']input["']""", content):
             fail(f"{path}: issue search is not wired up")
         if "prefers-reduced-motion" not in content:
             fail(f"{path}: reduced-motion support is missing")
