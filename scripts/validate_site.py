@@ -325,21 +325,62 @@ def check_diagnostics() -> None:
     if not ru or not en:
         return
     mapping = {"Android": "Android", "Windows": "Windows", "Умные часы": "Smartwatches"}
+    expected_counts = {"Android": 8, "Windows": 10, "Умные часы": 8}
     if set(mapping) != set(ru) or set(mapping.values()) != set(en):
         fail("Diagnostics device groups differ between Russian and English")
         return
 
+    allowed_levels = {"normal", "caution", "service"}
     for ru_group, en_group in mapping.items():
         ru_issues, en_issues = ru[ru_group], en[en_group]
+        if len(ru_issues) != expected_counts[ru_group]:
+            fail(f"Diagnostics should contain {expected_counts[ru_group]} scenarios for {ru_group}; found {len(ru_issues)}")
         if len(ru_issues) != len(en_issues):
             fail(f"Diagnostics issue count differs for {ru_group}/{en_group}")
             continue
+        ru_ids = [item.get("id") for item in ru_issues]
+        en_ids = [item.get("id") for item in en_issues]
+        if ru_ids != en_ids or len(ru_ids) != len(set(ru_ids)):
+            fail(f"Diagnostics scenario IDs differ or repeat for {ru_group}/{en_group}")
         for index, (ru_issue, en_issue) in enumerate(zip(ru_issues, en_issues), start=1):
+            label = f"{ru_group} scenario {index}"
+            for issue, language in ((ru_issue, "ru"), (en_issue, "en")):
+                if issue.get("level") not in allowed_levels:
+                    fail(f"{label} ({language}): invalid severity level")
+                if len(issue.get("steps", [])) < 4:
+                    fail(f"{label} ({language}): expected at least four first-check steps")
+                if len(issue.get("next", [])) < 2:
+                    fail(f"{label} ({language}): expected at least two follow-up steps")
+                for field in ("name", "desc", "category", "time", "stopWhen", "safe"):
+                    if not isinstance(issue.get(field), str) or len(issue[field].strip()) < 4:
+                        fail(f"{label} ({language}): missing or too-short {field}")
+                if not issue.get("articles"):
+                    fail(f"{label} ({language}): no related guide links")
             ru_guides = [item[1] for item in ru_issue.get("articles", [])]
             en_guides = [item[1] for item in en_issue.get("articles", [])]
             if ru_guides != en_guides:
-                fail(f"Diagnostics links differ for {ru_group} issue {index}")
-    passed("Diagnostics has matching device groups, issue counts and guide links")
+                fail(f"Diagnostics links differ for {label}")
+            if ru_issue.get("id") != en_issue.get("id"):
+                fail(f"Diagnostics IDs differ for {label}")
+
+    required_ui = [
+        "device-grid", "issue-search", "filters", "issue-grid",
+        "step-list", "check-progress", "more-box", "stop-text",
+        "safe-text", "related-list", "not-solved", "solved"
+    ]
+    for path in ("diagnostics.html", "en/diagnostics.html"):
+        content = read_text(path)
+        for marker in required_ui:
+            if f'id="{marker}"' not in content:
+                fail(f"{path}: missing interactive diagnostics component {marker}")
+        if "function renderIssues()" not in content or "function renderDetail()" not in content:
+            fail(f"{path}: missing diagnostics rendering logic")
+        if "issue-search" not in content or "addEventListener('input'" not in content:
+            fail(f"{path}: issue search is not wired up")
+        if "prefers-reduced-motion" not in content:
+            fail(f"{path}: reduced-motion support is missing")
+
+    passed("Diagnostics has 26 aligned scenarios, searchable issue lists, checklists, follow-up steps and safety guidance")
 
 
 def check_homepages() -> None:
