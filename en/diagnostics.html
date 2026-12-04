@@ -121,7 +121,7 @@ function renderDetail(){
  document.getElementById("detail-title").textContent=issue.name;
  document.getElementById("detail-desc").textContent=issue.desc;
  const meta=document.getElementById("detail-meta");meta.replaceChildren();
- const level=document.createElement("span");level.className="pill "+issue.level;level.textContent=ui[issue.level];const time=document.createElement("span");time.className="pill";time.textContent=ui.levelTime+": "+issue.time;meta.append(level,time);
+ const level=document.createElement("span");level.className="pill "+issue.level;level.textContent=ui[issue.level==="normal"?"routine":issue.level];const time=document.createElement("span");time.className="pill";time.textContent=ui.levelTime+": "+issue.time;meta.append(level,time);
  const list=document.getElementById("step-list");list.replaceChildren();
  issue.steps.forEach((step,index)=>{const item=document.createElement("div");item.className="check-item"+(state.checked.has(index)?" done":"");const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.id="diag-step-"+index;checkbox.checked=state.checked.has(index);const label=document.createElement("label");label.htmlFor=checkbox.id;const strong=document.createElement("strong");strong.textContent=(index+1)+". "+step.title;const detail=document.createElement("span");detail.textContent=step.detail;label.append(strong,detail);checkbox.addEventListener("change",()=>{if(checkbox.checked)state.checked.add(index);else state.checked.delete(index);renderCheckProgress();item.classList.toggle("done",checkbox.checked);});item.append(checkbox,label);list.append(item);});
  renderCheckProgress();
