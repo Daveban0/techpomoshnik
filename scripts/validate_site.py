@@ -151,7 +151,7 @@ def check_page_metadata(path: str, language: str, canonical: str, x_default: str
 
     if not re.search(r"<title\b[^>]*>[^<]{3,}</title>", content, re.I):
         fail(f"{path}: missing or empty title")
-    if not re.search(r"<meta\b(?=[^>]*\bname=[\"']description[\"'])(?=[^>]*\bcontent=[\"'][^\"']{10,}[\"'])[^>]*>", content, re.I):
+    if not re.search(r"""<meta\b(?=[^>]*\bname=["']description["'])(?=[^>]*\bcontent=(?:"[^"]{10,}"|'[^']{10,}'))[^>]*>""", content, re.I):
         fail(f"{path}: missing or too-short meta description")
     if not re.search(r"<h1\b[^>]*>[\s\S]*?</h1>", content, re.I):
         fail(f"{path}: missing H1")
@@ -180,7 +180,7 @@ def check_guide_pairs() -> None:
             fail(f"{en}: missing Russian language switch to {en_target}")
 
         for relative, content in ((ru, ru_content), (en, en_content)):
-            steps = len(re.findall(r'class=[\"'][^\"']*\bstep\b', content, re.I))
+            steps = len(re.findall(r"""class=["'][^"']*\bstep\b""", content, re.I))
             if steps and steps < 3:
                 fail(f"{relative}: only {steps} visible guide steps")
     passed("100 guide pages have matching canonical, hreflang, language switch and page metadata")
