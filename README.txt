@@ -1,9 +1,25 @@
 TechПомощник / Tech Helper
 
-Upload the CONTENTS of this folder to the root of the GitHub Pages repository. Keep the en folder in the root.
-Russian homepage: index.html
-English homepage: en/index.html
-Apps catalogue: apps.html (Russian)
-Troubleshooting: diagnostics.html (Russian)
+Билингвальный справочный сайт с инструкциями по Android, Windows, Wear OS и цифровой безопасности.
 
-The English homepage currently contains 10 translated starter guides. The existing 32-guide Russian library remains unchanged.
+СТРУКТУРА
+- index.html — русская главная страница.
+- en/index.html — английская главная страница.
+- guide-01.html … guide-50.html — 50 русских руководств.
+- en/guide-01.html … en/guide-50.html — 50 английских руководств.
+- apps.html и en/apps.html — каталоги приложений на двух языках.
+- diagnostics.html и en/diagnostics.html — интерактивная диагностика на двух языках.
+- about.html и en/about.html — информация о проекте.
+- contact.html и en/contact.html — контакты и предложения.
+- site.css — общие стили адаптивности и доступности.
+- robots.txt и sitemap.xml — настройки индексации поисковыми системами.
+
+ПУБЛИКАЦИЯ
+Сайт публикуется через GitHub Pages из ветки main. Сохраняй папку en в корне репозитория, а также файлы sitemap.xml, robots.txt и site.css.
+
+ПРАВИЛА СОДЕРЖАНИЯ
+- Русская и английская страницы с одинаковым номером должны описывать одну и ту же тему.
+- Для каждой пары руководств должны быть правильные canonical и взаимные hreflang-ссылки.
+- Инструкции должны отдавать приоритет встроенным настройкам и официальной поддержке.
+- Не советуй неизвестные APK, случайные программы для «ремонта» и рискованные изменения без предупреждения.
+- Перед действиями, которые могут удалить данные, предупреждай о резервном копировании.

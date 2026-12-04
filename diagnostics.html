@@ -1,125 +1,81 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Интерактивная диагностика распространённых проблем Android, Windows и умных часов. Безопасные первые шаги.">
-<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/diagnostics.html">
-<link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/diagnostics.html">
-<link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
-<meta property="og:title" content="Диагностика техники — TechПомощник">
-<meta property="og:description" content="Ответь на несколько вопросов и получи безопасные рекомендации.">
-<title>Диагностика техники — TechПомощник</title>
-<style>
-:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--blue:#2563eb;--line:#e4eaf2;--soft:#eaf1ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(125deg,#10234c,#2563eb);color:white;padding:20px 0}
-.wrap{max-width:850px;margin:auto;padding:0 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:800;font-size:20px;color:white;text-decoration:none}.top nav a{color:#e5edff;text-decoration:none;margin-left:14px;font-size:14px}
-main{padding:32px 0 55px}h1{font-size:clamp(29px,5vw,40px);line-height:1.15;margin:12px 0}
-.lead{color:#dce8ff;max-width:650px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,30px);box-shadow:0 6px 22px #1c31500a;margin-top:24px}
-.progress{height:7px;background:#e8eef8;border-radius:20px;overflow:hidden;margin:0 0 22px}.bar{height:100%;width:0;background:#2563eb;transition:width .2s}
-.stepno{font-size:12px;color:#2563eb;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-h2{font-size:23px;line-height:1.25;margin:6px 0 16px}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.choice{border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);padding:15px;text-align:left;font:inherit;cursor:pointer;min-height:62px}
-.choice:hover,.choice:focus{border-color:#8fb1ff;background:#f7faff;outline:none}
-.choice strong{display:block}.choice small{color:var(--muted)}
-.controls{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.btn{border:0;border-radius:11px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer}
-.primary{background:#2563eb;color:#fff}.secondary{background:#eef2f7;color:#334155}
-.result{display:none}.result h2{margin-top:8px}.result ol{padding-left:23px}.result li{margin:9px 0}
-.note{background:#fff7e6;border:1px solid #f5dfad;color:#684b10;border-radius:12px;padding:14px;margin-top:20px;font-size:14px}
-.result-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.result-links a{color:#1d4ed8;font-weight:750;text-decoration:none}
-footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
-@media(max-width:560px){.choices{grid-template-columns:1fr}.top nav a{margin-left:8px;font-size:12px}}
-</style>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Диагностика техники — TechПомощник</title><meta name="description" content="Интерактивная диагностика частых проблем Android, Windows и умных часов с безопасными первыми проверками.">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/diagnostics.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/diagnostics.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
+<meta property="og:title" content="Диагностика техники — TechПомощник"><meta property="og:description" content="Интерактивная диагностика частых проблем Android, Windows и умных часов с безопасными первыми проверками."><meta property="og:type" content="website">
 <link rel="stylesheet" href="site.css">
-</head>
-<body>
-<header><div class="wrap top"><a class="logo" href="index.html">⚡ TechПомощник</a><nav><a href="index.html">Главная</a></nav></div></header>
-<main class="wrap">
-  <div class="stepno">Интерактивный помощник</div>
-  <h1>Давай разберёмся с проблемой</h1>
-  <p class="lead">Выбери устройство и опиши, что случилось. Мы предложим безопасные первые проверки — без установки неизвестных программ и рискованных изменений.</p>
-  <section class="panel" id="wizard">
-    <div class="progress"><div class="bar" id="bar"></div></div>
-    <div id="question-area">
-      <div class="stepno" id="step-label">Шаг 1 из 2</div>
-      <h2 id="question">С каким устройством возникла проблема?</h2>
-      <div class="choices" id="choices"></div>
-      <div class="controls"><button class="btn secondary" id="back" disabled>← Назад</button><button class="btn secondary" id="restart">Начать заново</button></div>
-    </div>
-    <div class="result" id="result" aria-live="polite">
-      <div class="stepno">Рекомендации</div>
-      <h2 id="result-title"></h2>
-      <p id="result-desc"></p>
-      <ol id="result-steps"></ol>
-      <div class="note" id="result-note"></div>
-      <div class="result-links"><a id="article-link" href="index.html">← Все инструкции</a><a href="index.html#topics">Открыть справочник</a></div>
-      <div class="controls"><button class="btn secondary" id="again">Проверить другую проблему</button></div>
-    </div>
-  </section>
-</main>
-<footer><div class="wrap">© 2026 TechПомощник · Рекомендации справочные и не заменяют диагностику специалиста.</div></footer>
+<style>
+body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#10234c,#2563eb);color:white;padding:18px 0}
+.wrap{max-width:980px;margin:auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-weight:800;font-size:20px}.lang{color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px}
+main{padding:30px 0 42px}.crumb{font-size:14px;color:#64748b;margin:0 0 16px}.crumb a{color:#1d4ed8;text-decoration:none}
+.panel{background:white;border:1px solid #e4eaf2;border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 5px 18px #1c31500a}
+.kicker{font-size:13px;color:#2563eb;font-weight:750}.progress-track{height:8px;background:#e8eef8;border-radius:99px;overflow:hidden;margin:12px 0 24px}.progress-track span{display:block;width:8%;height:100%;background:#2563eb;transition:width .2s ease}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 10px}.intro{color:#52627a;margin:0 0 20px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;border:1px solid #dfe7f2;border-radius:13px;background:#fff;padding:15px;color:#172033}
+.choice:hover{border-color:#9bb8ee;background:#f8fbff}.choice strong{font-size:16px}.choice small{color:#64748b;line-height:1.45}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.action{border:1px solid #d6dfec;background:#fff;color:#24324a;border-radius:10px;padding:10px 15px}
+.action.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.action:disabled{opacity:.5;cursor:not-allowed}
+[hidden]{display:none!important}
+.result-list{padding-left:24px}.result-list li{padding:5px 0}
+.notice{margin-top:20px;border:1px solid #f2dfb6;background:#fff8e9;color:#684b10;border-radius:12px;padding:14px 16px}
+.related{margin-top:20px}.related a{display:inline-block;margin:7px 8px 0 0;color:#1d4ed8;font-weight:650;text-decoration:none}
+footer{padding:18px 0 26px;color:#64748b;font-size:14px}footer a{color:#1d4ed8;text-decoration:none}
+@media(max-width:620px){.choices{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.progress-track span{transition:none}}
+</style></head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">⚡ TechПомощник</a><nav><a class="lang" href="en/diagnostics.html">English</a></nav></div></header>
+<main class="wrap"><p class="crumb"><a href="index.html">Главная</a> / Диагностика</p>
+<section class="panel">
+<div class="kicker" id="step-label">Шаг 1 из 2</div><div class="progress-track" role="progressbar" aria-label="Прогресс диагностики" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="progress"><span id="bar"></span></div>
+<section id="question-area"><h1 id="question">С каким устройством возникла проблема?</h1><p class="intro">Выбери устройство и опиши, что случилось. Мы предложим безопасные первые проверки и подходящие инструкции.</p><div class="choices" id="choices" aria-live="polite"></div>
+<div class="actions"><button class="action" id="back" type="button" disabled>Назад</button><button class="action" id="restart" type="button">Начать заново</button></div></section>
+<section id="result" hidden aria-live="polite"><div class="kicker">Первые проверки</div><h1 id="result-title"></h1><p class="intro" id="result-desc"></p><ol class="result-list" id="result-steps"></ol>
+<div class="notice"><strong>Важно:</strong> <span id="result-note"></span></div><div class="related" id="article-links"></div>
+<div class="actions"><button class="action primary" id="another" type="button">Проверить другую проблему</button><button class="action" id="restart-result" type="button">Начать заново</button></div></section>
+</section></main>
+<footer><div class="wrap">© 2026 TechПомощник · Рекомендации справочные и не заменяют диагностику специалиста. <a href="about.html">О проекте</a> · <a href="contact.html">Контакты</a></div></footer>
 <script>
-const issues = {
- Android:[
-  {id:"slow",name:"Телефон тормозит",desc:"Начни с проверки нагрузки и свободного места.",steps:["Перезагрузи телефон и проверь, повторяется ли проблема.","Открой Настройки → Батарея или Цифровое благополучие (название зависит от модели) и посмотри, какие приложения активно работают.","Проверь свободное место в Настройки → Хранилище.","Установи доступные обновления приложений через официальный магазин.","Если проблема появилась после установки конкретного приложения, проверь его обновления и разрешения."],note:"Не устанавливай случайные «ускорители» и не удаляй системные приложения. Перед сбросом к заводским настройкам обязательно сохрани важные данные.",article:"guide-15.html"},
-  {id:"internet",name:"Не работает интернет",desc:"Проверь, проблема в Wi‑Fi или мобильной сети.",steps:["Убедись, что режим полёта выключен.","Проверь, работает ли интернет через другой тип подключения: Wi‑Fi или мобильную сеть.","Перезагрузи телефон.","Если не работает Wi‑Fi, проверь подключение другого устройства к той же сети.","Если не работает мобильный интернет, проверь баланс и состояние услуг в официальном приложении оператора."],note:"Не меняй настройки APN по случайным советам. За точными параметрами обращайся к своему оператору.",article:"guide-15.html"},
-  {id:"battery",name:"Быстро разряжается батарея",desc:"Посмотри, какие приложения расходуют заряд.",steps:["Открой Настройки → Батарея → Использование батареи.","Посмотри расход за последние сутки и отметь приложения с необычно высоким потреблением.","Проверь, не включены ли постоянно функции, которыми сейчас не пользуешься.","Установи обновления системы и приложений из официальных источников.","Если телефон сильно нагревается даже без нагрузки или батарея вздулась, прекрати использование и обратись в сервис."],note:"Не пытайся самостоятельно вскрывать телефон или менять аккумулятор. Не используй повреждённое устройство.",article:"guide-02.html"},
-  {id:"app",name:"Приложение вылетает",desc:"Проверь обновления, разрешения и свободное место.",steps:["Перезагрузи телефон.","Обнови приложение через официальный магазин.","Проверь свободное место на устройстве.","Проверь разрешения приложения в настройках Android.","Если проблема началась после обновления, посмотри официальные сообщения разработчика."],note:"Не нажимай «Очистить данные», если не уверен, что данные приложения сохранены или синхронизированы.",article:"guide-11.html"},
-  {id:"notifications",name:"Не приходят уведомления",desc:"Проверь системные настройки и режимы тишины.",steps:["Открой Настройки → Уведомления и разреши уведомления нужному приложению.","Проверь режим «Не беспокоить».","Проверь настройки батареи и ограничения фоновой работы приложения.","Открой настройки самого приложения и проверь уведомления внутри него.","Перезагрузи телефон и попроси отправить тестовое сообщение."],note:"Пункты меню могут отличаться у разных производителей и версий Android.",article:"guide-01.html"}
- ],
- Windows:[
-  {id:"slow",name:"Компьютер тормозит",desc:"Проверь загрузку ресурсов и автозагрузку.",steps:["Перезагрузи компьютер.","Нажми Ctrl + Shift + Esc и открой Диспетчер задач.","Посмотри, что сильно загружает процессор, память или диск.","Открой раздел Автозагрузка и отключи только те программы, назначение которых тебе известно и которые не нужны при старте.","Проверь свободное место на диске и наличие обновлений Windows."],note:"Не завершай незнакомые системные процессы и не удаляй системные папки. Если компьютер рабочий или школьный, уточни ограничения у администратора.",article:"guide-18.html"},
-  {id:"internet",name:"Не работает интернет",desc:"Определи, проблема в Wi‑Fi, кабеле или самом подключении.",steps:["Проверь, подключён ли Wi‑Fi или сетевой кабель.","Посмотри, работают ли другие устройства в той же сети.","Выключи и включи Wi‑Fi на компьютере.","Перезагрузи компьютер и домашний роутер, если он твой.","Если проблема остаётся, запиши текст сообщения об ошибке и обратись к провайдеру."],note:"Не скачивай неизвестные программы для «починки интернета» и не меняй сетевые параметры без понимания.",article:"guide-22.html"},
-  {id:"sound",name:"Пропал звук",desc:"Проверь устройство вывода и громкость.",steps:["Нажми значок громкости возле часов и проверь уровень звука.","Выбери правильное устройство вывода — динамики или наушники.","Проверь громкость внутри приложения.","Открой Параметры → Система → Звук и запусти доступное средство устранения неполадок.","Переподключи наушники или динамики."],note:"Драйверы устанавливай только через Windows Update или официальный сайт производителя устройства.",article:"guide-06.html"},
-  {id:"update",name:"Не устанавливается обновление",desc:"Проверь сеть, свободное место и код ошибки.",steps:["Перезагрузи компьютер и повтори попытку.","Проверь подключение к интернету.","Убедись, что на системном диске достаточно свободного места.","Открой Параметры → Центр обновления Windows и запусти средство устранения неполадок, если оно доступно.","Запиши код ошибки и проверь его в официальной справке Microsoft."],note:"Не отключай обновления безопасности надолго и не запускай неизвестные скрипты из интернета.",article:"guide-07.html"}
- ],
- "Умные часы":[
-  {id:"pair",name:"Часы не подключаются к телефону",desc:"Проверь Bluetooth и официальное приложение-компаньон.",steps:["Заряди оба устройства и включи Bluetooth на телефоне.","Открой официальное приложение часов и проверь статус подключения.","Убедись, что часы не подключены к другому телефону.","Перезапусти часы и смартфон.","Проверь совместимость часов с моделью телефона на сайте производителя."],note:"Не сбрасывай часы до заводских настроек, пока не проверил синхронизацию и резервное копирование.",article:"guide-09.html"},
-  {id:"notify",name:"Не приходят уведомления",desc:"Проверь разрешения на телефоне и настройки часов.",steps:["Убедись, что часы подключены к телефону через приложение производителя.","Проверь разрешение на уведомления у приложения-компаньона.","В приложении часов включи уведомления для нужных приложений.","Проверь режимы «Не беспокоить» на обоих устройствах.","Перезапусти приложение-компаньон."],note:"Не предоставляй неизвестным приложениям доступ ко всем уведомлениям: там могут быть личные сообщения и коды.",article:"guide-08.html"},
-  {id:"battery",name:"Часы быстро разряжаются",desc:"Проверь настройки экрана, соединения и приложений.",steps:["Перезагрузи часы.","Уменьши яркость до комфортного уровня и сократи время включения экрана, если это удобно.","Проверь, не включены ли постоянно функции, которыми не пользуешься.","Обнови систему часов через официальные настройки.","Если часы сильно нагреваются или корпус повреждён, прекрати использование и обратись в сервис."],note:"Не устанавливай сторонние прошивки и не пытайся вскрывать корпус самостоятельно.",article:"guide-16.html"}
- ]
-};
-const state={device:null,issue:null,history:[]};
-const q=document.getElementById("question"),choices=document.getElementById("choices"),label=document.getElementById("step-label"),bar=document.getElementById("bar"),back=document.getElementById("back"),questionArea=document.getElementById("question-area"),result=document.getElementById("result");
-function render(){
- result.style.display="none";questionArea.style.display="block";
- if(!state.device){
-  label.textContent="Шаг 1 из 2";q.textContent="С каким устройством возникла проблема?";
-  choices.innerHTML="";
-  ["Android","Windows","Умные часы"].forEach((d)=>addChoice(d, d==="Android"?"📱":d==="Windows"?"💻":"⌚"));
-  bar.style.width="10%";
- }else{
-  label.textContent="Шаг 2 из 2";q.textContent="Что именно произошло?";
-  choices.innerHTML="";
-  issues[state.device].forEach((x)=>addChoice(x.name, "›", x.desc, x.id));
-  bar.style.width="55%";
- }
- back.disabled=!state.device;
-}
-function addChoice(title,icon,desc,id){
+const data={"Android":[{"name":"Телефон тормозит или зависает","desc":"Проверь свободное место, фоновые приложения и обновления.","steps":["Перезагрузи телефон и проверь, повторяется ли проблема.","Открой Настройки → Хранилище и проверь, достаточно ли свободного места.","Посмотри в настройках батареи, какие приложения активно расходуют ресурсы.","Установи доступные обновления Android и приложений через официальные настройки и магазины."],"note":"Не устанавливай случайные «ускорители» и не удаляй системные приложения. Перед сбросом настроек сохрани важные данные.","articles":[["Освободить место на телефоне","guide-04.html"]]},{"name":"Не работает Wi-Fi или мобильный интернет","desc":"Определи, какая именно сеть не подключается.","steps":["Убедись, что режим полёта выключен.","Проверь, работают ли другие устройства в той же Wi-Fi-сети.","Переключи Wi-Fi или мобильные данные и перезагрузи телефон.","Если не работает Wi-Fi, подключись к известной сети заново. Если не работает мобильный интернет, проверь услуги и настройки у оператора."],"note":"Не меняй параметры APN по случайным советам и не публикуй пароль домашней сети.","articles":[["Проблемы с Wi-Fi","guide-03.html"],["Проблемы с мобильным интернетом","guide-14.html"]]},{"name":"Телефон быстро разряжается","desc":"Проверь статистику батареи и приложения с необычным расходом.","steps":["Открой Настройки → Батарея → Использование батареи.","Посмотри расход приложений за последние сутки.","Проверь, не включены ли постоянно функции, которыми сейчас не пользуешься.","Установи обновления системы и приложений из официальных источников."],"note":"Если устройство необычно нагревается или аккумулятор повреждён, прекрати использование и обратись в сервис. Не вскрывай телефон самостоятельно.","articles":[["Телефон быстро разряжается","guide-02.html"]]},{"name":"Приложение постоянно закрывается","desc":"Проверь обновления, свободное место и совместимость приложения.","steps":["Перезагрузи телефон.","Обнови приложение через официальный магазин.","Проверь свободное место на устройстве.","Проверь разрешения приложения и установи доступные обновления Android."],"note":"Не выбирай «Очистить данные», если не уверен, что информация приложения сохранена или синхронизирована.","articles":[["Приложение постоянно закрывается","guide-11.html"]]},{"name":"Не приходят уведомления или нет звука","desc":"Проверь разрешения, каналы уведомлений и режимы тишины.","steps":["Открой Настройки → Уведомления и разреши уведомления нужному приложению.","Проверь категорию уведомлений и её звук.","Убедись, что режимы «Не беспокоить» и беззвучный режим выключены.","Отправь тестовое сообщение и проверь, появился ли звук."],"note":"Не отключай важные системные уведомления безопасности и не предоставляй доступ к уведомлениям незнакомым приложениям.","articles":[["Уведомления на Android","guide-01.html"],["Уведомления без звука","guide-15.html"]]}],"Windows":[{"name":"Компьютер работает медленно","desc":"Проверь нагрузку процессора, памяти и автозагрузку.","steps":["Сохрани работу и перезагрузи компьютер.","Нажми Ctrl + Shift + Esc и открой Диспетчер задач.","Посмотри, какие приложения сильно загружают процессор, память или диск.","Проверь свободное место и обновления Windows."],"note":"Не завершай незнакомые системные процессы и не удаляй системные папки. На школьном или рабочем компьютере учитывай ограничения администратора.","articles":[["Windows работает медленно","guide-05.html"]]},{"name":"Не открываются сайты или не работает интернет","desc":"Определи, проблема в компьютере, сети или конкретном сайте.","steps":["Открой несколько знакомых сайтов и проверь подключение других устройств.","Убедись, что Wi-Fi подключён или сетевой кабель вставлен.","Перезапусти браузер и попробуй другой обновлённый браузер.","Если не работает вся сеть, перезагрузи роутер, только если он твой. Если не открывается один сайт, проверь его позже."],"note":"Не скачивай неизвестные программы для «починки интернета» и не вводи пароли на подозрительных страницах.","articles":[["Сайт не открывается","guide-36.html"]]},{"name":"Пропал звук","desc":"Проверь громкость, устройство вывода и настройки приложения.","steps":["Нажми значок громкости возле часов и проверь уровень звука.","Выбери правильное устройство вывода — динамики или наушники.","Проверь громкость внутри приложения.","Открой Параметры → Система → Звук и запусти доступное средство устранения неполадок."],"note":"Драйверы устанавливай только через Windows Update или официальный сайт производителя устройства.","articles":[["В Windows пропал звук","guide-06.html"]]},{"name":"Не устанавливается обновление Windows","desc":"Проверь код ошибки, интернет и свободное место.","steps":["Запиши код ошибки в Центре обновления Windows.","Проверь подключение к интернету и свободное место на системном диске.","Запусти встроенное средство устранения неполадок Windows Update.","Перезагрузи компьютер и повтори поиск обновлений."],"note":"Не отключай защиту и не запускай неизвестные скрипты или сторонние «исправляторы».","articles":[["Исправить ошибку обновления Windows","guide-33.html"]]}],"Умные часы":[{"name":"Часы не подключаются к телефону","desc":"Проверь Bluetooth и официальное приложение-компаньон.","steps":["Заряди оба устройства и держи их рядом.","Включи Bluetooth на телефоне и открой официальное приложение часов.","Проверь, не подключены ли часы к другому телефону.","Перезапусти часы и смартфон и проверь совместимость на сайте производителя."],"note":"Не сбрасывай часы до заводских настроек, пока не проверил синхронизацию и резервное копирование.","articles":[["Часы не подключаются к телефону","guide-09.html"]]},{"name":"На часы не приходят уведомления","desc":"Проверь разрешения приложения-компаньона и настройки часов.","steps":["Убедись, что часы подключены к телефону через приложение производителя.","Проверь разрешение на уведомления у приложения-компаньона.","Включи уведомления для нужных приложений в настройках часов.","Проверь режимы «Не беспокоить» на обоих устройствах."],"note":"Не предоставляй незнакомым приложениям доступ ко всем уведомлениям: там могут быть личные сообщения и коды.","articles":[["Уведомления на умных часах","guide-08.html"]]},{"name":"Часы быстро разряжаются","desc":"Проверь экран, соединения и статистику расхода батареи.","steps":["Открой настройки батареи часов и проверь расход приложений.","Настрой яркость и время включения экрана так, как тебе удобно.","Проверь приложения и функции, которые постоянно обновляют данные.","Перезагрузи часы и установи доступные официальные обновления."],"note":"Не отключай важные функции здоровья или безопасности ради экономии заряда. Если часы необычно нагреваются, прекрати зарядку и обратись в сервис.","articles":[["Почему быстро разряжаются умные часы","guide-42.html"]]}]};
+const devices=[["Android","📱"],["Windows","💻"],["Умные часы","⌚"]];
+const state={device:null,issue:null,showingResult:false};
+const q=document.getElementById("question"),choices=document.getElementById("choices"),label=document.getElementById("step-label"),bar=document.getElementById("bar"),progress=document.getElementById("progress"),back=document.getElementById("back"),questionArea=document.getElementById("question-area"),result=document.getElementById("result");
+function addChoice(title,icon,desc,onSelect){
  const b=document.createElement("button");b.className="choice";b.type="button";
  const strong=document.createElement("strong");strong.textContent=icon+" "+title;b.append(strong);
  if(desc){const small=document.createElement("small");small.textContent=desc;b.append(small);}
- b.addEventListener("click",()=>{if(!state.device){state.device=title;render();}else{state.issue=issues[state.device].find(x=>x.id===id);showResult();}});
- choices.append(b);
+ b.addEventListener("click",onSelect);choices.append(b);
 }
-function showResult(){
- questionArea.style.display="none";result.style.display="block";bar.style.width="100%";
- document.getElementById("result-title").textContent=state.issue.name;
- document.getElementById("result-desc").textContent=state.issue.desc;
- const list=document.getElementById("result-steps");list.innerHTML="";
- state.issue.steps.forEach(s=>{const li=document.createElement("li");li.textContent=s;list.append(li);});
- document.getElementById("result-note").textContent="Важно: "+state.issue.note;
- document.getElementById("article-link").href=state.issue.article;
+function setProgress(value){bar.style.width=value+"%";progress.setAttribute("aria-valuenow",String(value));}
+function render(){
+ result.hidden=true;questionArea.hidden=false;choices.replaceChildren();
+ if(!state.device){
+  label.textContent="Шаг 1 из 2";q.textContent="С каким устройством возникла проблема?";
+  devices.forEach(([name,icon])=>addChoice(name,icon,"",()=>{state.device=name;render();}));
+  setProgress(8);back.disabled=true;
+ }else{
+  label.textContent="Шаг 2 из 2";q.textContent="Что именно произошло?";
+  data[state.device].forEach(issue=>addChoice(issue.name,"›",issue.desc,()=>showResult(issue)));
+  setProgress(55);back.disabled=false;
+ }
 }
-back.addEventListener("click",()=>{state.device=null;state.issue=null;render();});
-document.getElementById("restart").addEventListener("click",()=>{state.device=null;state.issue=null;render();});
-document.getElementById("again").addEventListener("click",()=>{state.device=null;state.issue=null;render();});
+function showResult(issue){
+ state.issue=issue;state.showingResult=true;questionArea.hidden=true;result.hidden=false;setProgress(100);
+ document.getElementById("result-title").textContent=issue.name;
+ document.getElementById("result-desc").textContent=issue.desc;
+ const list=document.getElementById("result-steps");list.replaceChildren();
+ issue.steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;list.append(li);});
+ document.getElementById("result-note").textContent=issue.note;
+ const links=document.getElementById("article-links");links.replaceChildren();
+ issue.articles.forEach(([text,href])=>{const a=document.createElement("a");a.href=href;a.textContent=text+" →";a.setAttribute("aria-label",text);links.append(a);});
+}
+back.addEventListener("click",()=>{if(state.showingResult){state.issue=null;state.showingResult=false;render();}else{state.device=null;render();}});
+document.getElementById("restart").addEventListener("click",()=>{state.device=null;state.issue=null;state.showingResult=false;render();});
+document.getElementById("another").addEventListener("click",()=>{state.issue=null;state.showingResult=false;render();});
+document.getElementById("restart-result").addEventListener("click",()=>{state.device=null;state.issue=null;state.showingResult=false;render();});
 render();
-</script>
-</body>
-</html>
+</script></body></html>
