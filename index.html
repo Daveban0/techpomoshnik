@@ -51,15 +51,16 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 <meta name="twitter:description" content="Понятные инструкции по Android, Windows и умным часам.">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header>
  <div class="wrap">
   <div class="top"><div class="logo">⚡ TechПомощник</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="en/index.html" style="color:white;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;text-decoration:none;font-size:13px">English</a><div class="tag">Техника — понятным языком</div></div></div>
   <h1>Разберись с техникой без лишней сложности</h1>
   <div class="lead">Короткие инструкции по Android, Windows и умным часам. Найди проблему и попробуй решить её пошагово.</div>
-  <div class="search"><input id="search" type="search" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций"><button id="searchBtn">Найти</button></div>
+  <div class="search"><input id="search" type="search" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций"><button type="button" id="searchBtn">Найти</button></div>
  </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main-content">
 
 <section class="diagnostic-promo" aria-labelledby="diagnostic-title">
   <div class="diagnostic-promo-icon">🧭</div>
@@ -83,18 +84,18 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 
  <div class="section-head" id="topics"><h2>Популярные инструкции</h2><span class="hint" id="count"></span></div>
  <div class="filters" role="group" aria-label="Категории">
-  <button class="filter active" data-filter="Все">Все темы</button>
-  <button class="filter" data-filter="Android">Android</button>
-  <button class="filter" data-filter="Windows">Windows</button>
-  <button class="filter" data-filter="Умные часы">Умные часы</button>
-  <button class="filter" data-filter="Безопасность">Безопасность</button>
+  <button type="button" class="filter active" data-filter="Все">Все темы</button>
+  <button type="button" class="filter" data-filter="Android">Android</button>
+  <button type="button" class="filter" data-filter="Windows">Windows</button>
+  <button type="button" class="filter" data-filter="Умные часы">Умные часы</button>
+  <button type="button" class="filter" data-filter="Безопасность">Безопасность</button>
  </div>
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty">По этому запросу пока ничего нет. Попробуй другие слова.</div>
  <div class="notice"><strong>Совет:</strong> перед изменением важных настроек прочитай инструкцию полностью. Не отключай защиту устройства и не устанавливай программы с неизвестных сайтов.</div>
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Независимый информационный проект. Названия брендов принадлежат их владельцам. Инструкции носят справочный характер. <a href="index.html#topics">Все инструкции</a> · <a href="about.html">О проекте</a> · <a href="contact.html">Контакты</a></div></footer>
-<dialog id="modal"><div class="modal"><div class="modal-head"><div><div class="category" id="mcat"></div><h2 id="mtitle"></h2></div><button class="close" id="close" aria-label="Закрыть">✕</button></div><p id="mdesc"></p><ol class="steps" id="msteps"></ol><div class="safety" id="msafety"></div></div></dialog>
+<dialog id="modal"><div class="modal"><div class="modal-head"><div><div class="category" id="mcat"></div><h2 id="mtitle"></h2></div><button type="button" class="close" id="close" aria-label="Закрыть">✕</button></div><p id="mdesc"></p><ol class="steps" id="msteps"></ol><div class="safety" id="msafety"></div></div></dialog>
 <script>
 const articles=[
 {cat:"Android",icon:"🔔",title:"Не приходят уведомления на Android",desc:"Проверь разрешения, каналы уведомлений, режимы тишины и ограничения фоновой работы.",steps:["Разреши уведомления для приложения в настройках Android.","Проверь категории уведомлений и режим «Не беспокоить».","Проверь ограничения фоновой работы и настройки самого приложения."],safe:"Не устанавливай неизвестные приложения для разблокировки уведомлений."},
