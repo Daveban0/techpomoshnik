@@ -6,33 +6,80 @@
 <link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/apps.html">
 <link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/apps.html">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.6 system-ui,Arial}.wrap{max-width:1050px;margin:auto;padding:0 18px}header{background:linear-gradient(125deg,#10234c,#087443);color:white;padding:22px 0 34px}.top{display:flex;justify-content:space-between;gap:12px}.logo{font-weight:800;font-size:21px;color:white;text-decoration:none}nav a{color:#e5edff;margin-left:14px;text-decoration:none;font-size:14px}h1{font-size:clamp(30px,5vw,43px);line-height:1.12;margin:28px 0 8px}.lead{max-width:700px;color:#dceee5}main{padding:28px 0 55px}.search input{width:100%;border:1px solid #e4eaf2;border-radius:12px;padding:14px;font:inherit;background:white}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}.filter{border:1px solid #e4eaf2;background:white;border-radius:30px;padding:8px 14px;cursor:pointer;font:inherit}.filter.active{background:#eaf1ff;color:#1d4ed8}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:white;border:1px solid #e4eaf2;border-radius:17px;padding:19px;display:flex;flex-direction:column;min-height:220px}.card h2{font-size:18px;margin:0}.icon{font-size:24px}.category{font-size:12px;color:#2563eb;font-weight:800;margin:12px 0 4px}.card p{margin:0;color:#64748b;font-size:14px}.platform{font-size:12px;color:#475569;margin-top:10px}.card a{margin-top:auto;padding-top:16px;color:#1d4ed8;font-weight:750;text-decoration:none;font-size:14px}.empty{display:none;background:white;padding:24px;border-radius:14px;color:#64748b}.note{margin-top:26px;background:#fff7e6;border:1px solid #f5dfad;border-radius:14px;padding:16px;color:#684b10;font-size:14px}footer{border-top:1px solid #e4eaf2;padding:24px 0;color:#64748b;font-size:13px}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.grid{grid-template-columns:1fr}.top nav a{font-size:12px;margin-left:8px}}
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--blue:#2563eb;--line:#e4eaf2;--soft:#eaf1ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:0 18px}
+header{background:linear-gradient(125deg,#10234c,#087443);color:white;padding:22px 0 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-weight:800;font-size:21px;color:white;text-decoration:none}
+nav a{color:#e5edff;text-decoration:none;margin-left:14px;font-size:14px}
+h1{font-size:clamp(30px,5vw,43px);line-height:1.12;margin:28px 0 8px}.lead{max-width:700px;color:#dceee5}
+main{padding:28px 0 55px}.search{display:flex;gap:9px;margin:18px 0 14px}.search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:14px 15px;font:inherit;background:white}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.filter{border:1px solid var(--line);background:white;color:var(--ink);border-radius:30px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.filter.active{background:var(--soft);border-color:#a9c4ff;color:#1d4ed8;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;display:flex;flex-direction:column;min-height:230px;box-shadow:0 5px 18px #1c31500a}
+.card-top{display:flex;align-items:center;gap:12px}.app-icon{width:45px;height:45px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px}
+.card h2{font-size:18px;line-height:1.25;margin:0}.category{font-size:12px;color:#2563eb;font-weight:800;margin:15px 0 4px}
+.card p{margin:0;color:var(--muted);font-size:14px}.platforms{font-size:12px;color:#475569;margin-top:10px}
+.app-link{display:inline-block;margin-top:auto;padding-top:17px;color:#1d4ed8;font-weight:750;text-decoration:none;font-size:14px}
+.empty{display:none;background:white;border:1px dashed #cbd5e1;border-radius:14px;padding:25px;text-align:center;color:var(--muted)}
+.note{margin-top:28px;background:#fff7e6;border:1px solid #f5dfad;border-radius:14px;padding:16px;color:#684b10;font-size:14px}
+.back{display:inline-block;margin-top:22px;color:#1d4ed8;text-decoration:none;font-weight:750}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.top nav a{font-size:12px;margin-left:8px}.search{flex-direction:column}}
 </style><link rel="stylesheet" href="../site.css">
 </head><body><header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../apps.html" style="color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px">Русская версия</a></nav></div><h1>Useful app directory</h1><p class="lead">Discover useful apps for phones, computers and smartwatches. Search by name or filter by platform.</p></div></header>
 <main class="wrap"><div class="search"><input id="search" type="search" placeholder="Search apps, e.g. file transfer or notes..." aria-label="Search apps"></div>
 <div class="filters" role="group" aria-label="Filter by platform"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Android">Android</button><button class="filter" data-filter="Windows">Windows</button><button class="filter" data-filter="Wear OS">Wear OS</button><button class="filter" data-filter="Cross-platform">Cross-platform</button></div><p id="count" style="color:#64748b;font-size:13px"></p><div class="grid" id="grid"></div><div class="empty" id="empty">No apps found. Try another search or category.</div>
-<div class="note"><strong>Safety:</strong> use the developer's official website or a trusted app store. Check the developer name, compatibility and requested permissions before installing. Availability may vary by country and device.</div></main>
+<div class="note"><strong>Safety:</strong> use the developer's official website or a trusted app store. Check the developer name, compatibility and requested permissions before installing. Availability may vary by country and device.</div>  <a class="back" href="index.html">← Back to homepage</a>
+</main>
 <footer><div class="wrap">© 2026 Tech Helper · App names and trademarks belong to their respective owners. <a href="about.html">About</a> · <a href="contact.html">Contact</a></div></footer>
 <script>
-const apps=[
-["Files by Google","📂","Files & storage","Android","Browse, search and organise files on your Android device.","https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files"],
-["VLC","🎬","Media","Cross-platform","Play many common audio and video formats.","https://www.videolan.org/vlc/"],
-["LocalSend","🔁","File transfer","Cross-platform","Send files between nearby devices on the same local network.","https://localsend.org/"],
-["KDE Connect","🔗","Device connection","Cross-platform","Connect a phone and computer for notifications and file sharing.","https://kdeconnect.kde.org/"],
-["Bitwarden","🔐","Security","Cross-platform","A password manager with apps and browser extensions for multiple platforms.","https://bitwarden.com/"],
-["Google Keep","📝","Notes","Android","Create notes, lists and reminders with Google account sync.","https://keep.google.com/"],
-["Microsoft PowerToys","🛠️","System tools","Windows","A collection of extra utilities for customising a Windows workflow.","https://learn.microsoft.com/windows/powertoys/"],
-["7-Zip","🗜️","Archives","Windows","A free utility for creating and extracting archive files.","https://www.7-zip.org/"],
-["ShareX","📸","Screenshots","Windows","Capture screenshots and record selected areas of your screen.","https://getsharex.com/"],
-["Mozilla Firefox","🦊","Browsers","Cross-platform","A web browser with privacy settings and cross-device sync options.","https://www.mozilla.org/firefox/"],
-["Google Maps","🗺️","Maps","Android","Find places, view maps and plan routes.","https://play.google.com/store/apps/details?id=com.google.android.apps.maps"],
-["Google Home","🏠","Smart home","Android","Manage compatible Google Home smart devices.","https://play.google.com/store/apps/details?id=com.google.android.apps.chromecast.app"],
-["Todoist","☑️","Planning","Cross-platform","Organise tasks and projects across devices.","https://todoist.com/"],
-["SimpleWear","⌚","Watch controls","Wear OS","Adds quick actions and phone controls to compatible Wear OS watches. Check compatibility first.","https://play.google.com/store/search?q=SimpleWear&c=apps"],
-["Wear Installer 2","📦","Watch utilities","Wear OS","A helper for installing compatible apps on Wear OS. Only use APKs from sources you trust and understand.","https://play.google.com/store/search?q=Wear%20Installer%202&c=apps"],
-["Google Keep for Wear OS","⌚","Watch notes","Wear OS","Access notes and lists on compatible Wear OS watches.","https://play.google.com/store/search?q=Google%20Keep&c=apps"]
+const apps = [
+ {name:"Files by Google",icon:"📂",cat:"Files & storage",platform:"Android",desc:"Browse, search and organise files on your Android device.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files"},
+ {name:"VLC",icon:"🎬",cat:"Media",platform:"Cross-platform",desc:"Play many common audio and video formats.",url:"https://www.videolan.org/vlc/"},
+ {name:"LocalSend",icon:"🔁",cat:"File transfer",platform:"Cross-platform",desc:"Send files between nearby devices on the same local network.",url:"https://localsend.org/"},
+ {name:"KDE Connect",icon:"🔗",cat:"Device connection",platform:"Cross-platform",desc:"Connect a phone and computer for notifications and file sharing.",url:"https://kdeconnect.kde.org/"},
+ {name:"Bitwarden",icon:"🔐",cat:"Security",platform:"Cross-platform",desc:"A password manager with apps and browser extensions for multiple platforms.",url:"https://bitwarden.com/"},
+ {name:"Google Keep",icon:"📝",cat:"Notes",platform:"Android",desc:"Create notes, lists and reminders with Google account sync.",url:"https://keep.google.com/"},
+ {name:"Microsoft PowerToys",icon:"🛠️",cat:"System tools",platform:"Windows",desc:"A collection of extra utilities for customising a Windows workflow.",url:"https://learn.microsoft.com/windows/powertoys/"},
+ {name:"7-Zip",icon:"🗜️",cat:"Archives",platform:"Windows",desc:"A free utility for creating and extracting archive files.",url:"https://www.7-zip.org/"},
+ {name:"ShareX",icon:"📸",cat:"Screenshots",platform:"Windows",desc:"Capture screenshots and record selected areas of your screen.",url:"https://getsharex.com/"},
+ {name:"Mozilla Firefox",icon:"🦊",cat:"Browsers",platform:"Cross-platform",desc:"A web browser with privacy settings and cross-device sync options.",url:"https://www.mozilla.org/firefox/"},
+ {name:"Google Maps",icon:"🗺️",cat:"Maps",platform:"Android",desc:"Find places, view maps and plan routes.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.maps"},
+ {name:"Google Home",icon:"🏠",cat:"Smart home",platform:"Android",desc:"Manage compatible Google Home smart devices.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.chromecast.app"},
+ {name:"Todoist",icon:"☑️",cat:"Planning",platform:"Cross-platform",desc:"Organise tasks and projects across devices.",url:"https://todoist.com/"},
+ {name:"SimpleWear",icon:"⌚",cat:"Watch controls",platform:"Wear OS",desc:"Adds quick actions and phone controls to compatible Wear OS watches. Check compatibility first.",url:"https://play.google.com/store/search?q=SimpleWear&c=apps"},
+ {name:"Wear Installer 2",icon:"📦",cat:"Watch utilities",platform:"Wear OS",desc:"A helper for installing compatible apps on Wear OS. Only use APKs from sources you trust and understand.",url:"https://play.google.com/store/search?q=Wear%20Installer%202&c=apps"},
+ {name:"Google Keep for Wear OS",icon:"⌚",cat:"Watch notes",platform:"Wear OS",desc:"Access notes and lists on compatible Wear OS watches.",url:"https://play.google.com/store/search?q=Google%20Keep&c=apps"}
 ];
-const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty");let category="All";
-function render(){const q=search.value.trim().toLowerCase(),found=apps.filter(a=>(category==="All"||a[3]===category)&&a.join(" ").toLowerCase().includes(q));grid.innerHTML="";found.forEach(a=>{const card=document.createElement("article");card.className="card";const top=document.createElement("div");top.className="icon";top.textContent=a[1];const h=document.createElement("h2");h.textContent=a[0];const cat=document.createElement("div");cat.className="category";cat.textContent=a[2];const p=document.createElement("p");p.textContent=a[4];const platform=document.createElement("div");platform.className="platform";platform.textContent="Platform: "+a[3];const link=document.createElement("a");link.href=a[5];link.target="_blank";link.rel="noopener noreferrer";link.textContent="Official source →";card.append(top,h,cat,p,platform,link);grid.append(card)});count.textContent=found.length+" apps";empty.style.display=found.length?"none":"block"}
-document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");category=b.dataset.filter;render()});search.oninput=render;render();
+const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty");
+let category="All";
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const found=apps.filter(a=>(category==="All"||a.platform===category)&&[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q));
+ grid.innerHTML="";
+ found.forEach(a=>{
+  const card=document.createElement("article");card.className="card";
+  const top=document.createElement("div");top.className="card-top";
+  const icon=document.createElement("div");icon.className="app-icon";icon.textContent=a.icon;
+  const title=document.createElement("h2");title.textContent=a.name;top.append(icon,title);
+  const cat=document.createElement("div");cat.className="category";cat.textContent=a.cat;
+  const desc=document.createElement("p");desc.textContent=a.desc;
+  const platform=document.createElement("div");platform.className="platforms";platform.textContent="Platform: "+a.platform;
+  const link=document.createElement("a");link.className="app-link";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Official source →";
+  card.append(top,cat,desc,platform,link);grid.append(card);
+ });
+ count.textContent=found.length+" apps";
+ empty.style.display=found.length?"none":"block";
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
+ const active=document.querySelector(".filter.active");
+ if(active)active.classList.remove("active");
+ b.classList.add("active");category=b.dataset.filter;render();
+}));
+search.addEventListener("input",render);
+render();
 </script></body></html>
