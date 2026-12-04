@@ -36,13 +36,17 @@ main{padding:28px 0 55px}.search{display:flex;gap:9px;margin:18px 0 14px}.search
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.top nav a{font-size:12px;margin-left:8px}.search{flex-direction:column}}
+
+.sort-row{display:flex;align-items:center;gap:9px;margin:0 0 14px;color:var(--muted);font-size:14px}.sort-row select{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:8px 10px;font:inherit}.clear-search{border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:0 14px;font:inherit}.clear-search:hover{background:var(--soft)}
 </style>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ TechПомощник</a><nav><a class="lang" href="en/apps.html" style="color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px">English</a></nav></div><h1>Каталог полезных приложений</h1><p class="lead">Подборка программ для телефона, компьютера и умных часов. Ищи по названию или выбери категорию.</p></div></header>
-<main class="wrap">
-  <div class="search"><input id="search" type="search" placeholder="Например: передача файлов, архиватор…" aria-label="Поиск приложений"></div>
+<main class="wrap" id="main-content">
+  <div class="search"><input id="search" type="search" placeholder="Например: передача файлов, архиватор…" aria-label="Поиск приложений"><button class="clear-search" id="clearSearch" type="button">Очистить</button></div>
+  <div class="sort-row"><label for="sort">Сортировка:</label><select id="sort"><option value="az">По названию: А—Я</option><option value="za">По названию: Я—А</option></select></div>
   <div class="filters" role="group" aria-label="Категории приложений">
     <button class="filter active" data-filter="Все">Все</button>
     <button class="filter" data-filter="Android">Android</button>
@@ -50,9 +54,9 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <button class="filter" data-filter="Wear OS">Wear OS</button>
     <button class="filter" data-filter="Для нескольких устройств">Для нескольких устройств</button>
   </div>
-  <p id="count" style="color:#64748b;font-size:13px"></p>
+  <p id="count" style="color:#64748b;font-size:13px" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">Ничего не найдено. Попробуй другое название или категорию.</div>
+  <div class="empty" id="empty" role="status">Ничего не найдено. Попробуй другое название или категорию.</div>
   <div class="note"><strong>Безопасность:</strong> переходи на сайт разработчика или в официальный магазин приложений. Перед установкой проверь имя разработчика, совместимость и разрешения. Наличие приложения в магазине зависит от региона и модели устройства.</div>
   <a class="back" href="index.html">← Вернуться на главную</a>
 </main>
@@ -72,15 +76,15 @@ const apps = [
  {name:"Google Maps",icon:"🗺️",cat:"Карты",platform:"Android",desc:"Карты, поиск мест и построение маршрутов.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.maps"},
  {name:"Google Home",icon:"🏠",cat:"Умный дом",platform:"Android",desc:"Управление совместимыми устройствами умного дома Google Home.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.chromecast.app"},
  {name:"Todoist",icon:"☑️",cat:"Планирование",platform:"Для нескольких устройств",desc:"Списки задач и планирование дел на разных устройствах.",url:"https://todoist.com/"},
- {name:"SimpleWear",icon:"⌚",cat:"Управление часами",platform:"Wear OS",desc:"Дополнительные быстрые действия и управление функциями телефона с часов. Проверь совместимость перед установкой.",url:"https://play.google.com/store/search?q=SimpleWear&c=apps"},
- {name:"Wear Installer 2",icon:"📦",cat:"Инструменты для часов",platform:"Wear OS",desc:"Вспомогательный инструмент для установки совместимых приложений на Wear OS. Используй только если понимаешь назначение и источник APK.",url:"https://play.google.com/store/search?q=Wear%20Installer%202&c=apps"},
- {name:"Google Keep для Wear OS",icon:"⌚",cat:"Заметки на часах",platform:"Wear OS",desc:"Заметки и списки на совместимых часах Wear OS.",url:"https://play.google.com/store/search?q=Google%20Keep&c=apps"}
+ {name:"SimpleWear",icon:"⌚",cat:"Управление часами",platform:"Wear OS",desc:"Управление некоторыми функциями Android-телефона с совместимых часов Wear OS. Для работы приложение нужно установить на телефон и часы; проверь запрашиваемые разрешения.",url:"https://play.google.com/store/apps/details?id=com.thewizrd.simplewear"},
+ {name:"Google Fit",icon:"💚",cat:"Здоровье и активность",platform:"Wear OS",desc:"Приложение Google для просмотра активности и тренировок на совместимых часах Wear OS. На многих часах оно уже установлено; доступность зависит от устройства.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.fitness"},
+ {name:"Google Keep для Wear OS",icon:"⌚",cat:"Заметки на часах",platform:"Wear OS",desc:"Создание заметок и списков, а также напоминания на совместимых часах Wear OS.",url:"https://support.google.com/wearos/answer/7664632?hl=ru"}
 ];
-const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty");
+const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty"),sort=document.getElementById("sort"),clearSearch=document.getElementById("clearSearch");
 let category="Все";
 function render(){
  const q=search.value.trim().toLowerCase();
- const found=apps.filter(a=>(category==="Все"||a.platform===category)&&[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q));
+ const found=apps.filter(a=>(category==="Все"||a.platform===category)&&[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q)).sort((a,b)=>sort.value==="za"?b.name.localeCompare(a.name,"ru"):a.name.localeCompare(b.name,"ru"));
  grid.innerHTML="";
  found.forEach(a=>{
   const card=document.createElement("article");card.className="card";
@@ -90,13 +94,13 @@ function render(){
   const cat=document.createElement("div");cat.className="category";cat.textContent=a.cat;
   const desc=document.createElement("p");desc.textContent=a.desc;
   const platform=document.createElement("div");platform.className="platforms";platform.textContent="Платформа: "+a.platform;
-  const link=document.createElement("a");link.className="app-link";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Официальный источник →";
+  const link=document.createElement("a");link.className="app-link";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=a.url.includes("play.google.com")?"Открыть в Google Play →":a.url.includes("support.google.com")?"Справка Google →":"Официальный сайт →";
   card.append(top,cat,desc,platform,link);grid.append(card);
  });
  count.textContent=found.length+" приложений";
  empty.style.display=found.length?"none":"block";
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");category=b.dataset.filter;render();}));
-search.addEventListener("input",render);render();
+search.addEventListener("input",render);sort.addEventListener("change",render);clearSearch.addEventListener("click",()=>{search.value="";search.focus();render();});render();
 </script>
 </body></html>
