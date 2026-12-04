@@ -1,43 +1,81 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tech Diagnostics — Tech Helper</title><meta name="description" content="A simple interactive guide to common Android, Windows and smartwatch problems, with safe first checks.">
-<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
-<link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
-<link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/diagnostics.html">
-<link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
+<title>Tech Diagnostics — Tech Helper</title><meta name="description" content="Interactive troubleshooting for common Android, Windows and smartwatch problems with safe first checks.">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/diagnostics.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
+<meta property="og:title" content="Tech Diagnostics — Tech Helper"><meta property="og:description" content="Interactive troubleshooting for common Android, Windows and smartwatch problems with safe first checks."><meta property="og:type" content="website">
+<link rel="stylesheet" href="../site.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.6 system-ui,Arial}header{background:linear-gradient(125deg,#10234c,#2563eb);color:white;padding:22px 0}.wrap{max-width:850px;margin:auto;padding:0 18px}.top{display:flex;justify-content:space-between;gap:12px}.logo{color:white;text-decoration:none;font-weight:800;font-size:20px}.top a:not(.logo){color:#e5edff}main{padding:30px 0 55px}h1{font-size:clamp(29px,5vw,40px);line-height:1.15}.lead{color:#dce8ff}.panel{background:white;border:1px solid #e4eaf2;border-radius:18px;padding:clamp(20px,4vw,30px);margin-top:24px}.step{font-size:12px;color:#2563eb;font-weight:800;text-transform:uppercase}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{border:1px solid #e4eaf2;border-radius:13px;background:white;padding:15px;text-align:left;font:inherit;cursor:pointer}.choice:hover{border-color:#8fb1ff;background:#f7faff}.controls{display:flex;gap:10px;margin-top:22px}.btn{border:0;border-radius:11px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer}.primary{background:#2563eb;color:white}.secondary{background:#eef2f7;color:#334155}.result{display:none}.result li{margin:9px 0}.note{background:#fff7e6;border:1px solid #f5dfad;color:#684b10;border-radius:12px;padding:14px;margin-top:20px;font-size:14px}footer{border-top:1px solid #e4eaf2;padding:24px 0;color:#64748b;font-size:13px}@media(max-width:560px){.choices{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="../site.css">
-</head><body>
-<header><div class="wrap top"><a class="logo" href="index.html">⚡ Tech Helper</a><a href="../diagnostics.html">Русская версия</a></div></header>
-<main class="wrap"><div class="step">Interactive troubleshooting assistant</div><h1>Let's troubleshoot your device</h1><p>Choose your device and the problem. You'll get safe first checks—no unknown downloads or risky system changes.</p>
-<section class="panel" id="wizard"><div id="question"><div class="step">Step 1 of 2</div><h2>Which device has a problem?</h2><div class="choices" id="choices"></div></div><div class="result" id="result" aria-live="polite"><div class="step">Suggested first checks</div><h2 id="title"></h2><ol id="steps"></ol><div class="note">These are general first checks, not a professional diagnosis. Menu names may differ by device and software version. Back up important data before major changes.</div><p><a id="article" href="index.html">Browse all guides →</a></p></div><div class="controls"><button class="btn secondary" id="back" disabled>← Back</button><button class="btn secondary" id="restart">Start over</button></div></section></main>
-<footer><div class="wrap">© 2026 Tech Helper · <a href="about.html">About</a> · <a href="contact.html">Contact</a></div></footer>
+body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#10234c,#2563eb);color:white;padding:18px 0}
+.wrap{max-width:980px;margin:auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-weight:800;font-size:20px}.lang{color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px}
+main{padding:30px 0 42px}.crumb{font-size:14px;color:#64748b;margin:0 0 16px}.crumb a{color:#1d4ed8;text-decoration:none}
+.panel{background:white;border:1px solid #e4eaf2;border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 5px 18px #1c31500a}
+.kicker{font-size:13px;color:#2563eb;font-weight:750}.progress-track{height:8px;background:#e8eef8;border-radius:99px;overflow:hidden;margin:12px 0 24px}.progress-track span{display:block;width:8%;height:100%;background:#2563eb;transition:width .2s ease}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 10px}.intro{color:#52627a;margin:0 0 20px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;border:1px solid #dfe7f2;border-radius:13px;background:#fff;padding:15px;color:#172033}
+.choice:hover{border-color:#9bb8ee;background:#f8fbff}.choice strong{font-size:16px}.choice small{color:#64748b;line-height:1.45}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.action{border:1px solid #d6dfec;background:#fff;color:#24324a;border-radius:10px;padding:10px 15px}
+.action.primary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.action:disabled{opacity:.5;cursor:not-allowed}
+[hidden]{display:none!important}
+.result-list{padding-left:24px}.result-list li{padding:5px 0}
+.notice{margin-top:20px;border:1px solid #f2dfb6;background:#fff8e9;color:#684b10;border-radius:12px;padding:14px 16px}
+.related{margin-top:20px}.related a{display:inline-block;margin:7px 8px 0 0;color:#1d4ed8;font-weight:650;text-decoration:none}
+footer{padding:18px 0 26px;color:#64748b;font-size:14px}footer a{color:#1d4ed8;text-decoration:none}
+@media(max-width:620px){.choices{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.progress-track span{transition:none}}
+</style></head><body>
+<header><div class="wrap top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../diagnostics.html">Русская версия</a></nav></div></header>
+<main class="wrap"><p class="crumb"><a href="index.html">Home</a> / Diagnostics</p>
+<section class="panel">
+<div class="kicker" id="step-label">Step 1 of 2</div><div class="progress-track" role="progressbar" aria-label="Troubleshooting progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="progress"><span id="bar"></span></div>
+<section id="question-area"><h1 id="question">Which device has a problem?</h1><p class="intro">Choose your device and describe the problem. We will suggest safe first checks and relevant guides.</p><div class="choices" id="choices" aria-live="polite"></div>
+<div class="actions"><button class="action" id="back" type="button" disabled>Back</button><button class="action" id="restart" type="button">Start over</button></div></section>
+<section id="result" hidden aria-live="polite"><div class="kicker">Suggested first checks</div><h1 id="result-title"></h1><p class="intro" id="result-desc"></p><ol class="result-list" id="result-steps"></ol>
+<div class="notice"><strong>Safety:</strong> <span id="result-note"></span></div><div class="related" id="article-links"></div>
+<div class="actions"><button class="action primary" id="another" type="button">Try another problem</button><button class="action" id="restart-result" type="button">Start over</button></div></section>
+</section></main>
+<footer><div class="wrap">© 2026 Tech Helper · These suggestions are general first checks, not a professional diagnosis. <a href="about.html">About</a> · <a href="contact.html">Contact</a></div></footer>
 <script>
-const data={
- Android:[
- {name:"Phone is slow or freezes",steps:["Restart the phone and check whether the issue returns.","Check free storage in Settings → Storage; remove only files you recognise and no longer need.","Review battery and app usage to identify an app using unusual resources.","Install pending system and app updates from official settings and app stores."],url:"guide-04.html"},
- {name:"Battery drains quickly",steps:["Open Settings → Battery and review recent app usage.","Reduce screen brightness and shorten the screen timeout if useful.","Check whether the phone has a weak mobile signal or apps running heavily in the background.","Install updates from the official system settings and Play Store."],url:"guide-02.html"},
- {name:"Wi-Fi or mobile data does not work",steps:["Check whether other devices can use the same network.","Turn Airplane mode on briefly, then turn it off.","Restart the phone and router if you control the router.","Forget and reconnect to the network only if you know its password."],url:"guide-03.html"},
- {name:"An app keeps crashing",steps:["Restart the phone and update the app in Google Play.","Check that the phone has free storage.","Open Settings → Apps → the app → Storage and try clearing its cache (not its data).","If the issue continues, check the app developer's support information."],url:"guide-11.html"}
- ],
- Windows:[
- {name:"PC is slow",steps:["Restart Windows and close apps you are not using.","Open Task Manager and review which apps use high CPU, memory or disk.","Check free space in Settings → System → Storage.","Install Windows updates and scan with Windows Security."],url:"guide-04.html"},
- {name:"No sound",steps:["Check volume and make sure sound is not muted.","Open Settings → System → Sound and select the intended output device.","Disconnect and reconnect headphones or speakers.","Run the audio troubleshooter in Windows Settings."],url:"guide-05.html"},
- {name:"Internet or websites do not work",steps:["Check whether other devices can connect to the same network.","Restart your browser and try another trusted website.","Restart your PC and router if you control it.","If only one website fails, check again later; the site itself may be unavailable."],url:"guide-06.html"},
- {name:"Windows Update fails",steps:["Restart the PC and try Windows Update again.","Check that the system drive has enough free space.","Run the Windows Update troubleshooter in Settings.","Use Microsoft's official support instructions for the exact error code."],url:"guide-33.html"}
- ],
- Smartwatches:[
- {name:"Watch does not connect to phone",steps:["Keep Bluetooth enabled on both devices and place them close together.","Open the watch's companion app on the phone and check its connection status.","Restart both devices and check for official updates.","Do not factory-reset the watch until you understand what data may be erased."],url:"guide-08.html"},
- {name:"Notifications are missing",steps:["Check notification permissions for the companion app on your phone.","Make sure the watch is connected and Do Not Disturb is off.","Check notification settings on the watch and phone.","Update the companion app and watch software from official sources."],url:"guide-07.html"},
- {name:"Watch battery drains quickly",steps:["Check battery usage in the watch settings if available.","Reduce always-on display or screen brightness if you do not need them.","Review apps and watch faces installed recently.","Install official updates and observe whether battery use improves."],url:"guide-42.html"}
- ]};
-let device=null,history=[];
-const q=document.getElementById("question"),choices=document.getElementById("choices"),result=document.getElementById("result"),back=document.getElementById("back");
-function render(){result.style.display="none";q.style.display="block";choices.innerHTML="";back.disabled=history.length===0;
-if(!device){q.querySelector(".step").textContent="Step 1 of 2";q.querySelector("h2").textContent="Which device has a problem?";["Android","Windows","Smartwatches"].forEach(x=>add(x,()=>{history.push(null);device=x;render()}));}
-else{q.querySelector(".step").textContent="Step 2 of 2";q.querySelector("h2").textContent="What is going wrong?";data[device].forEach((x,i)=>add(x.name,()=>show(x)));}}
-function add(label,fn){const b=document.createElement("button");b.className="choice";b.textContent=label;b.onclick=fn;choices.append(b)}
-function show(x){q.style.display="none";result.style.display="block";document.getElementById("title").textContent=x.name;const ol=document.getElementById("steps");ol.innerHTML="";x.steps.forEach(s=>{const li=document.createElement("li");li.textContent=s;ol.append(li)});document.getElementById("article").href=x.url;}
-back.onclick=()=>{device=null;history=[];render()};document.getElementById("restart").onclick=()=>{device=null;history=[];render()};render();
+const data={"Android":[{"name":"Phone is slow or freezes","desc":"Check free storage, background apps and updates.","steps":["Restart the phone and check whether the issue returns.","Open Settings → Storage and check how much free space is available.","Review battery or app usage to identify apps using unusual resources.","Install available Android and app updates through official settings and stores."],"note":"Avoid random 'phone booster' apps and do not remove system apps. Back up important data before resetting settings.","articles":[["Free up phone storage","guide-04.html"]]},{"name":"Wi-Fi or mobile data does not work","desc":"Identify which type of connection is having trouble.","steps":["Make sure Airplane mode is off.","Check whether other devices can use the same Wi-Fi network.","Toggle Wi-Fi or mobile data and restart the phone.","For Wi-Fi, reconnect to a network you know. For mobile data, check your plan and settings with your carrier."],"note":"Do not change APN settings using random advice or publish your home Wi-Fi password.","articles":[["Wi-Fi connection issues","guide-03.html"],["Mobile data problems","guide-14.html"]]},{"name":"Android battery drains quickly","desc":"Review battery usage and apps with unusually high consumption.","steps":["Open Settings → Battery → Battery usage.","Review app usage over the last day.","Check whether features you are not using are left on continuously.","Install system and app updates from official sources."],"note":"If the phone becomes unusually hot or the battery is damaged, stop using it and contact a service centre. Do not open the phone yourself.","articles":[["Android battery drains too quickly","guide-02.html"]]},{"name":"An app keeps crashing","desc":"Check updates, free storage and app compatibility.","steps":["Restart the phone.","Update the app through its official store.","Check the available storage on the device.","Review the app's permissions and install available Android updates."],"note":"Do not select Clear data unless you know the app's information is backed up or synced.","articles":[["Apps keep crashing","guide-11.html"]]},{"name":"Notifications are missing or silent","desc":"Check permissions, notification categories and silent modes.","steps":["Open Settings → Notifications and allow notifications for the app you need.","Check the app's notification category and its sound setting.","Make sure Do Not Disturb and Silent mode are off.","Send a test message and check whether a sound plays."],"note":"Do not turn off important system security alerts or give notification access to unfamiliar apps.","articles":[["Android notifications","guide-01.html"],["Notifications without sound","guide-15.html"]]}],"Windows":[{"name":"Windows PC is slow","desc":"Review CPU, memory and startup activity.","steps":["Save your work and restart the computer.","Press Ctrl + Shift + Esc to open Task Manager.","Check which apps use a lot of CPU, memory or disk.","Review free storage and Windows updates."],"note":"Do not end unfamiliar system processes or delete system folders. Follow administrator rules on school or work devices.","articles":[["Windows feels slow","guide-05.html"]]},{"name":"Websites will not load or internet is unavailable","desc":"Find out whether the issue is the PC, network or one website.","steps":["Open a few familiar sites and check whether other devices can connect.","Make sure Wi-Fi is connected or the network cable is plugged in.","Restart the browser and try another up-to-date browser.","If the whole network is down, restart your router only if you control it. If one site fails, try again later."],"note":"Do not download unfamiliar 'internet repair' apps or enter passwords on suspicious pages.","articles":[["A website will not load","guide-36.html"]]},{"name":"Windows sound is missing","desc":"Check volume, the output device and app settings.","steps":["Select the volume icon near the clock and check the sound level.","Choose the correct output device, such as speakers or headphones.","Check the volume inside the app.","Open Settings → System → Sound and run the available troubleshooter."],"note":"Install drivers only through Windows Update or the device maker's official website.","articles":[["Fix missing sound in Windows","guide-06.html"]]},{"name":"Windows Update will not install","desc":"Check the error code, internet connection and free storage.","steps":["Write down the error code shown in Windows Update.","Check the internet connection and free space on the system drive.","Run the built-in Windows Update troubleshooter.","Restart the PC and check for updates again."],"note":"Do not disable protection or run unknown scripts and third-party 'repair' tools.","articles":[["Fix a Windows Update error","guide-33.html"]]}],"Smartwatches":[{"name":"Watch will not connect to a phone","desc":"Check Bluetooth and the official companion app.","steps":["Charge both devices and keep them close together.","Turn on Bluetooth on the phone and open the watch's official companion app.","Check whether the watch is still paired with another phone.","Restart the watch and phone and check compatibility on the manufacturer's website."],"note":"Do not factory-reset the watch until you have checked syncing and backups.","articles":[["Watch pairing issues","guide-09.html"]]},{"name":"Watch notifications are missing","desc":"Check companion-app permissions and watch notification settings.","steps":["Make sure the watch is connected through the manufacturer's companion app.","Review notification access for the companion app.","Enable notifications for the apps you need in the watch settings.","Check Do Not Disturb on both devices."],"note":"Do not give unfamiliar apps access to all notifications; they can contain private messages and codes.","articles":[["Smartwatch notifications","guide-08.html"]]},{"name":"Smartwatch battery drains quickly","desc":"Review the display, connectivity and battery usage.","steps":["Open the watch's battery settings and review app usage.","Adjust screen brightness and screen timeout to suit your needs.","Check apps and features that constantly refresh data.","Restart the watch and install available official updates."],"note":"Do not disable important health or safety features to save battery. If the watch becomes unusually hot, stop charging it and contact a service centre.","articles":[["Smartwatch battery drain","guide-42.html"]]}]};
+const devices=[["Android","📱"],["Windows","💻"],["Smartwatches","⌚"]];
+const state={device:null,issue:null,showingResult:false};
+const q=document.getElementById("question"),choices=document.getElementById("choices"),label=document.getElementById("step-label"),bar=document.getElementById("bar"),progress=document.getElementById("progress"),back=document.getElementById("back"),questionArea=document.getElementById("question-area"),result=document.getElementById("result");
+function addChoice(title,icon,desc,onSelect){
+ const b=document.createElement("button");b.className="choice";b.type="button";
+ const strong=document.createElement("strong");strong.textContent=icon+" "+title;b.append(strong);
+ if(desc){const small=document.createElement("small");small.textContent=desc;b.append(small);}
+ b.addEventListener("click",onSelect);choices.append(b);
+}
+function setProgress(value){bar.style.width=value+"%";progress.setAttribute("aria-valuenow",String(value));}
+function render(){
+ result.hidden=true;questionArea.hidden=false;choices.replaceChildren();
+ if(!state.device){
+  label.textContent="Step 1 of 2";q.textContent="Which device has a problem?";
+  devices.forEach(([name,icon])=>addChoice(name,icon,"",()=>{state.device=name;render();}));
+  setProgress(8);back.disabled=true;
+ }else{
+  label.textContent="Step 2 of 2";q.textContent="What is going wrong?";
+  data[state.device].forEach(issue=>addChoice(issue.name,"›",issue.desc,()=>showResult(issue)));
+  setProgress(55);back.disabled=false;
+ }
+}
+function showResult(issue){
+ state.issue=issue;state.showingResult=true;questionArea.hidden=true;result.hidden=false;setProgress(100);
+ document.getElementById("result-title").textContent=issue.name;
+ document.getElementById("result-desc").textContent=issue.desc;
+ const list=document.getElementById("result-steps");list.replaceChildren();
+ issue.steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;list.append(li);});
+ document.getElementById("result-note").textContent=issue.note;
+ const links=document.getElementById("article-links");links.replaceChildren();
+ issue.articles.forEach(([text,href])=>{const a=document.createElement("a");a.href=href;a.textContent=text+" →";a.setAttribute("aria-label",text);links.append(a);});
+}
+back.addEventListener("click",()=>{if(state.showingResult){state.issue=null;state.showingResult=false;render();}else{state.device=null;render();}});
+document.getElementById("restart").addEventListener("click",()=>{state.device=null;state.issue=null;state.showingResult=false;render();});
+document.getElementById("another").addEventListener("click",()=>{state.issue=null;state.showingResult=false;render();});
+document.getElementById("restart-result").addEventListener("click",()=>{state.device=null;state.issue=null;state.showingResult=false;render();});
+render();
 </script></body></html>
