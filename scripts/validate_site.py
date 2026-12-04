@@ -170,6 +170,10 @@ def check_guide_pairs() -> None:
 
         ru_content, ru_parser = parse_html(ru)
         en_content, en_parser = parse_html(en)
+        if 'href="site.css"' not in ru_content:
+            fail(f"{ru}: missing shared responsive stylesheet")
+        if 'href="../site.css"' not in en_content:
+            fail(f"{en}: missing shared responsive stylesheet")
         ru_target = f"en/guide-{number:02d}.html"
         en_target = f"../{ru.split('/')[-1]}"
         ru_targets = {resolve_local_link(ru, link) for link in ru_parser.links}
@@ -181,8 +185,10 @@ def check_guide_pairs() -> None:
 
         for relative, content in ((ru, ru_content), (en, en_content)):
             steps = len(re.findall(r"""class=["'][^"']*\bstep\b""", content, re.I))
-            if steps and steps < 3:
-                fail(f"{relative}: only {steps} visible guide steps")
+            if not steps:
+                steps = len(re.findall(r"<li\b", content, re.I))
+            if steps < 3:
+                fail(f"{relative}: expected at least 3 visible guide steps, found {steps}")
     passed("100 guide pages have matching canonical, hreflang, language switch and page metadata")
 
 
