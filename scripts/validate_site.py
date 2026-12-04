@@ -175,7 +175,7 @@ def check_guide_pairs() -> None:
         if 'href="../site.css"' not in en_content:
             fail(f"{en}: missing shared responsive stylesheet")
         ru_target = f"en/guide-{number:02d}.html"
-        en_target = f"../{ru.split('/')[-1]}"
+        en_target = ru
         ru_targets = {resolve_local_link(ru, link) for link in ru_parser.links}
         en_targets = {resolve_local_link(en, link) for link in en_parser.links}
         if ru_target not in ru_targets:
