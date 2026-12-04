@@ -59,7 +59,7 @@ footer{padding:5px 0 27px;color:#64748b;font-size:13px}footer a{color:#1d4ed8;te
 @media(max-width:720px){.device-grid{grid-template-columns:1fr}.device-card{min-height:0}.issue-grid{grid-template-columns:1fr}.list-top{align-items:stretch}.search-wrap{width:100%}}
 @media(prefers-reduced-motion:reduce){.progress-track span{transition:none}.device-card:hover,.issue-card:hover{transform:none}}
 </style></head>
-<body><a class="skip-link" href="#main">Skip to content</a>
+<body><a class="skip-link" href="#main">Перейти к содержимому</a>
 <header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ TechПомощник</a><nav><a class="lang" href="en/diagnostics.html">English</a></nav></div>
 <div class="hero"><h1>Диагностика техники</h1><p>Выбери устройство и опиши, что происходит. Отметь выполненные проверки — так проще не повторяться.</p></div></div></header>
 <main class="wrap" id="main"><p class="crumb"><a href="index.html">Главная</a> / Диагностика</p>
@@ -103,7 +103,7 @@ function renderDevices(){
  const grid=document.getElementById("device-grid");grid.replaceChildren();
  devices.forEach(device=>{const b=document.createElement("button");b.type="button";b.className="device-card";const icon=document.createElement("span");icon.className="device-icon";icon.textContent=device.icon;const title=document.createElement("strong");title.textContent=device.name;const desc=document.createElement("small");desc.textContent=device.desc;const count=document.createElement("span");count.className="device-count";count.textContent=data[device.id].length+" "+ui.deviceCount;b.append(icon,title,desc,count);b.addEventListener("click",()=>selectDevice(device.id));grid.append(b);});
 }
-function selectDevice(id){state.device=id;state.filter="";state.query="";document.getElementById("issue-search").value="";document.getElementById("issues-title").textContent=devices.find(d=>d.id===id).name;document.getElementById("issues-hint").textContent=ui.issueTitleHint||"";renderIssues();showScreen("issues");}
+function selectDevice(id){state.device=id;state.filter="";state.query="";document.getElementById("issue-search").value="";document.getElementById("issues-title").textContent=devices.find(d=>d.id===id).name;document.getElementById("issues-hint").textContent=ui.issueHint;renderIssues();showScreen("issues");}
 function renderIssues(){
  const all=data[state.device]||[],grid=document.getElementById("issue-grid"),filters=document.getElementById("filters");grid.replaceChildren();filters.replaceChildren();
  const cats=[...new Set(all.map(x=>x.category))];const labels=[ui.all,...cats];
