@@ -84,6 +84,6 @@ document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
  if(active)active.classList.remove("active");
  b.classList.add("active");category=b.dataset.filter;render();
 }));
-search.addEventListener("input",render);
+search.addEventListener("input",render);sort.addEventListener("change",render);clearSearch.addEventListener("click",()=>{search.value="";search.focus();render();});
 render();
 </script></body></html>
