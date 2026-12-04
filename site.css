@@ -18,3 +18,5 @@ input[type=search],input[type=text],input:not([type]){min-width:0}
 .skip-link:focus{top:12px}
 @media(max-width:600px){header{padding-top:20px;padding-bottom:24px}.wrap{padding-left:16px;padding-right:16px}main{padding-top:24px;padding-bottom:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Render long guide and app lists more efficiently: off-screen cards are deferred. */
+.grid>.card{content-visibility:auto;contain-intrinsic-size:auto 230px}
