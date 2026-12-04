@@ -103,7 +103,7 @@ function renderDevices(){
  const grid=document.getElementById("device-grid");grid.replaceChildren();
  devices.forEach(device=>{const b=document.createElement("button");b.type="button";b.className="device-card";const icon=document.createElement("span");icon.className="device-icon";icon.textContent=device.icon;const title=document.createElement("strong");title.textContent=device.name;const desc=document.createElement("small");desc.textContent=device.desc;const count=document.createElement("span");count.className="device-count";count.textContent=data[device.id].length+" "+ui.deviceCount;b.append(icon,title,desc,count);b.addEventListener("click",()=>selectDevice(device.id));grid.append(b);});
 }
-function selectDevice(id){state.device=id;state.filter="";state.query="";document.getElementById("issue-search").value="";document.getElementById("issues-title").textContent=devices.find(d=>d.id===id).name;document.getElementById("issues-hint").textContent=ui.issueTitleHint||"";renderIssues();showScreen("issues");}
+function selectDevice(id){state.device=id;state.filter="";state.query="";document.getElementById("issue-search").value="";document.getElementById("issues-title").textContent=devices.find(d=>d.id===id).name;document.getElementById("issues-hint").textContent=ui.issueHint;renderIssues();showScreen("issues");}
 function renderIssues(){
  const all=data[state.device]||[],grid=document.getElementById("issue-grid"),filters=document.getElementById("filters");grid.replaceChildren();filters.replaceChildren();
  const cats=[...new Set(all.map(x=>x.category))];const labels=[ui.all,...cats];
