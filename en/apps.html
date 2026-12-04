@@ -29,10 +29,14 @@ main{padding:28px 0 55px}.search{display:flex;gap:9px;margin:18px 0 14px}.search
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.top nav a{font-size:12px;margin-left:8px}.search{flex-direction:column}}
+
+.sort-row{display:flex;align-items:center;gap:9px;margin:0 0 14px;color:var(--muted);font-size:14px}.sort-row select{border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);padding:8px 10px;font:inherit}.clear-search{border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink);padding:0 14px;font:inherit}.clear-search:hover{background:var(--soft)}
 </style><link rel="stylesheet" href="../site.css">
-</head><body><header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../apps.html" style="color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px">Русская версия</a></nav></div><h1>Useful app directory</h1><p class="lead">Discover useful apps for phones, computers and smartwatches. Search by name or filter by platform.</p></div></header>
-<main class="wrap"><div class="search"><input id="search" type="search" placeholder="Search apps, e.g. file transfer or notes..." aria-label="Search apps"></div>
-<div class="filters" role="group" aria-label="Filter by platform"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Android">Android</button><button class="filter" data-filter="Windows">Windows</button><button class="filter" data-filter="Wear OS">Wear OS</button><button class="filter" data-filter="Cross-platform">Cross-platform</button></div><p id="count" style="color:#64748b;font-size:13px"></p><div class="grid" id="grid"></div><div class="empty" id="empty">No apps found. Try another search or category.</div>
+</head><body>
+<a class="skip-link" href="#main-content">Skip to content</a><header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../apps.html" style="color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px">Русская версия</a></nav></div><h1>Useful app directory</h1><p class="lead">Discover useful apps for phones, computers and smartwatches. Search by name or filter by platform.</p></div></header>
+<main class="wrap" id="main-content"><div class="search"><input id="search" type="search" placeholder="Search apps, e.g. file transfer or notes..." aria-label="Search apps"><button class="clear-search" id="clearSearch" type="button">Clear</button></div>
+<div class="sort-row"><label for="sort">Sort:</label><select id="sort"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div>
+<div class="filters" role="group" aria-label="Filter by platform"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Android">Android</button><button class="filter" data-filter="Windows">Windows</button><button class="filter" data-filter="Wear OS">Wear OS</button><button class="filter" data-filter="Cross-platform">Cross-platform</button></div><p id="count" style="color:#64748b;font-size:13px" aria-live="polite"></p><div class="grid" id="grid"></div><div class="empty" id="empty" role="status">No apps found. Try another search or category.</div>
 <div class="note"><strong>Safety:</strong> use the developer's official website or a trusted app store. Check the developer name, compatibility and requested permissions before installing. Availability may vary by country and device.</div>  <a class="back" href="index.html">← Back to homepage</a>
 </main>
 <footer><div class="wrap">© 2026 Tech Helper · App names and trademarks belong to their respective owners. <a href="about.html">About</a> · <a href="contact.html">Contact</a></div></footer>
@@ -51,15 +55,15 @@ const apps = [
  {name:"Google Maps",icon:"🗺️",cat:"Maps",platform:"Android",desc:"Find places, view maps and plan routes.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.maps"},
  {name:"Google Home",icon:"🏠",cat:"Smart home",platform:"Android",desc:"Manage compatible Google Home smart devices.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.chromecast.app"},
  {name:"Todoist",icon:"☑️",cat:"Planning",platform:"Cross-platform",desc:"Organise tasks and projects across devices.",url:"https://todoist.com/"},
- {name:"SimpleWear",icon:"⌚",cat:"Watch controls",platform:"Wear OS",desc:"Adds quick actions and phone controls to compatible Wear OS watches. Check compatibility first.",url:"https://play.google.com/store/search?q=SimpleWear&c=apps"},
- {name:"Wear Installer 2",icon:"📦",cat:"Watch utilities",platform:"Wear OS",desc:"A helper for installing compatible apps on Wear OS. Only use APKs from sources you trust and understand.",url:"https://play.google.com/store/search?q=Wear%20Installer%202&c=apps"},
- {name:"Google Keep for Wear OS",icon:"⌚",cat:"Watch notes",platform:"Wear OS",desc:"Access notes and lists on compatible Wear OS watches.",url:"https://play.google.com/store/search?q=Google%20Keep&c=apps"}
+ {name:"SimpleWear",icon:"⌚",cat:"Watch controls",platform:"Wear OS",desc:"Control selected Android phone functions from a compatible Wear OS watch. The app needs to be installed on both devices; review requested permissions before enabling features.",url:"https://play.google.com/store/apps/details?id=com.thewizrd.simplewear"},
+ {name:"Google Fit",icon:"💚",cat:"Activity",platform:"Wear OS",desc:"Google app for viewing activity and workouts on compatible Wear OS watches. It is already installed on many watches; availability depends on the device.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.fitness"},
+ {name:"Google Keep for Wear OS",icon:"⌚",cat:"Watch notes",platform:"Wear OS",desc:"Create notes and lists, and manage reminders on compatible Wear OS watches.",url:"https://support.google.com/wearos/answer/7664632?hl=en"}
 ];
-const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty");
+const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty"),sort=document.getElementById("sort"),clearSearch=document.getElementById("clearSearch");
 let category="All";
 function render(){
  const q=search.value.trim().toLowerCase();
- const found=apps.filter(a=>(category==="All"||a.platform===category)&&[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q));
+ const found=apps.filter(a=>(category==="All"||a.platform===category)&&[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q)).sort((a,b)=>sort.value==="za"?b.name.localeCompare(a.name):a.name.localeCompare(b.name));
  grid.innerHTML="";
  found.forEach(a=>{
   const card=document.createElement("article");card.className="card";
@@ -69,7 +73,7 @@ function render(){
   const cat=document.createElement("div");cat.className="category";cat.textContent=a.cat;
   const desc=document.createElement("p");desc.textContent=a.desc;
   const platform=document.createElement("div");platform.className="platforms";platform.textContent="Platform: "+a.platform;
-  const link=document.createElement("a");link.className="app-link";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Official source →";
+  const link=document.createElement("a");link.className="app-link";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=a.url.includes("play.google.com")?"Open in Google Play →":a.url.includes("support.google.com")?"Google Help →":"Official website →";
   card.append(top,cat,desc,platform,link);grid.append(card);
  });
  count.textContent=found.length+" apps";
