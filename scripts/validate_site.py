@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""Dependency-free quality checks for the TechПомощник / Tech Helper static site."""
+from __future__ import annotations
+
+import json
+import posixpath
+import re
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE_URL = "https://daveban0.github.io/techpomoshnik/"
+SITE_HOST = "daveban0.github.io"
+BASE_PATH = "/techpomoshnik/"
+errors: list[str] = []
+checks: list[str] = []
+
+
+def fail(message: str) -> None:
+    errors.append(message)
+
+
+def passed(message: str) -> None:
+    checks.append(message)
+
+
+def read_text(relative: str) -> str:
+    path = ROOT / relative
+    if not path.is_file():
+        fail(f"Missing file: {relative}")
+        return ""
+    return path.read_text(encoding="utf-8")
+
+
+def guide_path(number: int, language: str) -> str:
+    if language == "ru":
+        suffix = f"{number:02d}" if number <= 30 else str(number)
+        return f"guide-{suffix}.html"
+    return f"en/guide-{number:02d}.html"
+
+
+def expected_url(relative: str) -> str:
+    if relative == "index.html":
+        return BASE_URL
+    if relative == "en/index.html":
+        return BASE_URL + "en/"
+    return BASE_URL + relative
+
+
+def extract_one(pattern: str, content: str, label: str) -> str | None:
+    match = re.search(pattern, content, re.DOTALL)
+    if not match:
+        fail(f"Could not find {label}")
+        return None
+    return match.group(1)
+
+
+class LinkCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for key, value in attrs:
+            if key.lower() in {"href", "src"} and value:
+                self.links.append(value.strip())
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+
+
+def resolve_local_link(source_file: str, raw_url: str) -> str | None:
+    """Return a repository-relative local target; None means external or fragment-only."""
+    parsed = urlsplit(raw_url)
+    if parsed.scheme and parsed.scheme.lower() not in {"http", "https"}:
+        return None
+    if parsed.netloc:
+        if parsed.hostname != SITE_HOST:
+            return None
+        path = unquote(parsed.path)
+        if path == BASE_PATH.rstrip("/") or path == BASE_PATH:
+            relative = "index.html"
+        elif path.startswith(BASE_PATH):
+            relative = path[len(BASE_PATH):]
+        else:
+            return None
+    else:
+        path = unquote(parsed.path)
+        if not path:
+            return None
+        if path.startswith("/"):
+            relative = path.lstrip("/")
+            if relative.startswith("techpomoshnik/"):
+                relative = relative[len("techpomoshnik/"):]
+            elif relative == "techpomoshnik":
+                relative = "index.html"
+        else:
+            relative = posixpath.normpath(
+                posixpath.join(posixpath.dirname(source_file), path)
+            )
+
+    if relative in {"", "."}:
+        relative = "index.html" if not source_file.startswith("en/") else "en/index.html"
+    if relative.endswith("/"):
+        relative += "index.html"
+    return relative
+
+
+def parse_html(path: str) -> tuple[str, LinkCollector]:
+    content = read_text(path)
+    parser = LinkCollector()
+    try:
+        parser.feed(content)
+        parser.close()
+    except Exception as exc:  # HTMLParser is tolerant, but report unexpected parser errors.
+        fail(f"{path}: HTML parser error: {exc}")
+    return content, parser
+
+
+def check_page_metadata(path: str, language: str, canonical: str, x_default: str) -> None:
+    content, _ = parse_html(path)
+    html_lang = re.search(r"<html\b[^>]*\blang=[\"']([^\"']+)", content, re.I)
+    if not html_lang or html_lang.group(1).lower() != language:
+        fail(f"{path}: expected <html lang=\"{language}\">")
+
+    canonical_match = re.search(
+        r"<link\b(?=[^>]*\brel=[\"']canonical[\"'])(?=[^>]*\bhref=[\"']([^\"']+)[\"'])[^>]*>",
+        content, re.I
+    )
+    if not canonical_match or canonical_match.group(1) != canonical:
+        fail(f"{path}: canonical URL should be {canonical}")
+
+    alternates = {
+        lang: url
+        for lang, url in re.findall(
+            r"<link\b[^>]*\bhreflang=[\"']([^\"']+)[\"'][^>]*\bhref=[\"']([^\"']+)[\"'][^>]*>",
+            content, re.I
+        )
+    }
+    expected = {
+        "ru": canonical if language == "ru" else canonical.replace("/en/", "/"),
+        "en": canonical if language == "en" else canonical.replace(BASE_URL, BASE_URL + "en/"),
+        "x-default": x_default,
+    }
+    for key, value in expected.items():
+        if alternates.get(key) != value:
+            fail(f"{path}: hreflang {key} should point to {value}")
+
+    if not re.search(r"<title\b[^>]*>[^<]{3,}</title>", content, re.I):
+        fail(f"{path}: missing or empty title")
+    if not re.search(r"""<meta\b(?=[^>]*\bname=["']description["'])(?=[^>]*\bcontent=(?:"[^"]{10,}"|'[^']{10,}'))[^>]*>""", content, re.I):
+        fail(f"{path}: missing or too-short meta description")
+    if not re.search(r"<h1\b[^>]*>[\s\S]*?</h1>", content, re.I):
+        fail(f"{path}: missing H1")
+    if "guide-undefined.html" in content or "undefined.html" in content:
+        fail(f"{path}: contains an undefined guide URL")
+
+
+def check_guide_pairs() -> None:
+    for number in range(1, 51):
+        ru = guide_path(number, "ru")
+        en = guide_path(number, "en")
+        ru_url = expected_url(ru)
+        en_url = expected_url(en)
+        check_page_metadata(ru, "ru", ru_url, en_url)
+        check_page_metadata(en, "en", en_url, en_url)
+
+        ru_content, ru_parser = parse_html(ru)
+        en_content, en_parser = parse_html(en)
+        if 'href="site.css"' not in ru_content:
+            fail(f"{ru}: missing shared responsive stylesheet")
+        if 'href="../site.css"' not in en_content:
+            fail(f"{en}: missing shared responsive stylesheet")
+        ru_target = f"en/guide-{number:02d}.html"
+        en_target = ru
+        ru_targets = {resolve_local_link(ru, link) for link in ru_parser.links}
+        en_targets = {resolve_local_link(en, link) for link in en_parser.links}
+        if ru_target not in ru_targets:
+            fail(f"{ru}: missing English language switch to {ru_target}")
+        if en_target not in en_targets:
+            fail(f"{en}: missing Russian language switch to {en_target}")
+
+        for relative, content in ((ru, ru_content), (en, en_content)):
+            steps = len(re.findall(r"""class=["'][^"']*\bstep\b""", content, re.I))
+            if not steps:
+                steps = len(re.findall(r"<li\b", content, re.I))
+            if steps < 3:
+                fail(f"{relative}: expected at least 3 visible guide steps, found {steps}")
+    passed("100 guide pages have matching canonical, hreflang, language switch and page metadata")
+
+
+def check_internal_links() -> None:
+    html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+    broken: list[str] = []
+    for path in html_files:
+        relative = path.relative_to(ROOT).as_posix()
+        _, parser = parse_html(relative)
+        for link in parser.links:
+            target = resolve_local_link(relative, link)
+            if target is None:
+                continue
+            if not (ROOT / target).is_file():
+                broken.append(f"{relative} -> {link} (missing {target})")
+    if broken:
+        for item in broken:
+            fail("Broken internal link: " + item)
+    else:
+        passed(f"No broken local href/src links in {len(html_files)} HTML files")
+
+
+def check_sitemap() -> None:
+    xml_path = ROOT / "sitemap.xml"
+    if not xml_path.is_file():
+        fail("Missing sitemap.xml")
+        return
+    try:
+        root = ET.parse(xml_path).getroot()
+    except ET.ParseError as exc:
+        fail(f"sitemap.xml is not valid XML: {exc}")
+        return
+
+    locs = [
+        item.text.strip()
+        for item in root.iter()
+        if item.tag.endswith("loc") and item.text and item.text.strip()
+    ]
+    if len(locs) != 110:
+        fail(f"sitemap.xml should contain 110 URLs, found {len(locs)}")
+    if len(locs) != len(set(locs)):
+        fail("sitemap.xml contains duplicate URLs")
+
+    for url in locs:
+        parsed = urlsplit(url)
+        if parsed.hostname != SITE_HOST or not parsed.path.startswith(BASE_PATH):
+            fail(f"sitemap.xml contains an unexpected URL: {url}")
+            continue
+        rel = parsed.path[len(BASE_PATH):]
+        target = rel or "index.html"
+        if target.endswith("/"):
+            target += "index.html"
+        if not (ROOT / target).is_file():
+            fail(f"sitemap URL has no matching file: {url} -> {target}")
+
+    for language in ("ru", "en"):
+        count = sum(
+            1 for url in locs
+            if ("/en/guide-" in url) == (language == "en")
+            and re.search(r"/guide-\d+\.html$", url)
+        )
+        if count != 50:
+            fail(f"sitemap.xml should list 50 {language} guides, found {count}")
+
+    robots = read_text("robots.txt")
+    if BASE_URL + "sitemap.xml" not in robots:
+        fail("robots.txt does not reference the current sitemap URL")
+    passed("sitemap.xml is valid, has 110 unique URLs and all target files exist")
+
+
+def parse_app_list(path: str) -> list[dict[str, str]]:
+    content = read_text(path)
+    start = content.find("const apps = [")
+    if start < 0:
+        fail(f"{path}: could not find apps array")
+        return []
+    end = content.find("\n];", start)
+    if end < 0:
+        fail(f"{path}: apps array is not closed")
+        return []
+    block = content[start:end]
+    pattern = re.compile(
+        r'\{name:"([^"]+)",icon:"([^"]+)",cat:"([^"]+)",platform:"([^"]+)",desc:"([^"]+)",url:"([^"]+)"\}'
+    )
+    return [
+        {"name": m[1], "icon": m[2], "category": m[3],
+         "platform": m[4], "description": m[5], "url": m[6]}
+        for m in pattern.finditer(block)
+    ]
+
+
+def check_app_directories() -> None:
+    ru = parse_app_list("apps.html")
+    en = parse_app_list("en/apps.html")
+    if len(ru) != 16 or len(en) != 16:
+        fail(f"App directories should each contain 16 entries (RU={len(ru)}, EN={len(en)})")
+    if [x["url"] for x in ru] != [x["url"] for x in en]:
+        fail("Russian and English app directories do not have the same source URLs in the same order")
+    if [x["icon"] for x in ru] != [x["icon"] for x in en]:
+        fail("Russian and English app directories do not have matching app icons/order")
+    if [
+        "Cross-platform" if x["platform"] == "Для нескольких устройств" else x["platform"]
+        for x in ru
+    ] != [x["platform"] for x in en]:
+        fail("Russian and English app directories have different platform assignments")
+
+    for path in ("apps.html", "en/apps.html"):
+        content = read_text(path)
+        header = re.search(r"<header\b[\s\S]*?</header>", content, re.I)
+        nav = re.search(r"<nav\b[\s\S]*?</nav>", header.group(0), re.I) if header else None
+        if not nav:
+            fail(f"{path}: missing language switch in header")
+        elif re.search(r"Guides|Diagnostics|Инструкции|Диагностика", nav.group(0), re.I):
+            fail(f"{path}: extra navigation links remain in the app directory header")
+    passed("Both app directories contain the same 16 apps, sources, icons and platform assignments")
+
+
+def extract_diagnostics(path: str) -> dict | None:
+    content = read_text(path)
+    match = re.search(r"const data=(\{[\s\S]*?\});\s*const devices", content)
+    if not match:
+        fail(f"{path}: diagnostics data object not found")
+        return None
+    try:
+        return json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        fail(f"{path}: diagnostics data is not valid JSON: {exc}")
+        return None
+
+
+def check_diagnostics() -> None:
+    ru = extract_diagnostics("diagnostics.html")
+    en = extract_diagnostics("en/diagnostics.html")
+    if not ru or not en:
+        return
+    mapping = {"Android": "Android", "Windows": "Windows", "Умные часы": "Smartwatches"}
+    if set(mapping) != set(ru) or set(mapping.values()) != set(en):
+        fail("Diagnostics device groups differ between Russian and English")
+        return
+
+    for ru_group, en_group in mapping.items():
+        ru_issues, en_issues = ru[ru_group], en[en_group]
+        if len(ru_issues) != len(en_issues):
+            fail(f"Diagnostics issue count differs for {ru_group}/{en_group}")
+            continue
+        for index, (ru_issue, en_issue) in enumerate(zip(ru_issues, en_issues), start=1):
+            ru_guides = [item[1] for item in ru_issue.get("articles", [])]
+            en_guides = [item[1] for item in en_issue.get("articles", [])]
+            if ru_guides != en_guides:
+                fail(f"Diagnostics links differ for {ru_group} issue {index}")
+    passed("Diagnostics has matching device groups, issue counts and guide links")
+
+
+def check_homepages() -> None:
+    ru = read_text("index.html")
+    start = ru.find("const articles=[")
+    end = ru.find("\n];", start)
+    if start < 0 or end < 0:
+        fail("Russian homepage article catalogue was not found")
+    else:
+        block = ru[start:end]
+        titles = re.findall(r'title:"([^"]+)"', block)
+        descriptions = re.findall(r'desc:"([^"]+)"', block)
+        if len(titles) != 50:
+            fail(f"Russian homepage should have 50 guide cards, found {len(titles)}")
+        if len(descriptions) != 50:
+            fail(f"Russian homepage should have 50 card descriptions, found {len(descriptions)}")
+        if any("Практические проверки" in text for text in descriptions):
+            fail("Russian homepage still contains generic placeholder card descriptions")
+
+    en = read_text("en/index.html")
+    match = re.search(r"const items=(\[[\s\S]*?\]);\s*const grid", en)
+    if not match:
+        fail("English homepage items array was not found")
+    else:
+        try:
+            items = json.loads(match.group(1))
+        except json.JSONDecodeError as exc:
+            fail(f"English homepage items array is invalid JSON: {exc}")
+            items = []
+        expected = {f"guide-{n:02d}.html" for n in range(1, 51)}
+        actual = {item.get("url") for item in items}
+        if len(items) != 50 or actual != expected:
+            fail(f"English homepage should have exactly 50 unique guide cards; found {len(items)}")
+        for item in items:
+            if not item.get("title") or not item.get("desc"):
+                fail(f"English homepage has an incomplete card: {item.get('url')}")
+            if "Practical checks and safe first steps" in item.get("desc", ""):
+                fail(f"English homepage contains a generic placeholder for {item.get('url')}")
+    passed("Both homepages contain 50 guide cards with non-placeholder descriptions")
+
+
+def check_shared_assets_and_info_pages() -> None:
+    css = read_text("site.css")
+    if ":focus-visible" not in css:
+        fail("site.css is missing a visible keyboard-focus style")
+    if "prefers-reduced-motion" not in css:
+        fail("site.css is missing reduced-motion support")
+
+    page_pairs = [
+        ("index.html", "en/index.html"),
+        ("apps.html", "en/apps.html"),
+        ("diagnostics.html", "en/diagnostics.html"),
+        ("about.html", "en/about.html"),
+        ("contact.html", "en/contact.html"),
+    ]
+    for ru, en in page_pairs:
+        if not (ROOT / ru).is_file() or not (ROOT / en).is_file():
+            fail(f"Missing page pair: {ru} / {en}")
+            continue
+        ru_url, en_url = expected_url(ru), expected_url(en)
+        check_page_metadata(ru, "ru", ru_url, en_url)
+        check_page_metadata(en, "en", en_url, en_url)
+    passed("Shared accessibility CSS and five bilingual page pairs checked")
+
+
+def main() -> int:
+    check_guide_pairs()
+    check_internal_links()
+    check_sitemap()
+    check_app_directories()
+    check_diagnostics()
+    check_homepages()
+    check_shared_assets_and_info_pages()
+
+    print("TechПомощник / Tech Helper — static-site validation")
+    for item in checks:
+        print(f"PASS: {item}")
+    if errors:
+        print(f"\nFAILED: {len(errors)} issue(s)")
+        for item in errors:
+            print(f" - {item}")
+        return 1
+    print("\nAll automated checks passed.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
