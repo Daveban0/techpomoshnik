@@ -325,21 +325,80 @@ def check_diagnostics() -> None:
     if not ru or not en:
         return
     mapping = {"Android": "Android", "Windows": "Windows", "Умные часы": "Smartwatches"}
+    expected_counts = {"Android": 8, "Windows": 10, "Умные часы": 8}
     if set(mapping) != set(ru) or set(mapping.values()) != set(en):
         fail("Diagnostics device groups differ between Russian and English")
         return
 
+    allowed_levels = {"normal", "caution", "service"}
     for ru_group, en_group in mapping.items():
         ru_issues, en_issues = ru[ru_group], en[en_group]
+        if len(ru_issues) != expected_counts[ru_group]:
+            fail(f"Diagnostics should contain {expected_counts[ru_group]} scenarios for {ru_group}; found {len(ru_issues)}")
         if len(ru_issues) != len(en_issues):
             fail(f"Diagnostics issue count differs for {ru_group}/{en_group}")
             continue
+        ru_ids = [item.get("id") for item in ru_issues]
+        en_ids = [item.get("id") for item in en_issues]
+        if ru_ids != en_ids or len(ru_ids) != len(set(ru_ids)):
+            fail(f"Diagnostics scenario IDs differ or repeat for {ru_group}/{en_group}")
         for index, (ru_issue, en_issue) in enumerate(zip(ru_issues, en_issues), start=1):
-            ru_guides = [item[1] for item in ru_issue.get("articles", [])]
-            en_guides = [item[1] for item in en_issue.get("articles", [])]
+            label = f"{ru_group} scenario {index}"
+            for issue, language in ((ru_issue, "ru"), (en_issue, "en")):
+                if issue.get("level") not in allowed_levels:
+                    fail(f"{label} ({language}): invalid severity level")
+                if len(issue.get("steps", [])) < 4:
+                    fail(f"{label} ({language}): expected at least four first-check steps")
+                if len(issue.get("next", [])) < 2:
+                    fail(f"{label} ({language}): expected at least two follow-up steps")
+                for field in ("name", "desc", "category", "time", "stopWhen", "safe"):
+                    if not isinstance(issue.get(field), str) or len(issue[field].strip()) < 4:
+                        fail(f"{label} ({language}): missing or too-short {field}")
+                if not issue.get("articles"):
+                    fail(f"{label} ({language}): no related guide links")
+            ru_articles = ru_issue.get("articles", [])
+            en_articles = en_issue.get("articles", [])
+            ru_guides = [item[1] for item in ru_articles if isinstance(item, list) and len(item) == 2]
+            en_guides = [item[1] for item in en_articles if isinstance(item, list) and len(item) == 2]
+            if len(ru_guides) != len(ru_articles) or len(en_guides) != len(en_articles):
+                fail(f"Diagnostics related-guide format is invalid for {label}")
             if ru_guides != en_guides:
-                fail(f"Diagnostics links differ for {ru_group} issue {index}")
-    passed("Diagnostics has matching device groups, issue counts and guide links")
+                fail(f"Diagnostics links differ for {label}")
+            for relative_path, language, articles in (
+                ("diagnostics.html", "ru", ru_articles),
+                ("en/diagnostics.html", "en", en_articles),
+            ):
+                for article in articles:
+                    if not isinstance(article, list) or len(article) != 2:
+                        continue
+                    target = (ROOT / posixpath.join(posixpath.dirname(relative_path), article[1])).resolve()
+                    if not target.is_file() or ROOT.resolve() not in target.parents:
+                        fail(f"Diagnostics guide link is missing: {relative_path} -> {article[1]}")
+                    if language == "en" and re.search(r"[А-Яа-яЁё]", article[0]):
+                        fail(f"English diagnostics contains an untranslated guide label: {article[0]}")
+            if re.search(r"мин", en_issue.get("time", ""), re.I):
+                fail(f"{label}: English estimated time is not localised")
+            if ru_issue.get("id") != en_issue.get("id"):
+                fail(f"Diagnostics IDs differ for {label}")
+
+    required_ui = [
+        "device-grid", "issue-search", "filters", "issue-grid",
+        "step-list", "check-progress", "more-box", "stop-text",
+        "safe-text", "related-list", "not-solved", "solved"
+    ]
+    for path in ("diagnostics.html", "en/diagnostics.html"):
+        content = read_text(path)
+        for marker in required_ui:
+            if f'id="{marker}"' not in content:
+                fail(f"{path}: missing interactive diagnostics component {marker}")
+        if "function renderIssues()" not in content or "function renderDetail()" not in content:
+            fail(f"{path}: missing diagnostics rendering logic")
+        if "issue-search" not in content or not re.search(r"""addEventListener\(["']input["']""", content):
+            fail(f"{path}: issue search is not wired up")
+        if "prefers-reduced-motion" not in content:
+            fail(f"{path}: reduced-motion support is missing")
+
+    passed("Diagnostics has 26 aligned scenarios, searchable issue lists, checklists, follow-up steps and safety guidance")
 
 
 def check_homepages() -> None:

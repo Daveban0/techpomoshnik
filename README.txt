@@ -8,7 +8,7 @@ TechПомощник / Tech Helper
 - guide-01.html … guide-50.html — 50 русских руководств.
 - en/guide-01.html … en/guide-50.html — 50 английских руководств.
 - apps.html и en/apps.html — каталоги приложений на двух языках.
-- diagnostics.html и en/diagnostics.html — интерактивная диагностика на двух языках.
+- diagnostics.html и en/diagnostics.html — интерактивная диагностика на двух языках: 26 сценариев для Android, Windows и умных часов, поиск, фильтры, отмечаемые проверки и дополнительные шаги.
 - about.html и en/about.html — информация о проекте.
 - contact.html и en/contact.html — контакты и предложения.
 - site.css — общие стили адаптивности и доступности.
