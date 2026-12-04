@@ -356,10 +356,28 @@ def check_diagnostics() -> None:
                         fail(f"{label} ({language}): missing or too-short {field}")
                 if not issue.get("articles"):
                     fail(f"{label} ({language}): no related guide links")
-            ru_guides = [item[1] for item in ru_issue.get("articles", [])]
-            en_guides = [item[1] for item in en_issue.get("articles", [])]
+            ru_articles = ru_issue.get("articles", [])
+            en_articles = en_issue.get("articles", [])
+            ru_guides = [item[1] for item in ru_articles if isinstance(item, list) and len(item) == 2]
+            en_guides = [item[1] for item in en_articles if isinstance(item, list) and len(item) == 2]
+            if len(ru_guides) != len(ru_articles) or len(en_guides) != len(en_articles):
+                fail(f"Diagnostics related-guide format is invalid for {label}")
             if ru_guides != en_guides:
                 fail(f"Diagnostics links differ for {label}")
+            for relative_path, language, articles in (
+                ("diagnostics.html", "ru", ru_articles),
+                ("en/diagnostics.html", "en", en_articles),
+            ):
+                for article in articles:
+                    if not isinstance(article, list) or len(article) != 2:
+                        continue
+                    target = (ROOT / posixpath.join(posixpath.dirname(relative_path), article[1])).resolve()
+                    if not target.is_file() or ROOT.resolve() not in target.parents:
+                        fail(f"Diagnostics guide link is missing: {relative_path} -> {article[1]}")
+                    if language == "en" and re.search(r"[А-Яа-яЁё]", article[0]):
+                        fail(f"English diagnostics contains an untranslated guide label: {article[0]}")
+            if re.search(r"мин", en_issue.get("time", ""), re.I):
+                fail(f"{label}: English estimated time is not localised")
             if ru_issue.get("id") != en_issue.get("id"):
                 fail(f"Diagnostics IDs differ for {label}")
 
