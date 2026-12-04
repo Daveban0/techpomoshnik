@@ -303,7 +303,30 @@ def check_app_directories() -> None:
             fail(f"{path}: missing language switch in header")
         elif re.search(r"Guides|Diagnostics|Инструкции|Диагностика", nav.group(0), re.I):
             fail(f"{path}: extra navigation links remain in the app directory header")
-    passed("Both app directories contain the same 16 apps, sources, icons and platform assignments")
+        for marker, description in (
+            ('class="skip-link"', "skip link"),
+            ('id="main-content"', "main content target"),
+            ('id="clearSearch"', "clear-search control"),
+            ('id="sort"', "sort control"),
+            ('aria-live="polite"', "live result count"),
+        ):
+            if marker not in content:
+                fail(f"{path}: missing accessible app-directory {description}")
+        if 'clearSearch.addEventListener("click"' not in content or 'sort.addEventListener("change"' not in content:
+            fail(f"{path}: app-directory sort or clear-search control is not wired up")
+        if "play.google.com/store/search?" in content:
+            fail(f"{path}: an app card still points to a generic Play Store search instead of a specific source")
+        if "Wear Installer 2" in content:
+            fail(f"{path}: third-party app-installer recommendation remains in the public directory")
+    required_sources = (
+        "https://play.google.com/store/apps/details?id=com.thewizrd.simplewear",
+        "https://play.google.com/store/apps/details?id=com.google.android.apps.fitness",
+        "https://support.google.com/wearos/answer/7664632",
+    )
+    for url in required_sources:
+        if url not in read_text("apps.html") or url not in read_text("en/apps.html"):
+            fail(f"App directory is missing a verified direct source: {url}")
+    passed("Both app directories contain 16 aligned apps, verified direct sources, accessible search, sorting and clear controls")
 
 
 def extract_diagnostics(path: str) -> dict | None:
