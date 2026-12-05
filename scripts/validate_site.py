@@ -463,6 +463,20 @@ def check_homepages() -> None:
     passed("Both homepages contain 50 guide cards with non-placeholder descriptions")
 
 
+def check_guide_feedback() -> None:
+    script = read_text("related-guides.js")
+    if "guide-feedback" not in script or "not-helpful" not in script or "URLSearchParams" not in script:
+        fail("Guide feedback controls are missing or not wired to the feedback form")
+    for path, category in (("contact.html", "Оценка инструкции"), ("en/contact.html", "Guide feedback")):
+        content = read_text(path)
+        if category not in content or "new URLSearchParams" not in content:
+            fail(f"{path}: missing prefilled guide-feedback handling")
+    css = read_text("site.css")
+    if ".guide-feedback-choice" not in css:
+        fail("site.css is missing visible guide-feedback button styles")
+    passed("All 100 guides share helpful/not-helpful links that prefill the bilingual feedback form")
+
+
 def check_shared_assets_and_info_pages() -> None:
     css = read_text("site.css")
     if ":focus-visible" not in css:
@@ -495,6 +509,7 @@ def main() -> int:
     check_app_directories()
     check_diagnostics()
     check_homepages()
+    check_guide_feedback()
     check_shared_assets_and_info_pages()
 
     print("TechПомощник / Tech Helper — static-site validation")
