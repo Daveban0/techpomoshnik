@@ -82,7 +82,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <a class="apps-button" href="apps.html">Открыть каталог →</a>
 </section>
 
- <div class="section-head" id="topics"><h2>Популярные инструкции</h2><span class="hint" id="count"></span></div>
+ <div class="section-head" id="topics"><h2>Популярные инструкции</h2><span class="hint" id="count" aria-live="polite"></span></div>
  <div class="filters" role="group" aria-label="Категории">
   <button type="button" class="filter active" data-filter="Все">Все темы</button>
   <button type="button" class="filter" data-filter="Android">Android</button>
@@ -91,7 +91,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <button type="button" class="filter" data-filter="Безопасность">Безопасность</button>
  </div>
  <div class="grid" id="grid"></div>
- <div class="empty" id="empty">По этому запросу пока ничего нет. Попробуй другие слова.</div>
+ <div class="empty" id="empty" role="status">По этому запросу пока ничего нет. Попробуй другие слова.</div>
  <div class="notice"><strong>Совет:</strong> перед изменением важных настроек прочитай инструкцию полностью. Не отключай защиту устройства и не устанавливай программы с неизвестных сайтов.</div>
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Независимый информационный проект. Названия брендов принадлежат их владельцам. Инструкции носят справочный характер. <a href="index.html#topics">Все инструкции</a> · <a href="about.html">О проекте</a> · <a href="contact.html">Контакты</a></div></footer>
