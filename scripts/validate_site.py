@@ -466,6 +466,10 @@ def check_homepages() -> None:
             fail(f"{path}: search field is missing its guide suggestion list")
         if 'getElementById("guideSuggestions")' not in content or "option.label" not in content:
             fail(f"{path}: guide suggestions are not populated with titles and categories")
+        if '<form class="search" id="searchForm" role="search">' not in content or 'type="submit"' not in content:
+            fail(f"{path}: search control is not a semantic, working submit form")
+        if 'getElementById("searchForm").addEventListener("submit"' not in content or 'scrollIntoView({behavior:"smooth",block:"start"})' not in content:
+            fail(f"{path}: search submission does not run the search and move to the results")
     for path, link_id, prompt in (("index.html", 'id="requestGuide"', "Не нашёл нужную инструкцию?"), ("en/index.html", 'id="requestGuide"', "Can’t find the guide you need?")):
         content = read_text(path)
         if link_id not in content or prompt not in content or 'ask=guide&search=' not in content:
