@@ -442,7 +442,7 @@ def check_homepages() -> None:
             fail("Russian homepage still contains generic placeholder card descriptions")
 
     en = read_text("en/index.html")
-    match = re.search(r"const items=(\[[\s\S]*?\]);\s*const grid", en)
+    match = re.search(r"const items=(\[[\s\S]*?\]);\s*const suggestions=[\s\S]*?const grid", en)
     if not match:
         fail("English homepage items array was not found")
     else:
