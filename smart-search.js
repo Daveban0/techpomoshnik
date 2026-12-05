@@ -14,7 +14,14 @@ const synonymGroups={
   {aliases:["лагает","тормозит","зависает","медленный"],terms:["медленно","скорость","работает"]},
   {aliases:["нет звука","пропал звук","не слышно"],terms:["звук","аудио"]},
   {aliases:["не печатает","печать"],terms:["принтер","печатает"]},
-  {aliases:["память заполнена","мало места","не хватает места"],terms:["освободить","место","хранилище"]}
+  {aliases:["память заполнена","мало места","не хватает места"],terms:["освободить","место","хранилище"]},
+  {aliases:["телефон тупит","тормозит телефон","всё зависает","все зависает","лагает"],terms:["медленно","зависает","скорость","работает"]},
+  {aliases:["не коннектится","не подключается","не сопрягается","не видит наушники","наушники не работают"],terms:["bluetooth","подключается","сопряжение","устройство"]},
+  {aliases:["пропал интернет","нет сети","не грузит сайты","сайты не открываются"],terms:["интернет","сеть","подключение","сайты"]},
+  {aliases:["не печатает","принтер молчит","бумага не печатается"],terms:["принтер","печать","устройство"]},
+  {aliases:["не обновляется","обновление не ставится","ошибка обновления"],terms:["обновление","установить","windows","система"]},
+  {aliases:["не синхронизируется","данные не приходят","не передаются данные"],terms:["синхронизация","данные","подключение"]},
+  {aliases:["экран черный","чёрный экран","не реагирует","завис экран"],terms:["экран","управление","зависли"]}
  ],
  en:[
   {aliases:["wi fi","wifi","wireless","router","wireless network"],terms:["wifi","connect","network"]},
@@ -25,7 +32,14 @@ const synonymGroups={
   {aliases:["lagging","slow phone","freezing","keeps freezing"],terms:["slow","performance","freeze"]},
   {aliases:["no audio","sound is gone","cant hear"],terms:["sound","audio"]},
   {aliases:["wont print","cannot print"],terms:["printer","printing"]},
-  {aliases:["out of space","storage full","low storage"],terms:["free","storage","space"]}
+  {aliases:["out of space","storage full","low storage"],terms:["free","storage","space"]},
+  {aliases:["phone is lagging","phone is slow","everything freezes","keeps freezing"],terms:["slow","freeze","performance"]},
+  {aliases:["wont pair","wont connect","headphones wont connect","cant pair"],terms:["bluetooth","connect","pair","device"]},
+  {aliases:["internet is down","sites wont load","no connection"],terms:["internet","network","connect","website"]},
+  {aliases:["printer is silent","printer wont work"],terms:["printer","print","device"]},
+  {aliases:["update wont install","update failed","cannot update"],terms:["update","install","windows","system"]},
+  {aliases:["not syncing","data is missing","wont sync"],terms:["sync","data","connect"]},
+  {aliases:["black screen","screen is frozen","not responding"],terms:["screen","display","freeze"]}
  ]
 };
 function normalize(value){
