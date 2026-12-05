@@ -101,3 +101,7 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
 @media(max-width:520px){.back-to-top{right:14px;bottom:14px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
 @media print{.back-to-top{display:none!important}}
+
+
+/* Estimated reading time shown on every troubleshooting guide. */
+.guide-reading-time{margin:8px 0 18px;color:#64748b;font-size:.9rem;font-weight:650}
