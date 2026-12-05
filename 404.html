@@ -16,6 +16,7 @@ body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.6 system-ui,-apple-sy
 .code{margin:24px 0 0;color:#2563eb;font-size:clamp(64px,14vw,100px);font-weight:850;line-height:1}
 h1{margin:14px 0 10px;font-size:clamp(25px,5vw,34px);line-height:1.2}
 p{margin:0 auto 24px;max-width:440px;color:#64748b}
+.skip-link{position:absolute;left:12px;top:12px;padding:9px 12px;background:#fff;border-radius:8px;transform:translateY(-160%);z-index:2}.skip-link:focus-visible{transform:translateY(0)}
 .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 .action{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:10px 17px;border:1px solid #cbdcff;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none}
 .action.secondary{background:#fff;color:#1d4ed8}
@@ -24,9 +25,9 @@ p{margin:0 auto 24px;max-width:440px;color:#64748b}
 </style>
 </head>
 <body>
-<a href="#main-content" style="position:absolute;left:12px;top:12px;padding:9px 12px;background:#fff;border-radius:8px;transform:translateY(-160%);z-index:2" onfocus="this.style.transform='translateY(0)'">Перейти к содержимому</a>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <main class="page" id="main-content">
-<section class="panel" aria-labelledby="page-title">
+<section class="panel">
 <div class="brand">TechПомощник</div>
 <div class="code" aria-hidden="true">404</div>
 <div id="ru-content">
