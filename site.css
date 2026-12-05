@@ -54,3 +54,14 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
 .guide-feedback-choice:last-child{background:#fff;color:#1d4ed8}
 .guide-feedback-choice:hover{filter:brightness(.94)}
 @media(max-width:520px){.guide-feedback-choices{display:grid;grid-template-columns:1fr}.guide-feedback-choice{width:100%}}
+
+/* Share controls on every guide page, with touch-friendly bilingual actions. */
+.guide-share{margin-top:24px;padding:20px;border:1px solid #dce5f2;border-radius:16px;background:#f8fbff}
+.guide-share h2{margin:0 0 6px;font-size:1.2rem}
+.guide-share p{margin:0 0 14px;color:#526174;font-size:.95rem}
+.guide-share-actions{display:flex;flex-wrap:wrap;gap:10px}
+.guide-share-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #1d4ed8;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:750}
+.guide-share-button.secondary{background:#fff;color:#1d4ed8}
+.guide-share-button:hover{filter:brightness(.95)}
+.guide-share .guide-share-status{min-height:1.4em;margin:12px 0 0;color:#334155;font-size:.9rem}
+@media(max-width:520px){.guide-share-actions{display:grid;grid-template-columns:1fr}.guide-share-button{width:100%}}
