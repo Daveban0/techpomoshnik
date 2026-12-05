@@ -6,6 +6,36 @@
   const article = document.querySelector("main article");
   if (!article) return;
   const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
+  const progressTrack = document.createElement("div");
+  progressTrack.className = "reading-progress";
+  progressTrack.setAttribute("role", "progressbar");
+  progressTrack.setAttribute("aria-label", isEnglish ? "Reading progress" : "Прогресс чтения");
+  progressTrack.setAttribute("aria-valuemin", "0");
+  progressTrack.setAttribute("aria-valuemax", "100");
+  progressTrack.setAttribute("aria-valuenow", "0");
+  const progressFill = document.createElement("span");
+  progressFill.className = "reading-progress-fill";
+  progressTrack.append(progressFill);
+  document.body.prepend(progressTrack);
+  let progressFrame = 0;
+  const updateReadingProgress = () => {
+    progressFrame = 0;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = scrollable > 0
+      ? Math.min(100, Math.max(0, Math.round((window.scrollY / scrollable) * 100)))
+      : 100;
+    progressFill.style.width = percent + "%";
+    progressTrack.setAttribute("aria-valuenow", String(percent));
+  };
+  const scheduleProgressUpdate = () => {
+    if (!progressFrame) {
+      progressFrame = window.requestAnimationFrame(updateReadingProgress);
+    }
+  };
+  window.addEventListener("scroll", scheduleProgressUpdate, { passive: true });
+  window.addEventListener("resize", scheduleProgressUpdate);
+  window.addEventListener("load", scheduleProgressUpdate, { once: true });
+  updateReadingProgress();
   const feedback = document.createElement("section");
   feedback.className = "guide-feedback";
   feedback.setAttribute("aria-labelledby", "guide-feedback-title");
