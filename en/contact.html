@@ -71,16 +71,28 @@
   (() => {
     const params = new URLSearchParams(window.location.search);
     const rating = params.get("rating");
-    if (rating !== "helpful" && rating !== "not-helpful") return;
-    const guide = (params.get("guide") || "guide").slice(0, 180);
     const category = document.getElementById("category");
     const message = document.getElementById("message");
     if (!category || !message) return;
-    category.value = "Guide feedback";
-    message.value = rating === "helpful"
-      ? `The guide "${guide}" was helpful. Additional comment: `
-      : `The guide "${guide}" was not helpful. What could be improved: `;
-    message.focus();
+
+    if (rating === "helpful" || rating === "not-helpful") {
+      const guide = (params.get("guide") || "guide").slice(0, 180);
+      category.value = "Guide feedback";
+      message.value = rating === "helpful"
+        ? `The guide "${guide}" was helpful. Additional comment: `
+        : `The guide "${guide}" was not helpful. What could be improved: `;
+      message.focus();
+      return;
+    }
+
+    if (params.get("ask") === "guide") {
+      const search = (params.get("search") || "").slice(0, 180);
+      category.value = "Suggestion";
+      message.value = search
+        ? `I couldn’t find a guide for "${search}". Please consider adding this topic. Additional details: `
+        : "I suggest adding a new guide about: ";
+      message.focus();
+    }
   })();
 </script>
 </body>
