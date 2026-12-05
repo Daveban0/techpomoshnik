@@ -37,3 +37,9 @@ input[type=search],input[type=text],input:not([type]){min-width:0}
 .related-guide-card a:hover{text-decoration:underline}
 .related-guide-card p{margin:8px 0 0;color:#526174;font-size:.94rem;line-height:1.5}
 @media(max-width:600px){.related-guides{padding:18px;margin:24px 0}.related-guides-grid{grid-template-columns:1fr}}
+
+/* Make the feedback/contact link easy to notice in both language versions. */
+footer a[href$="contact.html"]{display:inline-flex;align-items:center;gap:6px;margin:5px 3px;padding:9px 14px;border:1px solid #1d4ed8;border-radius:999px;background:#1d4ed8;color:#fff!important;font-size:14px;font-weight:800;line-height:1.3;text-decoration:none!important;box-shadow:0 3px 10px #1d4ed833}
+footer a[href$="contact.html"]::before{content:"✉";font-size:15px}
+footer a[href$="contact.html"]:hover{background:#173b83;border-color:#173b83;box-shadow:0 5px 14px #1d4ed84d;transform:translateY(-1px)}
+footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important;outline-offset:3px!important}
