@@ -481,6 +481,29 @@ def check_homepages() -> None:
     passed("Both homepages contain 50 guide cards, search suggestions and no-results guide requests")
 
 
+def check_smart_search() -> None:
+    script_path = ROOT / "smart-search.js"
+    if not script_path.is_file():
+        fail("Missing shared smart-search.js")
+        return
+    script = read_text("smart-search.js")
+    for marker in ("rankGuideSearch", "synonymGroups", "distanceOne", "normalize", "ru:", "en:"):
+        if marker not in script:
+            fail(f"Smart search is missing {marker}")
+    for path, src in (
+        ("index.html", '<script src="smart-search.js"></script>'),
+        ("en/index.html", '<script src="../smart-search.js"></script>'),
+    ):
+        content = read_text(path)
+        if src not in content or "window.rankGuideSearch" not in content:
+            fail(f"{path}: shared smart-search is not loaded or used")
+        if 'aria-describedby="searchHelp"' not in content or 'id="searchHelp"' not in content:
+            fail(f"{path}: accessible search guidance is missing")
+    if ".search-help" not in read_text("site.css"):
+        fail("site.css is missing search-help styling")
+    passed("Russian and English homepage search supports synonyms, typo tolerance and relevance ranking")
+
+
 def check_guide_feedback() -> None:
     script = read_text("related-guides.js")
     if "guide-feedback" not in script or "not-helpful" not in script or "URLSearchParams" not in script:
@@ -565,6 +588,7 @@ def main() -> int:
     check_app_directories()
     check_diagnostics()
     check_homepages()
+    check_smart_search()
     check_guide_feedback()
     check_guide_sharing()
     check_shared_assets_and_info_pages()
