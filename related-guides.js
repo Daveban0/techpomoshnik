@@ -28,6 +28,70 @@
     feedbackChoices.append(link);
   });
   feedback.append(feedbackTitle, feedbackText, feedbackChoices);
+  const share = document.createElement("section");
+  share.className = "guide-share";
+  share.setAttribute("aria-labelledby", "guide-share-title");
+  const shareTitle = document.createElement("h2");
+  shareTitle.id = "guide-share-title";
+  shareTitle.textContent = isEnglish ? "Share this guide" : "Поделиться инструкцией";
+  const shareText = document.createElement("p");
+  shareText.textContent = isEnglish
+    ? "Send this page to someone who may find it useful."
+    : "Отправь ссылку тому, кому эта инструкция может пригодиться.";
+  const shareActions = document.createElement("div");
+  shareActions.className = "guide-share-actions";
+  const shareButton = document.createElement("button");
+  shareButton.type = "button";
+  shareButton.className = "guide-share-button";
+  shareButton.textContent = isEnglish ? "Share" : "Поделиться";
+  const copyButton = document.createElement("button");
+  copyButton.type = "button";
+  copyButton.className = "guide-share-button secondary";
+  copyButton.textContent = isEnglish ? "Copy link" : "Скопировать ссылку";
+  const shareStatus = document.createElement("p");
+  shareStatus.className = "guide-share-status";
+  shareStatus.setAttribute("role", "status");
+  shareStatus.setAttribute("aria-live", "polite");
+  const pageUrl = window.location.href.split("#")[0];
+  const copyPageLink = async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(pageUrl);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = pageUrl;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.append(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        if (!copied) throw new Error("Copy command unavailable");
+      }
+      shareStatus.textContent = isEnglish ? "Link copied." : "Ссылка скопирована.";
+    } catch (_) {
+      shareStatus.textContent = isEnglish
+        ? "Could not copy automatically. Copy the page address from your browser."
+        : "Не удалось скопировать автоматически. Скопируй адрес страницы из браузера.";
+    }
+  };
+  shareButton.addEventListener("click", async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: guideTitle, text: guideTitle, url: pageUrl });
+        shareStatus.textContent = isEnglish ? "Share panel opened." : "Открыто меню отправки.";
+      } catch (error) {
+        if (error?.name !== "AbortError") await copyPageLink();
+      }
+    } else {
+      await copyPageLink();
+    }
+  });
+  copyButton.addEventListener("click", copyPageLink);
+  shareActions.append(shareButton, copyButton);
+  share.append(shareTitle, shareText, shareActions, shareStatus);
+  article.append(share);
   article.append(feedback);
 
   const categoryNode = article.querySelector(".kicker, .category");
