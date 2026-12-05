@@ -14,6 +14,19 @@
   const article = document.querySelector("main article");
   if (!article) return;
   const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
+  const readingCopy = article.cloneNode(true);
+  readingCopy.querySelectorAll(".guide-feedback, .guide-share, .related-guides, .guide-reading-time").forEach(node => node.remove());
+  const wordCount = (readingCopy.textContent.match(/[\\p{L}\\p{N}]+(?:[’'-][\\p{L}\\p{N}]+)*/gu) || []).length;
+  const wordsPerMinute = isEnglish ? 200 : 180;
+  const minutes = Math.max(1, Math.ceil(wordCount / wordsPerMinute));
+  const readingTime = document.createElement("p");
+  readingTime.className = "guide-reading-time";
+  readingTime.textContent = isEnglish
+    ? minutes + (minutes === 1 ? " min read" : " min read")
+    : "Время чтения: около " + minutes + " мин.";
+  const intro = article.querySelector(".intro, .lead");
+  if (intro) intro.insertAdjacentElement("afterend", readingTime);
+  else article.querySelector("h1")?.insertAdjacentElement("afterend", readingTime);
   const progressTrack = document.createElement("div");
   progressTrack.className = "reading-progress";
   progressTrack.setAttribute("role", "progressbar");
