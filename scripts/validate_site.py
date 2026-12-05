@@ -497,6 +497,12 @@ def check_guide_feedback() -> None:
 
 def check_guide_sharing() -> None:
     script = read_text("related-guides.js")
+    for marker in ("printButton", "window.print()", "Распечатать инструкцию", "Print guide"):
+        if marker not in script:
+            fail(f"Guide print action is missing {marker}")
+    css = read_text("site.css")
+    if "@media print" not in css or ".guide-share" not in css:
+        fail("Print stylesheet is missing or does not hide interactive guide controls")
     if "reading-progress" not in script or "aria-valuenow" not in script or "updateReadingProgress" not in script:
         fail("Guide reading progress indicator is missing accessible scroll tracking")
     css = read_text("site.css")
