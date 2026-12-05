@@ -47,6 +47,7 @@
           <option value="Вопрос">Вопрос</option>
           <option value="Сообщение об ошибке">Сообщить об ошибке</option>
           <option value="Предложение">Предложение</option>
+          <option value="Оценка инструкции">Оценка инструкции</option>
         </select>
       </div>
       <div class="field">
@@ -66,5 +67,21 @@
   </article>
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · <a href="contact.html">Обратная связь</a> · <a href="about.html">О проекте</a></div></footer>
+<script>
+  (() => {
+    const params = new URLSearchParams(window.location.search);
+    const rating = params.get("rating");
+    if (rating !== "helpful" && rating !== "not-helpful") return;
+    const guide = (params.get("guide") || "инструкция").slice(0, 180);
+    const category = document.getElementById("category");
+    const message = document.getElementById("message");
+    if (!category || !message) return;
+    category.value = "Оценка инструкции";
+    message.value = rating === "helpful"
+      ? `Инструкция «${guide}» помогла. Дополнительный комментарий: `
+      : `Инструкция «${guide}» не помогла. Что можно улучшить: `;
+    message.focus();
+  })();
+</script>
 </body>
 </html>
