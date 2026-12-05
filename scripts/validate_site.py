@@ -507,6 +507,11 @@ def check_guide_sharing() -> None:
         fail("Print stylesheet is missing or does not hide interactive guide controls")
     if "reading-progress" not in script or "aria-valuenow" not in script or "updateReadingProgress" not in script:
         fail("Guide reading progress indicator is missing accessible scroll tracking")
+    for marker in ("back-to-top", "updateBackToTop", "window.scrollTo", "Вернуться к началу страницы", "Back to top"):
+        if marker not in script:
+            fail(f"Guide back-to-top control is missing {marker}")
+    if ".back-to-top.is-visible" not in css or "@media(prefers-reduced-motion:reduce)" not in css:
+        fail("Back-to-top control must have visible, responsive, reduced-motion-aware styles")
     css = read_text("site.css")
     if ".reading-progress-fill" not in css:
         fail("site.css is missing reading progress indicator styles")
