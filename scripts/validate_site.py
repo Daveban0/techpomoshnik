@@ -405,7 +405,7 @@ def check_diagnostics() -> None:
                 fail(f"Diagnostics IDs differ for {label}")
 
     required_ui = [
-        "device-grid", "issue-search", "filters", "issue-grid",
+        "device-grid", "issue-search", "diagnosticsSearchHelp", "filters", "issue-grid",
         "step-list", "check-progress", "more-box", "stop-text",
         "safe-text", "related-list", "not-solved", "solved"
     ]
@@ -414,6 +414,11 @@ def check_diagnostics() -> None:
         for marker in required_ui:
             if f'id="{marker}"' not in content:
                 fail(f"{path}: missing interactive diagnostics component {marker}")
+        expected_search_script = '<script src="smart-search.js"></script>' if path == "diagnostics.html" else '<script src="../smart-search.js"></script>'
+        if expected_search_script not in content or "window.rankGuideSearch" not in content:
+            fail(f"{path}: diagnostics does not use shared relevance-ranked search")
+        if 'aria-describedby="diagnosticsSearchHelp"' not in content or "diagnostics-search-help" not in content:
+            fail(f"{path}: diagnostics search examples or accessible description are missing")
         if "function renderIssues()" not in content or "function renderDetail()" not in content:
             fail(f"{path}: missing diagnostics rendering logic")
         if "issue-search" not in content or not re.search(r"""addEventListener\(["']input["']""", content):
@@ -421,7 +426,9 @@ def check_diagnostics() -> None:
         if "prefers-reduced-motion" not in content:
             fail(f"{path}: reduced-motion support is missing")
 
-    passed("Diagnostics has 26 aligned scenarios, searchable issue lists, checklists, follow-up steps and safety guidance")
+    if ".diagnostics-search-help" not in read_text("site.css"):
+        fail("site.css is missing diagnostics search helper styling")
+    passed("Diagnostics has 26 aligned scenarios, synonym-aware relevance-ranked search, checklists, follow-up steps and safety guidance")
 
 
 def check_homepages() -> None:
