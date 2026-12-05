@@ -65,20 +65,20 @@ footer{padding:5px 0 27px;color:#64748b;font-size:13px}footer a{color:#1d4ed8;te
 <main class="wrap" id="main"><p class="crumb"><a href="index.html">Главная</a> / Диагностика</p>
 <section class="panel">
 <div class="progress-head"><span id="stage-label">Устройство</span><span id="stage-count">1 / 3</span></div>
-<div class="progress-track" role="progressbar" aria-label="Прогресс диагностики" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="progress"><span id="bar"></span></div>
+<div class="progress-track" role="progressbar" aria-label="Прогресс диагностики" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" id="progress"><span id="bar"></span></div>
 <section id="device-screen">
 <h2 id="device-title" tabindex="-1">С чем возникла проблема?</h2><p class="intro">Выбери тип устройства. На следующем шаге можно найти проблему по названию.</p><div class="device-grid" id="device-grid"></div>
 </section>
 <section id="issues-screen" hidden>
 <div class="list-top"><div><h2 id="issues-title" tabindex="-1"></h2><p class="intro" id="issues-hint"></p></div>
 <div class="search-wrap"><label for="issue-search">Поиск проблемы</label><input id="issue-search" type="search" placeholder="Например: Wi-Fi, звук, уведомления…" autocomplete="off"></div></div>
-<div class="filters" id="filters" role="group" aria-label="Фильтр по категории"></div><p class="count" id="issue-count"></p><div class="issue-grid" id="issue-grid"></div>
+<div class="filters" id="filters" role="group" aria-label="Фильтр по категории"></div><p class="count" id="issue-count" aria-live="polite"></p><div class="issue-grid" id="issue-grid"></div>
 <div class="actions"><button class="action" id="back-device" type="button">← Назад</button><button class="action" id="restart-issues" type="button">Начать заново</button></div>
 </section>
 <section id="detail-screen" hidden>
 <div class="detail-head"><div><p class="count" id="detail-category"></p><h2 id="detail-title" tabindex="-1"></h2><p class="intro" id="detail-desc"></p></div><div class="issue-meta" id="detail-meta"></div></div>
 <h3 style="font-size:17px;margin:17px 0 5px">Первые безопасные проверки</h3>
-<div class="step-list" id="step-list"></div><div class="check-progress" id="check-progress"></div>
+<div class="step-list" id="step-list"></div><div class="check-progress" id="check-progress" aria-live="polite"></div>
 <details class="more-box" id="more-box"><summary id="more-title">Если первые проверки не помогли</summary><ol class="more-steps" id="more-steps"></ol></details>
 <div class="notice stop"><h3>Когда нужно остановиться</h3><p id="stop-text"></p></div>
 <div class="notice"><h3>Безопасность</h3><p id="safe-text"></p></div>
