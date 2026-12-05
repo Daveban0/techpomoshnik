@@ -58,7 +58,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <div class="top"><div class="logo">⚡ TechПомощник</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="en/index.html" style="color:white;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;text-decoration:none;font-size:13px">English</a><div class="tag">Техника — понятным языком</div></div></div>
   <h1>Разберись с техникой без лишней сложности</h1>
   <div class="lead">Короткие инструкции по Android, Windows и умным часам. Найди проблему и попробуй решить её пошагово.</div>
-  <form class="search" id="searchForm" role="search"><input id="search" type="search" list="guideSuggestions" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций" autocomplete="off"><datalist id="guideSuggestions"></datalist><button type="submit" id="searchBtn">Найти</button></form>
+  <form class="search" id="searchForm" role="search"><input id="search" type="search" list="guideSuggestions" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций" aria-describedby="searchHelp" autocomplete="off"><datalist id="guideSuggestions"></datalist><button type="submit" id="searchBtn">Найти</button></form><p class="search-help" id="searchHelp">Ищи своими словами: «телефон быстро садится», «вайфай не работает», «пропал звук».</p>
  </div>
 </header>
 <main class="wrap" id="main-content">
@@ -97,6 +97,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Независимый информационный проект. Названия брендов принадлежат их владельцам. Инструкции носят справочный характер. <a href="index.html#topics">Все инструкции</a> · <a href="about.html">О проекте</a> · <a href="contact.html">Обратная связь</a></div></footer>
 <dialog id="modal"><div class="modal"><div class="modal-head"><div><div class="category" id="mcat"></div><h2 id="mtitle"></h2></div><button type="button" class="close" id="close" aria-label="Закрыть">✕</button></div><p id="mdesc"></p><ol class="steps" id="msteps"></ol><div class="safety" id="msafety"></div></div></dialog>
+<script src="smart-search.js"></script>
 <script>
 const articles=[
 {cat:"Android",icon:"🔔",title:"Не приходят уведомления на Android",desc:"Проверь разрешения, каналы уведомлений, режимы тишины и ограничения фоновой работы.",steps:["Разреши уведомления для приложения в настройках Android.","Проверь категории уведомлений и режим «Не беспокоить».","Проверь ограничения фоновой работы и настройки самого приложения."],safe:"Не устанавливай неизвестные приложения для разблокировки уведомлений."},
@@ -158,7 +159,7 @@ articles.forEach((a,i)=>a.url=`guide-${String(i+1).padStart(2,"0")}.html`);
 let category="Все";
 function render(){
  const q=search.value.trim().toLowerCase();
- const found=articles.filter(a=>(category==="Все"||a.cat===category)&&[a.title,a.desc,a.cat].join(" ").toLowerCase().includes(q));
+ const found=window.rankGuideSearch(articles,q,category,"ru");
  grid.innerHTML="";
  found.forEach(a=>{
   const card=document.createElement("article");card.className="card";
