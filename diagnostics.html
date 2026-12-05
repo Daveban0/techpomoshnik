@@ -67,16 +67,16 @@ footer{padding:5px 0 27px;color:#64748b;font-size:13px}footer a{color:#1d4ed8;te
 <div class="progress-head"><span id="stage-label">Устройство</span><span id="stage-count">1 / 3</span></div>
 <div class="progress-track" role="progressbar" aria-label="Прогресс диагностики" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="progress"><span id="bar"></span></div>
 <section id="device-screen">
-<h2>С чем возникла проблема?</h2><p class="intro">Выбери тип устройства. На следующем шаге можно найти проблему по названию.</p><div class="device-grid" id="device-grid"></div>
+<h2 id="device-title" tabindex="-1">С чем возникла проблема?</h2><p class="intro">Выбери тип устройства. На следующем шаге можно найти проблему по названию.</p><div class="device-grid" id="device-grid"></div>
 </section>
 <section id="issues-screen" hidden>
-<div class="list-top"><div><h2 id="issues-title"></h2><p class="intro" id="issues-hint"></p></div>
+<div class="list-top"><div><h2 id="issues-title" tabindex="-1"></h2><p class="intro" id="issues-hint"></p></div>
 <div class="search-wrap"><label for="issue-search">Поиск проблемы</label><input id="issue-search" type="search" placeholder="Например: Wi-Fi, звук, уведомления…" autocomplete="off"></div></div>
-<div class="filters" id="filters"></div><p class="count" id="issue-count"></p><div class="issue-grid" id="issue-grid"></div>
+<div class="filters" id="filters" role="group" aria-label="Фильтр по категории"></div><p class="count" id="issue-count"></p><div class="issue-grid" id="issue-grid"></div>
 <div class="actions"><button class="action" id="back-device" type="button">← Назад</button><button class="action" id="restart-issues" type="button">Начать заново</button></div>
 </section>
 <section id="detail-screen" hidden>
-<div class="detail-head"><div><p class="count" id="detail-category"></p><h2 id="detail-title"></h2><p class="intro" id="detail-desc"></p></div><div class="issue-meta" id="detail-meta"></div></div>
+<div class="detail-head"><div><p class="count" id="detail-category"></p><h2 id="detail-title" tabindex="-1"></h2><p class="intro" id="detail-desc"></p></div><div class="issue-meta" id="detail-meta"></div></div>
 <h3 style="font-size:17px;margin:17px 0 5px">Первые безопасные проверки</h3>
 <div class="step-list" id="step-list"></div><div class="check-progress" id="check-progress"></div>
 <details class="more-box" id="more-box"><summary id="more-title">Если первые проверки не помогли</summary><ol class="more-steps" id="more-steps"></ol></details>
@@ -86,7 +86,7 @@ footer{padding:5px 0 27px;color:#64748b;font-size:13px}footer a{color:#1d4ed8;te
 <div class="actions"><button class="action" id="back-issues" type="button">← Назад</button><button class="action" id="restart-detail" type="button">Начать заново</button><button class="action primary" id="solved" type="button">✓ Проблема решена</button></div>
 <div class="actions"><button class="action" id="not-solved" type="button">Проверки не помогли</button></div>
 </section>
-<section id="done-screen" hidden><div class="success"><div class="symbol">✓</div><h2>Хорошо, что получилось!</h2><p>Отметки останутся только на этой странице, пока она открыта. Новые проверки можно начать в любой момент.</p><button class="action primary" id="done-restart" type="button">Начать заново</button></div></section>
+<section id="done-screen" hidden><div class="success"><div class="symbol">✓</div><h2 id="done-title" tabindex="-1">Хорошо, что получилось!</h2><p>Отметки останутся только на этой странице, пока она открыта. Новые проверки можно начать в любой момент.</p><button class="action primary" id="done-restart" type="button">Начать заново</button></div></section>
 </section></main>
 <footer><div class="wrap">Диагностика предлагает первые шаги и не заменяет проверку специалистом. Названия пунктов зависят от модели и версии системы. · <a href="about.html">О проекте</a> · <a href="contact.html">Контакты</a></div></footer>
 <script>
@@ -96,14 +96,14 @@ const ui={"title":"Диагностика техники","description":"Пош�
 const state={device:null,issue:null,filter:"",query:"",checked:new Set()};
 const screens={device:document.getElementById("device-screen"),issues:document.getElementById("issues-screen"),detail:document.getElementById("detail-screen"),done:document.getElementById("done-screen")};
 const stageLabel=document.getElementById("stage-label"),stageCount=document.getElementById("stage-count"),progress=document.getElementById("progress"),bar=document.getElementById("bar");
-function showScreen(name,value){Object.entries(screens).forEach(([key,el])=>el.hidden=key!==name);const stages={device:[ui.stepDevice,"1 / 3",12],issues:[ui.stepIssue,"2 / 3",46],detail:[ui.stepCheck,"3 / 3",82],done:[ui.solved,"3 / 3",100]};const [label,count,pct]=stages[name];stageLabel.textContent=label;stageCount.textContent=count;bar.style.width=pct+"%";progress.setAttribute("aria-valuenow",String(pct));}
+function showScreen(name,focusHeading=false){Object.entries(screens).forEach(([key,el])=>el.hidden=key!==name);const stages={device:[ui.stepDevice,"1 / 3",12],issues:[ui.stepIssue,"2 / 3",46],detail:[ui.stepCheck,"3 / 3",82],done:[ui.solved,"3 / 3",100]};const [label,count,pct]=stages[name];stageLabel.textContent=label;stageCount.textContent=count;bar.style.width=pct+"%";progress.setAttribute("aria-valuenow",String(pct));if(focusHeading){const heading={"device":document.getElementById("device-title"),"issues":document.getElementById("issues-title"),"detail":document.getElementById("detail-title"),"done":document.getElementById("done-title")}[name];heading?.focus({preventScroll:true});}}
 function makeButton(className,text,onClick){const b=document.createElement("button");b.type="button";b.className=className;b.textContent=text;b.addEventListener("click",onClick);return b;}
-function restart(){state.device=null;state.issue=null;state.filter="";state.query="";state.checked.clear();document.getElementById("issue-search").value="";showScreen("device");}
+function restart(){state.device=null;state.issue=null;state.filter="";state.query="";state.checked.clear();document.getElementById("issue-search").value="";showScreen("device",true);}
 function renderDevices(){
  const grid=document.getElementById("device-grid");grid.replaceChildren();
  devices.forEach(device=>{const b=document.createElement("button");b.type="button";b.className="device-card";const icon=document.createElement("span");icon.className="device-icon";icon.textContent=device.icon;const title=document.createElement("strong");title.textContent=device.name;const desc=document.createElement("small");desc.textContent=device.desc;const count=document.createElement("span");count.className="device-count";count.textContent=data[device.id].length+" "+ui.deviceCount;b.append(icon,title,desc,count);b.addEventListener("click",()=>selectDevice(device.id));grid.append(b);});
 }
-function selectDevice(id){state.device=id;state.filter="";state.query="";document.getElementById("issue-search").value="";document.getElementById("issues-title").textContent=devices.find(d=>d.id===id).name;document.getElementById("issues-hint").textContent=ui.issueHint;renderIssues();showScreen("issues");}
+function selectDevice(id){state.device=id;state.filter="";state.query="";document.getElementById("issue-search").value="";document.getElementById("issues-title").textContent=devices.find(d=>d.id===id).name;document.getElementById("issues-hint").textContent=ui.issueHint;renderIssues();showScreen("issues",true);}
 function renderIssues(){
  const all=data[state.device]||[],grid=document.getElementById("issue-grid"),filters=document.getElementById("filters");grid.replaceChildren();filters.replaceChildren();
  const cats=[...new Set(all.map(x=>x.category))];const labels=[ui.all,...cats];
@@ -114,7 +114,7 @@ function renderIssues(){
  if(!found.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=ui.emptySearch;grid.append(empty);return;}
  found.forEach(issue=>{const b=makeButton("issue-card","",()=>openIssue(issue));const title=document.createElement("strong");title.textContent=issue.name;const desc=document.createElement("span");desc.textContent=issue.desc;const meta=document.createElement("div");meta.className="issue-meta";const category=document.createElement("span");category.className="pill";category.textContent=issue.category;const time=document.createElement("span");time.className="pill";time.textContent=ui.levelTime+": "+issue.time;meta.append(category,time);b.append(title,desc,meta);grid.append(b);});
 }
-function openIssue(issue){state.issue=issue;state.checked.clear();renderDetail();showScreen("detail");}
+function openIssue(issue){state.issue=issue;state.checked.clear();renderDetail();showScreen("detail",true);}
 function renderDetail(){
  const issue=state.issue;
  document.getElementById("detail-category").textContent=issue.category;
@@ -131,12 +131,12 @@ function renderDetail(){
 }
 function renderCheckProgress(){const n=state.checked.size,total=state.issue.steps.length;document.getElementById("check-progress").textContent=n+" / "+total+" "+ui.completed;}
 document.getElementById("issue-search").addEventListener("input",e=>{state.query=e.target.value;renderIssues();});
-document.getElementById("back-device").addEventListener("click",()=>showScreen("device"));
-document.getElementById("back-issues").addEventListener("click",()=>showScreen("issues"));
+document.getElementById("back-device").addEventListener("click",()=>showScreen("device",true));
+document.getElementById("back-issues").addEventListener("click",()=>showScreen("issues",true));
 document.getElementById("restart-issues").addEventListener("click",restart);
 document.getElementById("restart-detail").addEventListener("click",restart);
 document.getElementById("done-restart").addEventListener("click",restart);
-document.getElementById("solved").addEventListener("click",()=>showScreen("done"));
+document.getElementById("solved").addEventListener("click",()=>showScreen("done",true));
 document.getElementById("not-solved").addEventListener("click",()=>{document.getElementById("more-box").open=true;document.getElementById("more-box").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});});
 renderDevices();showScreen("device");
 </script></body></html>
