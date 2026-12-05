@@ -47,6 +47,7 @@
           <option value="Question">Question</option>
           <option value="Issue report">Report an issue</option>
           <option value="Suggestion">Suggestion</option>
+          <option value="Guide feedback">Guide feedback</option>
         </select>
       </div>
       <div class="field">
@@ -66,5 +67,21 @@
   </article>
 </main>
 <footer><div class="wrap">© 2026 Tech Helper · <a href="contact.html">Feedback</a> · <a href="about.html">About</a></div></footer>
+<script>
+  (() => {
+    const params = new URLSearchParams(window.location.search);
+    const rating = params.get("rating");
+    if (rating !== "helpful" && rating !== "not-helpful") return;
+    const guide = (params.get("guide") || "guide").slice(0, 180);
+    const category = document.getElementById("category");
+    const message = document.getElementById("message");
+    if (!category || !message) return;
+    category.value = "Guide feedback";
+    message.value = rating === "helpful"
+      ? `The guide "${guide}" was helpful. Additional comment: `
+      : `The guide "${guide}" was not helpful. What could be improved: `;
+    message.focus();
+  })();
+</script>
 </body>
 </html>
