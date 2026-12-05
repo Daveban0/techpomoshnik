@@ -2,6 +2,14 @@
   "use strict";
   const match = window.location.pathname.match(/guide-(\d{2})\.html$/i);
   if (!match) return;
+  // Ensure every guide page uses the site's browser-tab icon.
+  if (!document.querySelector('link[rel~="icon"]')) {
+    const favicon = document.createElement("link");
+    favicon.rel = "icon";
+    favicon.href = "/techpomoshnik/favicon.ico";
+    favicon.type = "image/x-icon";
+    document.head.append(favicon);
+  }
   const currentId = Number(match[1]);
   const article = document.querySelector("main article");
   if (!article) return;
