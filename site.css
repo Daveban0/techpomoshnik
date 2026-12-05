@@ -91,3 +91,13 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
   main article pre,main article table,main article blockquote{break-inside:avoid}
   main article section,main article ol,main article ul{break-inside:auto}
 }
+
+
+/* Accessible back-to-top control on long troubleshooting guides. */
+.back-to-top{position:fixed;right:20px;bottom:20px;z-index:1050;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 16px;border:1px solid #1d4ed8;border-radius:999px;background:#1d4ed8;color:#fff;font:inherit;font-weight:750;box-shadow:0 4px 14px #0f172a2b;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.back-to-top:hover{background:#173b83}
+.back-to-top:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+@media(max-width:520px){.back-to-top{right:14px;bottom:14px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
+@media print{.back-to-top{display:none!important}}
