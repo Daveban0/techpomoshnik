@@ -227,8 +227,8 @@ def check_sitemap() -> None:
         for item in root.iter()
         if item.tag.endswith("loc") and item.text and item.text.strip()
     ]
-    if len(locs) != 110:
-        fail(f"sitemap.xml should contain 110 URLs, found {len(locs)}")
+    if len(locs) != 112:
+        fail(f"sitemap.xml should contain 112 URLs, found {len(locs)}")
     if len(locs) != len(set(locs)):
         fail("sitemap.xml contains duplicate URLs")
 
@@ -256,7 +256,7 @@ def check_sitemap() -> None:
     robots = read_text("robots.txt")
     if BASE_URL + "sitemap.xml" not in robots:
         fail("robots.txt does not reference the current sitemap URL")
-    passed("sitemap.xml is valid, has 110 unique URLs and all target files exist")
+    passed("sitemap.xml is valid, has 112 unique URLs and all target files exist")
 
 
 def parse_app_list(path: str) -> list[dict[str, str]]:
@@ -476,6 +476,7 @@ def check_shared_assets_and_info_pages() -> None:
         ("diagnostics.html", "en/diagnostics.html"),
         ("about.html", "en/about.html"),
         ("contact.html", "en/contact.html"),
+        ("privacy.html", "en/privacy.html"),
     ]
     for ru, en in page_pairs:
         if not (ROOT / ru).is_file() or not (ROOT / en).is_file():
@@ -484,7 +485,7 @@ def check_shared_assets_and_info_pages() -> None:
         ru_url, en_url = expected_url(ru), expected_url(en)
         check_page_metadata(ru, "ru", ru_url, en_url)
         check_page_metadata(en, "en", en_url, en_url)
-    passed("Shared accessibility CSS and five bilingual page pairs checked")
+    passed("Shared accessibility CSS and six bilingual page pairs checked")
 
 
 def main() -> int:
