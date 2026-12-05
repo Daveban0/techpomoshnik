@@ -65,3 +65,9 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
 .guide-share-button:hover{filter:brightness(.95)}
 .guide-share .guide-share-status{min-height:1.4em;margin:12px 0 0;color:#334155;font-size:.9rem}
 @media(max-width:520px){.guide-share-actions{display:grid;grid-template-columns:1fr}.guide-share-button{width:100%}}
+
+
+/* Reading progress indicator on all troubleshooting guides. */
+.reading-progress{position:fixed;top:0;left:0;z-index:1100;width:100%;height:4px;background:#dbeafe;pointer-events:none}
+.reading-progress-fill{display:block;width:0;height:100%;background:#2563eb;transition:width .08s linear}
+@media(prefers-reduced-motion:reduce){.reading-progress-fill{transition:none}}
