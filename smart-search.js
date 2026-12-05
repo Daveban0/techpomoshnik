@@ -1,0 +1,76 @@
+(function(){
+"use strict";
+const stopWords={
+ ru:new Set(["и","в","на","по","с","со","для","как","что","не","нет","а","или","мой","моя","мое","мои","это","при","из","к","у","же","ли","бы","но","за","от","до","после","почему","помогите","помощь"]),
+ en:new Set(["the","a","an","and","or","to","of","for","on","in","is","are","my","me","it","this","that","with","how","what","why","please","help","does","do","not","no","won","will","cant","cannot"])
+};
+const synonymGroups={
+ ru:[
+  {aliases:["вайфай","вай фай","wifi","wi fi","роутер","беспроводная сеть"],terms:["wifi","подключение","сеть"]},
+  {aliases:["нет интернета","интернет не работает","мобильные данные","сотовая связь","не ловит сеть","4g","5g","lte"],terms:["мобильный","интернет","сеть","данные","оператор"]},
+  {aliases:["садится","быстро разряжается","разряд","аккумулятор","заряд","батарейка"],terms:["батарея","разряжается","питание"]},
+  {aliases:["пуши","оповещения","нет уведомлений","не всплывают"],terms:["уведомления","звук"]},
+  {aliases:["блютуз","блютус"],terms:["bluetooth","подключение"]},
+  {aliases:["лагает","тормозит","зависает","медленный"],terms:["медленно","скорость","работает"]},
+  {aliases:["нет звука","пропал звук","не слышно"],terms:["звук","аудио"]},
+  {aliases:["не печатает","печать"],terms:["принтер","печатает"]},
+  {aliases:["память заполнена","мало места","не хватает места"],terms:["освободить","место","хранилище"]}
+ ],
+ en:[
+  {aliases:["wi fi","wifi","wireless","router","wireless network"],terms:["wifi","connect","network"]},
+  {aliases:["no internet","mobile data","cellular data","no signal","4g","5g","lte"],terms:["mobile","internet","network","data","carrier"]},
+  {aliases:["battery dies","drains fast","battery drain","wont hold charge","power runs out"],terms:["battery","drain","power"]},
+  {aliases:["push alerts","pop ups","no notifications","alerts missing"],terms:["notifications","alerts"]},
+  {aliases:["bluetooth pairing","bluetooth wont connect"],terms:["bluetooth","pair","connect"]},
+  {aliases:["lagging","slow phone","freezing","keeps freezing"],terms:["slow","performance","freeze"]},
+  {aliases:["no audio","sound is gone","cant hear"],terms:["sound","audio"]},
+  {aliases:["wont print","cannot print"],terms:["printer","printing"]},
+  {aliases:["out of space","storage full","low storage"],terms:["free","storage","space"]}
+ ]
+};
+function normalize(value){
+ return String(value||"").toLocaleLowerCase().replace(/ё/g,"е").normalize("NFD").replace(/\p{Diacritic}/gu,"").replace(/[^a-zа-я0-9]+/giu," ").trim().replace(/\s+/g," ");
+}
+function distanceOne(a,b){
+ if(a===b)return true;
+ if(Math.abs(a.length-b.length)>1||Math.min(a.length,b.length)<5)return false;
+ let i=0,j=0,edits=0;
+ while(i<a.length&&j<b.length){
+  if(a[i]===b[j]){i++;j++;continue;}
+  if(++edits>1)return false;
+  if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}
+ }
+ return edits+(i<a.length||j<b.length?1:0)<=1;
+}
+window.rankGuideSearch=function(items,query,category,language){
+ const q=normalize(query);
+ const ignored=stopWords[language]||new Set();
+ const tokens=q.split(" ").filter(token=>token.length>1&&!ignored.has(token));
+ if(!q)return items.filter(item=>!category||category==="Все"||category==="All"||item.cat===category);
+ const groups=synonymGroups[language]||[];
+ const expanded=[];
+ groups.forEach(group=>{
+  if(group.aliases.some(alias=>q.includes(normalize(alias))))expanded.push(...group.terms.map(normalize));
+ });
+ const terms=[...new Set([...tokens,...expanded])];
+ return items.map((item,index)=>{
+  if(category&&category!=="Все"&&category!=="All"&&item.cat!==category)return null;
+  const title=normalize(item.title),desc=normalize(item.desc),cat=normalize(item.cat);
+  const corpus=normalize([item.title,item.desc,item.cat].join(" "));
+  let score=0,matched=0;
+  if(q.length>1&&title.includes(q))score+=14;
+  else if(q.length>1&&desc.includes(q))score+=7;
+  terms.forEach(term=>{
+   let best=0;
+   if(title.split(" ").some(word=>word===term))best=7;
+   else if(title.includes(term))best=5;
+   else if(desc.includes(term))best=3;
+   else if(cat.includes(term))best=2;
+   else if(corpus.split(" ").some(word=>distanceOne(term,word)))best=1;
+   if(best){score+=best;matched++;}
+  });
+  if(tokens.length>1&&tokens.every(token=>corpus.includes(token)))score+=4;
+  return score?{item,index,score,matched}:null;
+ }).filter(Boolean).sort((a,b)=>b.score-a.score||b.matched-a.matched||a.index-b.index).map(result=>result.item);
+};
+})();
