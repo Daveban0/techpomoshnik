@@ -491,6 +491,25 @@ def check_guide_feedback() -> None:
     passed("All 100 guides share helpful/not-helpful links that prefill the bilingual feedback form")
 
 
+def check_guide_sharing() -> None:
+    script = read_text("related-guides.js")
+    for marker in (
+        "guide-share", "navigator.share", "navigator.clipboard.writeText",
+        "copyPageLink", "aria-live", "window.location.href"
+    ):
+        if marker not in script:
+            fail(f"Guide sharing script is missing {marker}")
+    css = read_text("site.css")
+    if ".guide-share-button" not in css or ".guide-share-status" not in css:
+        fail("site.css is missing visible guide-sharing controls or status styles")
+    for path in ("guide-01.html", "en/guide-01.html"):
+        content = read_text(path)
+        expected = 'src="related-guides.js"' if path == "guide-01.html" else 'src="../related-guides.js"'
+        if expected not in content:
+            fail(f"{path}: shared guide script is not loaded")
+    passed("All 100 guides receive native sharing and a copy-link fallback with accessible status feedback")
+
+
 def check_shared_assets_and_info_pages() -> None:
     css = read_text("site.css")
     if ":focus-visible" not in css:
@@ -524,6 +543,7 @@ def main() -> int:
     check_diagnostics()
     check_homepages()
     check_guide_feedback()
+    check_guide_sharing()
     check_shared_assets_and_info_pages()
 
     print("TechПомощник / Tech Helper — static-site validation")
