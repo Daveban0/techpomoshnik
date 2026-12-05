@@ -27,3 +27,13 @@ input[type=search],input[type=text],input:not([type]){min-width:0}
 .search input{min-width:0;max-width:100%}
 .search button,.search .clear-search{min-height:44px}
 .sort-row{flex-wrap:wrap}
+
+/* Related guides: consistent bilingual recommendation cards. */
+.related-guides{margin:32px 0;padding:24px;border:1px solid #dce5f2;border-radius:18px;background:#f8fbff}
+.related-guides>h2{margin:0 0 16px;font-size:1.35rem}
+.related-guides-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.related-guide-card{min-width:0;padding:16px;border:1px solid #dce5f2;border-radius:14px;background:#fff}
+.related-guide-card a{font-weight:700;text-decoration:none}
+.related-guide-card a:hover{text-decoration:underline}
+.related-guide-card p{margin:8px 0 0;color:#526174;font-size:.94rem;line-height:1.5}
+@media(max-width:600px){.related-guides{padding:18px;margin:24px 0}.related-guides-grid{grid-template-columns:1fr}}
