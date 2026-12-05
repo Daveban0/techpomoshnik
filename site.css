@@ -105,3 +105,7 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
 
 /* Search guidance and live relevance matching. */
 .search-help{max-width:650px;margin:9px 0 0;color:#dbe7ff;font-size:13px;line-height:1.45}
+
+
+/* Helpful examples below the diagnostics issue search. */
+.diagnostics-search-help{margin:7px 0 0;color:#64748b;font-size:12px;line-height:1.45}
