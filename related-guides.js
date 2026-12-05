@@ -78,6 +78,11 @@
   copyButton.type = "button";
   copyButton.className = "guide-share-button secondary";
   copyButton.textContent = isEnglish ? "Copy link" : "Скопировать ссылку";
+  const printButton = document.createElement("button");
+  printButton.type = "button";
+  printButton.className = "guide-share-button secondary";
+  printButton.textContent = isEnglish ? "Print guide" : "Распечатать инструкцию";
+  printButton.addEventListener("click", () => window.print());
   const shareStatus = document.createElement("p");
   shareStatus.className = "guide-share-status";
   shareStatus.setAttribute("role", "status");
@@ -119,7 +124,7 @@
     }
   });
   copyButton.addEventListener("click", copyPageLink);
-  shareActions.append(shareButton, copyButton);
+  shareActions.append(shareButton, copyButton, printButton);
   share.append(shareTitle, shareText, shareActions, shareStatus);
   article.append(share);
   article.append(feedback);

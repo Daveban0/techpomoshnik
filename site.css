@@ -71,3 +71,23 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
 .reading-progress{position:fixed;top:0;left:0;z-index:1100;width:100%;height:4px;background:#dbeafe;pointer-events:none}
 .reading-progress-fill{display:block;width:0;height:100%;background:#2563eb;transition:width .08s linear}
 @media(prefers-reduced-motion:reduce){.reading-progress-fill{transition:none}}
+
+
+/* Clean, readable print layout for troubleshooting instructions. */
+@media print{
+  @page{margin:16mm}
+  html,body{background:#fff!important;color:#111!important;font-size:11pt!important}
+  body{min-height:0!important}
+  header,nav,footer,.reading-progress,.skip-link,.guide-feedback,.guide-share,.related-guides,
+  .top,.breadcrumb,.back-link,.cookie-notice,.print-hide{display:none!important}
+  main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  main article{width:100%!important;max-width:none!important;overflow:visible!important}
+  main article h1{font-size:22pt!important;line-height:1.2!important}
+  main article h2{font-size:15pt!important;break-after:avoid-page}
+  main article h3{break-after:avoid-page}
+  main article p,main article li{color:#111!important;line-height:1.5!important}
+  main article a{color:#111!important;text-decoration:underline!important;overflow-wrap:anywhere}
+  main article img{max-height:150mm;object-fit:contain;break-inside:avoid}
+  main article pre,main article table,main article blockquote{break-inside:avoid}
+  main article section,main article ol,main article ul{break-inside:auto}
+}
