@@ -44,6 +44,25 @@
   window.addEventListener("resize", scheduleProgressUpdate);
   window.addEventListener("load", scheduleProgressUpdate, { once: true });
   updateReadingProgress();
+  const backToTop = document.createElement("button");
+  backToTop.type = "button";
+  backToTop.className = "back-to-top";
+  backToTop.textContent = isEnglish ? "↑ Top" : "↑ Наверх";
+  backToTop.setAttribute("aria-label", isEnglish ? "Back to top" : "Вернуться к началу страницы");
+  backToTop.setAttribute("aria-hidden", "true");
+  backToTop.tabIndex = -1;
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  const updateBackToTop = () => {
+    const visible = window.scrollY > 500;
+    backToTop.classList.toggle("is-visible", visible);
+    backToTop.setAttribute("aria-hidden", String(!visible));
+    backToTop.tabIndex = visible ? 0 : -1;
+  };
+  window.addEventListener("scroll", updateBackToTop, { passive: true });
+  updateBackToTop();
+  document.body.append(backToTop);
   const feedback = document.createElement("section");
   feedback.className = "guide-feedback";
   feedback.setAttribute("aria-labelledby", "guide-feedback-title");
