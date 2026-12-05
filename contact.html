@@ -71,16 +71,28 @@
   (() => {
     const params = new URLSearchParams(window.location.search);
     const rating = params.get("rating");
-    if (rating !== "helpful" && rating !== "not-helpful") return;
-    const guide = (params.get("guide") || "инструкция").slice(0, 180);
     const category = document.getElementById("category");
     const message = document.getElementById("message");
     if (!category || !message) return;
-    category.value = "Оценка инструкции";
-    message.value = rating === "helpful"
-      ? `Инструкция «${guide}» помогла. Дополнительный комментарий: `
-      : `Инструкция «${guide}» не помогла. Что можно улучшить: `;
-    message.focus();
+
+    if (rating === "helpful" || rating === "not-helpful") {
+      const guide = (params.get("guide") || "инструкция").slice(0, 180);
+      category.value = "Оценка инструкции";
+      message.value = rating === "helpful"
+        ? `Инструкция «${guide}» помогла. Дополнительный комментарий: `
+        : `Инструкция «${guide}» не помогла. Что можно улучшить: `;
+      message.focus();
+      return;
+    }
+
+    if (params.get("ask") === "guide") {
+      const search = (params.get("search") || "").slice(0, 180);
+      category.value = "Предложение";
+      message.value = search
+        ? `Не нашёл инструкцию по запросу «${search}». Прошу рассмотреть добавление такой темы. Дополнение: `
+        : "Предлагаю добавить новую инструкцию на тему: ";
+      message.focus();
+    }
   })();
 </script>
 </body>

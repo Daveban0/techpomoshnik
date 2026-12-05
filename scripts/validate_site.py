@@ -466,7 +466,15 @@ def check_homepages() -> None:
             fail(f"{path}: search field is missing its guide suggestion list")
         if 'getElementById("guideSuggestions")' not in content or "option.label" not in content:
             fail(f"{path}: guide suggestions are not populated with titles and categories")
-    passed("Both homepages contain 50 guide cards and searchable title/category suggestions")
+    for path, link_id, prompt in (("index.html", 'id="requestGuide"', "Не нашёл нужную инструкцию?"), ("en/index.html", 'id="requestGuide"', "Can’t find the guide you need?")):
+        content = read_text(path)
+        if link_id not in content or prompt not in content or 'ask=guide&search=' not in content:
+            fail(f"{path}: no-results guide suggestion link is missing")
+    for path, category in (("contact.html", "Предлагаю добавить"), ("en/contact.html", "I suggest adding")):
+        content = read_text(path)
+        if 'params.get("ask") === "guide"' not in content or category not in content:
+            fail(f"{path}: guide suggestion form prefill is missing")
+    passed("Both homepages contain 50 guide cards, search suggestions and no-results guide requests")
 
 
 def check_guide_feedback() -> None:
