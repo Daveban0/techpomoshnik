@@ -497,6 +497,8 @@ def check_guide_feedback() -> None:
 
 def check_guide_sharing() -> None:
     script = read_text("related-guides.js")
+    if 'favicon.href = "/techpomoshnik/favicon.ico"' not in script or "document.head.append(favicon)" not in script:
+        fail("Shared guide script must install the site favicon on every guide page")
     for marker in ("printButton", "window.print()", "Распечатать инструкцию", "Print guide"):
         if marker not in script:
             fail(f"Guide print action is missing {marker}")
