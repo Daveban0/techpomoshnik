@@ -227,8 +227,8 @@ def check_sitemap() -> None:
         for item in root.iter()
         if item.tag.endswith("loc") and item.text and item.text.strip()
     ]
-    if len(locs) != 112:
-        fail(f"sitemap.xml should contain 112 URLs, found {len(locs)}")
+    if len(locs) != 114:
+        fail(f"sitemap.xml should contain 114 URLs, found {len(locs)}")
     if len(locs) != len(set(locs)):
         fail("sitemap.xml contains duplicate URLs")
 
@@ -327,6 +327,49 @@ def check_app_directories() -> None:
         if url not in read_text("apps.html") or url not in read_text("en/apps.html"):
             fail(f"App directory is missing a verified direct source: {url}")
     passed("Both app directories contain 16 aligned apps, verified direct sources, accessible search, sorting and clear controls")
+
+
+def parse_device_list(path: str) -> list[dict]:
+    content = read_text(path)
+    match = re.search(r"const devices=(\[[\s\S]*?\]);", content)
+    if not match:
+        fail(f"{path}: device knowledge data was not found")
+        return []
+    try:
+        return json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        fail(f"{path}: device knowledge data is invalid JSON: {exc}")
+        return []
+
+
+def check_device_knowledge() -> None:
+    expected = {"android-phone", "iphone", "windows-pc", "mac", "smartwatch", "router", "printer", "headphones"}
+    ru = parse_device_list("devices.html")
+    en = parse_device_list("en/devices.html")
+    for path, items in (("devices.html", ru), ("en/devices.html", en)):
+        ids = [item.get("id") for item in items]
+        if set(ids) != expected or len(ids) != len(expected):
+            fail(f"{path}: expected eight unique device reference entries")
+        for item in items:
+            for field in ("name", "cat", "desc", "url"):
+                if not isinstance(item.get(field), str) or len(item[field].strip()) < 4:
+                    fail(f"{path}: incomplete device entry {item.get('id')} ({field})")
+            if len(item.get("checks", [])) < 3 or not item.get("url", "").startswith("https://"):
+                fail(f"{path}: device entry {item.get('id')} needs checks and a secure support link")
+        content = read_text(path)
+        for marker in ('id="deviceSearch"', 'id="deviceGrid"', 'id="deviceCount"', 'id="deviceEmpty"', 'id="main-content"'):
+            if marker not in content:
+                fail(f"{path}: missing device knowledge interface element {marker}")
+        if 'addEventListener("input",render)' not in content or 'data-filter' not in content:
+            fail(f"{path}: device search or category filters are not interactive")
+    if len(ru) == len(en) and [x.get("id") for x in ru] != [x.get("id") for x in en]:
+        fail("Russian and English device knowledge entries are not aligned")
+    for path in ("index.html", "en/index.html"):
+        content = read_text(path)
+        if 'devices-title' not in content or 'href="devices.html"' not in content:
+            fail(f"{path}: homepage does not promote the device knowledge base")
+    passed("Bilingual device knowledge base has eight aligned device categories, searchable filters and official support links")
+
 
 
 def extract_diagnostics(path: str) -> dict | None:
@@ -593,6 +636,7 @@ def main() -> int:
     check_internal_links()
     check_sitemap()
     check_app_directories()
+    check_device_knowledge()
     check_diagnostics()
     check_homepages()
     check_smart_search()
