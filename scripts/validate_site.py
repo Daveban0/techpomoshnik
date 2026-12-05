@@ -460,7 +460,13 @@ def check_homepages() -> None:
                 fail(f"English homepage has an incomplete card: {item.get('url')}")
             if "Practical checks and safe first steps" in item.get("desc", ""):
                 fail(f"English homepage contains a generic placeholder for {item.get('url')}")
-    passed("Both homepages contain 50 guide cards with non-placeholder descriptions")
+    for path, input_id in (("index.html", 'id="search"'), ("en/index.html", 'id="q"')):
+        content = read_text(path)
+        if input_id not in content or 'list="guideSuggestions"' not in content or '<datalist id="guideSuggestions">' not in content:
+            fail(f"{path}: search field is missing its guide suggestion list")
+        if 'getElementById("guideSuggestions")' not in content or "option.label" not in content:
+            fail(f"{path}: guide suggestions are not populated with titles and categories")
+    passed("Both homepages contain 50 guide cards and searchable title/category suggestions")
 
 
 def check_guide_feedback() -> None:
