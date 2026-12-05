@@ -497,6 +497,12 @@ def check_guide_feedback() -> None:
 
 def check_guide_sharing() -> None:
     script = read_text("related-guides.js")
+    if "reading-progress" not in script or "aria-valuenow" not in script or "updateReadingProgress" not in script:
+        fail("Guide reading progress indicator is missing accessible scroll tracking")
+    css = read_text("site.css")
+    if ".reading-progress-fill" not in css:
+        fail("site.css is missing reading progress indicator styles")
+
     for marker in (
         "guide-share", "navigator.share", "navigator.clipboard.writeText",
         "copyPageLink", "aria-live", "window.location.href"
