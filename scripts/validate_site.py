@@ -495,6 +495,17 @@ def check_guide_feedback() -> None:
     passed("All 100 guides share helpful/not-helpful links that prefill the bilingual feedback form")
 
 
+def check_guide_reading_time() -> None:
+    script = read_text("related-guides.js")
+    for marker in ("guide-reading-time", "wordCount", "wordsPerMinute", "Время чтения", "min read"):
+        if marker not in script:
+            fail(f"Guide reading-time estimate is missing {marker}")
+    css = read_text("site.css")
+    if ".guide-reading-time" not in css:
+        fail("site.css is missing reading-time styles")
+    passed("All Russian and English guides calculate and display estimated reading time")
+
+
 def check_guide_sharing() -> None:
     script = read_text("related-guides.js")
     if 'favicon.href = "/techpomoshnik/favicon.ico"' not in script or "document.head.append(favicon)" not in script:
@@ -566,6 +577,7 @@ def main() -> int:
     check_diagnostics()
     check_homepages()
     check_guide_feedback()
+    check_guide_reading_time()
     check_guide_sharing()
     check_shared_assets_and_info_pages()
 
