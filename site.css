@@ -43,3 +43,14 @@ footer a[href$="contact.html"]{display:inline-flex;align-items:center;gap:6px;ma
 footer a[href$="contact.html"]::before{content:"✉";font-size:15px}
 footer a[href$="contact.html"]:hover{background:#173b83;border-color:#173b83;box-shadow:0 5px 14px #1d4ed84d;transform:translateY(-1px)}
 footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important;outline-offset:3px!important}
+
+
+/* Guide feedback prompt: accessible, bilingual buttons without fake vote counters. */
+.guide-feedback{margin-top:30px;padding:20px;border:1px solid #cbdcf7;border-radius:16px;background:#f3f7ff}
+.guide-feedback h2{margin:0 0 6px;font-size:1.2rem}
+.guide-feedback p{margin:0 0 14px;color:#526174;font-size:.95rem}
+.guide-feedback-choices{display:flex;flex-wrap:wrap;gap:10px}
+.guide-feedback-choice{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border:1px solid #1d4ed8;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:750;text-decoration:none}
+.guide-feedback-choice:last-child{background:#fff;color:#1d4ed8}
+.guide-feedback-choice:hover{filter:brightness(.94)}
+@media(max-width:520px){.guide-feedback-choices{display:grid;grid-template-columns:1fr}.guide-feedback-choice{width:100%}}
