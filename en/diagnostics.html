@@ -65,20 +65,20 @@ footer{padding:5px 0 27px;color:#64748b;font-size:13px}footer a{color:#1d4ed8;te
 <main class="wrap" id="main"><p class="crumb"><a href="index.html">Home</a> / Diagnostics</p>
 <section class="panel">
 <div class="progress-head"><span id="stage-label">Device</span><span id="stage-count">1 / 3</span></div>
-<div class="progress-track" role="progressbar" aria-label="Troubleshooting progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="progress"><span id="bar"></span></div>
+<div class="progress-track" role="progressbar" aria-label="Troubleshooting progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" id="progress"><span id="bar"></span></div>
 <section id="device-screen">
 <h2 id="device-title" tabindex="-1">Which device has a problem?</h2><p class="intro">Choose a device type. On the next step you can search for the issue by name.</p><div class="device-grid" id="device-grid"></div>
 </section>
 <section id="issues-screen" hidden>
 <div class="list-top"><div><h2 id="issues-title" tabindex="-1"></h2><p class="intro" id="issues-hint"></p></div>
 <div class="search-wrap"><label for="issue-search">Search issues</label><input id="issue-search" type="search" placeholder="For example: Wi-Fi, sound, notifications…" autocomplete="off"></div></div>
-<div class="filters" id="filters" role="group" aria-label="Filter by category"></div><p class="count" id="issue-count"></p><div class="issue-grid" id="issue-grid"></div>
+<div class="filters" id="filters" role="group" aria-label="Filter by category"></div><p class="count" id="issue-count" aria-live="polite"></p><div class="issue-grid" id="issue-grid"></div>
 <div class="actions"><button class="action" id="back-device" type="button">← Back</button><button class="action" id="restart-issues" type="button">Start over</button></div>
 </section>
 <section id="detail-screen" hidden>
 <div class="detail-head"><div><p class="count" id="detail-category"></p><h2 id="detail-title" tabindex="-1"></h2><p class="intro" id="detail-desc"></p></div><div class="issue-meta" id="detail-meta"></div></div>
 <h3 style="font-size:17px;margin:17px 0 5px">Safe first checks</h3>
-<div class="step-list" id="step-list"></div><div class="check-progress" id="check-progress"></div>
+<div class="step-list" id="step-list"></div><div class="check-progress" id="check-progress" aria-live="polite"></div>
 <details class="more-box" id="more-box"><summary id="more-title">If the first checks did not help</summary><ol class="more-steps" id="more-steps"></ol></details>
 <div class="notice stop"><h3>When to stop</h3><p id="stop-text"></p></div>
 <div class="notice"><h3>Safety</h3><p id="safe-text"></p></div>
