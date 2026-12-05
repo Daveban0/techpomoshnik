@@ -58,7 +58,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <div class="top"><div class="logo">⚡ TechПомощник</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="en/index.html" style="color:white;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;text-decoration:none;font-size:13px">English</a><div class="tag">Техника — понятным языком</div></div></div>
   <h1>Разберись с техникой без лишней сложности</h1>
   <div class="lead">Короткие инструкции по Android, Windows и умным часам. Найди проблему и попробуй решить её пошагово.</div>
-  <div class="search"><input id="search" type="search" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций"><button type="button" id="searchBtn">Найти</button></div>
+  <div class="search"><input id="search" type="search" list="guideSuggestions" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций" autocomplete="off"><datalist id="guideSuggestions"></datalist><button type="button" id="searchBtn">Найти</button></div>
  </div>
 </header>
 <main class="wrap" id="main-content">
@@ -151,6 +151,8 @@ const articles=[
 {cat:"Безопасность",icon:"🔑",title:"Как включить двухэтапную проверку аккаунта",desc:"Добавь второй способ подтверждения входа, чтобы защитить учётную запись.",steps:["Открой настройки безопасности на официальном сайте или в приложении.","Выбери поддерживаемый способ дополнительной проверки.","Настрой резервный способ и сохрани резервные коды."],safe:"Никому не сообщай одноразовые и резервные коды."}
 ];
 
+const suggestions=document.getElementById("guideSuggestions");
+articles.forEach(a=>{const option=document.createElement("option");option.value=a.title;option.label=a.cat;suggestions.append(option);});
 const grid=document.getElementById('grid'),search=document.getElementById('search'),empty=document.getElementById('empty'),count=document.getElementById('count');
 articles.forEach((a,i)=>a.url=`guide-${String(i+1).padStart(2,"0")}.html`);
 let category="Все";
