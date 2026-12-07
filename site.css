@@ -201,6 +201,8 @@ html[data-theme="dark"] .back,html[data-theme="dark"] .back-link{background:#1d2
 html[data-theme="dark"] dialog::backdrop{background:#020617cc}
 html[data-theme="dark"] .theme-toggle{cursor:pointer}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.theme-toggle::before{content:"☾";margin-right:6px;font-size:16px;line-height:1}
+.theme-toggle[aria-pressed="true"]::before{content:"☀"}
 .theme-toggle:hover{background:#f1f5f9}
 .theme-toggle:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
 @media(max-width:520px){.theme-toggle{padding:8px 10px;font-size:12px}}
