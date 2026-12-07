@@ -589,9 +589,13 @@ def check_homepages() -> None:
             fail(f"{path}: search control is not a semantic, working submit form")
         if 'getElementById("searchForm").addEventListener("submit"' not in content or 'scrollIntoView({behavior:"smooth",block:"start"})' not in content:
             fail(f"{path}: search submission does not run the search and move to the results")
+        topic_key = "filter" if path == "index.html" else "cat"
+        topic_value = "category" if path == "index.html" else "cat"
         for marker, description in (
-            ('new URLSearchParams(window.location.search).get("q")', "shared-search URL restoration"),
-            ('searchParams.set("q",rawQuery)', "shareable search URL updates"),
+            ('initialParams.get("q")', "shared-search URL restoration"),
+            ('initialParams.get("topic")', "shared category-filter URL restoration"),
+            (f'button.dataset.{topic_key}===initialTopic', "category filter selection from URL"),
+            (f'searchParams.set("topic",{topic_value})', "shareable category-filter URL updates"),
             ('id="emptyQuery"', "specific no-results explanation"),
             ('id="clearGuideSearch"', "clear-search action on no-results"),
             ('getElementById("clearGuideSearch").addEventListener', "working no-results clear action"),
