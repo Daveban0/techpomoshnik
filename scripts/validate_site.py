@@ -211,6 +211,38 @@ def check_internal_links() -> None:
         passed(f"No broken local href/src links in {len(html_files)} HTML files")
 
 
+def check_primary_navigation() -> None:
+    html_files = sorted(
+        path for path in ROOT.rglob("*.html")
+        if ".git" not in path.parts and path.name not in {"404.html", "google2b81bcbe55b36764.html"}
+    )
+    required = {
+        "ru": ("Инструкции", "Диагностика", "Приложения", "Устройства", "О проекте"),
+        "en": ("Guides", "Diagnostics", "Apps", "Devices", "About"),
+    }
+    for path in html_files:
+        relative = path.relative_to(ROOT).as_posix()
+        content = read_text(relative)
+        language = "en" if relative.startswith("en/") else "ru"
+        nav_match = re.search(
+            r"<nav\b(?=[^>]*\bclass=[\"']site-nav[\"'])[^>]*>([\s\S]*?)</nav>",
+            content, re.I
+        )
+        if not nav_match:
+            fail(f"{relative}: shared primary navigation is missing")
+            continue
+        nav = nav_match.group(1)
+        for label in required[language]:
+            if label not in nav:
+                fail(f"{relative}: primary navigation is missing {label!r}")
+        if 'aria-label="Main navigation"' not in nav_match.group(0) and language == "en":
+            fail(f"{relative}: English primary navigation needs an accessible label")
+        if 'aria-label="Основная навигация"' not in nav_match.group(0) and language == "ru":
+            fail(f"{relative}: Russian primary navigation needs an accessible label")
+    if not any("primary navigation is missing" in error for error in errors):
+        passed(f"Shared bilingual primary navigation is present on {len(html_files)} pages")
+
+
 def check_sitemap() -> None:
     xml_path = ROOT / "sitemap.xml"
     if not xml_path.is_file():
@@ -520,6 +552,15 @@ def check_homepages() -> None:
             fail(f"{path}: search control is not a semantic, working submit form")
         if 'getElementById("searchForm").addEventListener("submit"' not in content or 'scrollIntoView({behavior:"smooth",block:"start"})' not in content:
             fail(f"{path}: search submission does not run the search and move to the results")
+        for marker, description in (
+            ('new URLSearchParams(window.location.search).get("q")', "shared-search URL restoration"),
+            ('searchParams.set("q",rawQuery)', "shareable search URL updates"),
+            ('id="emptyQuery"', "specific no-results explanation"),
+            ('id="clearGuideSearch"', "clear-search action on no-results"),
+            ('getElementById("clearGuideSearch").addEventListener', "working no-results clear action"),
+        ):
+            if marker not in content:
+                fail(f"{path}: missing {description}")
     for path, link_id, prompt in (("index.html", 'id="requestGuide"', "Не нашёл нужную инструкцию?"), ("en/index.html", 'id="requestGuide"', "Can’t find the guide you need?")):
         content = read_text(path)
         if link_id not in content or prompt not in content or 'ask=guide&search=' not in content:
@@ -634,6 +675,7 @@ def check_shared_assets_and_info_pages() -> None:
 def main() -> int:
     check_guide_pairs()
     check_internal_links()
+    check_primary_navigation()
     check_sitemap()
     check_app_directories()
     check_device_knowledge()

@@ -109,3 +109,21 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
 
 /* Helpful examples below the diagnostics issue search. */
 .diagnostics-search-help{margin:7px 0 0;color:#64748b;font-size:12px;line-height:1.45}
+
+
+/* Consistent primary navigation across Russian and English pages. */
+.site-nav{position:sticky;top:0;z-index:900;background:#fff;border-bottom:1px solid #dce5f2;box-shadow:0 4px 14px #0f172a0b}
+.site-nav-inner{max-width:1086px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:thin}
+.site-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 13px;border:1px solid transparent;border-radius:999px;color:#334155;text-decoration:none;font-size:14px;font-weight:650;white-space:nowrap}
+.site-nav a:hover{background:#f1f5f9;color:#1d4ed8}
+.site-nav a[aria-current="page"]{background:#eaf1ff;border-color:#c8d9ff;color:#1d4ed8}
+.site-nav a:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+@media(max-width:520px){.site-nav-inner{padding:6px 12px;gap:4px}.site-nav a{padding:7px 10px;font-size:13px}}
+
+/* Search results: clear next steps when the current wording has no match. */
+.empty .empty-query{font-weight:700;color:#334155}
+.empty .empty-help{margin:8px 0 14px;font-size:14px}
+.empty .empty-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px}
+.empty .clear-guide-search{min-height:42px;padding:8px 14px;border:1px solid #1d4ed8;border-radius:10px;background:#fff;color:#1d4ed8;font:inherit;font-weight:700;cursor:pointer}
+.empty .clear-guide-search:hover{background:#eaf1ff}
+@media(max-width:520px){.empty .empty-actions{flex-direction:column}.empty .empty-actions>*{width:100%}}
