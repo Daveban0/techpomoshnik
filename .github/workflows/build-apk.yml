@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -60,3 +60,14 @@ jobs:
           path: TechPomoshnik.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish downloadable APK release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-v1.0.${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" TechPomoshnik.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "TechПомощник Android $TAG" \
+            --notes "Installable debug-signed Android app. The bilingual guide library and diagnostics work offline; official external links open in the browser."
