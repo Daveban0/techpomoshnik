@@ -60,9 +60,11 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <div class="top"><div class="logo">⚡ TechПомощник</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="en/index.html" style="color:white;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;text-decoration:none;font-size:13px">English</a><div class="tag">Техника — понятным языком</div></div></div>
   <h1>Разберись с техникой без лишней сложности</h1>
   <div class="lead">Короткие инструкции по Android, Windows и умным часам. Найди проблему и попробуй решить её пошагово.</div>
-  <form class="search" id="searchForm" role="search"><input id="search" type="search" list="guideSuggestions" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций" aria-describedby="searchHelp" autocomplete="off"><datalist id="guideSuggestions"></datalist><button type="submit" id="searchBtn">Найти</button></form><p class="search-help" id="searchHelp">Ищи своими словами: «телефон быстро садится», «вайфай не работает», «пропал звук».</p>
+  <form class="search" id="searchForm" role="search"><input id="search" type="search" maxlength="180" list="guideSuggestions" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций" aria-describedby="searchHelp" autocomplete="off"><datalist id="guideSuggestions"></datalist><button type="submit" id="searchBtn">Найти</button></form><p class="search-help" id="searchHelp">Ищи своими словами: «телефон быстро садится», «вайфай не работает», «пропал звук».</p>
  </div>
 </header>
+<nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><a href="index.html" aria-current="page">Главная</a><a href="index.html#topics">Инструкции</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
+
 <main class="wrap" id="main-content">
 
 <section class="diagnostic-promo" aria-labelledby="diagnostic-title">
@@ -95,7 +97,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <button type="button" class="filter" data-filter="Безопасность">Безопасность</button>
  </div>
  <div class="grid" id="grid"></div>
- <div class="empty" id="empty" role="status">По этому запросу пока ничего нет. Попробуй другие слова.<p>Не нашёл нужную инструкцию? <a id="requestGuide" href="contact.html?ask=guide">Предложи тему — добавим её в список.</a></p></div>
+ <div class="empty" id="empty" role="status"><p class="empty-query" id="emptyQuery"></p><p class="empty-help">Попробуй более короткий запрос или ключевые слова: например, «Wi‑Fi», «звук» или «уведомления».</p><div class="empty-actions"><a id="requestGuide" href="contact.html?ask=guide">Не нашёл нужную инструкцию? Предложи тему.</a><button type="button" class="clear-guide-search" id="clearGuideSearch">Очистить поиск</button></div></div>
  <div class="notice"><strong>Совет:</strong> перед изменением важных настроек прочитай инструкцию полностью. Не отключай защиту устройства и не устанавливай программы с неизвестных сайтов.</div>
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Независимый информационный проект. Названия брендов принадлежат их владельцам. Инструкции носят справочный характер. <a href="index.html#topics">Все инструкции</a> · <a href="about.html">О проекте</a> · <a href="contact.html">Обратная связь</a></div></footer>
@@ -160,8 +162,13 @@ articles.forEach(a=>{const option=document.createElement("option");option.value=
 const grid=document.getElementById('grid'),search=document.getElementById('search'),empty=document.getElementById('empty'),count=document.getElementById('count');
 articles.forEach((a,i)=>a.url=`guide-${String(i+1).padStart(2,"0")}.html`);
 let category="Все";
+search.value=new URLSearchParams(window.location.search).get("q")?.slice(0,180)||"";
 function render(){
- const q=search.value.trim().toLowerCase();
+ const rawQuery=search.value.trim().slice(0,180);
+ const q=rawQuery.toLowerCase();
+ const shareUrl=new URL(window.location.href);
+ if(rawQuery)shareUrl.searchParams.set("q",rawQuery);else shareUrl.searchParams.delete("q");
+ window.history.replaceState(null,"",shareUrl);
  const found=window.rankGuideSearch(articles,q,category,"ru");
  grid.innerHTML="";
  found.forEach(a=>{
@@ -175,7 +182,8 @@ function render(){
  });
  count.textContent=found.length+" инструкций";
  empty.style.display=found.length?"none":"block";
- document.getElementById("requestGuide").href="contact.html?ask=guide&search="+encodeURIComponent(search.value.trim().slice(0,180));
+ document.getElementById("emptyQuery").textContent=rawQuery?`Не нашли инструкцию по запросу: «${rawQuery}».`:"Пока не удалось найти подходящие инструкции.";
+ document.getElementById("requestGuide").href="contact.html?ask=guide&search="+encodeURIComponent(rawQuery);
 }
 function show(a){
  document.getElementById("mcat").textContent=a.cat;
@@ -187,7 +195,7 @@ function show(a){
  document.getElementById("modal").showModal();
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");category=b.dataset.filter;render();}));
-search.addEventListener("input",render);document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();render();document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});});
+search.addEventListener("input",render);document.getElementById("clearGuideSearch").addEventListener("click",()=>{search.value="";render();search.focus();});document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();render();document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});});
 document.getElementById("close").addEventListener("click",()=>document.getElementById("modal").close());
 document.getElementById("modal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
 render();
