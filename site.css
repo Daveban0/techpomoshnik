@@ -127,3 +127,7 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
 .empty .clear-guide-search{min-height:42px;padding:8px 14px;border:1px solid #1d4ed8;border-radius:10px;background:#fff;color:#1d4ed8;font:inherit;font-weight:700;cursor:pointer}
 .empty .clear-guide-search:hover{background:#eaf1ff}
 @media(max-width:520px){.empty .empty-actions{flex-direction:column}.empty .empty-actions>*{width:100%}}
+
+/* Honest compatibility guidance on every troubleshooting article. */
+.version-note{margin:16px 0 22px;padding:13px 15px;border:1px solid #cbdcff;border-left:4px solid #2563eb;border-radius:11px;background:#f3f7ff;color:#334155;font-size:.93rem;line-height:1.55}
+.version-note strong{color:#173b83}
