@@ -209,3 +209,22 @@ html[data-theme="dark"] .theme-toggle{cursor:pointer}
 @media(max-width:380px){.site-nav-search input{width:126px;min-width:110px}.site-nav-search button,.theme-toggle{padding:8px 8px}}
 .theme-toggle[aria-pressed="true"]{background:#eaf1ff;border-color:#1d4ed8;color:#1d4ed8}
 html[data-theme="dark"] .theme-toggle[aria-pressed="true"]{background:#1e40af;color:#fff}
+
+/* Save guides locally for quick return on the same device and browser. */
+.guide-favorite{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:20px 8px 0 0;padding:10px 14px;border:1px solid #a9c4ff;border-radius:10px;background:#f4f7ff;color:#1d4ed8;font:inherit;font-weight:700;cursor:pointer}
+.guide-favorite[aria-pressed="true"]{background:#eaf1ff;border-color:#2563eb;color:#1d4ed8}
+.guide-favorite:focus-visible,.saved-guide-remove:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.saved-guides{margin:0 0 28px;padding:20px;background:#fff;border:1px solid #e4eaf2;border-radius:16px}
+.saved-guides-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.saved-guides h2{margin:0;font-size:21px}
+.saved-guides p{margin:10px 0 0;color:#64748b;font-size:14px}
+.saved-guide-list{display:grid;gap:8px;margin-top:12px}
+.saved-guide-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #e4eaf2;border-radius:10px}
+.saved-guide-row a{font-weight:700;text-decoration:none}
+.saved-guide-row a:hover{text-decoration:underline;text-underline-offset:3px}
+.saved-guide-remove{flex:0 0 auto;border:0;border-radius:8px;background:#f1f5f9;color:#475569;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer}
+html[data-theme="dark"] .saved-guides,html[data-theme="dark"] .saved-guide-row{background:#142033!important;color:#e5edf7!important;border-color:#334155!important}
+html[data-theme="dark"] .saved-guides p{color:#b3c0d2!important}
+html[data-theme="dark"] .saved-guide-remove{background:#1b2a3e!important;color:#dbeafe!important}
+html[data-theme="dark"] .guide-favorite{background:#1b2a3e;color:#bfdbfe;border-color:#416183}
+html[data-theme="dark"] .guide-favorite[aria-pressed="true"]{background:#1e40af;color:#fff;border-color:#60a5fa}

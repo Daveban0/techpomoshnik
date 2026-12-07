@@ -189,6 +189,8 @@ def check_guide_pairs() -> None:
             expected_version_note = "Пункты меню могут отличаться" if relative == ru else "Settings can vary"
             if expected_version_note not in content:
                 fail(f"{relative}: compatibility note is missing or in the wrong language")
+            if f'data-guide-id="{number}"' not in content or "site-favorites.js" not in content:
+                fail(f"{relative}: missing localized save-guide control")
             steps = len(re.findall(r"""class=["'][^"']*\bstep\b""", content, re.I))
             if not steps:
                 steps = len(re.findall(r"<li\b", content, re.I))
@@ -243,6 +245,9 @@ def check_primary_navigation() -> None:
             fail(f"{relative}: global guide search form is missing or misconfigured")
         if search_label not in nav or 'id="globalSearch"' not in nav:
             fail(f"{relative}: global guide search needs a localized accessible label")
+        saved_label = "Saved" if language == "en" else "Сохранённые"
+        if f'href="index.html#saved-guides">{saved_label}</a>' not in nav:
+            fail(f"{relative}: localized saved-guides shortcut is missing")
         theme_label = "Dark theme" if language == "en" else "Тёмная тема"
         theme_script = "../site-theme.js" if language == "en" else "site-theme.js"
         if 'id="themeToggle"' not in nav or theme_label not in nav:
@@ -260,6 +265,15 @@ def check_primary_navigation() -> None:
             fail(f"{relative}: English primary navigation needs an accessible label")
         if 'aria-label="Основная навигация"' not in nav_match.group(0) and language == "ru":
             fail(f"{relative}: Russian primary navigation needs an accessible label")
+    favorites_script = read_text("site-favorites.js")
+    for marker, description in (
+        ('localStorage.getItem(storageKey)', "local saved-guide storage"),
+        ('localStorage.setItem(storageKey, JSON.stringify(items))', "saved-guide persistence"),
+        ('data-guide-favorite', "guide save controls"),
+        ('data-saved-list', "homepage saved-guide list"),
+    ):
+        if marker not in favorites_script:
+            fail(f"site-favorites.js: missing {description}")
     theme_script_content = read_text("site-theme.js")
     for marker, description in (
         ('document.addEventListener("click", event =>', "delegated theme toggle handler"),
@@ -272,7 +286,7 @@ def check_primary_navigation() -> None:
     if 'html[data-theme="dark"] body' not in theme_css or '.theme-toggle[aria-pressed="true"]::before' not in theme_css:
         fail("site.css: dark theme or visible theme-toggle state is missing")
     if len(errors) == error_count:
-        passed(f"Shared bilingual navigation, guide search and theme controls are present on {len(html_files)} pages")
+        passed(f"Shared bilingual navigation, guide search, theme and saved-guide controls are present on {len(html_files)} pages")
 
 
 def check_filter_accessibility() -> None:
@@ -733,6 +747,10 @@ def check_guide_sharing() -> None:
 
 
 def check_shared_assets_and_info_pages() -> None:
+    for home in ("index.html", "en/index.html"):
+        content = read_text(home)
+        if 'id="saved-guides"' not in content or 'data-saved-list' not in content or "site-favorites.js" not in content:
+            fail(f"{home}: saved-guide list or local storage script is missing")
     css = read_text("site.css")
     if ":focus-visible" not in css:
         fail("site.css is missing a visible keyboard-focus style")

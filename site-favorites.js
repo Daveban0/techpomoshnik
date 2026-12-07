@@ -1,0 +1,86 @@
+(() => {
+  "use strict";
+  const storageKey = "techpomoshnik-saved-guides";
+  const lang = document.documentElement.lang === "en" ? "en" : "ru";
+  const copy = lang === "en"
+    ? { save: "☆ Save guide", saved: "★ Saved", remove: "Remove", heading: "Saved guides", empty: "Save a guide with the ☆ button and it will appear here on this device." }
+    : { save: "☆ Сохранить инструкцию", saved: "★ Сохранено", remove: "Убрать", heading: "Сохранённые инструкции", empty: "Нажми ☆ в инструкции — она появится здесь на этом устройстве." };
+
+  function readSaved() {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(item => item && Number.isInteger(Number(item.id)) && Number(item.id) >= 1 && Number(item.id) <= 50)
+        .map(item => ({ id: Number(item.id), ruTitle: String(item.ruTitle || "").slice(0, 180), enTitle: String(item.enTitle || "").slice(0, 180), savedAt: Number(item.savedAt) || 0 }))
+        .filter(item => item.ruTitle && item.enTitle);
+    } catch (_) { return []; }
+  }
+
+  function writeSaved(items) {
+    try { window.localStorage.setItem(storageKey, JSON.stringify(items)); return true; }
+    catch (_) { return false; }
+  }
+
+  function guideUrl(id) {
+    const filename = `guide-${String(id).padStart(2, "0")}.html`;
+    return lang === "en" ? filename : `guide-${id <= 30 ? String(id).padStart(2, "0") : id}.html`;
+  }
+
+  function updateGuideButton(button, saved) {
+    button.textContent = saved ? copy.saved : copy.save;
+    button.setAttribute("aria-pressed", String(saved));
+    button.setAttribute("aria-label", saved ? (lang === "en" ? "Remove this guide from saved guides" : "Убрать инструкцию из сохранённых") : (lang === "en" ? "Save this guide on this device" : "Сохранить инструкцию на этом устройстве"));
+  }
+
+  function renderSavedList() {
+    const section = document.getElementById("saved-guides");
+    if (!section) return;
+    const list = section.querySelector("[data-saved-list]");
+    const empty = section.querySelector("[data-saved-empty]");
+    const items = readSaved().sort((a, b) => b.savedAt - a.savedAt);
+    list.replaceChildren();
+    empty.hidden = items.length > 0;
+    items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "saved-guide-row";
+      const link = document.createElement("a");
+      link.href = guideUrl(item.id);
+      link.textContent = lang === "en" ? item.enTitle : item.ruTitle;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "saved-guide-remove";
+      remove.textContent = copy.remove;
+      remove.setAttribute("aria-label", `${copy.remove}: ${link.textContent}`);
+      remove.addEventListener("click", () => {
+        writeSaved(readSaved().filter(saved => saved.id !== item.id));
+        renderSavedList();
+      });
+      row.append(link, remove);
+      list.append(row);
+    });
+  }
+
+  const currentButton = document.querySelector("[data-guide-favorite]");
+  if (currentButton) {
+    const currentId = Number(currentButton.dataset.guideId);
+    updateGuideButton(currentButton, readSaved().some(item => item.id === currentId));
+    currentButton.addEventListener("click", () => {
+      const items = readSaved();
+      const exists = items.some(item => item.id === currentId);
+      const next = exists
+        ? items.filter(item => item.id !== currentId)
+        : [...items, {
+            id: currentId,
+            ruTitle: currentButton.dataset.ruTitle,
+            enTitle: currentButton.dataset.enTitle,
+            savedAt: Date.now()
+          }];
+      if (!writeSaved(next)) {
+        currentButton.title = lang === "en" ? "Your browser could not save this guide. Check storage settings." : "Браузеру не удалось сохранить инструкцию. Проверь настройки хранилища.";
+        return;
+      }
+      updateGuideButton(currentButton, !exists);
+    });
+  }
+  renderSavedList();
+})();
