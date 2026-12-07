@@ -162,12 +162,17 @@ articles.forEach(a=>{const option=document.createElement("option");option.value=
 const grid=document.getElementById('grid'),search=document.getElementById('search'),empty=document.getElementById('empty'),count=document.getElementById('count');
 articles.forEach((a,i)=>a.url=`guide-${String(i+1).padStart(2,"0")}.html`);
 let category="Все";
-search.value=new URLSearchParams(window.location.search).get("q")?.slice(0,180)||"";
+const initialParams=new URLSearchParams(window.location.search);
+search.value=initialParams.get("q")?.slice(0,180)||"";
+const initialTopic=initialParams.get("topic");
+const initialTopicButton=[...document.querySelectorAll(".filters .filter")].find(button=>button.dataset.filter===initialTopic);
+if(initialTopicButton){category=initialTopic;document.querySelector(".filter.active")?.classList.remove("active");initialTopicButton.classList.add("active");document.querySelectorAll(".filters .filter").forEach(button=>button.setAttribute("aria-pressed",String(button===initialTopicButton)));}
 function render(){
  const rawQuery=search.value.trim().slice(0,180);
  const q=rawQuery.toLowerCase();
  const shareUrl=new URL(window.location.href);
  if(rawQuery)shareUrl.searchParams.set("q",rawQuery);else shareUrl.searchParams.delete("q");
+ if(category==="Все")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);
  window.history.replaceState(null,"",shareUrl);
  const found=window.rankGuideSearch(articles,q,category,"ru");
  grid.innerHTML="";
