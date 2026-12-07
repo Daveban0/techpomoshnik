@@ -19,4 +19,4 @@ The installable, debug-signed APK is created at:
 android-app/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The GitHub Actions workflow builds the same APK and uploads it as the `techpomoshnik-android-apk` artifact.
+The GitHub Actions workflow builds the same APK and uploads it as the `TechPomoshnik-APK` artifact.
