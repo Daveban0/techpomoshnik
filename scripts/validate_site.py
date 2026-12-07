@@ -217,6 +217,7 @@ def check_internal_links() -> None:
 
 
 def check_primary_navigation() -> None:
+    error_count = len(errors)
     html_files = sorted(
         path for path in ROOT.rglob("*.html")
         if ".git" not in path.parts and path.name not in {"404.html", "google2b81bcbe55b36764.html"}
@@ -242,6 +243,14 @@ def check_primary_navigation() -> None:
             fail(f"{relative}: global guide search form is missing or misconfigured")
         if search_label not in nav or 'id="globalSearch"' not in nav:
             fail(f"{relative}: global guide search needs a localized accessible label")
+        theme_label = "Dark theme" if language == "en" else "Тёмная тема"
+        theme_script = "../site-theme.js" if language == "en" else "site-theme.js"
+        if 'id="themeToggle"' not in nav or theme_label not in nav:
+            fail(f"{relative}: localized global theme control is missing")
+        if f'<script src="{theme_script}"></script>' not in content:
+            fail(f"{relative}: early theme preference script is missing")
+        if not (ROOT / "site-theme.js").is_file():
+            fail(f"{relative}: theme script target does not exist")
         if not (path.parent / "index.html").is_file():
             fail(f"{relative}: global search target is missing")
         for label in required[language]:
@@ -251,8 +260,8 @@ def check_primary_navigation() -> None:
             fail(f"{relative}: English primary navigation needs an accessible label")
         if 'aria-label="Основная навигация"' not in nav_match.group(0) and language == "ru":
             fail(f"{relative}: Russian primary navigation needs an accessible label")
-    if not any("primary navigation is missing" in error for error in errors):
-        passed(f"Shared bilingual primary navigation is present on {len(html_files)} pages")
+    if len(errors) == error_count:
+        passed(f"Shared bilingual navigation, guide search and theme controls are present on {len(html_files)} pages")
 
 
 def check_filter_accessibility() -> None:
