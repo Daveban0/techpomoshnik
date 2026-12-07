@@ -141,3 +141,69 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
 .site-nav-search button:hover{background:#173b83}
 .site-nav-search input:focus-visible,.site-nav-search button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
 @media(max-width:520px){.site-nav-search input{width:170px;min-width:120px}.site-nav-search button{padding:8px 10px}}
+
+/* Global dark theme: respects the device preference and can be overridden by the visitor. */
+html[data-theme="dark"]{
+  color-scheme:dark!important;
+  --bg:#0b1220!important;
+  --card:#142033!important;
+  --ink:#e5edf7!important;
+  --muted:#b3c0d2!important;
+  --blue:#93c5fd!important;
+  --line:#334155!important;
+  --soft:#1d2d45!important;
+}
+html[data-theme="dark"] body{background:var(--bg)!important;color:var(--ink)!important}
+html[data-theme="dark"] main,html[data-theme="dark"] footer{color:var(--ink)!important}
+html[data-theme="dark"] article,html[data-theme="dark"] .card,html[data-theme="dark"] .box,
+html[data-theme="dark"] .panel,html[data-theme="dark"] dialog,html[data-theme="dark"] .modal,
+html[data-theme="dark"] .empty,html[data-theme="dark"] .related-guides,
+html[data-theme="dark"] .related-guide-card,html[data-theme="dark"] .guide-feedback,
+html[data-theme="dark"] .guide-share,html[data-theme="dark"] .success,
+html[data-theme="dark"] .device-card,html[data-theme="dark"] .issue-card,
+html[data-theme="dark"] .more-box,html[data-theme="dark"] .step-card{
+  background:#142033!important;color:#e5edf7!important;border-color:#334155!important;
+}
+html[data-theme="dark"] .filters .filter:not(.active),html[data-theme="dark"] .filter:not(.active),
+html[data-theme="dark"] .close,html[data-theme="dark"] .clear-search{
+  background:#1b2a3e!important;color:#e5edf7!important;border-color:#475569!important;
+}
+html[data-theme="dark"] .filter.active,html[data-theme="dark"] .site-nav a[aria-current="page"]{
+  background:#233a58!important;color:#bfdbfe!important;border-color:#416183!important;
+}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{
+  background:#0f1b2a!important;color:#e5edf7!important;border-color:#475569!important;
+}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#aab8cb!important;opacity:1}
+html[data-theme="dark"] .site-nav{background:#0f1b2a!important;border-color:#334155!important;box-shadow:0 4px 16px #0005!important}
+html[data-theme="dark"] .site-nav a{color:#dbeafe!important}
+html[data-theme="dark"] .site-nav a:hover{background:#1b2a3e!important}
+html[data-theme="dark"] .site-nav-search button,html[data-theme="dark"] .theme-toggle{
+  min-height:42px;padding:8px 12px;border:1px solid #60a5fa;border-radius:10px;
+  background:#1d4ed8;color:#fff;font:inherit;font-size:13px;font-weight:750;white-space:nowrap;
+}
+html[data-theme="dark"] a:not(.logo){color:#93c5fd!important}
+html[data-theme="dark"] .site-nav a,html[data-theme="dark"] .site-nav-search button,html[data-theme="dark"] .theme-toggle{color:#fff!important}
+html[data-theme="dark"] .intro,html[data-theme="dark"] .card p,html[data-theme="dark"] .platforms,
+html[data-theme="dark"] .hint,html[data-theme="dark"] .count,html[data-theme="dark"] .privacy,
+html[data-theme="dark"] .crumb,html[data-theme="dark"] footer,html[data-theme="dark"] .related-guide-card p,
+html[data-theme="dark"] .sort-row,html[data-theme="dark"] .modal p{color:#b3c0d2!important}
+html[data-theme="dark"] .category,html[data-theme="dark"] .cat,html[data-theme="dark"] .kicker{color:#93c5fd!important}
+html[data-theme="dark"] .diagnostic-promo,html[data-theme="dark"] .apps-promo,html[data-theme="dark"] .devices-promo,
+html[data-theme="dark"] .notice,html[data-theme="dark"] .note,html[data-theme="dark"] .safety{
+  background:#2a261b!important;color:#f3e8c8!important;border-color:#68552b!important;
+}
+html[data-theme="dark"] .notice strong,html[data-theme="dark"] .safety strong{color:#fde68a!important}
+html[data-theme="dark"] .guide-feedback-choice:last-child,html[data-theme="dark"] .guide-share-button.secondary{
+  background:#1b2a3e!important;color:#dbeafe!important;border-color:#475569!important;
+}
+html[data-theme="dark"] .back,html[data-theme="dark"] .back-link{background:#1d2d45!important;color:#bfdbfe!important}
+html[data-theme="dark"] dialog::backdrop{background:#020617cc}
+html[data-theme="dark"] .theme-toggle{cursor:pointer}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.theme-toggle:hover{background:#f1f5f9}
+.theme-toggle:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+@media(max-width:520px){.theme-toggle{padding:8px 10px;font-size:12px}}
+@media(max-width:380px){.site-nav-search input{width:126px;min-width:110px}.site-nav-search button,.theme-toggle{padding:8px 8px}}
+.theme-toggle[aria-pressed="true"]{background:#eaf1ff;border-color:#1d4ed8;color:#1d4ed8}
+html[data-theme="dark"] .theme-toggle[aria-pressed="true"]{background:#1e40af;color:#fff}
