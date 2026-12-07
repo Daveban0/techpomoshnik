@@ -237,6 +237,13 @@ def check_primary_navigation() -> None:
             fail(f"{relative}: shared primary navigation is missing")
             continue
         nav = nav_match.group(1)
+        search_label = "Search all guides" if language == "en" else "Поиск по всем инструкциям"
+        if 'class="site-nav-search"' not in nav or 'name="q"' not in nav or 'action="index.html"' not in nav:
+            fail(f"{relative}: global guide search form is missing or misconfigured")
+        if search_label not in nav or 'id="globalSearch"' not in nav:
+            fail(f"{relative}: global guide search needs a localized accessible label")
+        if not (path.parent / "index.html").is_file():
+            fail(f"{relative}: global search target is missing")
         for label in required[language]:
             if label not in nav:
                 fail(f"{relative}: primary navigation is missing {label!r}")
