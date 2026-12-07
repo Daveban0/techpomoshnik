@@ -248,6 +248,38 @@ def check_primary_navigation() -> None:
         passed(f"Shared bilingual primary navigation is present on {len(html_files)} pages")
 
 
+def check_filter_accessibility() -> None:
+    static_pages = (
+        "index.html", "en/index.html", "apps.html", "en/apps.html",
+        "devices.html", "en/devices.html",
+    )
+    for path in static_pages:
+        content = read_text(path)
+        group_match = re.search(
+            r'<div\b[^>]*class="[^"]*filters[^"]*"[^>]*>([\s\S]*?)</div>',
+            content, re.I
+        )
+        if not group_match:
+            fail(f"{path}: category filter group is missing")
+            continue
+        buttons = re.findall(r'<button\b[^>]*class="[^"]*filter[^"]*"[^>]*>', group_match.group(1), re.I)
+        if not buttons or any("aria-pressed=\"" not in button for button in buttons):
+            fail(f"{path}: category filter buttons need initial aria-pressed states")
+        if 'item.setAttribute("aria-pressed",String(item===b))' not in content:
+            fail(f"{path}: category filter state is not updated for assistive technology")
+    for path in ("diagnostics.html", "en/diagnostics.html"):
+        content = read_text(path)
+        if 'b.setAttribute("aria-pressed",String(state.filter===tag))' not in content:
+            fail(f"{path}: dynamic diagnosis filters do not expose selected state")
+        if 'focus({preventScroll:true})' not in content:
+            fail(f"{path}: keyboard focus is not restored after diagnosis filtering")
+    homepage = read_text("index.html")
+    if '<dialog id="modal" aria-labelledby="mtitle" aria-describedby="mdesc">' not in homepage:
+        fail("index.html: the guide dialog needs an accessible name and description")
+    if not any("aria-pressed" in error for error in errors):
+        passed("Category filters expose selected state and diagnostics restore keyboard focus")
+
+
 def check_sitemap() -> None:
     xml_path = ROOT / "sitemap.xml"
     if not xml_path.is_file():
@@ -681,6 +713,7 @@ def main() -> int:
     check_guide_pairs()
     check_internal_links()
     check_primary_navigation()
+    check_filter_accessibility()
     check_sitemap()
     check_app_directories()
     check_device_knowledge()

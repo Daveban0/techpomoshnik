@@ -111,7 +111,7 @@ function selectDevice(id){state.device=id;state.filter="";state.query="";documen
 function renderIssues(){
  const all=data[state.device]||[],grid=document.getElementById("issue-grid"),filters=document.getElementById("filters");grid.replaceChildren();filters.replaceChildren();
  const cats=[...new Set(all.map(x=>x.category))];const labels=[ui.all,...cats];
- labels.forEach(cat=>{const tag=cat===ui.all?"":cat;const b=makeButton("filter"+(state.filter===tag?" active":""),cat,()=>{state.filter=tag;renderIssues();});filters.append(b);});
+ labels.forEach(cat=>{const tag=cat===ui.all?"":cat;const b=makeButton("filter"+(state.filter===tag?" active":""),cat,()=>{state.filter=tag;renderIssues();filters.querySelector("button[aria-pressed=\"true\"]")?.focus({preventScroll:true});});b.setAttribute("aria-pressed",String(state.filter===tag));filters.append(b);});
  const searchItems=all.map(issue=>({title:issue.name,desc:issue.desc,cat:issue.category,issue}));
  const found=window.rankGuideSearch(searchItems,state.query,state.filter,"ru").map(result=>result.issue);
  document.getElementById("issue-count").textContent=found.length+" "+ui.issues;

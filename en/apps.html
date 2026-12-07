@@ -47,7 +47,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 
 <main class="wrap" id="main-content"><div class="search"><input id="search" type="search" placeholder="Search apps, e.g. file transfer or notes..." aria-label="Search apps"><button class="clear-search" id="clearSearch" type="button">Clear</button></div>
 <div class="sort-row"><label for="sort">Sort:</label><select id="sort"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div>
-<div class="filters" role="group" aria-label="Filter by platform"><button type="button" class="filter active" data-filter="All">All</button><button type="button" class="filter" data-filter="Android">Android</button><button type="button" class="filter" data-filter="Windows">Windows</button><button type="button" class="filter" data-filter="Wear OS">Wear OS</button><button type="button" class="filter" data-filter="Cross-platform">Cross-platform</button></div><p id="count" style="color:#64748b;font-size:13px" aria-live="polite"></p><div class="grid" id="grid"></div><div class="empty" id="empty" role="status">No apps found. Try another search or category.</div>
+<div class="filters" role="group" aria-label="Filter by platform"><button type="button" class="filter active" data-filter="All" aria-pressed="true">All</button><button type="button" class="filter" data-filter="Android" aria-pressed="false">Android</button><button type="button" class="filter" data-filter="Windows" aria-pressed="false">Windows</button><button type="button" class="filter" data-filter="Wear OS" aria-pressed="false">Wear OS</button><button type="button" class="filter" data-filter="Cross-platform" aria-pressed="false">Cross-platform</button></div><p id="count" style="color:#64748b;font-size:13px" aria-live="polite"></p><div class="grid" id="grid"></div><div class="empty" id="empty" role="status">No apps found. Try another search or category.</div>
 <div class="note"><strong>Safety:</strong> use the developer's official website or a trusted app store. Check the developer name, compatibility and requested permissions before installing. Availability may vary by country and device.</div>  <a class="back" href="index.html">← Back to homepage</a>
 </main>
 <footer><div class="wrap">© 2026 Tech Helper · App names and trademarks belong to their respective owners. <a href="about.html">About</a> · <a href="contact.html">Contact</a></div></footer>
@@ -93,7 +93,7 @@ function render(){
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
  const active=document.querySelector(".filter.active");
  if(active)active.classList.remove("active");
- b.classList.add("active");category=b.dataset.filter;render();
+ b.classList.add("active");document.querySelectorAll(".filters .filter").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));category=b.dataset.filter;render();
 }));
 search.addEventListener("input",render);sort.addEventListener("change",render);clearSearch.addEventListener("click",()=>{search.value="";search.focus();render();});
 render();
