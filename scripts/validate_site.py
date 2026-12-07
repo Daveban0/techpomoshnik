@@ -184,12 +184,17 @@ def check_guide_pairs() -> None:
             fail(f"{en}: missing Russian language switch to {en_target}")
 
         for relative, content in ((ru, ru_content), (en, en_content)):
+            if 'class="version-note"' not in content:
+                fail(f"{relative}: missing device/OS-version compatibility note")
+            expected_version_note = "Пункты меню могут отличаться" if relative == ru else "Settings can vary"
+            if expected_version_note not in content:
+                fail(f"{relative}: compatibility note is missing or in the wrong language")
             steps = len(re.findall(r"""class=["'][^"']*\bstep\b""", content, re.I))
             if not steps:
                 steps = len(re.findall(r"<li\b", content, re.I))
             if steps < 3:
                 fail(f"{relative}: expected at least 3 visible guide steps, found {steps}")
-    passed("100 guide pages have matching canonical, hreflang, language switch and page metadata")
+    passed("100 guide pages have matching canonical, hreflang, page metadata and bilingual device/OS-version notes")
 
 
 def check_internal_links() -> None:
