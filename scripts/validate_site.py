@@ -200,7 +200,7 @@ def check_guide_pairs() -> None:
 
 
 def check_internal_links() -> None:
-    html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
+    html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "android-app" not in p.parts)
     broken: list[str] = []
     for path in html_files:
         relative = path.relative_to(ROOT).as_posix()
@@ -222,7 +222,7 @@ def check_primary_navigation() -> None:
     error_count = len(errors)
     html_files = sorted(
         path for path in ROOT.rglob("*.html")
-        if ".git" not in path.parts and path.name not in {"404.html", "google2b81bcbe55b36764.html"}
+        if ".git" not in path.parts and "android-app" not in path.parts and path.name not in {"404.html", "google2b81bcbe55b36764.html"}
     )
     required = {
         "ru": ("Инструкции", "Диагностика", "Приложения", "Устройства", "О проекте"),
