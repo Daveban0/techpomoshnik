@@ -383,6 +383,14 @@ def check_app_directories() -> None:
                 fail(f"{path}: missing accessible app-directory {description}")
         if 'clearSearch.addEventListener("click"' not in content or 'sort.addEventListener("change"' not in content:
             fail(f"{path}: app-directory sort or clear-search control is not wired up")
+        for marker, description in (
+            ('initialParams.get("q")', "restored app search query"),
+            ('initialParams.get("topic")', "restored app platform filter"),
+            ('searchParams.set("topic",category)', "shareable app platform filter"),
+            ('searchParams.set("sort",sort.value)', "shareable app sort order"),
+        ):
+            if marker not in content:
+                fail(f"{path}: missing {description}")
         if "play.google.com/store/search?" in content:
             fail(f"{path}: an app card still points to a generic Play Store search instead of a specific source")
         if "Wear Installer 2" in content:
@@ -431,6 +439,15 @@ def check_device_knowledge() -> None:
                 fail(f"{path}: missing device knowledge interface element {marker}")
         if 'addEventListener("input",render)' not in content or 'data-filter' not in content:
             fail(f"{path}: device search or category filters are not interactive")
+        for marker, description in (
+            ('initialParams.get("q")', "restored device search query"),
+            ('initialParams.get("topic")', "restored device category filter"),
+            ('searchParams.set("topic",category)', "shareable device category filter"),
+            ('id="clearDeviceFilters"', "clear action for empty search results"),
+            ('getElementById("clearDeviceFilters").addEventListener', "working empty-search reset"),
+        ):
+            if marker not in content:
+                fail(f"{path}: missing {description}")
     if len(ru) == len(en) and [x.get("id") for x in ru] != [x.get("id") for x in en]:
         fail("Russian and English device knowledge entries are not aligned")
     for path in ("index.html", "en/index.html"):
