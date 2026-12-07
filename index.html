@@ -63,7 +63,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <form class="search" id="searchForm" role="search"><input id="search" type="search" maxlength="180" list="guideSuggestions" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций" aria-describedby="searchHelp" autocomplete="off"><datalist id="guideSuggestions"></datalist><button type="submit" id="searchBtn">Найти</button></form><p class="search-help" id="searchHelp">Ищи своими словами: «телефон быстро садится», «вайфай не работает», «пропал звук».</p>
  </div>
 </header>
-<nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" name="q" type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html" aria-current="page">Главная</a><a href="index.html#topics">Инструкции</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
+<nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" name="q" type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html" aria-current="page">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
 
 <main class="wrap" id="main-content">
 
@@ -88,6 +88,10 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <a class="apps-button" href="apps.html">Открыть каталог →</a>
 </section>
 
+ <section class="saved-guides" id="saved-guides" aria-labelledby="saved-guides-title">
+  <div class="saved-guides-heading"><h2 id="saved-guides-title">Сохранённые инструкции</h2><span class="hint">Хранятся только в этом браузере</span></div>
+  <p data-saved-empty>Нажми ☆ в инструкции — она появится здесь на этом устройстве.</p><div class="saved-guide-list" data-saved-list></div>
+ </section>
  <div class="section-head" id="topics"><h2>Популярные инструкции</h2><span class="hint" id="count" aria-live="polite"></span></div>
  <div class="filters" role="group" aria-label="Категории">
   <button type="button" class="filter active" data-filter="Все" aria-pressed="true">Все темы</button>
@@ -102,7 +106,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Независимый информационный проект. Названия брендов принадлежат их владельцам. Инструкции носят справочный характер. <a href="index.html#topics">Все инструкции</a> · <a href="about.html">О проекте</a> · <a href="contact.html">Обратная связь</a></div></footer>
 <dialog id="modal" aria-labelledby="mtitle" aria-describedby="mdesc"><div class="modal"><div class="modal-head"><div><div class="category" id="mcat"></div><h2 id="mtitle"></h2></div><button type="button" class="close" id="close" aria-label="Закрыть">✕</button></div><p id="mdesc"></p><ol class="steps" id="msteps"></ol><div class="safety" id="msafety"></div></div></dialog>
-<script src="smart-search.js"></script>
+<script src="smart-search.js"></script><script src="site-favorites.js" defer></script>
 <script>
 const articles=[
 {cat:"Android",icon:"🔔",title:"Не приходят уведомления на Android",desc:"Проверь разрешения, каналы уведомлений, режимы тишины и ограничения фоновой работы.",steps:["Разреши уведомления для приложения в настройках Android.","Проверь категории уведомлений и режим «Не беспокоить».","Проверь ограничения фоновой работы и настройки самого приложения."],safe:"Не устанавливай неизвестные приложения для разблокировки уведомлений."},
