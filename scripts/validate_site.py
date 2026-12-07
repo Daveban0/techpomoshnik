@@ -260,6 +260,17 @@ def check_primary_navigation() -> None:
             fail(f"{relative}: English primary navigation needs an accessible label")
         if 'aria-label="Основная навигация"' not in nav_match.group(0) and language == "ru":
             fail(f"{relative}: Russian primary navigation needs an accessible label")
+    theme_script_content = read_text("site-theme.js")
+    for marker, description in (
+        ('document.addEventListener("click", event =>', "delegated theme toggle handler"),
+        ('localStorage.setItem(themeKey, nextTheme)', "persistent theme preference"),
+        ('aria-pressed', "accessible theme state"),
+    ):
+        if marker not in theme_script_content:
+            fail(f"site-theme.js: missing {description}")
+    theme_css = read_text("site.css")
+    if 'html[data-theme="dark"] body' not in theme_css or '.theme-toggle[aria-pressed="true"]::before' not in theme_css:
+        fail("site.css: dark theme or visible theme-toggle state is missing")
     if len(errors) == error_count:
         passed(f"Shared bilingual navigation, guide search and theme controls are present on {len(html_files)} pages")
 
