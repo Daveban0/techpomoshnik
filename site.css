@@ -131,3 +131,13 @@ footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important
 /* Honest compatibility guidance on every troubleshooting article. */
 .version-note{margin:16px 0 22px;padding:13px 15px;border:1px solid #cbdcff;border-left:4px solid #2563eb;border-radius:11px;background:#f3f7ff;color:#334155;font-size:.93rem;line-height:1.55}
 .version-note strong{color:#173b83}
+
+/* Compact, accessible guide search available from every page. */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.site-nav-search{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-right:5px}
+.site-nav-search input{width:210px;min-width:130px;min-height:42px;padding:8px 11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172033;font:inherit;font-size:14px}
+.site-nav-search input::placeholder{color:#64748b}
+.site-nav-search button{min-height:42px;padding:8px 13px;border:1px solid #1d4ed8;border-radius:10px;background:#1d4ed8;color:#fff;font:inherit;font-size:14px;font-weight:700;white-space:nowrap}
+.site-nav-search button:hover{background:#173b83}
+.site-nav-search input:focus-visible,.site-nav-search button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+@media(max-width:520px){.site-nav-search input{width:170px;min-width:120px}.site-nav-search button{padding:8px 10px}}
