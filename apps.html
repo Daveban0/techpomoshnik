@@ -55,11 +55,11 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <div class="search"><input id="search" type="search" placeholder="Например: передача файлов, архиватор…" aria-label="Поиск приложений"><button class="clear-search" id="clearSearch" type="button">Очистить</button></div>
   <div class="sort-row"><label for="sort">Сортировка:</label><select id="sort"><option value="az">По названию: А—Я</option><option value="za">По названию: Я—А</option></select></div>
   <div class="filters" role="group" aria-label="Категории приложений">
-    <button type="button" class="filter active" data-filter="Все">Все</button>
-    <button type="button" class="filter" data-filter="Android">Android</button>
-    <button type="button" class="filter" data-filter="Windows">Windows</button>
-    <button type="button" class="filter" data-filter="Wear OS">Wear OS</button>
-    <button type="button" class="filter" data-filter="Для нескольких устройств">Для нескольких устройств</button>
+    <button type="button" class="filter active" data-filter="Все" aria-pressed="true">Все</button>
+    <button type="button" class="filter" data-filter="Android" aria-pressed="false">Android</button>
+    <button type="button" class="filter" data-filter="Windows" aria-pressed="false">Windows</button>
+    <button type="button" class="filter" data-filter="Wear OS" aria-pressed="false">Wear OS</button>
+    <button type="button" class="filter" data-filter="Для нескольких устройств" aria-pressed="false">Для нескольких устройств</button>
   </div>
   <p id="count" style="color:#64748b;font-size:13px" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
@@ -107,7 +107,7 @@ function render(){
  count.textContent=found.length+" приложений";
  empty.style.display=found.length?"none":"block";
 }
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");category=b.dataset.filter;render();}));
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");document.querySelectorAll(".filters .filter").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));category=b.dataset.filter;render();}));
 search.addEventListener("input",render);sort.addEventListener("change",render);clearSearch.addEventListener("click",()=>{search.value="";search.focus();render();});render();
 </script>
 </body></html>

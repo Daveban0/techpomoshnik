@@ -90,18 +90,18 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 
  <div class="section-head" id="topics"><h2>Популярные инструкции</h2><span class="hint" id="count" aria-live="polite"></span></div>
  <div class="filters" role="group" aria-label="Категории">
-  <button type="button" class="filter active" data-filter="Все">Все темы</button>
-  <button type="button" class="filter" data-filter="Android">Android</button>
-  <button type="button" class="filter" data-filter="Windows">Windows</button>
-  <button type="button" class="filter" data-filter="Умные часы">Умные часы</button>
-  <button type="button" class="filter" data-filter="Безопасность">Безопасность</button>
+  <button type="button" class="filter active" data-filter="Все" aria-pressed="true">Все темы</button>
+  <button type="button" class="filter" data-filter="Android" aria-pressed="false">Android</button>
+  <button type="button" class="filter" data-filter="Windows" aria-pressed="false">Windows</button>
+  <button type="button" class="filter" data-filter="Умные часы" aria-pressed="false">Умные часы</button>
+  <button type="button" class="filter" data-filter="Безопасность" aria-pressed="false">Безопасность</button>
  </div>
  <div class="grid" id="grid"></div>
  <div class="empty" id="empty" role="status"><p class="empty-query" id="emptyQuery"></p><p class="empty-help">Попробуй более короткий запрос или ключевые слова: например, «Wi‑Fi», «звук» или «уведомления».</p><div class="empty-actions"><a id="requestGuide" href="contact.html?ask=guide">Не нашёл нужную инструкцию? Предложи тему.</a><button type="button" class="clear-guide-search" id="clearGuideSearch">Очистить поиск</button></div></div>
  <div class="notice"><strong>Совет:</strong> перед изменением важных настроек прочитай инструкцию полностью. Не отключай защиту устройства и не устанавливай программы с неизвестных сайтов.</div>
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Независимый информационный проект. Названия брендов принадлежат их владельцам. Инструкции носят справочный характер. <a href="index.html#topics">Все инструкции</a> · <a href="about.html">О проекте</a> · <a href="contact.html">Обратная связь</a></div></footer>
-<dialog id="modal"><div class="modal"><div class="modal-head"><div><div class="category" id="mcat"></div><h2 id="mtitle"></h2></div><button type="button" class="close" id="close" aria-label="Закрыть">✕</button></div><p id="mdesc"></p><ol class="steps" id="msteps"></ol><div class="safety" id="msafety"></div></div></dialog>
+<dialog id="modal" aria-labelledby="mtitle" aria-describedby="mdesc"><div class="modal"><div class="modal-head"><div><div class="category" id="mcat"></div><h2 id="mtitle"></h2></div><button type="button" class="close" id="close" aria-label="Закрыть">✕</button></div><p id="mdesc"></p><ol class="steps" id="msteps"></ol><div class="safety" id="msafety"></div></div></dialog>
 <script src="smart-search.js"></script>
 <script>
 const articles=[
@@ -194,7 +194,7 @@ function show(a){
  document.getElementById("msafety").textContent=a.safe;
  document.getElementById("modal").showModal();
 }
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");category=b.dataset.filter;render();}));
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");document.querySelectorAll(".filters .filter").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));category=b.dataset.filter;render();}));
 search.addEventListener("input",render);document.getElementById("clearGuideSearch").addEventListener("click",()=>{search.value="";render();search.focus();});document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();render();document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});});
 document.getElementById("close").addEventListener("click",()=>document.getElementById("modal").close());
 document.getElementById("modal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
