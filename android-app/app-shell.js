@@ -4,11 +4,20 @@
   const path = location.pathname;
   const en = /\/en(?:\/|$)/.test(path);
   const labels = en
-    ? { home: "Home", diagnose: "Diagnostics", apps: "Apps", devices: "Devices", more: "More", search: "Search", placeholder: "Search all guides…", saved: "Saved guides", guides: "All guides", about: "About", feedback: "Feedback", privacy: "Privacy", language: "Русский" }
-    : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", guides: "Все инструкции", about: "О проекте", feedback: "Обратная связь", privacy: "Конфиденциальность", language: "English" };
+    ? { home: "Home", diagnose: "Diagnostics", apps: "Apps", devices: "Devices", more: "More", search: "Search", placeholder: "Search all guides…", saved: "Saved guides", guides: "All guides", about: "About", feedback: "Feedback", privacy: "Privacy", language: "Русский", light: "Light theme", dark: "Dark theme" }
+    : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", guides: "Все инструкции", about: "О проекте", feedback: "Обратная связь", privacy: "Конфиденциальность", language: "English", light: "Светлая тема", dark: "Тёмная тема" };
   const root = doc.documentElement;
   root.classList.add("app-shell");
-  root.dataset.theme = "dark";
+  const isHomePage = path.endsWith("/index.html") || path.endsWith("/");
+  if (isHomePage && doc.body) doc.body.classList.add("app-home");
+  const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : { matches: true };
+  let savedTheme = null;
+  try {
+    const stored = window.localStorage.getItem("techpomoshnik-theme");
+    if (stored === "dark" || stored === "light") savedTheme = stored;
+  } catch (_) {}
+  let manualTheme = savedTheme !== null;
+  root.dataset.theme = savedTheme || (media.matches ? "dark" : "light");
 
   const href = (ru, english) => en ? english : ru;
   const icon = (name) => {
@@ -106,7 +115,33 @@
       link.addEventListener("click", () => closeMore());
       menu.append(link);
     });
+    const themeButton = doc.createElement("button");
+    themeButton.type = "button";
+    themeButton.className = "app-more-item app-theme-choice";
+    themeButton.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      manualTheme = true;
+      root.dataset.theme = next;
+      try { window.localStorage.setItem("techpomoshnik-theme", next); } catch (_) {}
+      syncThemeButton();
+    });
+    function syncThemeButton() {
+      const dark = root.dataset.theme === "dark";
+      themeButton.textContent = `${dark ? "☀" : "☾"} ${dark ? labels.light : labels.dark}`;
+      themeButton.setAttribute("aria-pressed", String(dark));
+      themeButton.setAttribute("aria-label", dark ? labels.light : labels.dark);
+    }
+    syncThemeButton();
+    menu.append(themeButton);
     doc.body.append(backdrop, menu);
+    if (media.addEventListener) {
+      media.addEventListener("change", event => {
+        if (!manualTheme) {
+          root.dataset.theme = event.matches ? "dark" : "light";
+          syncThemeButton();
+        }
+      });
+    }
     const closeMore = () => {
       menu.classList.remove("is-open");
       backdrop.classList.remove("is-open");
