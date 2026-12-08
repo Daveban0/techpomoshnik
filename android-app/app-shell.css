@@ -119,3 +119,5 @@ html.app-shell[data-theme="light"] body.app-home>header a{color:#f7f8fc!importan
 html.app-shell[data-theme="light"] body.app-home .app-brand{color:#f7f8fc!important}
 html.app-shell[data-theme="light"] body.app-home .app-search-open{background:#ffffff20;color:#fff;border-color:#ffffff1c}
 html.app-shell[data-theme="light"] body.app-home .safety,html.app-shell[data-theme="light"] body.app-home .notice,html.app-shell[data-theme="light"] body.app-home .note{background:#fff7e6!important;color:#684b10!important;border-color:#f5dfad!important}
+/* The app is already installed; browser-only PWA controls must not appear in the native wrapper. */
+html.app-shell .site-install-box{display:none!important}
