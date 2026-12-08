@@ -34,3 +34,6 @@ jobs:
 
       - name: Validate the static site
         run: python scripts/validate_site.py
+
+      - name: Audit structural accessibility
+        run: python scripts/audit_accessibility.py
