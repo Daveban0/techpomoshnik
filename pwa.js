@@ -32,7 +32,8 @@
   }
 
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-  const embeddedWebView = /;\s*wv\)|\bwv\b/i.test(navigator.userAgent);
+  const nativeApp = document.querySelector('meta[name="techpomoshnik-native-app"][content="true"]') !== null;
+  const embeddedWebView = nativeApp || /;\s*wv\)|\bwv\b/i.test(navigator.userAgent);
   if (button && standalone) {
     button.hidden = true;
     showStatus(messages.installed);
@@ -42,6 +43,7 @@
 
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
+    if (embeddedWebView) return;
     installPrompt = event;
     if (button && !standalone && !embeddedWebView) button.hidden = false;
   });
@@ -49,6 +51,7 @@
   if (button) {
     button.textContent = messages.install;
     button.addEventListener("click", async () => {
+      if (embeddedWebView) return;
       if (!installPrompt) {
         const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
         showStatus(isIOS ? messages.ios : ("serviceWorker" in navigator ? messages.browser : messages.unsupported));
