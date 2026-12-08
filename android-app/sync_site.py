@@ -13,8 +13,9 @@ DESTINATION = PROJECT / "app" / "src" / "main" / "assets" / "site"
 
 ROOT_FILES = [
     "index.html", "about.html", "apps.html", "contact.html", "devices.html",
-    "diagnostics.html", "privacy.html", "404.html", "site.css", "site-theme.js",
-    "site-favorites.js", "smart-search.js", "related-guides.js", "favicon.ico",
+    "diagnostics.html", "privacy.html", "404.html", "offline.html", "site.css", "site-theme.js",
+    "site-favorites.js", "smart-search.js", "related-guides.js", "pwa.js", "service-worker.js",
+    "site.webmanifest", "site-en.webmanifest", "favicon.ico",
 ]
 APP_SHELL_FILES = ["app-shell.css", "app-shell.js"]
 
@@ -23,6 +24,7 @@ def main() -> None:
     sources = [REPOSITORY / name for name in ROOT_FILES]
     sources.extend(sorted(REPOSITORY.glob("guide-*.html")))
     sources.extend(sorted((REPOSITORY / "en").glob("*.html")))
+    sources.extend(sorted((REPOSITORY / "icons").glob("*.png")))
     shell_sources = [PROJECT / name for name in APP_SHELL_FILES]
     missing = [str(path.relative_to(REPOSITORY)) for path in sources if not path.is_file()]
     missing.extend(str(path.relative_to(PROJECT)) for path in shell_sources if not path.is_file())

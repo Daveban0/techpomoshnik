@@ -1,0 +1,82 @@
+(() => {
+  "use strict";
+  const english = document.documentElement.lang === "en";
+  const button = document.getElementById("installSite");
+  const status = document.getElementById("installStatus");
+  let installPrompt = null;
+
+  const messages = english
+    ? {
+        install: "Install Tech Helper",
+        installed: "Tech Helper is already installed.",
+        done: "Installation started. Finish the prompt from your browser.",
+        dismissed: "Installation was cancelled.",
+        ios: "In Safari, tap Share, then choose Add to Home Screen.",
+        browser: "Open your browser menu and choose Install app or Add to Home screen.",
+        unsupported: "This browser does not support installation. You can still use the site offline after opening pages once while online."
+      }
+    : {
+        install: "Установить TechПомощник",
+        installed: "TechПомощник уже установлен.",
+        done: "Установка начата. Заверши её в окне браузера.",
+        dismissed: "Установка отменена.",
+        ios: "В Safari нажми «Поделиться», затем «На экран Домой».",
+        browser: "Открой меню браузера и выбери «Установить приложение» или «Добавить на главный экран».",
+        unsupported: "Этот браузер не поддерживает установку. Посещённые страницы всё равно будут доступны без сети."
+      };
+
+  function showStatus(message) {
+    if (!status) return;
+    status.textContent = message;
+    status.hidden = false;
+  }
+
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const embeddedWebView = /;\s*wv\)|\bwv\b/i.test(navigator.userAgent);
+  if (button && standalone) {
+    button.hidden = true;
+    showStatus(messages.installed);
+  } else if (button && embeddedWebView) {
+    button.hidden = true;
+  }
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    if (button && !standalone && !embeddedWebView) button.hidden = false;
+  });
+
+  if (button) {
+    button.textContent = messages.install;
+    button.addEventListener("click", async () => {
+      if (!installPrompt) {
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        showStatus(isIOS ? messages.ios : ("serviceWorker" in navigator ? messages.browser : messages.unsupported));
+        return;
+      }
+      const prompt = installPrompt;
+      installPrompt = null;
+      try {
+        await prompt.prompt();
+        const result = await prompt.userChoice;
+        showStatus(result.outcome === "accepted" ? messages.done : messages.dismissed);
+        if (result.outcome === "accepted") button.hidden = true;
+      } catch (_) {
+        showStatus(messages.browser);
+      }
+    });
+  }
+
+  if (!embeddedWebView && "serviceWorker" in navigator && location.protocol === "https:") {
+    const manifest = document.querySelector('link[rel="manifest"]');
+    if (manifest) {
+      const scope = new URL("./", manifest.href);
+      const worker = new URL("service-worker.js", scope);
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register(worker.href, { scope: scope.href }).catch(() => {
+          /* Offline caching is optional; keep the online site fully usable. */
+        });
+      }, { once: true });
+    }
+  }
+})();
