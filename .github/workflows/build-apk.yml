@@ -48,7 +48,11 @@ jobs:
         run: python3 android-app/sync_site.py
 
       - name: Assemble debug APK
-        run: gradle --no-daemon -p android-app assembleDebug
+        run: >-
+          gradle --no-daemon -p android-app
+          -PappVersionCode="$GITHUB_RUN_NUMBER"
+          -PappVersionName="1.1.$GITHUB_RUN_NUMBER"
+          assembleDebug
 
       - name: Prepare APK
         run: cp android-app/app/build/outputs/apk/debug/app-debug.apk TechPomoshnik.apk
@@ -66,7 +70,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="android-v1.0.${GITHUB_RUN_NUMBER}"
+          TAG="android-v1.1.${GITHUB_RUN_NUMBER}"
           gh release create "$TAG" TechPomoshnik.apk \
             --repo "$GITHUB_REPOSITORY" \
             --title "TechПомощник Android $TAG" \

@@ -9,9 +9,9 @@ android {
     defaultConfig {
         applicationId = "no.techpomoshnik.app"
         minSdk = 23
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        targetSdk = 34
+        versionCode = providers.gradleProperty("appVersionCode").getOrElse("2").toInt()
+        versionName = providers.gradleProperty("appVersionName").getOrElse("1.1.0")
     }
 
     compileOptions {
