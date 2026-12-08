@@ -222,7 +222,7 @@ def check_primary_navigation() -> None:
     error_count = len(errors)
     html_files = sorted(
         path for path in ROOT.rglob("*.html")
-        if ".git" not in path.parts and "android-app" not in path.parts and path.name not in {"404.html", "google2b81bcbe55b36764.html"}
+        if ".git" not in path.parts and "android-app" not in path.parts and path.name not in {"404.html", "offline.html", "google2b81bcbe55b36764.html"}
     )
     required = {
         "ru": ("Инструкции", "Диагностика", "Приложения", "Устройства", "О проекте"),
@@ -319,6 +319,45 @@ def check_filter_accessibility() -> None:
         fail("index.html: the guide dialog needs an accessible name and description")
     if not any("aria-pressed" in error for error in errors):
         passed("Category filters expose selected state and diagnostics restore keyboard focus")
+
+
+def check_pwa_support() -> None:
+    for relative, manifest in (("index.html", "site.webmanifest"), ("en/index.html", "../site-en.webmanifest")):
+        content = read_text(relative)
+        if f'href="{manifest}"' not in content or ('src="pwa.js"' if relative == "index.html" else 'src="../pwa.js"') not in content:
+            fail(f"{relative}: install manifest or offline-support script is missing")
+        if 'id="installSite"' not in content or 'id="installStatus"' not in content:
+            fail(f"{relative}: localized install control or live status is missing")
+    for manifest_file, expected_lang in (("site.webmanifest", "ru"), ("site-en.webmanifest", "en")):
+        try:
+            manifest = json.loads(read_text(manifest_file))
+        except (json.JSONDecodeError, TypeError):
+            fail(f"{manifest_file}: invalid web app manifest JSON")
+            continue
+        expected_start = BASE_PATH if expected_lang == "ru" else BASE_PATH + "en/"
+        if (manifest.get("lang") != expected_lang or manifest.get("display") != "standalone"
+                or manifest.get("scope") != BASE_PATH or manifest.get("start_url") != expected_start):
+            fail(f"{manifest_file}: expected localized standalone settings within the GitHub Pages project scope")
+        icon_files = manifest.get("icons", [])
+        if not icon_files or any(not (ROOT / icon.get("src", "").lstrip("/").replace("techpomoshnik/", "", 1)).is_file() for icon in icon_files):
+            fail(f"{manifest_file}: app icon files are missing")
+        if not any("maskable" in icon.get("purpose", "") for icon in icon_files):
+            fail(f"{manifest_file}: a dedicated maskable icon is required")
+        for icon in icon_files:
+            path = ROOT / icon["src"].lstrip("/").replace("techpomoshnik/", "", 1)
+            data = path.read_bytes() if path.is_file() else b""
+            if not data.startswith(b"\x89PNG\r\n\x1a\n") or len(data) < 24:
+                fail(f"{manifest_file}: {icon.get('src')} is not a valid PNG icon")
+            elif f"{int.from_bytes(data[16:20], 'big')}x{int.from_bytes(data[20:24], 'big')}" != icon.get("sizes"):
+                fail(f"{manifest_file}: {icon.get('src')} does not match its declared size")
+    for relative in ("service-worker.js", "pwa.js", "offline.html", "en/offline.html"):
+        if not (ROOT / relative).is_file():
+            fail(f"Missing PWA/offline file: {relative}")
+    worker = read_text("service-worker.js")
+    for marker in ("skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey"):
+        if marker not in worker:
+            fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
+    passed("Both homepages can install as localized apps; offline shell and visit-as-you-go page caching are configured")
 
 
 def check_sitemap() -> None:
@@ -780,6 +819,7 @@ def main() -> int:
     check_internal_links()
     check_primary_navigation()
     check_filter_accessibility()
+    check_pwa_support()
     check_sitemap()
     check_app_directories()
     check_device_knowledge()
