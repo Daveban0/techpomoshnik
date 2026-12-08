@@ -1,6 +1,6 @@
 # TechПомощник for Android
 
-This is an offline-first Android app containing the bilingual TechПомощник site. It bundles the Russian and English guides, diagnostics and reference pages, so the core library works without a network connection. External official-support links open in the user's browser.
+This is an offline-first Android app containing the bilingual TechПомощник library inside a native Android shell. It bundles the Russian and English guides, diagnostics and reference pages, so the core library works without a network connection. The shell adds a dark navy mobile layout, a quick search overlay, swipeable feature cards, and a fixed five-tab bottom bar. External official-support links open in the user's browser.
 
 ## Build
 

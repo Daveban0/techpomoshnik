@@ -1,0 +1,148 @@
+(() => {
+  "use strict";
+  const doc = document;
+  const path = location.pathname;
+  const en = /\/en(?:\/|$)/.test(path);
+  const labels = en
+    ? { home: "Home", diagnose: "Diagnostics", apps: "Apps", devices: "Devices", more: "More", search: "Search", placeholder: "Search all guides…", saved: "Saved guides", guides: "All guides", about: "About", feedback: "Feedback", privacy: "Privacy", language: "Русский" }
+    : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", guides: "Все инструкции", about: "О проекте", feedback: "Обратная связь", privacy: "Конфиденциальность", language: "English" };
+  const root = doc.documentElement;
+  root.classList.add("app-shell");
+  root.dataset.theme = "dark";
+
+  const href = (ru, english) => en ? english : ru;
+  const icon = (name) => {
+    const icons = {
+      home: '<path d="m3 10 9-7 9 7"/><path d="M5 9v12h5v-7h4v7h5V9"/>',
+      diagnose: '<circle cx="12" cy="12" r="9"/><path d="m15.7 8.3-2.1 5.3-5.3 2.1 2.1-5.3 5.3-2.1Z"/>',
+      apps: '<rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/>',
+      devices: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 2v3m4-3v3m4-3v3m4-3v3M7 19v3m4-3v3m4-3v3m4-3v3M7 9h10m-10 3h10m-10 3h6"/>',
+      more: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+      bookmark: '<path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4V4.8Z"/>'
+    };
+    return `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name]}</svg>`;
+  };
+  const makeTab = (key, text, url, iconName, active) => {
+    const a = doc.createElement("a");
+    a.className = `app-tab${active ? " is-active" : ""}`;
+    a.href = url;
+    if (active) a.setAttribute("aria-current", "page");
+    a.innerHTML = `${icon(iconName)}<span>${text}</span>`;
+    return a;
+  };
+
+  function initialize() {
+    if (doc.querySelector(".app-topbar")) return;
+
+    const topbar = doc.createElement("div");
+    topbar.className = "app-topbar";
+    topbar.innerHTML = `<a class="app-brand" href="${href("index.html", "index.html")}" aria-label="TechПомощник"><span class="app-brand-mark">⚡</span><span>TechПомощник</span></a><button class="app-search-open" type="button" aria-label="${labels.search}">${icon("search")}</button>`;
+    doc.body.insertBefore(topbar, doc.body.firstChild);
+
+    const panel = doc.createElement("div");
+    panel.className = "app-search-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.setAttribute("aria-label", labels.search);
+    panel.innerHTML = `<div class="app-search-wrap"><form class="app-search-box" role="search"><input type="search" maxlength="180" placeholder="${labels.placeholder}" aria-label="${labels.placeholder}" autocomplete="off"><button type="button">${en ? "Cancel" : "Закрыть"}</button></form><p class="app-search-help">${en ? "Search the complete guide library." : "Поиск по всем инструкциям."}</p></div>`;
+    doc.body.append(panel);
+    const searchButton = topbar.querySelector("button");
+    const searchForm = panel.querySelector("form");
+    const searchInput = searchForm.querySelector("input");
+    const closeSearch = () => { panel.classList.remove("is-open"); searchButton.focus(); };
+    searchButton.addEventListener("click", () => { panel.classList.add("is-open"); searchInput.focus(); });
+    searchForm.querySelector("button").addEventListener("click", closeSearch);
+    panel.addEventListener("click", event => { if (event.target === panel) closeSearch(); });
+    doc.addEventListener("keydown", event => { if (event.key === "Escape" && panel.classList.contains("is-open")) closeSearch(); });
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const target = new URL(href("index.html", "index.html"), location.href);
+      const value = searchInput.value.trim().slice(0, 180);
+      if (value) target.searchParams.set("q", value);
+      location.href = target.href;
+    });
+
+    const nav = doc.createElement("nav");
+    nav.className = "app-bottom-nav";
+    nav.setAttribute("aria-label", en ? "App navigation" : "Навигация приложения");
+    const home = href("index.html", "index.html");
+    const diagnostics = href("diagnostics.html", "diagnostics.html");
+    const apps = href("apps.html", "apps.html");
+    const devices = href("devices.html", "devices.html");
+    const current = path.endsWith("/diagnostics.html") ? "diagnose" : path.endsWith("/apps.html") ? "apps" : path.endsWith("/devices.html") ? "devices" : (path.endsWith("/index.html") || path.endsWith("/")) ? "home" : "";
+    nav.append(
+      makeTab("home", labels.home, home, "home", current === "home"),
+      makeTab("diagnostics", labels.diagnose, diagnostics, "diagnose", current === "diagnose"),
+      makeTab("apps", labels.apps, apps, "apps", current === "apps"),
+      makeTab("devices", labels.devices, devices, "devices", current === "devices")
+    );
+    const more = makeTab("more", labels.more, "#app-more", "more", false);
+    more.setAttribute("aria-expanded", "false");
+    nav.append(more);
+    doc.body.append(nav);
+
+    const backdrop = doc.createElement("div");
+    backdrop.className = "app-more-backdrop";
+    backdrop.addEventListener("click", () => closeMore());
+    const menu = doc.createElement("div");
+    menu.className = "app-more-panel";
+    menu.setAttribute("role", "dialog");
+    menu.setAttribute("aria-label", labels.more);
+    const links = [
+      [labels.saved, `${home}#saved-guides`, "bookmark"],
+      [labels.guides, `${home}#topics`, ""],
+      [labels.about, href("about.html", "about.html"), ""],
+      [labels.feedback, href("contact.html", "contact.html"), ""],
+      [labels.privacy, href("privacy.html", "privacy.html"), ""],
+      [labels.language, en ? "../index.html" : "en/index.html", ""]
+    ];
+    links.forEach(([label, url, iconName]) => {
+      const link = doc.createElement("a");
+      link.className = "app-more-item";
+      link.href = url;
+      link.textContent = label;
+      if (iconName) link.insertAdjacentHTML("afterbegin", icon(iconName));
+      link.addEventListener("click", () => closeMore());
+      menu.append(link);
+    });
+    doc.body.append(backdrop, menu);
+    const closeMore = () => {
+      menu.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      more.setAttribute("aria-expanded", "false");
+    };
+    more.addEventListener("click", event => {
+      event.preventDefault();
+      const open = !menu.classList.contains("is-open");
+      menu.classList.toggle("is-open", open);
+      backdrop.classList.toggle("is-open", open);
+      more.setAttribute("aria-expanded", String(open));
+    });
+    doc.addEventListener("keydown", event => { if (event.key === "Escape") closeMore(); });
+
+    const main = doc.querySelector("main");
+    if (main) {
+      const promos = [...main.querySelectorAll(":scope > .diagnostic-promo, :scope > .devices-promo, :scope > .apps-promo")];
+      if (promos.length > 1) {
+        const strip = doc.createElement("div");
+        strip.className = "app-promo-strip";
+        promos[0].before(strip);
+        promos.forEach(item => strip.append(item));
+      }
+    }
+    const isHome = path.endsWith("/index.html") || path.endsWith("/");
+    if (isHome) doc.body.classList.add("app-home");
+    const brandText = topbar.querySelector(".app-brand span:last-child");
+    brandText.textContent = en ? "Tech Helper" : "TechПомощник";
+    if (location.hash) {
+      setTimeout(() => {
+        const target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView({ block: "start" });
+      }, 180);
+    }
+  }
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", initialize, { once: true });
+  else initialize();
+})();
