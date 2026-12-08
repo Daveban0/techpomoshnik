@@ -34,6 +34,7 @@ def main() -> None:
         ("body.app-home .app-topbar{position:absolute", "home-only floating toolbar"),
         ("grid-template-columns:repeat(5,minmax(0,1fr))", "five equal bottom navigation tabs"),
         (".app-tab span{display:block;min-width:0;max-width:100%", "constrained labels that cannot spill into adjacent tabs"),
+        (".site-install-box{display:none!important}", "browser-only install prompt hidden in the native app"),
         ("stroke:currentColor;fill:none", "visible outlined search icon"),
         ('data-theme="light"', "light-theme styling"),
     ):
