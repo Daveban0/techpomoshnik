@@ -271,6 +271,7 @@ def check_primary_navigation() -> None:
         ('localStorage.setItem(storageKey, JSON.stringify(items))', "saved-guide persistence"),
         ('data-guide-favorite', "guide save controls"),
         ('data-saved-list', "homepage saved-guide list"),
+        ('addEventListener("storage"', "cross-tab saved-guide synchronization"),
     ):
         if marker not in favorites_script:
             fail(f"site-favorites.js: missing {description}")
@@ -290,6 +291,7 @@ def check_primary_navigation() -> None:
 
 
 def check_filter_accessibility() -> None:
+    error_count = len(errors)
     static_pages = (
         "index.html", "en/index.html", "apps.html", "en/apps.html",
         "devices.html", "en/devices.html",
@@ -317,11 +319,18 @@ def check_filter_accessibility() -> None:
     homepage = read_text("index.html")
     if '<dialog id="modal" aria-labelledby="mtitle" aria-describedby="mdesc">' not in homepage:
         fail("index.html: the guide dialog needs an accessible name and description")
-    if not any("aria-pressed" in error for error in errors):
+    if len(errors) == error_count:
         passed("Category filters expose selected state and diagnostics restore keyboard focus")
 
 
 def check_pwa_support() -> None:
+    public_pages = sorted([*ROOT.glob("*.html"), *ROOT.glob("en/*.html")])
+    public_pages = [path for path in public_pages if path.name not in {"404.html", "offline.html", "google2b81bcbe55b36764.html"}]
+    for page in public_pages:
+        relative = page.relative_to(ROOT).as_posix()
+        prefix = "../" if page.parent.name == "en" else ""
+        if f'<script src="{prefix}pwa.js" defer></script>' not in read_text(relative):
+            fail(f"{relative}: offline/install support and connection notices are not loaded")
     for relative, manifest in (("index.html", "site.webmanifest"), ("en/index.html", "../site-en.webmanifest")):
         content = read_text(relative)
         if f'href="{manifest}"' not in content or ('src="pwa.js"' if relative == "index.html" else 'src="../pwa.js"') not in content:
@@ -353,11 +362,18 @@ def check_pwa_support() -> None:
     for relative in ("service-worker.js", "pwa.js", "diagnostics-progress.js", "offline.html", "en/offline.html"):
         if not (ROOT / relative).is_file():
             fail(f"Missing PWA/offline file: {relative}")
+    pwa_script = read_text("pwa.js")
+    for marker in ('connectionMessages', 'showConnectionState', 'addEventListener("offline"', 'addEventListener("online"', 'aria-atomic'):
+        if marker not in pwa_script:
+            fail(f"pwa.js: offline status notice is missing {marker!r}")
+    connection_styles = read_text("site.css")
+    if '.connection-status[data-state="online"]' not in connection_styles or '.connection-status[hidden]' not in connection_styles:
+        fail("site.css: localized connection status styles are incomplete")
     worker = read_text("service-worker.js")
     for marker in ("skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
-    passed("Both homepages can install as localized apps; offline shell and visit-as-you-go page caching are configured")
+    passed("Localized app install, offline page caching and bilingual connection-status notices are configured")
 
 
 def check_sitemap() -> None:
@@ -405,7 +421,7 @@ def check_sitemap() -> None:
     robots = read_text("robots.txt")
     if BASE_URL + "sitemap.xml" not in robots:
         fail("robots.txt does not reference the current sitemap URL")
-    passed("sitemap.xml is valid, has 112 unique URLs and all target files exist")
+    passed(f"sitemap.xml is valid, has {len(set(locs))} unique URLs and all target files exist")
 
 
 def parse_app_list(path: str) -> list[dict[str, str]]:
@@ -475,6 +491,15 @@ def check_app_directories() -> None:
             fail(f"{path}: an app card still points to a generic Play Store search instead of a specific source")
         if "Wear Installer 2" in content:
             fail(f"{path}: third-party app-installer recommendation remains in the public directory")
+    for path, markers in (
+        ("apps.html", ('appNoun=countLast===1&&countLastTwo!==11?', '"приложение"', '"приложения"', '"приложений"')),
+        ("en/apps.html", ('found.length===1?" app":" apps"',)),
+        ("devices.html", ('deviceNoun=countLast===1&&countLastTwo!==11?', '"категория устройств"', '"категории устройств"', '"категорий устройств"')),
+        ("en/devices.html", ('found.length===1?" device category":" device categories"',)),
+    ):
+        content = read_text(path)
+        if any(marker not in content for marker in markers):
+            fail(f"{path}: result counts need correct singular and plural labels")
     required_sources = (
         "https://play.google.com/store/apps/details?id=com.thewizrd.simplewear",
         "https://play.google.com/store/apps/details?id=com.google.android.apps.fitness",
@@ -636,6 +661,9 @@ def check_diagnostics() -> None:
             fail(f"{path}: diagnostics search examples or accessible description are missing")
         if "function renderIssues()" not in content or "function renderDetail()" not in content:
             fail(f"{path}: missing diagnostics rendering logic")
+        for marker in ("function localizedCount(count,ruForms,enForms)", "localizedCount(found.length", "localizedCount(data[device.id].length"):
+            if marker not in content:
+                fail(f"{path}: missing localized singular/plural count {marker}")
         if "issue-search" not in content or not re.search(r"""addEventListener\(["']input["']""", content):
             fail(f"{path}: issue search is not wired up")
         if "prefers-reduced-motion" not in content:
@@ -699,6 +727,9 @@ def check_homepages() -> None:
         short_placeholder = 'placeholder="Что не работает?"' if path == "index.html" else 'placeholder="What isn\'t working?"'
         if short_placeholder not in content:
             fail(f"{path}: concise search placeholder should fit on mobile screens")
+        count_marker = 'guideNoun=countLast===1&&countLastTwo!==11?' if path == "index.html" else 'found.length===1?" guide":" guides"'
+        if count_marker not in content:
+            fail(f"{path}: result count needs correct singular and plural labels")
         if 'getElementById("searchForm").addEventListener("submit"' not in content or 'scrollIntoView({behavior:"smooth",block:"start"})' not in content:
             fail(f"{path}: search submission does not run the search and move to the results")
         topic_key = "filter" if path == "index.html" else "cat"
@@ -731,7 +762,7 @@ def check_smart_search() -> None:
         fail("Missing shared smart-search.js")
         return
     script = read_text("smart-search.js")
-    for marker in ("rankGuideSearch", "synonymGroups", "distanceOne", "normalize", "ru:", "en:"):
+    for marker in ("rankGuideSearch", "synonymGroups", "distanceOne", "normalize", "exactTitles", "exactAliasGroup", "minimumMatches", "ru:", "en:"):
         if marker not in script:
             fail(f"Smart search is missing {marker}")
     for path, src in (
@@ -746,6 +777,18 @@ def check_smart_search() -> None:
     if ".search-help" not in read_text("site.css"):
         fail("site.css is missing search-help styling")
     passed("Russian and English homepage search supports synonyms, typo tolerance and relevance ranking")
+
+
+def check_privacy_search_state() -> None:
+    requirements = (
+        ("privacy.html", ("текст поиска и выбранная категория отображаются в адресной строке", "Не вводите в поиск конфиденциальные сведения", "параметры передаются сайту как часть обычного запроса")),
+        ("en/privacy.html", ("search text and the selected category appear in the address bar", "Do not search for confidential information", "parameters are sent to the site as part of the regular page request")),
+    )
+    for path, markers in requirements:
+        content = read_text(path)
+        if any(marker not in content for marker in markers):
+            fail(f"{path}: privacy notice must explain shareable search URLs and confidential queries")
+    passed("Privacy notices explain that shareable search terms can appear in browser URLs")
 
 
 def check_guide_feedback() -> None:
@@ -841,6 +884,7 @@ def main() -> int:
     check_diagnostics()
     check_homepages()
     check_smart_search()
+    check_privacy_search_state()
     check_guide_feedback()
     check_guide_sharing()
     check_shared_assets_and_info_pages()

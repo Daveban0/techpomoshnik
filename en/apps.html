@@ -102,7 +102,7 @@ function render(){
   const link=document.createElement("a");link.className="app-link";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=a.url.includes("play.google.com")?"Open in Google Play →":a.url.includes("support.google.com")?"Google Help →":"Official website →";
   card.append(top,cat,desc,platform,link);grid.append(card);
  });
- count.textContent=found.length+" apps";
+ count.textContent=found.length+(found.length===1?" app":" apps");
  empty.style.display=found.length?"none":"block";
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{

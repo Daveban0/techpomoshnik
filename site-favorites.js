@@ -83,4 +83,9 @@
     });
   }
   renderSavedList();
+  window.addEventListener("storage", event => {
+    if (event.key !== storageKey && event.key !== null) return;
+    if (currentButton) updateGuideButton(currentButton, readSaved().some(item => item.id === Number(currentButton.dataset.guideId)));
+    renderSavedList();
+  });
 })();

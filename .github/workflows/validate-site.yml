@@ -29,11 +29,26 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Check inline JavaScript syntax
+        run: python scripts/check_inline_js.py
+
       - name: Test diagnostic progress recovery
         run: node scripts/test_diagnostics_progress.js
 
+      - name: Test bilingual guide search
+        run: node scripts/test_smart_search.js
+
+      - name: Test localized result counts
+        run: node scripts/test_result_counts.js
+
+      - name: Test offline connection notices
+        run: node scripts/test_pwa_connection.js
+
       - name: Validate the static site
         run: python scripts/validate_site.py
+
+      - name: Test accessibility auditor
+        run: python scripts/test_accessibility_audit.py
 
       - name: Audit structural accessibility
         run: python scripts/audit_accessibility.py

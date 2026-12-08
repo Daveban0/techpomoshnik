@@ -195,7 +195,9 @@ function render(){
   const link=document.createElement("a");link.className="open";link.textContent="Читать инструкцию →";link.href=a.url;
   card.append(icon,cat,title,desc,link);grid.append(card);
  });
- count.textContent=found.length+" инструкций";
+ const countLastTwo=found.length%100,countLast=found.length%10;
+ const guideNoun=countLast===1&&countLastTwo!==11?"инструкция":countLast>=2&&countLast<=4&&(countLastTwo<12||countLastTwo>14)?"инструкции":"инструкций";
+ count.textContent=found.length+" "+guideNoun;
  empty.style.display=found.length?"none":"block";
  document.getElementById("emptyQuery").textContent=rawQuery?`Не нашли инструкцию по запросу: «${rawQuery}».`:"Пока не удалось найти подходящие инструкции.";
  document.getElementById("requestGuide").href="contact.html?ask=guide&search="+encodeURIComponent(rawQuery);

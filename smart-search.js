@@ -2,7 +2,7 @@
 "use strict";
 const stopWords={
  ru:new Set(["и","в","на","по","с","со","для","как","что","не","нет","а","или","мой","моя","мое","мои","это","при","из","к","у","же","ли","бы","но","за","от","до","после","почему","помогите","помощь"]),
- en:new Set(["the","a","an","and","or","to","of","for","on","in","is","are","my","me","it","this","that","with","how","what","why","please","help","does","do","not","no","won","will","cant","cannot"])
+ en:new Set(["the","a","an","and","or","to","of","for","on","in","is","are","my","me","it","this","that","with","from","when","how","what","why","please","help","does","do","not","no","won","will","cant","cannot"])
 };
 const synonymGroups={
  ru:[
@@ -43,7 +43,7 @@ const synonymGroups={
  ]
 };
 function normalize(value){
- return String(value||"").toLocaleLowerCase().replace(/ё/g,"е").normalize("NFD").replace(/\p{Diacritic}/gu,"").replace(/[^a-zа-я0-9]+/giu," ").trim().replace(/\s+/g," ");
+ return String(value||"").toLocaleLowerCase().replace(/ё/g,"е").normalize("NFD").replace(/и\u0306/gu,"й").replace(/\p{Diacritic}/gu,"").replace(/[^a-zа-я0-9]+/giu," ").trim().replace(/\s+/g," ");
 }
 function distanceOne(a,b){
  if(a===b)return true;
@@ -60,13 +60,25 @@ window.rankGuideSearch=function(items,query,category,language){
  const q=normalize(query);
  const ignored=stopWords[language]||new Set();
  const tokens=q.split(" ").filter(token=>token.length>1&&!ignored.has(token));
- if(!q)return items.filter(item=>!category||category==="Все"||category==="All"||item.cat===category);
+ const inCategory=item=>!category||category==="Все"||category==="All"||item.cat===category;
+ if(!q)return items.filter(inCategory);
+ if(q.length>=4){
+  const exactTitles=items.filter(item=>inCategory(item)&&normalize(item.title).includes(q));
+  if(exactTitles.length)return exactTitles;
+ }
  const groups=synonymGroups[language]||[];
+ const exactAliasGroup=groups.find(group=>group.aliases.some(alias=>normalize(alias)===q));
+ if(exactAliasGroup&&tokens.length<=1){
+  const aliasMatches=items.filter(item=>inCategory(item)&&exactAliasGroup.aliases.some(alias=>normalize([item.title,item.desc,item.cat].join(" ")).includes(normalize(alias))));
+  if(aliasMatches.length)return aliasMatches;
+ }
  const expanded=[];
  groups.forEach(group=>{
   if(group.aliases.some(alias=>q.includes(normalize(alias))))expanded.push(...group.terms.map(normalize));
  });
  const terms=[...new Set([...tokens,...expanded])];
+ const hasSynonymAlias=groups.some(group=>group.aliases.some(alias=>q.includes(normalize(alias))));
+ const minimumMatches=tokens.length>=3&&!hasSynonymAlias?2:1;
  return items.map((item,index)=>{
   if(category&&category!=="Все"&&category!=="All"&&item.cat!==category)return null;
   const title=normalize(item.title),desc=normalize(item.desc),cat=normalize(item.cat);
@@ -85,6 +97,6 @@ window.rankGuideSearch=function(items,query,category,language){
   });
   if(tokens.length>1&&tokens.every(token=>corpus.includes(token)))score+=4;
   return score?{item,index,score,matched}:null;
- }).filter(Boolean).sort((a,b)=>b.score-a.score||b.matched-a.matched||a.index-b.index).map(result=>result.item);
+ }).filter(result=>result&&result.matched>=minimumMatches).sort((a,b)=>b.score-a.score||b.matched-a.matched||a.index-b.index).map(result=>result.item);
 };
 })();

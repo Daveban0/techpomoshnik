@@ -31,6 +31,42 @@
     status.hidden = false;
   }
 
+  const connectionMessages = english
+    ? {
+        offline: "You are offline. Pages you have opened before may still be available offline.",
+        online: "Internet connection restored."
+      }
+    : {
+        offline: "Нет подключения к интернету. Ранее открытые страницы могут быть доступны офлайн.",
+        online: "Подключение к интернету восстановлено."
+      };
+  let connectionBanner = null;
+  let connectionTimer = 0;
+  let wasOffline = false;
+  const showConnectionState = online => {
+    if (online && !wasOffline) return;
+    if (!connectionBanner) {
+      connectionBanner = document.createElement("div");
+      connectionBanner.className = "connection-status";
+      connectionBanner.setAttribute("role", "status");
+      connectionBanner.setAttribute("aria-live", "polite");
+      connectionBanner.setAttribute("aria-atomic", "true");
+      connectionBanner.hidden = true;
+      const header = document.querySelector("header");
+      if (header && header.insertAdjacentElement) header.insertAdjacentElement("afterend", connectionBanner);
+      else if (document.body) document.body.prepend(connectionBanner);
+    }
+    window.clearTimeout(connectionTimer);
+    connectionBanner.dataset.state = online ? "online" : "offline";
+    connectionBanner.textContent = online ? connectionMessages.online : connectionMessages.offline;
+    connectionBanner.hidden = false;
+    wasOffline = !online;
+    if (online) connectionTimer = window.setTimeout(() => { connectionBanner.hidden = true; }, 5000);
+  };
+  window.addEventListener("offline", () => showConnectionState(false));
+  window.addEventListener("online", () => showConnectionState(true));
+  if (navigator.onLine === false) showConnectionState(false);
+
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   const nativeApp = document.querySelector('meta[name="techpomoshnik-native-app"][content="true"]') !== null;
   const embeddedWebView = nativeApp || /;\s*wv\)|\bwv\b/i.test(navigator.userAgent);

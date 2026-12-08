@@ -239,3 +239,10 @@ html[data-theme="dark"] .site-install-action{background:#1d4ed8;color:#fff;borde
 html[data-theme="dark"] .site-install-action:hover{background:#2857bb}
 html[data-theme="dark"] .site-install-status{color:#b3c0d2}
 html[data-theme="dark"] .site-install-action:focus-visible{outline-color:#93c5fd}
+
+/* A quiet, localized notice when connection state changes. */
+.connection-status{box-sizing:border-box;width:min(calc(100% - 32px),1086px);margin:12px auto;padding:12px 16px;border:1px solid #f0c36d;border-radius:12px;background:#fff7df;color:#573d09;font-size:14px;font-weight:650;line-height:1.45}
+.connection-status[data-state="online"]{border-color:#86c99a;background:#edfff1;color:#14532d}
+.connection-status[hidden]{display:none!important}
+html[data-theme="dark"] .connection-status{border-color:#8b6d32;background:#2a261b;color:#fde68a}
+html[data-theme="dark"] .connection-status[data-state="online"]{border-color:#3c8050;background:#142b1c;color:#bbf7d0}
