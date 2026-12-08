@@ -22,7 +22,7 @@ def inspect(markup: str) -> list[str]:
 def main() -> int:
     valid = """<!doctype html><html lang="en"><head><title>Example</title></head>
     <body><main><h1>Example</h1><label for="query">Search</label>
-    <input id="query"><button aria-labelledby="button-name">Go</button>
+    <input id="query"><button type="button" aria-labelledby="button-name">Go</button>
     <span id="button-name">Submit search</span><img src="icon.svg" alt=""></main></body></html>"""
     assert inspect(valid) == [], "valid labeled controls and ARIA references should pass"
 
@@ -42,7 +42,15 @@ def main() -> int:
     <h1>Example</h1><h3>Skipped level</h3></main></html>""")
     assert any("heading level jumps from h1 to h3" in item for item in heading_jump), heading_jump
 
-    print("Structural accessibility parser tests passed: names, ARIA and label references, and heading hierarchy.")
+    unsafe_link = inspect("""<html lang="en"><head><title>Example</title></head><main>
+    <h1>Example</h1><a target="_blank" href="https://example.test">External site</a></main></html>""")
+    assert any("new-tab link is missing rel=noopener" in item for item in unsafe_link), unsafe_link
+
+    missing_href = inspect("""<html lang="en"><head><title>Example</title></head><main>
+    <h1>Example</h1><a>Not a working link</a></main></html>""")
+    assert any("link has no href" in item for item in missing_href), missing_href
+
+    print("Structural accessibility parser tests passed: names, ARIA references, heading order, and safe links.")
     return 0
 
 

@@ -51,6 +51,13 @@ class AccessibilityParser(HTMLParser):
         if tag in {"input", "select", "textarea"} and (values.get("type") or "").lower() not in {"hidden", "submit", "button", "reset", "image"}:
             wrapped = any(parent_tag == "label" for parent_tag, _ in self.tags[:-1])
             self.controls.append({"id": values.get("id"), "tag": tag, "attrs": values, "wrapped": wrapped})
+        if tag == "a":
+            if not values.get("href"):
+                errors.append(f"{self.path}: link has no href")
+            if (values.get("target") or "").lower() == "_blank" and "noopener" not in (values.get("rel") or "").lower().split():
+                errors.append(f"{self.path}: new-tab link is missing rel=noopener")
+        if tag == "button" and not values.get("type"):
+            errors.append(f"{self.path}: button is missing an explicit type")
         if tag in {"a", "button"}:
             self.named_elements.append({"tag": tag, "attrs": values, "parts": []})
         elif tag == "img" and values.get("alt"):
@@ -183,7 +190,7 @@ def main() -> int:
         for error in errors:
             print(" - " + error)
         return 1
-    print("PASS: language, titles, landmarks, heading order, IDs, ARIA references, image alternatives, control labels, link/button names and offline-notice contrast")
+    print("PASS: language, titles, landmarks, heading order, IDs, ARIA references, images, control labels, named links/buttons, safe new-tab links and offline-notice contrast")
     return 0
 
 

@@ -2,6 +2,7 @@
   "use strict";
   const themeKey = "techpomoshnik-theme";
   const root = document.documentElement;
+  const english = root.lang === "en";
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   let savedTheme = null;
   try {
@@ -13,7 +14,14 @@
   const syncButton = theme => {
     const button = document.getElementById("themeToggle");
     if (!button) return;
-    button.setAttribute("aria-pressed", String(theme === "dark"));
+    const dark = theme === "dark";
+    // Name the action the toggle will perform, so its visible label changes with the theme.
+    const label = dark
+      ? (english ? "Light theme" : "Светлая тема")
+      : (english ? "Dark theme" : "Тёмная тема");
+    button.textContent = label;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("aria-pressed", String(dark));
   };
   const applyTheme = theme => {
     root.dataset.theme = theme;

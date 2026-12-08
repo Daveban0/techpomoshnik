@@ -279,13 +279,18 @@ def check_primary_navigation() -> None:
     for marker, description in (
         ('document.addEventListener("click", event =>', "delegated theme toggle handler"),
         ('localStorage.setItem(themeKey, nextTheme)', "persistent theme preference"),
+        ('button.textContent = label', "visible theme action label updates"),
+        ('english ? "Light theme" : "Светлая тема"', "light-theme action label"),
+        ('english ? "Dark theme" : "Тёмная тема"', "dark-theme action label"),
         ('aria-pressed', "accessible theme state"),
     ):
         if marker not in theme_script_content:
             fail(f"site-theme.js: missing {description}")
     theme_css = read_text("site.css")
-    if 'html[data-theme="dark"] body' not in theme_css or '.theme-toggle[aria-pressed="true"]::before' not in theme_css:
-        fail("site.css: dark theme or visible theme-toggle state is missing")
+    if ('html[data-theme="dark"] body' not in theme_css
+            or '.theme-toggle::before{content:"☀"' not in theme_css
+            or '.theme-toggle[aria-pressed="true"]::before{content:"☾"}' not in theme_css):
+        fail("site.css: dark theme or theme-toggle icon/state indicators are missing or inconsistent")
     if len(errors) == error_count:
         passed(f"Shared bilingual navigation, guide search, theme and saved-guide controls are present on {len(html_files)} pages")
 
@@ -370,7 +375,7 @@ def check_pwa_support() -> None:
     if '.connection-status[data-state="online"]' not in connection_styles or '.connection-status[hidden]' not in connection_styles:
         fail("site.css: localized connection status styles are incomplete")
     worker = read_text("service-worker.js")
-    for marker in ("skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js"):
+    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v2`", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
     passed("Localized app install, offline page caching and bilingual connection-status notices are configured")
