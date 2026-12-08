@@ -350,11 +350,11 @@ def check_pwa_support() -> None:
                 fail(f"{manifest_file}: {icon.get('src')} is not a valid PNG icon")
             elif f"{int.from_bytes(data[16:20], 'big')}x{int.from_bytes(data[20:24], 'big')}" != icon.get("sizes"):
                 fail(f"{manifest_file}: {icon.get('src')} does not match its declared size")
-    for relative in ("service-worker.js", "pwa.js", "offline.html", "en/offline.html"):
+    for relative in ("service-worker.js", "pwa.js", "diagnostics-progress.js", "offline.html", "en/offline.html"):
         if not (ROOT / relative).is_file():
             fail(f"Missing PWA/offline file: {relative}")
     worker = read_text("service-worker.js")
-    for marker in ("skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey"):
+    for marker in ("skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
     passed("Both homepages can install as localized apps; offline shell and visit-as-you-go page caching are configured")
@@ -616,14 +616,20 @@ def check_diagnostics() -> None:
     required_ui = [
         "device-grid", "issue-search", "diagnosticsSearchHelp", "filters", "issue-grid",
         "step-list", "check-progress", "more-box", "stop-text",
-        "safe-text", "related-list", "not-solved", "solved"
+        "safe-text", "related-list", "not-solved", "solved", "share-diagnostic", "diagnostic-share-status"
     ]
     for path in ("diagnostics.html", "en/diagnostics.html"):
         content = read_text(path)
         for marker in required_ui:
             if f'id="{marker}"' not in content:
                 fail(f"{path}: missing interactive diagnostics component {marker}")
-        expected_search_script = '<script src="smart-search.js"></script>' if path == "diagnostics.html" else '<script src="../smart-search.js"></script>'
+        prefix = "../" if path.startswith("en/") else ""
+        if f'<script src="{prefix}diagnostics-progress.js"></script>' not in content:
+            fail(f"{path}: tab-scoped diagnostic recovery helper is missing")
+        for marker in ("TechPomoshnikDiagnosticsProgress.restore", "TechPomoshnikDiagnosticsProgress.restoreFromURL", "TechPomoshnikDiagnosticsProgress.createShareURL", "TechPomoshnikDiagnosticsProgress.save", "new Set(savedProgress?.checked||[])", "async function shareDiagnostic()", "link[rel=\"canonical\"]"):
+            if marker not in content:
+                fail(f"{path}: diagnostic progress does not restore and save {marker}")
+        expected_search_script = f'<script src="{prefix}smart-search.js"></script>'
         if expected_search_script not in content or "window.rankGuideSearch" not in content:
             fail(f"{path}: diagnostics does not use shared relevance-ranked search")
         if 'aria-describedby="diagnosticsSearchHelp"' not in content or "diagnostics-search-help" not in content:
@@ -635,9 +641,15 @@ def check_diagnostics() -> None:
         if "prefers-reduced-motion" not in content:
             fail(f"{path}: reduced-motion support is missing")
 
+    if "sessionStorage" not in read_text("diagnostics-progress.js"):
+        fail("diagnostics-progress.js must keep diagnostic state in per-tab session storage")
+    for privacy_path, markers in (("privacy.html", ("вкладке", "не отправляются на сервер", "кэше браузера")), ("en/privacy.html", ("current tab", "not sent to a server", "caches the site shell"))):
+        privacy = read_text(privacy_path)
+        if any(marker not in privacy for marker in markers):
+            fail(f"{privacy_path}: local diagnostics progress storage is not transparently explained")
     if ".diagnostics-search-help" not in read_text("site.css"):
         fail("site.css is missing diagnostics search helper styling")
-    passed("Diagnostics has 26 aligned scenarios, synonym-aware relevance-ranked search, checklists, follow-up steps and safety guidance")
+    passed("Diagnostics has 26 aligned scenarios, synonym-aware search, reload-safe checklists, shareable issue links and safety guidance")
 
 
 def check_homepages() -> None:

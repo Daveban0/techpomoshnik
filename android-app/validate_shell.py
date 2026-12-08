@@ -26,6 +26,10 @@ def main() -> None:
         require(content.count('name="techpomoshnik-native-app" content="true"') == 1, f"{page.relative_to(ASSETS)} must identify the native app to shared web features")
         require((page.parent / f"{prefix}app-shell.css").is_file(), f"Missing CSS for {page.relative_to(ASSETS)}")
         require((page.parent / f"{prefix}app-shell.js").is_file(), f"Missing JS for {page.relative_to(ASSETS)}")
+        if page.name == "diagnostics.html":
+            progress_script = f"{prefix}diagnostics-progress.js"
+            require(content.count(f'src="{progress_script}"') == 1, f"{page.relative_to(ASSETS)} must load tab-scoped diagnostic progress")
+            require((page.parent / progress_script).is_file(), f"Missing diagnostic progress script for {page.relative_to(ASSETS)}")
 
     css = CSS.read_text(encoding="utf-8")
     js = JS.read_text(encoding="utf-8")
