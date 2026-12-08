@@ -119,10 +119,17 @@
     themeButton.type = "button";
     themeButton.className = "app-more-item app-theme-choice";
     themeButton.addEventListener("click", () => {
-      const next = root.dataset.theme === "dark" ? "light" : "dark";
       manualTheme = true;
-      root.dataset.theme = next;
-      try { window.localStorage.setItem("techpomoshnik-theme", next); } catch (_) {}
+      const siteThemeButton = doc.getElementById("themeToggle");
+      if (siteThemeButton) {
+        // Reuse the website's theme controller so its live system-preference listener
+        // also knows the choice was manual and will not override it later.
+        siteThemeButton.click();
+      } else {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        try { window.localStorage.setItem("techpomoshnik-theme", next); } catch (_) {}
+      }
       syncThemeButton();
     });
     function syncThemeButton() {
