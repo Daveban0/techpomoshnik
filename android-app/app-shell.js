@@ -59,8 +59,31 @@
     const searchButton = topbar.querySelector("button");
     const searchForm = panel.querySelector("form");
     const searchInput = searchForm.querySelector("input");
-    const closeSearch = () => { panel.classList.remove("is-open"); searchButton.focus(); };
-    searchButton.addEventListener("click", () => { panel.classList.add("is-open"); searchInput.focus(); });
+    let activeBackOverlay = null;
+    let handlingBackPop = false;
+    const openBackOverlay = kind => {
+      if (activeBackOverlay) return;
+      activeBackOverlay = kind;
+      history.pushState({ techpomoshnikOverlay: kind }, "", location.href);
+    };
+    const closeBackOverlay = kind => {
+      if (activeBackOverlay !== kind) return;
+      activeBackOverlay = null;
+      if (!handlingBackPop && history.state?.techpomoshnikOverlay === kind) history.back();
+    };
+    const closeSearch = () => {
+      panel.classList.remove("is-open");
+      closeBackOverlay("search");
+      searchButton.focus();
+    };
+    window.addEventListener("popstate", () => {
+      if (!activeBackOverlay) return;
+      handlingBackPop = true;
+      if (activeBackOverlay === "search") closeSearch();
+      else closeMore();
+      handlingBackPop = false;
+    });
+    searchButton.addEventListener("click", () => { openBackOverlay("search"); panel.classList.add("is-open"); searchInput.focus(); });
     searchForm.querySelector("button").addEventListener("click", closeSearch);
     panel.addEventListener("click", event => { if (event.target === panel) closeSearch(); });
     doc.addEventListener("keydown", event => { if (event.key === "Escape" && panel.classList.contains("is-open")) closeSearch(); });
@@ -153,6 +176,7 @@
       menu.classList.remove("is-open");
       backdrop.classList.remove("is-open");
       more.setAttribute("aria-expanded", "false");
+      closeBackOverlay("more");
     };
     more.addEventListener("click", event => {
       event.preventDefault();
@@ -160,6 +184,8 @@
       menu.classList.toggle("is-open", open);
       backdrop.classList.toggle("is-open", open);
       more.setAttribute("aria-expanded", String(open));
+      if (open) openBackOverlay("more");
+      else closeBackOverlay("more");
     });
     doc.addEventListener("keydown", event => { if (event.key === "Escape") closeMore(); });
 

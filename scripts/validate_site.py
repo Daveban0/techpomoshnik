@@ -696,6 +696,9 @@ def check_homepages() -> None:
             fail(f"{path}: guide suggestions are not populated with titles and categories")
         if '<form class="search" id="searchForm" role="search">' not in content or 'type="submit"' not in content:
             fail(f"{path}: search control is not a semantic, working submit form")
+        short_placeholder = 'placeholder="Что не работает?"' if path == "index.html" else 'placeholder="What isn\'t working?"'
+        if short_placeholder not in content:
+            fail(f"{path}: concise search placeholder should fit on mobile screens")
         if 'getElementById("searchForm").addEventListener("submit"' not in content or 'scrollIntoView({behavior:"smooth",block:"start"})' not in content:
             fail(f"{path}: search submission does not run the search and move to the results")
         topic_key = "filter" if path == "index.html" else "cat"

@@ -65,8 +65,8 @@ html.app-shell .app-tab.is-active{color:#6d98ff}
 html.app-shell .app-tab:focus-visible,html.app-shell .app-more-item:focus-visible{outline:2px solid #74a0ff;outline-offset:2px}
 html.app-shell .app-more-panel{position:fixed;z-index:90;left:12px;right:12px;bottom:calc(91px + env(safe-area-inset-bottom));display:none;padding:14px;border:1px solid #33435e;border-radius:24px;background:#121c30f7;box-shadow:0 20px 60px #0009;backdrop-filter:blur(18px)}
 html.app-shell .app-more-panel.is-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-html.app-shell .app-more-item{display:flex;align-items:center;min-height:48px;padding:9px 12px;border-radius:14px;background:#1a2740;color:#e5edf9;text-decoration:none;font-size:15px;font-weight:650}
-html.app-shell .app-theme-choice{width:100%;text-align:left;font:inherit;cursor:pointer}
+html.app-shell .app-more-item{display:flex;align-items:center;min-width:0;min-height:48px;padding:9px 12px;border-radius:14px;background:#1a2740;color:#e5edf9;text-decoration:none;font-size:15px;font-weight:650;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+html.app-shell .app-theme-choice{grid-column:1/-1;width:100%;text-align:left;font:inherit;cursor:pointer}
 html.app-shell .app-more-item svg{width:20px;height:20px;flex:0 0 20px;margin-right:8px;stroke:#9db8ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html.app-shell .app-more-backdrop{position:fixed;z-index:85;inset:0;background:#02071680;display:none}
 html.app-shell .app-more-backdrop.is-open{display:block}

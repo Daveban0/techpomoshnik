@@ -39,6 +39,9 @@ def main() -> None:
         ("grid-template-columns:repeat(5,minmax(0,1fr))", "five equal bottom navigation tabs"),
         (".app-tab span{display:block;min-width:0;max-width:100%", "constrained labels that cannot spill into adjacent tabs"),
         (".site-install-box{display:none!important}", "browser-only install prompt hidden in the native app"),
+        ("min-width:0;min-height:48px", "compact menu items that can wrap instead of clipping"),
+        ("overflow-wrap:anywhere", "long localized menu labels that remain visible"),
+        (".app-theme-choice{grid-column:1/-1", "full-width theme control in the More menu"),
         ("stroke:currentColor;fill:none", "visible outlined search icon"),
         ('data-theme="light"', "light-theme styling"),
     ):
@@ -48,6 +51,9 @@ def main() -> None:
         ('localStorage.setItem("techpomoshnik-theme"', "persistent theme choice"),
         ("app-bottom-nav", "app navigation"),
         ("app-promo-strip", "homepage feature carousel"),
+        ("history.pushState", "back-stack entries for open search and More overlays"),
+        ("techpomoshnikOverlay", "tracked modal history state"),
+        ('addEventListener("popstate"', "overlay dismissal when Android back is pressed"),
     ):
         require(marker in js, f"Missing {description}")
     print(f"Android shell validated across {len(pages)} bundled HTML pages.")
