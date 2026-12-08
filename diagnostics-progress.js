@@ -1,0 +1,88 @@
+(() => {
+  "use strict";
+  const VERSION = 1;
+  const allowedScreens = new Set(["device", "issues", "detail", "done"]);
+
+  function key(language) {
+    return `techpomoshnik-diagnostics-v${VERSION}-${language === "en" ? "en" : "ru"}`;
+  }
+
+  function restore(data, language) {
+    try {
+      const saved = JSON.parse(window.sessionStorage.getItem(key(language)) || "null");
+      if (!saved || saved.version !== VERSION || typeof saved.device !== "string" || !Array.isArray(data[saved.device])) return null;
+      const issue = typeof saved.issueId === "string"
+        ? data[saved.device].find(item => item.id === saved.issueId)
+        : null;
+      if (saved.issueId && !issue) return null;
+      const screen = allowedScreens.has(saved.screen) ? saved.screen : (issue ? "detail" : "issues");
+      const categories = new Set(data[saved.device].map(item => item.category));
+      const filter = typeof saved.filter === "string" && categories.has(saved.filter) ? saved.filter : "";
+      const checked = issue && Array.isArray(saved.checked)
+        ? [...new Set(saved.checked.filter(index => Number.isInteger(index) && index >= 0 && index < issue.steps.length))]
+        : [];
+      return {
+        device: saved.device,
+        issue,
+        issueId: issue ? issue.id : null,
+        screen,
+        filter,
+        query: typeof saved.query === "string" ? saved.query.slice(0, 180) : "",
+        checked
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function restoreFromURL(data, href) {
+    try {
+      const url = new URL(href);
+      const device = url.searchParams.get("device");
+      const issueId = url.searchParams.get("issue");
+      const issue = device && Array.isArray(data[device])
+        ? data[device].find(item => item.id === issueId)
+        : null;
+      if (!issue) return null;
+      url.searchParams.delete("device");
+      url.searchParams.delete("issue");
+      return { device, issue, issueId, screen: "detail", filter: "", query: "", checked: [], cleanUrl: url.href };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function createShareURL(href, state) {
+    try {
+      if (!state || !state.device || !state.issue) return "";
+      const url = new URL(href);
+      url.searchParams.set("device", state.device);
+      url.searchParams.set("issue", state.issue.id);
+      return url.href;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function save(state, screen, language) {
+    try {
+      if (!state.device) {
+        window.sessionStorage.removeItem(key(language));
+        return;
+      }
+      window.sessionStorage.setItem(key(language), JSON.stringify({
+        version: VERSION,
+        device: state.device,
+        issueId: state.issue ? state.issue.id : null,
+        screen: allowedScreens.has(screen) ? screen : "device",
+        filter: typeof state.filter === "string" ? state.filter.slice(0, 80) : "",
+        query: typeof state.query === "string" ? state.query.slice(0, 180) : "",
+        checked: state.issue && state.checked instanceof Set ? [...state.checked] : []
+      }));
+    } catch (_) {
+      // Diagnostics still works if storage is blocked or full.
+    }
+  }
+
+  window.TechPomoshnikDiagnosticsProgress = { restore, restoreFromURL, createShareURL, save };
+})();

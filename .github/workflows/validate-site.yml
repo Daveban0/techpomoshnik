@@ -24,5 +24,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test diagnostic progress recovery
+        run: node scripts/test_diagnostics_progress.js
+
       - name: Validate the static site
         run: python scripts/validate_site.py

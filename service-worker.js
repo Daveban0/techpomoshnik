@@ -6,7 +6,7 @@ const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   "index.html", "en/index.html", "offline.html", "en/offline.html",
   "site.css", "site-theme.js", "site-favorites.js", "smart-search.js",
-  "related-guides.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
+  "related-guides.js", "diagnostics-progress.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
   "icons/app-192.png", "icons/app-512.png", "icons/app-maskable-512.png"
 ];
 const absolute = file => new URL(file, SCOPE_URL).href;

@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const source = fs.readFileSync("diagnostics-progress.js", "utf8");
+const storage = new Map();
+function loadHelper() {
+  const sessionStorage = {
+    getItem: key => storage.has(key) ? storage.get(key) : null,
+    setItem: (key, value) => storage.set(key, String(value)),
+    removeItem: key => storage.delete(key)
+  };
+  const window = { sessionStorage };
+  vm.runInNewContext(source, { window, Set, JSON, Number, Array, URL });
+  return window.TechPomoshnikDiagnosticsProgress;
+}
+
+const data = {
+  Android: [
+    { id: "wifi", category: "Подключение", steps: [{}, {}, {}, {}] },
+    { id: "battery", category: "Питание", steps: [{}, {}] }
+  ],
+  "Умные часы": [{ id: "watch", category: "Подключение", steps: [{}, {}] }]
+};
+const ru = loadHelper();
+assert.equal(ru.restore(data, "ru"), null, "empty tab starts with no saved progress");
+ru.save({ device: "Android", issue: data.Android[0], filter: "Подключение", query: "wi-fi", checked: new Set([0, 2]) }, "detail", "ru");
+const afterReload = loadHelper().restore(data, "ru");
+assert.equal(afterReload.issue.id, "wifi");
+assert.equal(afterReload.screen, "detail");
+assert.equal(afterReload.filter, "Подключение");
+assert.equal(afterReload.query, "wi-fi");
+assert.deepEqual(Array.from(afterReload.checked), [0, 2]);
+assert.equal(loadHelper().restore(data, "en"), null, "languages use isolated tab state");
+const shared = ru.restoreFromURL(data, "https://example.test/techpomoshnik/diagnostics.html?device=Android&issue=wifi&keep=1");
+assert.equal(shared.issue.id, "wifi");
+assert.equal(new URL(shared.cleanUrl).searchParams.get("device"), null, "consumed deep links return a clean URL");
+assert.equal(new URL(shared.cleanUrl).searchParams.get("keep"), "1", "unrelated query parameters are preserved");
+assert.equal(ru.restoreFromURL(data, "https://example.test/diagnostics.html?device=Android&issue=missing"), null);
+assert.equal(ru.createShareURL("https://daveban0.github.io/techpomoshnik/diagnostics.html", { device: "Android", issue: data.Android[0] }), "https://daveban0.github.io/techpomoshnik/diagnostics.html?device=Android&issue=wifi");
+assert.equal(ru.createShareURL("https://daveban0.github.io/techpomoshnik/diagnostics.html", { device: "Умные часы", issue: data["Умные часы"][0] }), "https://daveban0.github.io/techpomoshnik/diagnostics.html?device=%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5+%D1%87%D0%B0%D1%81%D1%8B&issue=watch", "non-Latin device ids are encoded in share links");
+ru.save({ device: null, issue: null, checked: new Set() }, "device", "ru");
+assert.equal(storage.has("techpomoshnik-diagnostics-v1-ru"), false, "starting over clears this tab's saved flow");
+
+storage.set("techpomoshnik-diagnostics-v1-ru", JSON.stringify({
+  version: 1, device: "Android", issueId: "wifi", screen: "detail", filter: "Removed category", checked: [0, 99, -1, "1", 0]
+}));
+const sanitized = loadHelper().restore(data, "ru");
+assert.deepEqual(Array.from(sanitized.checked), [0], "stale and invalid check indexes are discarded");
+assert.equal(sanitized.filter, "", "removed categories do not trap the user in an empty result set");
+storage.set("techpomoshnik-diagnostics-v1-ru", "not-json");
+assert.equal(loadHelper().restore(data, "ru"), null, "corrupt state is safely ignored");
+
+const blockedWindow = { sessionStorage: { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); }, removeItem() { throw new Error("blocked"); } } };
+vm.runInNewContext(source, { window: blockedWindow, Set, JSON, Number, Array });
+assert.equal(blockedWindow.TechPomoshnikDiagnosticsProgress.restore(data, "ru"), null);
+assert.doesNotThrow(() => blockedWindow.TechPomoshnikDiagnosticsProgress.save({ device: "Android", checked: new Set() }, "issues", "ru"));
+console.log("Diagnostic session persistence checks passed.");
