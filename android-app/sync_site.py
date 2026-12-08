@@ -43,6 +43,7 @@ def main() -> None:
             page = target.read_text(encoding="utf-8")
             prefix = "../" if relative.parts[0] == "en" else ""
             injection = (
+                '\n<meta name="techpomoshnik-native-app" content="true">'
                 f'\n<link rel="stylesheet" href="{prefix}app-shell.css">'
                 f'\n<script src="{prefix}app-shell.js" defer></script>\n'
             )

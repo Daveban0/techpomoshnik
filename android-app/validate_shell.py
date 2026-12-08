@@ -23,6 +23,7 @@ def main() -> None:
         content = page.read_text(encoding="utf-8")
         require(content.count(f'href="{prefix}app-shell.css"') == 1, f"{page.relative_to(ASSETS)} must load the shell stylesheet once")
         require(content.count(f'src="{prefix}app-shell.js"') == 1, f"{page.relative_to(ASSETS)} must load the shell script once")
+        require(content.count('name="techpomoshnik-native-app" content="true"') == 1, f"{page.relative_to(ASSETS)} must identify the native app to shared web features")
         require((page.parent / f"{prefix}app-shell.css").is_file(), f"Missing CSS for {page.relative_to(ASSETS)}")
         require((page.parent / f"{prefix}app-shell.js").is_file(), f"Missing JS for {page.relative_to(ASSETS)}")
 
