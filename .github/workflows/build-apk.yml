@@ -47,6 +47,9 @@ jobs:
       - name: Bundle bilingual website
         run: python3 android-app/sync_site.py
 
+      - name: Validate Android shell and page assets
+        run: python3 android-app/validate_shell.py
+
       - name: Assemble debug APK
         run: >-
           gradle --no-daemon -p android-app
