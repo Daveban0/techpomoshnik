@@ -8,6 +8,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.WebChromeClient;
@@ -16,7 +17,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.LinearLayout;
+import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -42,19 +43,18 @@ public final class MainActivity extends Activity {
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
 
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setBackgroundColor(Color.rgb(244, 247, 251));
+        FrameLayout layout = new FrameLayout(this);
+        layout.setBackgroundColor(Color.rgb(8, 14, 28));
 
         progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progressBar.setMax(100);
-        progressBar.setProgressTintList(ColorStateList.valueOf(Color.rgb(37, 99, 235)));
-        progressBar.setIndeterminateTintList(ColorStateList.valueOf(Color.rgb(37, 99, 235)));
-        layout.addView(progressBar, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(3)));
+        progressBar.setVisibility(View.GONE);
+        progressBar.setProgressTintList(ColorStateList.valueOf(Color.rgb(77, 127, 255)));
+        progressBar.setIndeterminateTintList(ColorStateList.valueOf(Color.rgb(77, 127, 255)));
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.rgb(244, 247, 251));
+        webView.setBackgroundColor(Color.rgb(8, 14, 28));
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -97,8 +97,12 @@ public final class MainActivity extends Activity {
                 progressBar.setVisibility(newProgress >= 100 ? View.GONE : View.VISIBLE);
             }
         });
-        layout.addView(webView, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        // Keep progress feedback in an overlay: hiding/showing it must not resize the
+        // WebView or make the fixed bottom navigation jump during page transitions.
+        layout.addView(webView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        layout.addView(progressBar, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(3), Gravity.TOP));
         setContentView(layout);
 
         String initialUrl = START_URL;

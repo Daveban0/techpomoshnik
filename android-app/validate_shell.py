@@ -8,6 +8,8 @@ PROJECT = Path(__file__).resolve().parent
 ASSETS = PROJECT / "app" / "src" / "main" / "assets" / "site"
 CSS = PROJECT / "app-shell.css"
 JS = PROJECT / "app-shell.js"
+ACTIVITY = PROJECT / "app" / "src" / "main" / "java" / "no" / "techpomoshnik" / "app" / "MainActivity.java"
+THEME = PROJECT / "app" / "src" / "main" / "res" / "values" / "styles.xml"
 
 
 def require(condition: bool, message: str) -> None:
@@ -56,7 +58,21 @@ def main() -> None:
         ('addEventListener("popstate"', "overlay dismissal when Android back is pressed"),
     ):
         require(marker in js, f"Missing {description}")
-    print(f"Android shell validated across {len(pages)} bundled HTML pages.")
+
+    activity = ACTIVITY.read_text(encoding="utf-8")
+    for marker, description in (
+        ("new FrameLayout(this)", "stable overlay layout for the WebView and loading indicator"),
+        ("ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT", "full-size WebView that cannot resize with progress"),
+        ("ViewGroup.LayoutParams.MATCH_PARENT, dp(3), Gravity.TOP", "loading progress overlaid at the top"),
+        ("layout.addView(progressBar, new FrameLayout.LayoutParams", "progress bar kept outside WebView layout flow"),
+        ("webView.setBackgroundColor(Color.rgb(8, 14, 28))", "dark page-transition background without white flashes"),
+        ("setOverScrollMode(View.OVER_SCROLL_NEVER)", "no overscroll bounce during tab taps"),
+    ):
+        require(marker in activity, f"MainActivity is missing {description}")
+    require("LinearLayout" not in activity, "progress visibility must not change WebView height")
+    require('<item name="android:windowBackground">#080E1C</item>' in THEME.read_text(encoding="utf-8"),
+            "Android window background should match the app shell during page transitions")
+    print(f"Android shell validated across {len(pages)} bundled HTML pages and a stable native WebView layout.")
 
 
 if __name__ == "__main__":
