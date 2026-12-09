@@ -69,12 +69,22 @@ jobs:
           retention-days: 30
 
       - name: Publish downloadable APK release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/68403caf-techpomoshnik')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="android-v1.1.${GITHUB_RUN_NUMBER}"
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            TAG="android-v1.1.${GITHUB_RUN_NUMBER}"
+            RELEASE_ARGS=()
+            TITLE="TechПомощник Android $TAG"
+          else
+            TAG="android-preview-${GITHUB_RUN_NUMBER}"
+            RELEASE_ARGS=(--prerelease)
+            TITLE="TechПомощник Android preview ${GITHUB_RUN_NUMBER}"
+          fi
           gh release create "$TAG" TechPomoshnik.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "TechПомощник Android $TAG" \
-            --notes "Installable debug-signed Android app. The bilingual guide library and diagnostics work offline; official external links open in the browser."
+            --target "$GITHUB_SHA" \
+            --title "$TITLE" \
+            --notes "Installable debug-signed Android app. The bilingual guide library and diagnostics work offline; official external links open in the browser." \
+            "${RELEASE_ARGS[@]}"
