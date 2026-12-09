@@ -1,7 +1,7 @@
 /* Native-feeling Android shell inspired by the supplied screenshot. */
 :root{--app-bg:#080e1c;--app-surface:#121c30;--app-surface-2:#18243a;--app-ink:#f4f7ff;--app-muted:#a7b2c7;--app-blue:#4d7fff;--app-line:#283651}
-html.app-shell{background:var(--app-bg)!important;color-scheme:dark!important;scroll-padding-top:90px;scroll-padding-bottom:110px}
-html.app-shell body{min-height:100vh;background:var(--app-bg)!important;color:var(--app-ink)!important;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+html.app-shell{width:100%;max-width:100%;overflow-x:hidden!important;background:var(--app-bg)!important;color-scheme:dark!important;scroll-padding-top:90px;scroll-padding-bottom:110px}
+html.app-shell body{width:100%;max-width:100%;overflow-x:hidden!important;min-height:100vh;background:var(--app-bg)!important;color:var(--app-ink)!important;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 html.app-shell body>header{position:relative;background:linear-gradient(145deg,#0a142c 0%,#102148 100%)!important;color:var(--app-ink)!important;border-radius:0 0 24px 24px;padding:18px 0!important;margin:0!important;overflow:hidden}
 html.app-shell body>header .top{display:none!important}
 html.app-shell body.app-home>header{border-radius:0 0 42px 42px;padding:150px 0 42px!important}
@@ -57,7 +57,7 @@ html.app-shell .card p,html.app-shell .intro,html.app-shell .hint,html.app-shell
 html.app-shell .empty{background:#121c30!important;color:#a7b2c7!important;border-color:#34415a!important}
 html.app-shell footer{color:#8d9bb2!important;border-color:#283651!important;padding-bottom:18px!important}
 html.app-shell .skip-link{z-index:120}
-html.app-shell .app-bottom-nav{position:fixed;z-index:80;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:9px 4px calc(9px + env(safe-area-inset-bottom));background:#0d1629f5;border-top:1px solid #2a3852;box-shadow:0 -10px 26px #02081750;backdrop-filter:blur(18px)}
+html.app-shell .app-bottom-nav{position:fixed;z-index:80;left:0;right:0;bottom:0;width:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:9px 4px calc(9px + env(safe-area-inset-bottom));background:#0d1629f5;border-top:1px solid #2a3852;box-shadow:0 -10px 26px #02081750;backdrop-filter:blur(18px)}
 html.app-shell .app-tab{min-width:0;min-height:67px;padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:14px;color:#8896af;text-decoration:none;font-size:clamp(9px,2.5vw,12px);font-weight:650;line-height:1.1;text-align:center;overflow:hidden}
 html.app-shell .app-tab span{display:block;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:clip;letter-spacing:-.02em}
 html.app-shell .app-tab svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

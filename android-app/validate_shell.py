@@ -39,6 +39,8 @@ def main() -> None:
         (".app-topbar{position:relative", "toolbar in document flow on inner pages"),
         ("body.app-home .app-topbar{position:absolute", "home-only floating toolbar"),
         ("grid-template-columns:repeat(5,minmax(0,1fr))", "five equal bottom navigation tabs"),
+        ("width:100%;max-width:100%;overflow-x:hidden!important", "horizontal overflow containment to prevent right-shifting pages"),
+        (".app-bottom-nav{position:fixed;z-index:80;left:0;right:0;bottom:0;width:100%;box-sizing:border-box", "bottom navigation pinned to the viewport width"),
         (".app-tab span{display:block;min-width:0;max-width:100%", "constrained labels that cannot spill into adjacent tabs"),
         (".site-install-box{display:none!important}", "browser-only install prompt hidden in the native app"),
         ("min-width:0;min-height:48px", "compact menu items that can wrap instead of clipping"),
@@ -67,6 +69,7 @@ def main() -> None:
         ("layout.addView(progressBar, new FrameLayout.LayoutParams", "progress bar kept outside WebView layout flow"),
         ("webView.setBackgroundColor(Color.rgb(8, 14, 28))", "dark page-transition background without white flashes"),
         ("setOverScrollMode(View.OVER_SCROLL_NEVER)", "no overscroll bounce during tab taps"),
+        ("setHorizontalScrollBarEnabled(false)", "no horizontal WebView scrollbar or accidental sideways drift"),
     ):
         require(marker in activity, f"MainActivity is missing {description}")
     require("LinearLayout" not in activity, "progress visibility must not change WebView height")
