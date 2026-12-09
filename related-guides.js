@@ -24,7 +24,7 @@
   const progressFill = document.createElement("span");
   progressFill.className = "reading-progress-fill";
   progressTrack.append(progressFill);
-  document.body.prepend(progressTrack);
+  article.prepend(progressTrack);
   let progressFrame = 0;
   const updateReadingProgress = () => {
     progressFrame = 0;

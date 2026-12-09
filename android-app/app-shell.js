@@ -47,18 +47,26 @@
     const topbar = doc.createElement("div");
     topbar.className = "app-topbar";
     topbar.innerHTML = `<a class="app-brand" href="${href("index.html", "index.html")}" aria-label="TechПомощник"><span class="app-brand-mark">⚡</span><span>TechПомощник</span></a><button class="app-search-open" type="button" aria-label="${labels.search}">${icon("search")}</button>`;
-    doc.body.insertBefore(topbar, doc.body.firstChild);
+    const shellHost = doc.querySelector("body > header") || doc.querySelector("body > main") || doc.body;
+    const skipLink = doc.querySelector("body > .skip-link");
+    if (skipLink && shellHost !== doc.body) shellHost.insertBefore(skipLink, shellHost.firstChild);
+    shellHost.insertBefore(topbar, skipLink ? skipLink.nextSibling : shellHost.firstChild);
 
     const panel = doc.createElement("div");
     panel.className = "app-search-panel";
+    panel.id = "app-search-panel";
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "true");
     panel.setAttribute("aria-label", labels.search);
-    panel.innerHTML = `<div class="app-search-wrap"><form class="app-search-box" role="search"><input type="search" maxlength="180" placeholder="${labels.placeholder}" aria-label="${labels.placeholder}" autocomplete="off"><button type="button">${en ? "Cancel" : "Закрыть"}</button></form><p class="app-search-help">${en ? "Search the complete guide library." : "Поиск по всем инструкциям."}</p></div>`;
+    panel.innerHTML = `<div class="app-search-wrap"><form class="app-search-box" role="search" aria-label="${labels.search}"><input type="search" maxlength="180" placeholder="${labels.placeholder}" aria-label="${labels.placeholder}" autocomplete="off"><button type="button">${en ? "Cancel" : "Закрыть"}</button></form><p class="app-search-help">${en ? "Search the complete guide library." : "Поиск по всем инструкциям."}</p></div>`;
     doc.body.append(panel);
     const searchButton = topbar.querySelector("button");
+    searchButton.setAttribute("aria-haspopup", "dialog");
+    searchButton.setAttribute("aria-controls", panel.id);
+    searchButton.setAttribute("aria-expanded", "false");
     const searchForm = panel.querySelector("form");
     const searchInput = searchForm.querySelector("input");
+    const searchCloseButton = searchForm.querySelector("button");
     let activeBackOverlay = null;
     let handlingBackPop = false;
     const openBackOverlay = kind => {
@@ -72,7 +80,9 @@
       if (!handlingBackPop && history.state?.techpomoshnikOverlay === kind) history.back();
     };
     const closeSearch = () => {
+      if (!panel.classList.contains("is-open")) return;
       panel.classList.remove("is-open");
+      searchButton.setAttribute("aria-expanded", "false");
       closeBackOverlay("search");
       searchButton.focus();
     };
@@ -83,10 +93,28 @@
       else closeMore();
       handlingBackPop = false;
     });
-    searchButton.addEventListener("click", () => { openBackOverlay("search"); panel.classList.add("is-open"); searchInput.focus(); });
-    searchForm.querySelector("button").addEventListener("click", closeSearch);
+    searchButton.addEventListener("click", () => {
+      openBackOverlay("search");
+      panel.classList.add("is-open");
+      searchButton.setAttribute("aria-expanded", "true");
+      searchInput.focus();
+    });
+    searchCloseButton.addEventListener("click", closeSearch);
     panel.addEventListener("click", event => { if (event.target === panel) closeSearch(); });
-    doc.addEventListener("keydown", event => { if (event.key === "Escape" && panel.classList.contains("is-open")) closeSearch(); });
+    panel.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeSearch();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      if (event.shiftKey && doc.activeElement === searchInput) {
+        event.preventDefault();
+        searchCloseButton.focus();
+      } else if (!event.shiftKey && doc.activeElement === searchCloseButton) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
     searchForm.addEventListener("submit", event => {
       event.preventDefault();
       const target = new URL(href("index.html", "index.html"), location.href);
@@ -110,6 +138,8 @@
       makeTab("devices", labels.devices, devices, "devices", current === "devices")
     );
     const more = makeTab("more", labels.more, "#app-more", "more", false);
+    more.setAttribute("aria-haspopup", "dialog");
+    more.setAttribute("aria-controls", "app-more-panel");
     more.setAttribute("aria-expanded", "false");
     nav.append(more);
     doc.body.append(nav);
@@ -119,7 +149,9 @@
     backdrop.addEventListener("click", () => closeMore());
     const menu = doc.createElement("div");
     menu.className = "app-more-panel";
+    menu.id = "app-more-panel";
     menu.setAttribute("role", "dialog");
+    menu.setAttribute("aria-modal", "true");
     menu.setAttribute("aria-label", labels.more);
     const links = [
       [labels.saved, `${home}#saved-guides`, "bookmark"],
@@ -173,19 +205,42 @@
       });
     }
     const closeMore = () => {
+      const wasOpen = menu.classList.contains("is-open");
       menu.classList.remove("is-open");
       backdrop.classList.remove("is-open");
       more.setAttribute("aria-expanded", "false");
       closeBackOverlay("more");
+      if (wasOpen) more.focus();
     };
+    menu.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMore();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = [...menu.querySelectorAll("a[href],button:not([disabled])")];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && doc.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && doc.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
     more.addEventListener("click", event => {
       event.preventDefault();
       const open = !menu.classList.contains("is-open");
       menu.classList.toggle("is-open", open);
       backdrop.classList.toggle("is-open", open);
       more.setAttribute("aria-expanded", String(open));
-      if (open) openBackOverlay("more");
-      else closeBackOverlay("more");
+      if (open) {
+        openBackOverlay("more");
+        menu.querySelector("a[href],button:not([disabled])")?.focus();
+      } else {
+        closeBackOverlay("more");
+      }
     });
     doc.addEventListener("keydown", event => { if (event.key === "Escape") closeMore(); });
 

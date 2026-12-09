@@ -57,7 +57,15 @@ def main() -> None:
         ("app-promo-strip", "homepage feature carousel"),
         ("history.pushState", "back-stack entries for open search and More overlays"),
         ("techpomoshnikOverlay", "tracked modal history state"),
+        ('setAttribute("aria-modal", "true")', "modal semantics for search and More overlays"),
+        ('setAttribute("aria-haspopup", "dialog")', "announced dialog controls"),
+        ('aria-label="${labels.search}"', "named search landmark inside its dialog"),
+        ('searchButton.setAttribute("aria-expanded", "true")', "search dialog expanded state"),
+        ('searchCloseButton.focus()', "keyboard focus loop inside search dialog"),
+        ('if (wasOpen) more.focus()', "focus return from More dialog"),
         ('addEventListener("popstate"', "overlay dismissal when Android back is pressed"),
+        ('menu.querySelector("a[href],button:not([disabled])")?.focus()', "initial focus placement in the More dialog"),
+        ('event.key !== "Tab"', "keyboard focus containment in overlays"),
     ):
         require(marker in js, f"Missing {description}")
 

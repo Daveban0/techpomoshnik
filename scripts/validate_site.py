@@ -544,6 +544,9 @@ def check_device_knowledge() -> None:
             if len(item.get("checks", [])) < 3 or not item.get("url", "").startswith("https://"):
                 fail(f"{path}: device entry {item.get('id')} needs checks and a secure support link")
         content = read_text(path)
+        search_label = 'aria-label="Device search"' if path == "en/devices.html" else 'aria-label="Поиск устройств"'
+        if '<form class="search" id="deviceSearchForm" role="search" ' + search_label + '>' not in content:
+            fail(f"{path}: device search landmark needs a unique accessible name")
         for marker in ('id="deviceSearch"', 'id="deviceGrid"', 'id="deviceCount"', 'id="deviceEmpty"', 'id="main-content"'):
             if marker not in content:
                 fail(f"{path}: missing device knowledge interface element {marker}")
@@ -721,13 +724,16 @@ def check_homepages() -> None:
                 fail(f"English homepage has an incomplete card: {item.get('url')}")
             if "Practical checks and safe first steps" in item.get("desc", ""):
                 fail(f"English homepage contains a generic placeholder for {item.get('url')}")
-    for path, input_id in (("index.html", 'id="search"'), ("en/index.html", 'id="q"')):
+    for path, input_id, search_form in (
+        ("index.html", 'id="search"', '<form class="search" id="searchForm" role="search" aria-label="Поиск по инструкциям">'),
+        ("en/index.html", 'id="q"', '<form class="search" id="searchForm" role="search" aria-label="Guide search">'),
+    ):
         content = read_text(path)
         if input_id not in content or 'list="guideSuggestions"' not in content or '<datalist id="guideSuggestions">' not in content:
             fail(f"{path}: search field is missing its guide suggestion list")
         if 'getElementById("guideSuggestions")' not in content or "option.label" not in content:
             fail(f"{path}: guide suggestions are not populated with titles and categories")
-        if '<form class="search" id="searchForm" role="search">' not in content or 'type="submit"' not in content:
+        if search_form not in content or 'type="submit"' not in content:
             fail(f"{path}: search control is not a semantic, working submit form")
         short_placeholder = 'placeholder="Что не работает?"' if path == "index.html" else 'placeholder="What isn\'t working?"'
         if short_placeholder not in content:

@@ -50,7 +50,16 @@ def main() -> int:
     <h1>Example</h1><a>Not a working link</a></main></html>""")
     assert any("link has no href" in item for item in missing_href), missing_href
 
-    print("Structural accessibility parser tests passed: names, ARIA references, heading order, and safe links.")
+    duplicate_search = inspect("""<html lang="en"><head><title>Example</title></head><body><main>
+    <h1>Example</h1><form role="search" aria-label="Site search"></form>
+    <form role="search" aria-label="Site search"></form></main></body></html>""")
+    assert any("duplicate landmark names: search 'Site search'" in item for item in duplicate_search), duplicate_search
+
+    outside_progress = inspect("""<html lang="en"><head><title>Example</title></head><body>
+    <div role="progressbar" aria-label="Reading progress"></div><main><h1>Example</h1></main></body></html>""")
+    assert any("Reading progress is outside a landmark" in item for item in outside_progress), outside_progress
+
+    print("Structural accessibility parser tests passed: names, unique landmarks, progress regions, ARIA references, heading order, and safe links.")
     return 0
 
 

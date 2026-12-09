@@ -27,12 +27,27 @@ class AccessibilityParser(HTMLParser):
         self.labels_for: set[str] = set()
         self.named_elements: list[dict[str, object]] = []
         self.references: list[str] = []
+        self.landmarks: list[tuple[str, str]] = []
+        self.progressbars_outside_landmarks: list[str] = []
         self.tags: list[tuple[str, dict[str, str | None]]] = []
         self.heading_stack: list[int] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
         self.tags.append((tag, values))
+        role = (values.get("role") or "").lower()
+        landmark_role = role or ({"nav": "navigation", "main": "main"}.get(tag, ""))
+        if landmark_role in {"banner", "complementary", "contentinfo", "main", "navigation", "region", "search"}:
+            landmark_name = values.get("aria-label") or values.get("aria-labelledby") or values.get("title") or ""
+            self.landmarks.append((landmark_role, landmark_name.strip()))
+        if role == "progressbar" and values.get("aria-hidden") != "true":
+            parent_landmark = any(
+                parent_tag in {"main", "nav", "header", "footer"}
+                or (parent_attrs.get("role") or "").lower() in {"banner", "complementary", "contentinfo", "main", "navigation", "region"}
+                for parent_tag, parent_attrs in self.tags[:-1]
+            )
+            if not parent_landmark:
+                self.progressbars_outside_landmarks.append(values.get("aria-label") or "unnamed progress bar")
         if tag == "html":
             self.html_lang = values.get("lang") or ""
         if tag == "title":
@@ -105,6 +120,14 @@ class AccessibilityParser(HTMLParser):
             errors.append(f"{self.path}: page title is missing")
         if self.main_count != 1:
             errors.append(f"{self.path}: expected exactly one <main>, found {self.main_count}")
+        duplicate_landmarks = sorted(
+            (role, name) for (role, name), count in Counter(self.landmarks).items() if count > 1
+        )
+        if duplicate_landmarks:
+            details = ", ".join(f"{role} {name!r}" for role, name in duplicate_landmarks[:5])
+            errors.append(f"{self.path}: duplicate landmark names: {details}")
+        for progress_name in self.progressbars_outside_landmarks:
+            errors.append(f"{self.path}: {progress_name} is outside a landmark")
         if 1 not in self.heading_stack:
             errors.append(f"{self.path}: page is missing an <h1> heading")
         for previous, current in zip(self.heading_stack, self.heading_stack[1:]):
@@ -190,7 +213,7 @@ def main() -> int:
         for error in errors:
             print(" - " + error)
         return 1
-    print("PASS: language, titles, landmarks, heading order, IDs, ARIA references, images, control labels, named links/buttons, safe new-tab links and offline-notice contrast")
+    print("PASS: language, titles, unique landmarks, landmark-contained progress, heading order, IDs, ARIA references, images, controls, named links/buttons, safe new-tab links and offline-notice contrast")
     return 0
 
 
