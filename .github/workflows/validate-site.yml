@@ -29,6 +29,15 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install browser-audit dependencies
+        run: npm ci
+
+      - name: Bundle Android web assets
+        run: python android-app/sync_site.py
+
+      - name: Audit accessibility in website and Android pages
+        run: npm run test:accessibility
+
       - name: Check inline JavaScript syntax
         run: python scripts/check_inline_js.py
 

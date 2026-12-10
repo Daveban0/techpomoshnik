@@ -17,15 +17,16 @@ TechПомощник / Tech Helper
 - pwa.js, service-worker.js, web manifest и offline.html — установка, кэширование посещённых страниц и локальные сообщения о потере/восстановлении сети.
 - smart-search.js — русско- и англоязычный поиск по руководствам с синонимами и устойчивостью к опечаткам.
 - robots.txt и sitemap.xml — настройки индексации поисковыми системами.
-- scripts/validate_site.py, scripts/audit_accessibility.py и scripts/check_inline_js.py — автоматические проверки структуры, ссылок, SEO, доступности и синтаксиса встроенного JavaScript.
-- scripts/test_*.js и scripts/test_*.py — проверки восстановления диагностики, поисковой выдачи, форматов счётчиков, офлайн-сообщений и аудитора доступности.
+- scripts/validate_site.py, scripts/audit_accessibility.py, scripts/audit_browser_accessibility.js и scripts/check_inline_js.py — проверки структуры, ссылок, SEO, доступности сайта/Android shell и синтаксиса встроенного JavaScript.
+- scripts/test_*.js и scripts/test_*.py — проверки восстановления диагностики, поиска, форматов счётчиков, офлайн-сообщений и аудиторов доступности.
+- package.json и package-lock.json — зафиксированные axe-core/jsdom для проверки 114 страниц сайта и Android-пакета.
 - .github/workflows/validate-site.yml — запуск проверок при Pull Request и после обновлений ветки main.
 
 ПУБЛИКАЦИЯ
 Сайт публикуется через GitHub Pages из ветки main. Сохраняй папку en в корне репозитория, а также sitemap.xml, robots.txt, site.css и site-theme.js.
 
 АВТОМАТИЧЕСКАЯ ПРОВЕРКА
-Перед объединением Pull Request GitHub Actions проверяет 100 руководств, внутренние ссылки, sitemap, каталоги приложений, диагностические сценарии и карточки главных страниц. Python-проверки не требуют внешних библиотек; тесты JavaScript выполняются на Node.js 22.
+Перед объединением Pull Request GitHub Actions проверяет 100 руководств, внутренние ссылки, sitemap, каталоги приложений, диагностику и доступность всех страниц сайта и Android-пакета. Структурные Python-проверки не требуют библиотек; axe/jsdom устанавливаются через npm ci и работают на Node.js 22.
 
 ПРАВИЛА СОДЕРЖАНИЯ
 - Русская и английская страницы с одинаковым номером должны описывать одну и ту же тему.
