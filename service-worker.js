@@ -1,13 +1,19 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v3`;
+const CACHE_NAME = `${CACHE_PREFIX}v4`;
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   "index.html", "en/index.html", "offline.html", "en/offline.html",
   "site.css", "site-theme.js", "site-favorites.js", "smart-search.js",
   "related-guides.js", "diagnostics-progress.js", "diagnostics-summary.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
   "icons/app-192.png", "icons/app-512.png", "icons/app-maskable-512.png"
+];
+const OFFLINE_GUIDE_FILES = [
+  ...Array.from({ length: 50 }, (_, index) => `guide-${index < 30 ? String(index + 1).padStart(2, "0") : index + 1}.html`),
+  ...Array.from({ length: 50 }, (_, index) => `en/guide-${String(index + 1).padStart(2, "0")}.html`),
+  "apps.html", "devices.html", "diagnostics.html", "about.html", "contact.html", "privacy.html",
+  "en/apps.html", "en/devices.html", "en/diagnostics.html", "en/about.html", "en/contact.html", "en/privacy.html"
 ];
 const absolute = file => new URL(file, SCOPE_URL).href;
 
@@ -31,6 +37,41 @@ self.addEventListener("activate", event => {
       .map(name => caches.delete(name)));
     await self.clients.claim();
   })());
+});
+
+async function cacheOfflineLibrary(port) {
+  let cached = 0, failed = 0, done = 0;
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    for (let offset = 0; offset < OFFLINE_GUIDE_FILES.length; offset += 4) {
+      const batch = OFFLINE_GUIDE_FILES.slice(offset, offset + 4);
+      await Promise.all(batch.map(async file => {
+        const url = absolute(file);
+        try {
+          const response = await fetch(url, { cache: "reload" });
+          if (!response.ok || response.type !== "basic") {
+            failed++;
+          } else {
+            await cache.put(cacheKey(url), response.clone());
+            cached++;
+          }
+        } catch (_) {
+          failed++;
+        }
+        done++;
+      }));
+      port?.postMessage({ type: "offline-guides-progress", done, total: OFFLINE_GUIDE_FILES.length, cached, failed });
+    }
+    port?.postMessage({ type: "offline-guides-complete", total: OFFLINE_GUIDE_FILES.length, cached, failed });
+  } catch (_) {
+    port?.postMessage({ type: "offline-guides-error" });
+  }
+}
+
+self.addEventListener("message", event => {
+  if (event.data?.type !== "CACHE_OFFLINE_GUIDES") return;
+  const port = event.ports && event.ports[0];
+  event.waitUntil(cacheOfflineLibrary(port));
 });
 
 function cacheKey(url) {
