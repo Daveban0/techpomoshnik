@@ -342,6 +342,8 @@ def check_pwa_support() -> None:
             fail(f"{relative}: install manifest or offline-support script is missing")
         if 'id="installSite"' not in content or 'id="installStatus"' not in content:
             fail(f"{relative}: localized install control or live status is missing")
+        if 'id="downloadOfflineGuides"' not in content or 'id="offlineLibraryStatus"' not in content:
+            fail(f"{relative}: localized offline-library control or progress status is missing")
     for manifest_file, expected_lang in (("site.webmanifest", "ru"), ("site-en.webmanifest", "en")):
         try:
             manifest = json.loads(read_text(manifest_file))
@@ -374,11 +376,14 @@ def check_pwa_support() -> None:
     connection_styles = read_text("site.css")
     if '.connection-status[data-state="online"]' not in connection_styles or '.connection-status[hidden]' not in connection_styles:
         fail("site.css: localized connection status styles are incomplete")
+    for marker in ("offlineMessages", "downloadOfflineGuides", "MessageChannel", "offline-guides-progress", "CACHE_OFFLINE_GUIDES"):
+        if marker not in pwa_script:
+            fail(f"pwa.js: missing offline library download behavior {marker!r}")
     worker = read_text("service-worker.js")
-    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v3`", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-summary.js"):
+    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v4`", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "offline-guides-complete"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
-    passed("Localized app install, offline page caching and bilingual connection-status notices are configured")
+    passed("Installable PWA supports bilingual offline library downloads with progress and resilient page caching")
 
 
 def check_sitemap() -> None:

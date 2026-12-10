@@ -3,6 +3,8 @@
   const english = document.documentElement.lang === "en";
   const button = document.getElementById("installSite");
   const status = document.getElementById("installStatus");
+  const offlineButton = document.getElementById("downloadOfflineGuides");
+  const offlineStatus = document.getElementById("offlineLibraryStatus");
   let installPrompt = null;
 
   const messages = english
@@ -23,6 +25,28 @@
         ios: "В Safari нажми «Поделиться», затем «На экран Домой».",
         browser: "Открой меню браузера и выбери «Установить приложение» или «Добавить на главный экран».",
         unsupported: "Этот браузер не поддерживает установку. Посещённые страницы всё равно будут доступны без сети."
+      };
+
+  const offlineMessages = english
+    ? {
+        start: "Downloading the bilingual guide library for offline use…",
+        progress: (done, total) => `Saved ${done} of ${total} pages…`,
+        complete: (cached, total) => `Offline library ready: ${cached} of ${total} pages saved.`,
+        partial: (cached, total) => `Saved ${cached} of ${total} pages. Reconnect and try again to download the remaining pages.`,
+        unavailable: "Offline saving is not available in this browser. Install the site or open pages while online.",
+        connection: "Connect to the internet before downloading the offline library.",
+        failed: "The download could not start. Reload the page and try again.",
+        timeout: "The download is taking too long. Check your connection and try again."
+      }
+    : {
+        start: "Загружаем библиотеку инструкций для офлайн-доступа…",
+        progress: (done, total) => `Сохранено страниц: ${done} из ${total}…`,
+        complete: (cached, total) => `Библиотека готова: сохранено ${cached} из ${total} страниц.`,
+        partial: (cached, total) => `Сохранено ${cached} из ${total} страниц. Подключись к интернету и повтори загрузку недостающих страниц.`,
+        unavailable: "Этот браузер не поддерживает офлайн-загрузку. Установи сайт или открывай страницы при подключении к интернету.",
+        connection: "Для загрузки библиотеки подключись к интернету.",
+        failed: "Не удалось начать загрузку. Обнови страницу и попробуй снова.",
+        timeout: "Загрузка выполняется слишком долго. Проверь подключение и попробуй снова."
       };
 
   function showStatus(message) {
@@ -70,6 +94,7 @@
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   const nativeApp = document.querySelector('meta[name="techpomoshnik-native-app"][content="true"]') !== null;
   const embeddedWebView = nativeApp || /;\s*wv\)|\bwv\b/i.test(navigator.userAgent);
+  if (offlineButton && embeddedWebView) offlineButton.hidden = true;
   if (button && standalone) {
     button.hidden = true;
     showStatus(messages.installed);
@@ -102,6 +127,51 @@
         if (result.outcome === "accepted") button.hidden = true;
       } catch (_) {
         showStatus(messages.browser);
+      }
+    });
+  }
+
+  if (offlineButton && offlineStatus) {
+    offlineButton.addEventListener("click", async () => {
+      if (!navigator.serviceWorker || typeof MessageChannel !== "function") {
+        offlineStatus.textContent = offlineMessages.unavailable;
+        offlineStatus.hidden = false;
+        return;
+      }
+      if (navigator.onLine === false) {
+        offlineStatus.textContent = offlineMessages.connection;
+        offlineStatus.hidden = false;
+        return;
+      }
+      offlineButton.disabled = true;
+      offlineStatus.textContent = offlineMessages.start;
+      offlineStatus.hidden = false;
+      let timeout = 0, finished = false, channel = null;
+      const finish = message => {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(timeout);
+        offlineButton.disabled = false;
+        offlineStatus.textContent = message;
+        channel?.port1.close();
+      };
+      try {
+        const registration = await navigator.serviceWorker.ready;
+        const worker = registration.active || navigator.serviceWorker.controller;
+        if (!worker) throw new Error("No active service worker");
+        channel = new MessageChannel();
+        channel.port1.onmessage = event => {
+          const data = event.data || {};
+          if (data.type === "offline-guides-progress") offlineStatus.textContent = offlineMessages.progress(data.done, data.total);
+          if (data.type === "offline-guides-complete") {
+            finish(data.failed ? offlineMessages.partial(data.cached, data.total) : offlineMessages.complete(data.cached, data.total));
+          }
+          if (data.type === "offline-guides-error") finish(offlineMessages.failed);
+        };
+        timeout = window.setTimeout(() => finish(offlineMessages.timeout), 120000);
+        worker.postMessage({ type: "CACHE_OFFLINE_GUIDES" }, [channel.port2]);
+      } catch (_) {
+        finish(offlineMessages.failed);
       }
     });
   }

@@ -62,6 +62,9 @@ jobs:
       - name: Test diagnostic support summary
         run: npm run test:diagnostics-summary
 
+      - name: Test offline library caching
+        run: npm run test:offline-library
+
       - name: Validate the static site
         run: python scripts/validate_site.py
 
