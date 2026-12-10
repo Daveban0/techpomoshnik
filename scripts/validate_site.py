@@ -423,10 +423,63 @@ def check_sitemap() -> None:
         if count != 50:
             fail(f"sitemap.xml should list 50 {language} guides, found {count}")
 
+    sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    xhtml_ns = "http://www.w3.org/1999/xhtml"
+    for item in root.findall(f"{{{sitemap_ns}}}url"):
+        location = item.findtext(f"{{{sitemap_ns}}}loc", "")
+        suffix = location[len(BASE_URL):] if location.startswith(BASE_URL) else ""
+        if suffix == "en/" or suffix.startswith("en/"):
+            relative = suffix[3:] if suffix.startswith("en/") else ""
+            ru_url, en_url = BASE_URL + relative, BASE_URL + "en/" + relative
+        else:
+            ru_url, en_url = location, BASE_URL + "en/" + suffix
+        alternatives = {
+            link.get("hreflang"): link.get("href")
+            for link in item.findall(f"{{{xhtml_ns}}}link")
+            if link.get("rel") == "alternate"
+        }
+        expected_alternatives = {"ru": ru_url, "en": en_url, "x-default": en_url}
+        if alternatives != expected_alternatives:
+            fail(f"sitemap.xml is missing correct RU/EN hreflang alternatives for {location}")
+
     robots = read_text("robots.txt")
     if BASE_URL + "sitemap.xml" not in robots:
         fail("robots.txt does not reference the current sitemap URL")
-    passed(f"sitemap.xml is valid, has {len(set(locs))} unique URLs and all target files exist")
+    passed(f"sitemap.xml is valid, has {len(set(locs))} URLs, bilingual hreflang alternates and all targets exist")
+
+
+def check_homepage_search_metadata() -> None:
+    expected = {
+        "index.html": ("ru", BASE_URL, "ТехПомощник", "ТехПомощник"),
+        "en/index.html": ("en", BASE_URL + "en/", "TechПомощник", "Tech Helper"),
+    }
+    for path, (language, url, brand, title_term) in expected.items():
+        content = read_text(path)
+        if title_term not in re.search(r"<title>([\s\S]*?)</title>", content, re.I).group(1):
+            fail(f"{path}: page title should include the brand searched by users")
+        if brand not in content:
+            fail(f"{path}: homepage metadata should include the exact brand spelling")
+        match = re.search(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>([\s\S]*?)</script>', content, re.I)
+        if not match:
+            fail(f"{path}: website structured data is missing")
+            continue
+        try:
+            schema = json.loads(match.group(1))
+        except json.JSONDecodeError as exc:
+            fail(f"{path}: invalid website structured data: {exc}")
+            continue
+        graph = schema.get("@graph", [])
+        website = next((item for item in graph if item.get("@type") == "WebSite"), None)
+        webpage = next((item for item in graph if item.get("@type") == "WebPage"), None)
+        if not website or website.get("url") != BASE_URL or language not in website.get("inLanguage", ""):
+            fail(f"{path}: WebSite schema needs the canonical URL and correct language")
+        elif brand != website.get("name") and brand not in website.get("alternateName", []):
+            fail(f"{path}: WebSite schema is missing the queried brand name")
+        if not webpage or webpage.get("url") != url:
+            fail(f"{path}: WebPage schema does not match the canonical page")
+        if website and "SearchAction" not in json.dumps(website.get("potentialAction", {})):
+            fail(f"{path}: WebSite schema should describe the on-site search")
+    passed("Russian and English homepages expose matching brand metadata and structured website search data")
 
 
 def parse_app_list(path: str) -> list[dict[str, str]]:
@@ -897,6 +950,7 @@ def main() -> int:
     check_filter_accessibility()
     check_pwa_support()
     check_sitemap()
+    check_homepage_search_metadata()
     check_app_directories()
     check_device_knowledge()
     check_diagnostics()
