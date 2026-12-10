@@ -364,7 +364,7 @@ def check_pwa_support() -> None:
                 fail(f"{manifest_file}: {icon.get('src')} is not a valid PNG icon")
             elif f"{int.from_bytes(data[16:20], 'big')}x{int.from_bytes(data[20:24], 'big')}" != icon.get("sizes"):
                 fail(f"{manifest_file}: {icon.get('src')} does not match its declared size")
-    for relative in ("service-worker.js", "pwa.js", "diagnostics-progress.js", "offline.html", "en/offline.html"):
+    for relative in ("service-worker.js", "pwa.js", "diagnostics-progress.js", "diagnostics-summary.js", "offline.html", "en/offline.html"):
         if not (ROOT / relative).is_file():
             fail(f"Missing PWA/offline file: {relative}")
     pwa_script = read_text("pwa.js")
@@ -375,7 +375,7 @@ def check_pwa_support() -> None:
     if '.connection-status[data-state="online"]' not in connection_styles or '.connection-status[hidden]' not in connection_styles:
         fail("site.css: localized connection status styles are incomplete")
     worker = read_text("service-worker.js")
-    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v2`", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js"):
+    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v3`", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-summary.js"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
     passed("Localized app install, offline page caching and bilingual connection-status notices are configured")
@@ -653,7 +653,8 @@ def check_diagnostics() -> None:
     required_ui = [
         "device-grid", "issue-search", "diagnosticsSearchHelp", "filters", "issue-grid",
         "step-list", "check-progress", "more-box", "stop-text",
-        "safe-text", "related-list", "not-solved", "solved", "share-diagnostic", "diagnostic-share-status"
+        "safe-text", "related-list", "not-solved", "solved", "share-diagnostic", "diagnostic-share-status",
+        "copy-diagnostic-summary", "diagnostic-summary-status", "diagnostic-summary-fallback", "diagnostic-summary-text"
     ]
     for path in ("diagnostics.html", "en/diagnostics.html"):
         content = read_text(path)
@@ -663,6 +664,8 @@ def check_diagnostics() -> None:
         prefix = "../" if path.startswith("en/") else ""
         if f'<script src="{prefix}diagnostics-progress.js"></script>' not in content:
             fail(f"{path}: tab-scoped diagnostic recovery helper is missing")
+        if f'<script src="{prefix}diagnostics-summary.js"></script>' not in content or "TechPomoshnikDiagnosticSummary.format" not in content:
+            fail(f"{path}: copyable troubleshooting summary helper is missing")
         for marker in ("TechPomoshnikDiagnosticsProgress.restore", "TechPomoshnikDiagnosticsProgress.restoreFromURL", "TechPomoshnikDiagnosticsProgress.createShareURL", "TechPomoshnikDiagnosticsProgress.save", "new Set(savedProgress?.checked||[])", "async function shareDiagnostic()", "link[rel=\"canonical\"]"):
             if marker not in content:
                 fail(f"{path}: diagnostic progress does not restore and save {marker}")

@@ -32,6 +32,9 @@ def main() -> None:
             progress_script = f"{prefix}diagnostics-progress.js"
             require(content.count(f'src="{progress_script}"') == 1, f"{page.relative_to(ASSETS)} must load tab-scoped diagnostic progress")
             require((page.parent / progress_script).is_file(), f"Missing diagnostic progress script for {page.relative_to(ASSETS)}")
+            summary_script = f"{prefix}diagnostics-summary.js"
+            require(content.count(f'src="{summary_script}"') == 1, f"{page.relative_to(ASSETS)} must load diagnostic summary support")
+            require((page.parent / summary_script).is_file(), f"Missing diagnostic summary script for {page.relative_to(ASSETS)}")
 
     css = CSS.read_text(encoding="utf-8")
     js = JS.read_text(encoding="utf-8")
