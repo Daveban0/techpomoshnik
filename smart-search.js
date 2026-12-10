@@ -21,7 +21,9 @@ const synonymGroups={
   {aliases:["не печатает","принтер молчит","бумага не печатается"],terms:["принтер","печать","устройство"]},
   {aliases:["не обновляется","обновление не ставится","ошибка обновления"],terms:["обновление","установить","windows","система"]},
   {aliases:["не синхронизируется","данные не приходят","не передаются данные"],terms:["синхронизация","данные","подключение"]},
-  {aliases:["экран черный","чёрный экран","не реагирует","завис экран"],terms:["экран","управление","зависли"]}
+  {aliases:["экран черный","чёрный экран","не реагирует","завис экран"],terms:["экран","управление","зависли"]},
+  {aliases:["зарядка","телефон не заряжается","медленно заряжается","не заряжается","не идет заряд"],terms:["заряд","заряжается","питание"]},
+  {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
   {aliases:["wi fi","wifi","wireless","router","wireless network"],terms:["wifi","connect","network"]},
@@ -39,7 +41,9 @@ const synonymGroups={
   {aliases:["printer is silent","printer wont work"],terms:["printer","print","device"]},
   {aliases:["update wont install","update failed","cannot update"],terms:["update","install","windows","system"]},
   {aliases:["not syncing","data is missing","wont sync"],terms:["sync","data","connect"]},
-  {aliases:["black screen","screen is frozen","not responding"],terms:["screen","display","freeze"]}
+  {aliases:["black screen","screen is frozen","not responding"],terms:["screen","display","freeze"]},
+  {aliases:["wont charge","will not charge","phone will not charge","charging slowly","not charging"],terms:["charge","charging","battery","power"]},
+  {aliases:["external monitor","second screen","no picture on monitor","monitor not working"],terms:["monitor","screen","display","picture"]}
  ]
 };
 function normalize(value){

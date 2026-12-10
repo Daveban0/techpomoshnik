@@ -39,6 +39,18 @@ for (const [query, expected] of [
 assert.deepEqual(Array.from(rank(russianGuides, "", "Windows", "ru"), item => item.id), ["sound"], "category filtering works with an empty query");
 assert.equal(rank(englishGuides, "qzxvblorp", "", "en").length, 0, "unrelated searches stay empty instead of showing misleading matches");
 assert.equal(rank(russianGuides, "qzxvblorp", "", "ru").length, 0, "an unrecognizable mixed-language query should not return arbitrary guides");
+const diagnosticRu = [
+  { id: "charging", cat: "Батарея и питание", title: "Телефон не заряжается или заряжается медленно", desc: "Проверь зарядку, кабель, адаптер и порт." },
+  { id: "monitor", cat: "Экран и подключение", title: "Внешний монитор не показывает изображение", desc: "Проверь экран и подключение." }
+];
+const diagnosticEn = [
+  { id: "charging", cat: "Battery and power", title: "An Android phone will not charge or charges slowly", desc: "Check the charger, cable, adapter and port." },
+  { id: "monitor", cat: "Display and connection", title: "An external monitor shows no picture", desc: "Check the screen and connection." }
+];
+assert.equal(rank(diagnosticRu, "зарядка", "", "ru")[0]?.id, "charging", "charging aliases find the new phone charging flow");
+assert.equal(rank(diagnosticRu, "второй экран", "", "ru")[0]?.id, "monitor", "display aliases find the external monitor flow");
+assert.equal(rank(diagnosticEn, "wont charge", "", "en")[0]?.id, "charging", "English charging aliases find the new phone charging flow");
+assert.equal(rank(diagnosticEn, "second screen", "", "en")[0]?.id, "monitor", "English display aliases find the external monitor flow");
 const homepageMatch = fs.readFileSync("en/index.html", "utf8").match(/const items=(\[[\s\S]*?\]);\s*const suggestions/);
 assert.ok(homepageMatch, "English homepage guide catalogue exists");
 const homepageGuides = JSON.parse(homepageMatch[1]);

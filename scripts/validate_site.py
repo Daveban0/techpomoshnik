@@ -453,8 +453,8 @@ def parse_app_list(path: str) -> list[dict[str, str]]:
 def check_app_directories() -> None:
     ru = parse_app_list("apps.html")
     en = parse_app_list("en/apps.html")
-    if len(ru) != 16 or len(en) != 16:
-        fail(f"App directories should each contain 16 entries (RU={len(ru)}, EN={len(en)})")
+    if len(ru) != 20 or len(en) != 20:
+        fail(f"App directories should each contain 20 entries (RU={len(ru)}, EN={len(en)})")
     if [x["url"] for x in ru] != [x["url"] for x in en]:
         fail("Russian and English app directories do not have the same source URLs in the same order")
     if [x["icon"] for x in ru] != [x["icon"] for x in en]:
@@ -509,11 +509,15 @@ def check_app_directories() -> None:
         "https://play.google.com/store/apps/details?id=com.thewizrd.simplewear",
         "https://play.google.com/store/apps/details?id=com.google.android.apps.fitness",
         "https://support.google.com/wearos/answer/7664632",
+        "https://signal.org/download/",
+        "https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2",
+        "https://proton.me/drive",
+        "https://rufus.ie/",
     )
     for url in required_sources:
         if url not in read_text("apps.html") or url not in read_text("en/apps.html"):
             fail(f"App directory is missing a verified direct source: {url}")
-    passed("Both app directories contain 16 aligned apps, verified direct sources, accessible search, sorting and clear controls")
+    passed("Both app directories contain 20 aligned apps, verified direct sources, accessible search, sorting and clear controls")
 
 
 def parse_device_list(path: str) -> list[dict]:
@@ -530,13 +534,13 @@ def parse_device_list(path: str) -> list[dict]:
 
 
 def check_device_knowledge() -> None:
-    expected = {"android-phone", "iphone", "windows-pc", "mac", "smartwatch", "router", "printer", "headphones"}
+    expected = {"android-phone", "iphone", "android-tablet", "windows-pc", "mac", "smartwatch", "router", "printer", "headphones", "smart-tv", "external-storage", "webcam"}
     ru = parse_device_list("devices.html")
     en = parse_device_list("en/devices.html")
     for path, items in (("devices.html", ru), ("en/devices.html", en)):
         ids = [item.get("id") for item in items]
         if set(ids) != expected or len(ids) != len(expected):
-            fail(f"{path}: expected eight unique device reference entries")
+            fail(f"{path}: expected twelve unique device reference entries")
         for item in items:
             for field in ("name", "cat", "desc", "url"):
                 if not isinstance(item.get(field), str) or len(item[field].strip()) < 4:
@@ -567,7 +571,7 @@ def check_device_knowledge() -> None:
         content = read_text(path)
         if 'devices-title' not in content or 'href="devices.html"' not in content:
             fail(f"{path}: homepage does not promote the device knowledge base")
-    passed("Bilingual device knowledge base has eight aligned device categories, searchable filters and official support links")
+    passed("Bilingual device knowledge base has twelve aligned device entries, searchable filters and official support links")
 
 
 
@@ -590,7 +594,7 @@ def check_diagnostics() -> None:
     if not ru or not en:
         return
     mapping = {"Android": "Android", "Windows": "Windows", "Умные часы": "Smartwatches"}
-    expected_counts = {"Android": 8, "Windows": 10, "Умные часы": 8}
+    expected_counts = {"Android": 9, "Windows": 11, "Умные часы": 9}
     if set(mapping) != set(ru) or set(mapping.values()) != set(en):
         fail("Diagnostics device groups differ between Russian and English")
         return
@@ -685,7 +689,7 @@ def check_diagnostics() -> None:
             fail(f"{privacy_path}: local diagnostics progress storage is not transparently explained")
     if ".diagnostics-search-help" not in read_text("site.css"):
         fail("site.css is missing diagnostics search helper styling")
-    passed("Diagnostics has 26 aligned scenarios, synonym-aware search, reload-safe checklists, shareable issue links and safety guidance")
+    passed("Diagnostics has 29 aligned scenarios, synonym-aware search, reload-safe checklists, shareable issue links and safety guidance")
 
 
 def check_homepages() -> None:
