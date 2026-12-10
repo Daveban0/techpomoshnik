@@ -8,6 +8,8 @@ PROJECT = Path(__file__).resolve().parent
 ASSETS = PROJECT / "app" / "src" / "main" / "assets" / "site"
 CSS = PROJECT / "app-shell.css"
 JS = PROJECT / "app-shell.js"
+ACTIVITY = PROJECT / "app" / "src" / "main" / "java" / "no" / "techpomoshnik" / "app" / "MainActivity.java"
+THEME = PROJECT / "app" / "src" / "main" / "res" / "values" / "styles.xml"
 
 
 def require(condition: bool, message: str) -> None:
@@ -37,8 +39,13 @@ def main() -> None:
         (".app-topbar{position:relative", "toolbar in document flow on inner pages"),
         ("body.app-home .app-topbar{position:absolute", "home-only floating toolbar"),
         ("grid-template-columns:repeat(5,minmax(0,1fr))", "five equal bottom navigation tabs"),
+        ("width:100%;max-width:100%;overflow-x:hidden!important", "horizontal overflow containment to prevent right-shifting pages"),
+        (".app-bottom-nav{position:fixed;z-index:80;left:0;right:0;bottom:0;width:100%;box-sizing:border-box", "bottom navigation pinned to the viewport width"),
         (".app-tab span{display:block;min-width:0;max-width:100%", "constrained labels that cannot spill into adjacent tabs"),
         (".site-install-box{display:none!important}", "browser-only install prompt hidden in the native app"),
+        ("min-width:0;min-height:48px", "compact menu items that can wrap instead of clipping"),
+        ("overflow-wrap:anywhere", "long localized menu labels that remain visible"),
+        (".app-theme-choice{grid-column:1/-1", "full-width theme control in the More menu"),
         ("stroke:currentColor;fill:none", "visible outlined search icon"),
         ('data-theme="light"', "light-theme styling"),
     ):
@@ -48,9 +55,35 @@ def main() -> None:
         ('localStorage.setItem("techpomoshnik-theme"', "persistent theme choice"),
         ("app-bottom-nav", "app navigation"),
         ("app-promo-strip", "homepage feature carousel"),
+        ("history.pushState", "back-stack entries for open search and More overlays"),
+        ("techpomoshnikOverlay", "tracked modal history state"),
+        ('setAttribute("aria-modal", "true")', "modal semantics for search and More overlays"),
+        ('setAttribute("aria-haspopup", "dialog")', "announced dialog controls"),
+        ('aria-label="${labels.search}"', "named search landmark inside its dialog"),
+        ('searchButton.setAttribute("aria-expanded", "true")', "search dialog expanded state"),
+        ('searchCloseButton.focus()', "keyboard focus loop inside search dialog"),
+        ('if (wasOpen) more.focus()', "focus return from More dialog"),
+        ('addEventListener("popstate"', "overlay dismissal when Android back is pressed"),
+        ('menu.querySelector("a[href],button:not([disabled])")?.focus()', "initial focus placement in the More dialog"),
+        ('event.key !== "Tab"', "keyboard focus containment in overlays"),
     ):
         require(marker in js, f"Missing {description}")
-    print(f"Android shell validated across {len(pages)} bundled HTML pages.")
+
+    activity = ACTIVITY.read_text(encoding="utf-8")
+    for marker, description in (
+        ("new FrameLayout(this)", "stable overlay layout for the WebView and loading indicator"),
+        ("ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT", "full-size WebView that cannot resize with progress"),
+        ("ViewGroup.LayoutParams.MATCH_PARENT, dp(3), Gravity.TOP", "loading progress overlaid at the top"),
+        ("layout.addView(progressBar, new FrameLayout.LayoutParams", "progress bar kept outside WebView layout flow"),
+        ("webView.setBackgroundColor(Color.rgb(8, 14, 28))", "dark page-transition background without white flashes"),
+        ("setOverScrollMode(View.OVER_SCROLL_NEVER)", "no overscroll bounce during tab taps"),
+        ("setHorizontalScrollBarEnabled(false)", "no horizontal WebView scrollbar or accidental sideways drift"),
+    ):
+        require(marker in activity, f"MainActivity is missing {description}")
+    require("LinearLayout" not in activity, "progress visibility must not change WebView height")
+    require('<item name="android:windowBackground">#080E1C</item>' in THEME.read_text(encoding="utf-8"),
+            "Android window background should match the app shell during page transitions")
+    print(f"Android shell validated across {len(pages)} bundled HTML pages and a stable native WebView layout.")
 
 
 if __name__ == "__main__":

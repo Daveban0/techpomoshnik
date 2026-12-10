@@ -1,10 +1,11 @@
 (() => {
   "use strict";
   const storageKey = "techpomoshnik-saved-guides";
+  const recentKey = "techpomoshnik-recent-guides";
   const lang = document.documentElement.lang === "en" ? "en" : "ru";
   const copy = lang === "en"
-    ? { save: "☆ Save guide", saved: "★ Saved", remove: "Remove", heading: "Saved guides", empty: "Save a guide with the ☆ button and it will appear here on this device." }
-    : { save: "☆ Сохранить инструкцию", saved: "★ Сохранено", remove: "Убрать", heading: "Сохранённые инструкции", empty: "Нажми ☆ в инструкции — она появится здесь на этом устройстве." };
+    ? { save: "☆ Save guide", saved: "★ Saved", remove: "Remove", heading: "Saved guides", empty: "Save a guide with the ☆ button and it will appear here on this device.", recentHeading: "Recently opened guides", recentClear: "Clear history", recentCleared: "Recently opened guides were cleared.", recentStorageError: "Could not update local recent history." }
+    : { save: "☆ Сохранить инструкцию", saved: "★ Сохранено", remove: "Убрать", heading: "Сохранённые инструкции", empty: "Нажми ☆ в инструкции — она появится здесь на этом устройстве.", recentHeading: "Недавно открытые инструкции", recentClear: "Очистить историю", recentCleared: "История открытых инструкций очищена.", recentStorageError: "Не удалось очистить историю просмотров." };
 
   function readSaved() {
     try {
@@ -18,6 +19,23 @@
 
   function writeSaved(items) {
     try { window.localStorage.setItem(storageKey, JSON.stringify(items)); return true; }
+    catch (_) { return false; }
+  }
+
+  function readRecent() {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(recentKey) || "[]");
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(item => item && Number.isInteger(Number(item.id)) && Number(item.id) >= 1 && Number(item.id) <= 50)
+        .map(item => ({ id: Number(item.id), ruTitle: String(item.ruTitle || "").slice(0, 180), enTitle: String(item.enTitle || "").slice(0, 180), openedAt: Number(item.openedAt) || 0 }))
+        .filter(item => item.ruTitle && item.enTitle)
+        .sort((a, b) => b.openedAt - a.openedAt)
+        .slice(0, 8);
+    } catch (_) { return []; }
+  }
+
+  function writeRecent(items) {
+    try { window.localStorage.setItem(recentKey, JSON.stringify(items.slice(0, 8))); return true; }
     catch (_) { return false; }
   }
 
@@ -60,9 +78,47 @@
     });
   }
 
+  function renderRecentList() {
+    const section = document.querySelector("[data-recent-section]");
+    if (!section) return;
+    const list = section.querySelector("[data-recent-list]");
+    const empty = section.querySelector("[data-recent-empty]");
+    list.replaceChildren();
+    const items = readRecent();
+    empty.hidden = items.length > 0;
+    items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "saved-guide-row";
+      const link = document.createElement("a");
+      link.href = guideUrl(item.id);
+      link.textContent = lang === "en" ? item.enTitle : item.ruTitle;
+      row.append(link);
+      list.append(row);
+    });
+  }
+
+  const recentSection = document.querySelector("[data-recent-section]");
+  if (recentSection) {
+    recentSection.querySelector("[data-recent-clear]").addEventListener("click", () => {
+      const status = recentSection.querySelector("[data-recent-status]");
+      try {
+        window.localStorage.setItem(recentKey, "[]");
+        renderRecentList();
+        status.textContent = copy.recentCleared;
+      } catch (_) {
+        status.textContent = copy.recentStorageError;
+      }
+    });
+    renderRecentList();
+  }
+
   const currentButton = document.querySelector("[data-guide-favorite]");
   if (currentButton) {
     const currentId = Number(currentButton.dataset.guideId);
+    const recent = readRecent().filter(item => item.id !== currentId);
+    recent.unshift({ id: currentId, ruTitle: currentButton.dataset.ruTitle, enTitle: currentButton.dataset.enTitle, openedAt: Date.now() });
+    writeRecent(recent);
+
     updateGuideButton(currentButton, readSaved().some(item => item.id === currentId));
     currentButton.addEventListener("click", () => {
       const items = readSaved();
@@ -83,4 +139,12 @@
     });
   }
   renderSavedList();
+  window.addEventListener("storage", event => {
+    if (event.key !== storageKey && event.key !== recentKey && event.key !== null) return;
+    if (event.key === storageKey || event.key === null) {
+      if (currentButton) updateGuideButton(currentButton, readSaved().some(item => item.id === Number(currentButton.dataset.guideId)));
+      renderSavedList();
+    }
+    if (event.key === recentKey || event.key === null) renderRecentList();
+  });
 })();

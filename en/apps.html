@@ -73,7 +73,11 @@ const apps = [
  {name:"Todoist",icon:"☑️",cat:"Planning",platform:"Cross-platform",desc:"Organise tasks and projects across devices.",url:"https://todoist.com/"},
  {name:"SimpleWear",icon:"⌚",cat:"Watch controls",platform:"Wear OS",desc:"Control selected Android phone functions from a compatible Wear OS watch. The app needs to be installed on both devices; review requested permissions before enabling features.",url:"https://play.google.com/store/apps/details?id=com.thewizrd.simplewear"},
  {name:"Google Fit",icon:"💚",cat:"Activity",platform:"Wear OS",desc:"Google app for viewing activity and workouts on compatible Wear OS watches. It is already installed on many watches; availability depends on the device.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.fitness"},
- {name:"Google Keep for Wear OS",icon:"⌚",cat:"Watch notes",platform:"Wear OS",desc:"Create notes and lists, and manage reminders on compatible Wear OS watches.",url:"https://support.google.com/wearos/answer/7664632"}
+ {name:"Google Keep for Wear OS",icon:"⌚",cat:"Watch notes",platform:"Wear OS",desc:"Create notes and lists, and manage reminders on compatible Wear OS watches.",url:"https://support.google.com/wearos/answer/7664632"},
+ {name:"Signal",icon:"💬",cat:"Private communication",platform:"Cross-platform",desc:"An end-to-end encrypted messenger for private messages and calls. Install it only from the official site or app store.",url:"https://signal.org/download/"},
+ {name:"Google Authenticator",icon:"🔑",cat:"Account security",platform:"Android",desc:"Generate one-time sign-in codes. Keep your account recovery codes somewhere safe and separate.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2"},
+ {name:"Proton Drive",icon:"☁️",cat:"Backups & files",platform:"Cross-platform",desc:"Cloud storage for files and photos; check storage limits, feature availability and sync settings.",url:"https://proton.me/drive"},
+ {name:"Rufus",icon:"💽",cat:"Bootable USB drives",platform:"Windows",desc:"Create bootable USB drives from operating-system images. Writing an image can erase the selected USB drive.",url:"https://rufus.ie/"}
 ];
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty"),sort=document.getElementById("sort"),clearSearch=document.getElementById("clearSearch");
 let category="All";
@@ -102,7 +106,7 @@ function render(){
   const link=document.createElement("a");link.className="app-link";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=a.url.includes("play.google.com")?"Open in Google Play →":a.url.includes("support.google.com")?"Google Help →":"Official website →";
   card.append(top,cat,desc,platform,link);grid.append(card);
  });
- count.textContent=found.length+" apps";
+ count.textContent=found.length+(found.length===1?" app":" apps");
  empty.style.display=found.length?"none":"block";
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{

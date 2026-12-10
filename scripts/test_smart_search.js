@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const window = {};
+vm.runInNewContext(fs.readFileSync("smart-search.js", "utf8"), { window, Set });
+const rank = window.rankGuideSearch;
+
+const russianGuides = [
+  { id: "wifi", cat: "Android", title: "Не работает Wi-Fi", desc: "Проверь телефон, сеть и роутер." },
+  { id: "slow", cat: "Android", title: "Телефон работает медленно", desc: "Проверь скорость, свободную память и фоновые приложения." },
+  { id: "sound", cat: "Windows", title: "Пропал звук на компьютере", desc: "Проверь аудио, громкость и устройство вывода." },
+  { id: "battery", cat: "Android", title: "Батарея быстро разряжается", desc: "Проверь питание и расход энергии." },
+  { id: "notifications", cat: "Android", title: "Не приходят уведомления", desc: "Проверь разрешения и настройки уведомлений." }
+];
+const englishGuides = [
+  { id: "wifi", cat: "Android", title: "Wi-Fi will not connect", desc: "Check the wireless network and router." },
+  { id: "slow", cat: "Android", title: "Phone is running slowly", desc: "Check performance, free storage and background apps." },
+  { id: "sound", cat: "Windows", title: "No sound on a computer", desc: "Check audio, volume and output settings." },
+  { id: "battery", cat: "Android", title: "Battery drains quickly", desc: "Check battery and power settings." },
+  { id: "bluetooth", cat: "Android", title: "Bluetooth headphones will not pair", desc: "Check the Bluetooth connection." },
+  { id: "notifications", cat: "Android", title: "Notifications are not showing", desc: "Check notification permissions." }
+];
+
+for (const [query, expected] of [
+  ["вайфай", "wifi"], ["вай фай не подключается", "wifi"], ["телефон тупит", "slow"],
+  ["нет звука", "sound"], ["аккумулятор садится", "battery"], ["уведомления не приходят", "notifications"]
+]) {
+  assert.equal(rank(russianGuides, query, "", "ru")[0]?.id, expected, `Russian query: ${query}`);
+}
+for (const [query, expected] of [
+  ["wifi", "wifi"], ["phone is slow", "slow"], ["no audio", "sound"],
+  ["battery dies", "battery"], ["wont connect headphones", "bluetooth"], ["notifictions", "notifications"]
+]) {
+  assert.equal(rank(englishGuides, query, "", "en")[0]?.id, expected, `English query: ${query}`);
+}
+assert.deepEqual(Array.from(rank(russianGuides, "", "Windows", "ru"), item => item.id), ["sound"], "category filtering works with an empty query");
+assert.equal(rank(englishGuides, "qzxvblorp", "", "en").length, 0, "unrelated searches stay empty instead of showing misleading matches");
+assert.equal(rank(russianGuides, "qzxvblorp", "", "ru").length, 0, "an unrecognizable mixed-language query should not return arbitrary guides");
+const diagnosticRu = [
+  { id: "charging", cat: "Батарея и питание", title: "Телефон не заряжается или заряжается медленно", desc: "Проверь зарядку, кабель, адаптер и порт." },
+  { id: "monitor", cat: "Экран и подключение", title: "Внешний монитор не показывает изображение", desc: "Проверь экран и подключение." }
+];
+const diagnosticEn = [
+  { id: "charging", cat: "Battery and power", title: "An Android phone will not charge or charges slowly", desc: "Check the charger, cable, adapter and port." },
+  { id: "monitor", cat: "Display and connection", title: "An external monitor shows no picture", desc: "Check the screen and connection." }
+];
+assert.equal(rank(diagnosticRu, "зарядка", "", "ru")[0]?.id, "charging", "charging aliases find the new phone charging flow");
+assert.equal(rank(diagnosticRu, "второй экран", "", "ru")[0]?.id, "monitor", "display aliases find the external monitor flow");
+assert.equal(rank(diagnosticEn, "wont charge", "", "en")[0]?.id, "charging", "English charging aliases find the new phone charging flow");
+assert.equal(rank(diagnosticEn, "second screen", "", "en")[0]?.id, "monitor", "English display aliases find the external monitor flow");
+const homepageMatch = fs.readFileSync("en/index.html", "utf8").match(/const items=(\[[\s\S]*?\]);\s*const suggestions/);
+assert.ok(homepageMatch, "English homepage guide catalogue exists");
+const homepageGuides = JSON.parse(homepageMatch[1]);
+const exactTitleResults = rank(homepageGuides, "Restore a file from the Windows Recycle Bin", "All", "en");
+assert.equal(exactTitleResults.length, 1, "an exact guide title returns only that guide, not loosely related Windows results");
+assert.equal(exactTitleResults[0].url, "guide-39.html");
+assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "All", "en"), item => item.url), ["guide-03.html"], "a single-word Wi-Fi alias returns the direct matching guide");
+console.log("Smart guide search tests passed: bilingual synonyms, typos, exact-match precision, relevance, categories and no-results behavior.");

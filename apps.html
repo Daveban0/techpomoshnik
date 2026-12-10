@@ -90,7 +90,11 @@ const apps = [
  {name:"Todoist",icon:"☑️",cat:"Планирование",platform:"Для нескольких устройств",desc:"Списки задач и планирование дел на разных устройствах.",url:"https://todoist.com/"},
  {name:"SimpleWear",icon:"⌚",cat:"Управление часами",platform:"Wear OS",desc:"Управление некоторыми функциями Android-телефона с совместимых часов Wear OS. Для работы приложение нужно установить на телефон и часы; проверь запрашиваемые разрешения.",url:"https://play.google.com/store/apps/details?id=com.thewizrd.simplewear"},
  {name:"Google Fit",icon:"💚",cat:"Здоровье и активность",platform:"Wear OS",desc:"Приложение Google для просмотра активности и тренировок на совместимых часах Wear OS. На многих часах оно уже установлено; доступность зависит от устройства.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.fitness"},
- {name:"Google Keep для Wear OS",icon:"⌚",cat:"Заметки на часах",platform:"Wear OS",desc:"Создание заметок и списков, а также напоминания на совместимых часах Wear OS.",url:"https://support.google.com/wearos/answer/7664632"}
+ {name:"Google Keep для Wear OS",icon:"⌚",cat:"Заметки на часах",platform:"Wear OS",desc:"Создание заметок и списков, а также напоминания на совместимых часах Wear OS.",url:"https://support.google.com/wearos/answer/7664632"},
+ {name:"Signal",icon:"💬",cat:"Безопасная связь",platform:"Для нескольких устройств",desc:"Мессенджер со сквозным шифрованием для личных сообщений и звонков. Устанавливай только с официального сайта или магазина.",url:"https://signal.org/download/"},
+ {name:"Google Authenticator",icon:"🔑",cat:"Защита аккаунтов",platform:"Android",desc:"Приложение для одноразовых кодов подтверждения входа. Сохрани резервные коды аккаунтов отдельно.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2"},
+ {name:"Proton Drive",icon:"☁️",cat:"Резервные копии и файлы",platform:"Для нескольких устройств",desc:"Облачное хранилище для файлов и фотографий; проверь объём, доступность функций и настройки синхронизации.",url:"https://proton.me/drive"},
+ {name:"Rufus",icon:"💽",cat:"Загрузочные USB-накопители",platform:"Windows",desc:"Создание загрузочных USB-накопителей из образов ОС. Запись может стереть данные на выбранной флешке.",url:"https://rufus.ie/"}
 ];
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty"),sort=document.getElementById("sort"),clearSearch=document.getElementById("clearSearch");
 let category="Все";
@@ -119,7 +123,9 @@ function render(){
   const link=document.createElement("a");link.className="app-link";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=a.url.includes("play.google.com")?"Открыть в Google Play →":a.url.includes("support.google.com")?"Справка Google →":"Официальный сайт →";
   card.append(top,cat,desc,platform,link);grid.append(card);
  });
- count.textContent=found.length+" приложений";
+ const countLastTwo=found.length%100,countLast=found.length%10;
+ const appNoun=countLast===1&&countLastTwo!==11?"приложение":countLast>=2&&countLast<=4&&(countLastTwo<12||countLastTwo>14)?"приложения":"приложений";
+ count.textContent=found.length+" "+appNoun;
  empty.style.display=found.length?"none":"block";
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");document.querySelectorAll(".filters .filter").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));category=b.dataset.filter;render();}));

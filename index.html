@@ -65,7 +65,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <div class="top"><div class="logo">⚡ TechПомощник</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><a href="en/index.html" style="color:white;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;text-decoration:none;font-size:13px">English</a><div class="tag">Техника — понятным языком</div></div></div>
   <h1>Разберись с техникой без лишней сложности</h1>
   <div class="lead">Короткие инструкции по Android, Windows и умным часам. Найди проблему и попробуй решить её пошагово.</div>
-  <form class="search" id="searchForm" role="search"><input id="search" type="search" maxlength="180" list="guideSuggestions" placeholder="Например: не приходят уведомления…" aria-label="Поиск инструкций" aria-describedby="searchHelp" autocomplete="off"><datalist id="guideSuggestions"></datalist><button type="submit" id="searchBtn">Найти</button></form><p class="search-help" id="searchHelp">Ищи своими словами: «телефон быстро садится», «вайфай не работает», «пропал звук».</p>
+  <form class="search" id="searchForm" role="search" aria-label="Поиск по инструкциям"><input id="search" type="search" maxlength="180" list="guideSuggestions" placeholder="Что не работает?" aria-label="Поиск инструкций" aria-describedby="searchHelp" autocomplete="off"><datalist id="guideSuggestions"></datalist><button type="submit" id="searchBtn">Найти</button></form><p class="search-help" id="searchHelp">Ищи своими словами: «телефон быстро садится», «вайфай не работает», «пропал звук».</p>
   <div class="site-install-box"><button class="site-install-action" id="installSite" type="button">Установить TechПомощник</button><p class="site-install-status" id="installStatus" role="status" aria-live="polite" hidden></p><span class="sr-only">После первого открытия посещённые страницы можно читать без интернета.</span></div>
  </div>
 </header>
@@ -97,6 +97,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
  <section class="saved-guides" id="saved-guides" aria-labelledby="saved-guides-title">
   <div class="saved-guides-heading"><h2 id="saved-guides-title">Сохранённые инструкции</h2><span class="hint">Хранятся только в этом браузере</span></div>
   <p data-saved-empty>Нажми ☆ в инструкции — она появится здесь на этом устройстве.</p><div class="saved-guide-list" data-saved-list></div>
+  <div class="recent-guides" data-recent-section aria-labelledby="recent-guides-title"><div class="saved-guides-heading"><h3 id="recent-guides-title">Недавно открытые инструкции</h3><button class="saved-guide-remove" type="button" data-recent-clear>Очистить историю</button></div><p data-recent-empty>Недавно просмотренные инструкции появятся здесь.</p><div class="saved-guide-list" data-recent-list></div><p class="recent-status" data-recent-status role="status" aria-live="polite"></p></div>
  </section>
  <div class="section-head" id="topics"><h2>Популярные инструкции</h2><span class="hint" id="count" aria-live="polite"></span></div>
  <div class="filters" role="group" aria-label="Категории">
@@ -195,7 +196,9 @@ function render(){
   const link=document.createElement("a");link.className="open";link.textContent="Читать инструкцию →";link.href=a.url;
   card.append(icon,cat,title,desc,link);grid.append(card);
  });
- count.textContent=found.length+" инструкций";
+ const countLastTwo=found.length%100,countLast=found.length%10;
+ const guideNoun=countLast===1&&countLastTwo!==11?"инструкция":countLast>=2&&countLast<=4&&(countLastTwo<12||countLastTwo>14)?"инструкции":"инструкций";
+ count.textContent=found.length+" "+guideNoun;
  empty.style.display=found.length?"none":"block";
  document.getElementById("emptyQuery").textContent=rawQuery?`Не нашли инструкцию по запросу: «${rawQuery}».`:"Пока не удалось найти подходящие инструкции.";
  document.getElementById("requestGuide").href="contact.html?ask=guide&search="+encodeURIComponent(rawQuery);
