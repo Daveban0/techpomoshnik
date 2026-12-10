@@ -59,6 +59,9 @@ jobs:
       - name: Test recent guide history
         run: npm run test:recent-guides
 
+      - name: Test diagnostic support summary
+        run: npm run test:diagnostics-summary
+
       - name: Validate the static site
         run: python scripts/validate_site.py
 
