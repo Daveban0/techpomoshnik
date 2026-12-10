@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "test:accessibility": "node scripts/audit_browser_accessibility.js"
+    "test:accessibility": "node scripts/audit_browser_accessibility.js",
+    "test:recent-guides": "node scripts/test_recent_guides.js"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
