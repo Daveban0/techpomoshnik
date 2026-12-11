@@ -76,6 +76,112 @@
   const feedbackChoices = document.createElement("div");
   feedbackChoices.className = "guide-feedback-choices";
   const guideTitle = article.querySelector("h1")?.textContent.trim() || document.title;
+  const speech = window.speechSynthesis;
+  if (speech && typeof window.SpeechSynthesisUtterance === "function") {
+    const audioSection = document.createElement("section");
+    audioSection.className = "guide-audio";
+    audioSection.setAttribute("aria-labelledby", "guide-audio-title");
+    const audioTitle = document.createElement("h2");
+    audioTitle.id = "guide-audio-title";
+    audioTitle.textContent = isEnglish ? "Listen to this guide" : "Прослушать инструкцию";
+    const audioDescription = document.createElement("p");
+    audioDescription.textContent = isEnglish
+      ? "Use your device's speech voice to hear the steps."
+      : "Прослушай шаги с помощью голоса, доступного на устройстве.";
+    const audioActions = document.createElement("div");
+    audioActions.className = "guide-audio-actions";
+    const toggleAudio = document.createElement("button");
+    toggleAudio.type = "button";
+    toggleAudio.className = "guide-audio-button";
+    const stopAudio = document.createElement("button");
+    stopAudio.type = "button";
+    stopAudio.className = "guide-audio-button secondary";
+    stopAudio.disabled = true;
+    const audioStatus = document.createElement("p");
+    audioStatus.className = "guide-audio-status";
+    audioStatus.setAttribute("role", "status");
+    audioStatus.setAttribute("aria-live", "polite");
+    audioStatus.setAttribute("aria-atomic", "true");
+    const labels = isEnglish
+      ? { play: "▶ Read aloud", pause: "Pause", resume: "Resume", stop: "Stop", started: "Reading the guide aloud.", paused: "Reading paused.", resumed: "Reading resumed.", stopped: "Reading stopped.", complete: "Finished reading the guide.", failed: "Speech could not start. Check your device's speech settings and try again." }
+      : { play: "▶ Читать вслух", pause: "Пауза", resume: "Продолжить", stop: "Остановить", started: "Инструкция читается вслух.", paused: "Чтение приостановлено.", resumed: "Чтение продолжено.", stopped: "Чтение остановлено.", complete: "Чтение инструкции завершено.", failed: "Не удалось начать чтение. Проверь настройки синтеза речи на устройстве и попробуй снова." };
+    let activeUtterance = null;
+    let audioState = "idle";
+    const renderAudioState = () => {
+      const label = audioState === "speaking" ? labels.pause : audioState === "paused" ? labels.resume : labels.play;
+      toggleAudio.textContent = label;
+      toggleAudio.setAttribute("aria-label", label);
+      stopAudio.disabled = audioState === "idle";
+    };
+    const cleanGuideText = () => {
+      const copy = article.cloneNode(true);
+      copy.querySelectorAll(".reading-progress,.guide-audio,.guide-share,.guide-feedback,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
+      return copy.textContent.replace(/\s+/g, " ").trim();
+    };
+    const finishAudio = message => {
+      activeUtterance = null;
+      audioState = "idle";
+      renderAudioState();
+      audioStatus.textContent = message;
+    };
+    toggleAudio.textContent = labels.play;
+    toggleAudio.setAttribute("aria-label", labels.play);
+    stopAudio.textContent = labels.stop;
+    stopAudio.setAttribute("aria-label", labels.stop);
+    toggleAudio.addEventListener("click", () => {
+      if (audioState === "speaking") {
+        speech.pause();
+        audioState = "paused";
+        audioStatus.textContent = labels.paused;
+        renderAudioState();
+        return;
+      }
+      if (audioState === "paused") {
+        speech.resume();
+        audioState = "speaking";
+        audioStatus.textContent = labels.resumed;
+        renderAudioState();
+        return;
+      }
+      const text = cleanGuideText();
+      if (!text) return;
+      const utterance = new window.SpeechSynthesisUtterance(text);
+      utterance.lang = isEnglish ? "en-US" : "ru-RU";
+      utterance.onstart = () => {
+        if (activeUtterance !== utterance) return;
+        audioStatus.textContent = labels.started;
+      };
+      utterance.onend = () => {
+        if (activeUtterance === utterance) finishAudio(labels.complete);
+      };
+      utterance.onerror = () => {
+        if (activeUtterance === utterance) finishAudio(labels.failed);
+      };
+      activeUtterance = utterance;
+      audioState = "speaking";
+      audioStatus.textContent = labels.started;
+      renderAudioState();
+      try {
+        speech.cancel();
+        speech.speak(utterance);
+      } catch (_) {
+        finishAudio(labels.failed);
+      }
+    });
+    stopAudio.addEventListener("click", () => {
+      if (audioState === "idle") return;
+      activeUtterance = null;
+      speech.cancel();
+      audioState = "idle";
+      renderAudioState();
+      audioStatus.textContent = labels.stopped;
+    });
+    audioActions.append(toggleAudio, stopAudio);
+    audioSection.append(audioTitle, audioDescription, audioActions, audioStatus);
+    const titleNode = article.querySelector("h1");
+    if (titleNode) titleNode.insertAdjacentElement("afterend", audioSection);
+    window.addEventListener("pagehide", () => speech.cancel(), { once: true });
+  }
   [["helpful", isEnglish ? "Yes, it helped" : "Да, помогла"],
    ["not-helpful", isEnglish ? "Not really" : "Нет, не помогла"]].forEach(([rating, label]) => {
     const link = document.createElement("a");

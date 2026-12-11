@@ -53,6 +53,9 @@ jobs:
       - name: Test text-size controls
         run: npm run test:text-size
 
+      - name: Test guide read-aloud controls
+        run: npm run test:guide-audio
+
       - name: Test localized result counts
         run: node scripts/test_result_counts.js
 

@@ -82,6 +82,8 @@ async function loadPage(url) {
     virtualConsole,
     beforeParse(window) {
       window.matchMedia = () => ({ matches: false, addEventListener() {}, addListener() {}, removeListener() {} });
+      window.speechSynthesis = { speaking: false, paused: false, speak() {}, cancel() {}, pause() {}, resume() {} };
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
       window.scrollTo = () => {};
       window.scrollBy = () => {};
     }
@@ -121,6 +123,11 @@ async function main() {
         const loaded = await loadPage(pageUrl(server, job.file));
         dom = loaded.dom;
         if (loaded.errors.length) runtimeErrors.push(`${job.name}/${path.relative(job.name === "website" ? ROOT : ANDROID_SITE, job.file)}: ${loaded.errors.join("; ")}`);
+        if (/^guide-[0-9]{2}[.]html$/i.test(path.basename(job.file))) {
+          const audio = dom.window.document.querySelector(".guide-audio");
+          assert.ok(audio, `${job.name} guide should expose read-aloud controls when speech is supported`);
+          assert.ok(audio.querySelector("button[aria-label]"), "read-aloud actions need accessible names");
+        }
         const result = await runAxe(dom.window);
         for (const violation of result.violations) {
           const nodes = violation.nodes.map(node => node.target.join(" ")).join(", ");
