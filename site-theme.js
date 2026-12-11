@@ -1,9 +1,17 @@
 (() => {
   "use strict";
   const themeKey = "techpomoshnik-theme";
+  const textSizeKey = "techpomoshnik-text-size";
+  const textSizes = [90, 100, 110, 120, 130];
   const root = document.documentElement;
   const english = root.lang === "en";
   const media = window.matchMedia("(prefers-color-scheme: dark)");
+  let textSize = 100;
+  try {
+    const savedSize = Number(window.localStorage.getItem(textSizeKey));
+    if (textSizes.includes(savedSize)) textSize = savedSize;
+  } catch (_) {}
+  root.style.fontSize = `${textSize}%`;
   let savedTheme = null;
   try {
     const candidate = window.localStorage.getItem(themeKey);
@@ -28,6 +36,46 @@
     syncButton(theme);
   };
 
+  function setupTextSizeControls() {
+    const themeButton = document.getElementById("themeToggle");
+    if (!themeButton || !themeButton.insertAdjacentElement || typeof document.createElement !== "function" || document.querySelector(".text-size-controls")) return;
+    const controls = document.createElement("div");
+    controls.className = "text-size-controls";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", english ? "Reading text size" : "Размер текста для чтения");
+    const decrease = document.createElement("button");
+    decrease.className = "text-size-step";
+    decrease.type = "button";
+    decrease.textContent = "A−";
+    decrease.setAttribute("aria-label", english ? "Decrease text size" : "Уменьшить размер текста");
+    const value = document.createElement("span");
+    value.className = "text-size-value";
+    value.setAttribute("aria-live", "polite");
+    value.setAttribute("aria-atomic", "true");
+    const increase = document.createElement("button");
+    increase.className = "text-size-step";
+    increase.type = "button";
+    increase.textContent = "A+";
+    increase.setAttribute("aria-label", english ? "Increase text size" : "Увеличить размер текста");
+    const render = () => {
+      value.textContent = `${textSize}%`;
+      decrease.disabled = textSize === textSizes[0];
+      increase.disabled = textSize === textSizes[textSizes.length - 1];
+    };
+    const change = direction => {
+      const index = textSizes.indexOf(textSize);
+      textSize = textSizes[Math.max(0, Math.min(textSizes.length - 1, index + direction))];
+      root.style.fontSize = `${textSize}%`;
+      try { window.localStorage.setItem(textSizeKey, String(textSize)); } catch (_) {}
+      render();
+    };
+    decrease.addEventListener("click", () => change(-1));
+    increase.addEventListener("click", () => change(1));
+    controls.append(decrease, value, increase);
+    themeButton.insertAdjacentElement("afterend", controls);
+    render();
+  }
+
   applyTheme(savedTheme || (media.matches ? "dark" : "light"));
 
   // Delegate rather than binding directly so the toggle remains reliable on every static page.
@@ -46,10 +94,38 @@
   });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => syncButton(root.dataset.theme || "light"), { once: true });
+    document.addEventListener("DOMContentLoaded", () => {
+      syncButton(root.dataset.theme || "light");
+      setupTextSizeControls();
+    }, { once: true });
   } else {
     syncButton(root.dataset.theme || "light");
+    setupTextSizeControls();
   }
+
+  window.addEventListener("storage", event => {
+    if (event.key === textSizeKey || event.key === null) {
+      let nextSize = 100;
+      try {
+        const savedSize = Number(window.localStorage.getItem(textSizeKey));
+        if (textSizes.includes(savedSize)) nextSize = savedSize;
+      } catch (_) {}
+      textSize = nextSize;
+      root.style.fontSize = `${textSize}%`;
+      const value = document.querySelector(".text-size-value");
+      const decrease = document.querySelector(".text-size-controls .text-size-step:first-child");
+      const increase = document.querySelector(".text-size-controls .text-size-step:last-child");
+      if (value) value.textContent = `${textSize}%`;
+      if (decrease) decrease.disabled = textSize === textSizes[0];
+      if (increase) increase.disabled = textSize === textSizes[textSizes.length - 1];
+    }
+    if ((event.key === themeKey || event.key === null) && event.newValue !== savedTheme) {
+      const candidate = event.newValue;
+      savedTheme = candidate === "dark" || candidate === "light" ? candidate : null;
+      manualChoice = savedTheme !== null;
+      applyTheme(savedTheme || (media.matches ? "dark" : "light"));
+    }
+  });
 
   if (media.addEventListener) {
     media.addEventListener("change", event => {

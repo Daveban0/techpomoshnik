@@ -49,12 +49,16 @@ def main() -> None:
         ("min-width:0;min-height:48px", "compact menu items that can wrap instead of clipping"),
         ("overflow-wrap:anywhere", "long localized menu labels that remain visible"),
         (".app-theme-choice{grid-column:1/-1", "full-width theme control in the More menu"),
+        (".app-reading-size{grid-column:1/-1", "full-width reading-size controls in the More menu"),
         ("stroke:currentColor;fill:none", "visible outlined search icon"),
         ('data-theme="light"', "light-theme styling"),
     ):
         require(marker in css, f"Missing {description}")
     for marker, description in (
         ('themeToggle', "shared site theme controller"),
+        ('techpomoshnik-text-size', "persistent reading text-size preference"),
+        ('app-reading-size', "in-app reading-size controls"),
+        ("textSizes = [90, 100, 110, 120, 130]", "bounded reading-size settings"),
         ('localStorage.setItem("techpomoshnik-theme"', "persistent theme choice"),
         ("app-bottom-nav", "app navigation"),
         ("app-promo-strip", "homepage feature carousel"),

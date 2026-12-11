@@ -4,8 +4,8 @@
   const path = location.pathname;
   const en = /\/en(?:\/|$)/.test(path);
   const labels = en
-    ? { home: "Home", diagnose: "Diagnostics", apps: "Apps", devices: "Devices", more: "More", search: "Search", placeholder: "Search all guides…", saved: "Saved guides", guides: "All guides", about: "About", feedback: "Feedback", privacy: "Privacy", language: "Русский", light: "Light theme", dark: "Dark theme" }
-    : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", guides: "Все инструкции", about: "О проекте", feedback: "Обратная связь", privacy: "Конфиденциальность", language: "English", light: "Светлая тема", dark: "Тёмная тема" };
+    ? { home: "Home", diagnose: "Diagnostics", apps: "Apps", devices: "Devices", more: "More", search: "Search", placeholder: "Search all guides…", saved: "Saved guides", guides: "All guides", about: "About", feedback: "Feedback", privacy: "Privacy", language: "Русский", light: "Light theme", dark: "Dark theme", textSize: "Reading text size", decreaseText: "Decrease text size", increaseText: "Increase text size" }
+    : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", guides: "Все инструкции", about: "О проекте", feedback: "Обратная связь", privacy: "Конфиденциальность", language: "English", light: "Светлая тема", dark: "Тёмная тема", textSize: "Размер текста для чтения", decreaseText: "Уменьшить размер текста", increaseText: "Увеличить размер текста" };
   const root = doc.documentElement;
   root.classList.add("app-shell");
   const isHomePage = path.endsWith("/index.html") || path.endsWith("/");
@@ -170,6 +170,50 @@
       link.addEventListener("click", () => closeMore());
       menu.append(link);
     });
+    const textSizes = [90, 100, 110, 120, 130];
+    let textSize = 100;
+    try {
+      const savedSize = Number(window.localStorage.getItem("techpomoshnik-text-size"));
+      if (textSizes.includes(savedSize)) textSize = savedSize;
+    } catch (_) {}
+    const textControls = doc.createElement("div");
+    textControls.className = "app-reading-size";
+    textControls.setAttribute("role", "group");
+    textControls.setAttribute("aria-label", labels.textSize);
+    const textLabel = doc.createElement("span");
+    textLabel.className = "app-reading-size-label";
+    textLabel.textContent = labels.textSize;
+    const decreaseText = doc.createElement("button");
+    decreaseText.type = "button";
+    decreaseText.className = "app-reading-size-step";
+    decreaseText.textContent = "A−";
+    decreaseText.setAttribute("aria-label", labels.decreaseText);
+    const textSizeValue = doc.createElement("span");
+    textSizeValue.className = "app-reading-size-value";
+    textSizeValue.setAttribute("aria-live", "polite");
+    textSizeValue.setAttribute("aria-atomic", "true");
+    const increaseText = doc.createElement("button");
+    increaseText.type = "button";
+    increaseText.className = "app-reading-size-step";
+    increaseText.textContent = "A+";
+    increaseText.setAttribute("aria-label", labels.increaseText);
+    const renderTextSize = () => {
+      textSizeValue.textContent = `${textSize}%`;
+      decreaseText.disabled = textSize === textSizes[0];
+      increaseText.disabled = textSize === textSizes[textSizes.length - 1];
+    };
+    const changeTextSize = direction => {
+      const index = textSizes.indexOf(textSize);
+      textSize = textSizes[Math.max(0, Math.min(textSizes.length - 1, index + direction))];
+      root.style.fontSize = `${textSize}%`;
+      try { window.localStorage.setItem("techpomoshnik-text-size", String(textSize)); } catch (_) {}
+      renderTextSize();
+    };
+    decreaseText.addEventListener("click", () => changeTextSize(-1));
+    increaseText.addEventListener("click", () => changeTextSize(1));
+    textControls.append(textLabel, decreaseText, textSizeValue, increaseText);
+    menu.append(textControls);
+    renderTextSize();
     const themeButton = doc.createElement("button");
     themeButton.type = "button";
     themeButton.className = "app-more-item app-theme-choice";
