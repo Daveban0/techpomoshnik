@@ -127,6 +127,12 @@ async function main() {
           const audio = dom.window.document.querySelector(".guide-audio");
           assert.ok(audio, `${job.name} guide should expose read-aloud controls when speech is supported`);
           assert.ok(audio.querySelector("button[aria-label]"), "read-aloud actions need accessible names");
+          const checklist = dom.window.document.querySelector(".guide-step-progress");
+          assert.ok(checklist, `${job.name} guide should expose a step checklist`);
+          assert.ok(checklist.querySelector("progress[aria-label]"), "checklist progress needs an accessible name");
+          assert.ok(checklist.querySelector("[role=status][aria-live]") && checklist.querySelector(".guide-step-reset"),
+            "checklist progress and reset control must be available to assistive technology");
+          assert.ok(dom.window.document.querySelector(".guide-step-checkbox[aria-label]"), "each guide step needs a named checkbox");
         }
         const result = await runAxe(dom.window);
         for (const violation of result.violations) {

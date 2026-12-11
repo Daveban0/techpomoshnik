@@ -56,6 +56,9 @@ jobs:
       - name: Test guide read-aloud controls
         run: npm run test:guide-audio
 
+      - name: Test guide step checklists
+        run: npm run test:guide-steps
+
       - name: Test localized result counts
         run: node scripts/test_result_counts.js
 
