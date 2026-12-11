@@ -4,6 +4,7 @@
   const button = document.getElementById("installSite");
   const status = document.getElementById("installStatus");
   const offlineButton = document.getElementById("downloadOfflineGuides");
+  const removeOfflineButton = document.getElementById("removeOfflineGuides");
   const offlineStatus = document.getElementById("offlineLibraryStatus");
   let installPrompt = null;
 
@@ -36,7 +37,12 @@
         unavailable: "Offline saving is not available in this browser. Install the site or open pages while online.",
         connection: "Connect to the internet before downloading the offline library.",
         failed: "The download could not start. Reload the page and try again.",
-        timeout: "The download is taking too long. Check your connection and try again."
+        timeout: "The download is taking too long. Check your connection and try again.",
+        remove: "Remove offline library copy",
+        removeStart: "Removing the downloaded library…",
+        removed: count => `Removed ${count} offline pages.`,
+        none: "There is no downloaded library to remove.",
+        clearFailed: "Could not remove the offline library. Reload and try again."
       }
     : {
         start: "Загружаем библиотеку инструкций для офлайн-доступа…",
@@ -46,7 +52,12 @@
         unavailable: "Этот браузер не поддерживает офлайн-загрузку. Установи сайт или открывай страницы при подключении к интернету.",
         connection: "Для загрузки библиотеки подключись к интернету.",
         failed: "Не удалось начать загрузку. Обнови страницу и попробуй снова.",
-        timeout: "Загрузка выполняется слишком долго. Проверь подключение и попробуй снова."
+        timeout: "Загрузка выполняется слишком долго. Проверь подключение и попробуй снова.",
+        remove: "Удалить офлайн-копию библиотеки",
+        removeStart: "Удаляем загруженную библиотеку…",
+        removed: count => `Удалено офлайн-страниц: ${count}.`,
+        none: "Скачанной офлайн-библиотеки нет.",
+        clearFailed: "Не удалось удалить офлайн-библиотеку. Обнови страницу и попробуй снова."
       };
 
   function showStatus(message) {
@@ -95,6 +106,8 @@
   const nativeApp = document.querySelector('meta[name="techpomoshnik-native-app"][content="true"]') !== null;
   const embeddedWebView = nativeApp || /;\s*wv\)|\bwv\b/i.test(navigator.userAgent);
   if (offlineButton && embeddedWebView) offlineButton.hidden = true;
+  if (removeOfflineButton && embeddedWebView) removeOfflineButton.hidden = true;
+  if (removeOfflineButton) removeOfflineButton.textContent = offlineMessages.remove;
   if (button && standalone) {
     button.hidden = true;
     showStatus(messages.installed);
@@ -164,6 +177,7 @@
           const data = event.data || {};
           if (data.type === "offline-guides-progress") offlineStatus.textContent = offlineMessages.progress(data.done, data.total);
           if (data.type === "offline-guides-complete") {
+            if (removeOfflineButton) removeOfflineButton.hidden = data.cached === 0;
             finish(data.failed ? offlineMessages.partial(data.cached, data.total) : offlineMessages.complete(data.cached, data.total));
           }
           if (data.type === "offline-guides-error") finish(offlineMessages.failed);
@@ -176,13 +190,62 @@
     });
   }
 
+  if (removeOfflineButton && offlineStatus) {
+    removeOfflineButton.addEventListener("click", async () => {
+      if (!navigator.serviceWorker || typeof MessageChannel !== "function") {
+        offlineStatus.textContent = offlineMessages.unavailable;
+        offlineStatus.hidden = false;
+        return;
+      }
+      removeOfflineButton.disabled = true;
+      offlineStatus.textContent = offlineMessages.removeStart;
+      offlineStatus.hidden = false;
+      let timeout = 0, finished = false, channel = null;
+      const finish = (message, hidden = false) => {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(timeout);
+        removeOfflineButton.disabled = false;
+        removeOfflineButton.hidden = hidden;
+        offlineStatus.textContent = message;
+        channel?.port1.close();
+      };
+      try {
+        const registration = await navigator.serviceWorker.ready;
+        const worker = registration.active || navigator.serviceWorker.controller;
+        if (!worker) throw new Error("No active service worker");
+        channel = new MessageChannel();
+        channel.port1.onmessage = event => {
+          const data = event.data || {};
+          if (data.type === "offline-guides-cleared") finish(data.removed ? offlineMessages.removed(data.removed) : offlineMessages.none, true);
+          if (data.type === "offline-guides-error") finish(offlineMessages.clearFailed);
+        };
+        timeout = window.setTimeout(() => finish(offlineMessages.timeout), 30000);
+        worker.postMessage({ type: "CLEAR_OFFLINE_GUIDES" }, [channel.port2]);
+      } catch (_) {
+        finish(offlineMessages.clearFailed);
+      }
+    });
+  }
+
   if (!embeddedWebView && "serviceWorker" in navigator && location.protocol === "https:") {
     const manifest = document.querySelector('link[rel="manifest"]');
     if (manifest) {
       const scope = new URL("./", manifest.href);
       const worker = new URL("service-worker.js", scope);
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register(worker.href, { scope: scope.href }).catch(() => {
+        navigator.serviceWorker.register(worker.href, { scope: scope.href }).then(registration => {
+          if (!removeOfflineButton || embeddedWebView || typeof MessageChannel !== "function") return;
+          const activeWorker = registration.active || navigator.serviceWorker.controller;
+          if (!activeWorker) return;
+          const channel = new MessageChannel();
+          channel.port1.onmessage = event => {
+            const data = event.data || {};
+            if (data.type === "offline-guides-status") removeOfflineButton.hidden = data.cached === 0;
+            channel.port1.close();
+          };
+          activeWorker.postMessage({ type: "GET_OFFLINE_GUIDES_STATUS" }, [channel.port2]);
+        }).catch(() => {
           /* Offline caching is optional; keep the online site fully usable. */
         });
       }, { once: true });

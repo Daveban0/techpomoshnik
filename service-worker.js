@@ -1,7 +1,8 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v4`;
+const CACHE_NAME = `${CACHE_PREFIX}v5`;
+const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   "index.html", "en/index.html", "offline.html", "en/offline.html",
@@ -33,7 +34,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
+    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME)
       .map(name => caches.delete(name)));
     await self.clients.claim();
   })());
@@ -42,7 +43,7 @@ self.addEventListener("activate", event => {
 async function cacheOfflineLibrary(port) {
   let cached = 0, failed = 0, done = 0;
   try {
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await caches.open(OFFLINE_CACHE_NAME);
     for (let offset = 0; offset < OFFLINE_GUIDE_FILES.length; offset += 4) {
       const batch = OFFLINE_GUIDE_FILES.slice(offset, offset + 4);
       await Promise.all(batch.map(async file => {
@@ -68,10 +69,31 @@ async function cacheOfflineLibrary(port) {
   }
 }
 
+async function countOfflineLibrary(cache) {
+  const present = await Promise.all(OFFLINE_GUIDE_FILES.map(file => cache.match(cacheKey(absolute(file)))));
+  return present.filter(Boolean).length;
+}
+
 self.addEventListener("message", event => {
-  if (event.data?.type !== "CACHE_OFFLINE_GUIDES") return;
+  const type = event.data?.type;
+  if (!["CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES"].includes(type)) return;
   const port = event.ports && event.ports[0];
-  event.waitUntil(cacheOfflineLibrary(port));
+  event.waitUntil((async () => {
+    if (type === "CACHE_OFFLINE_GUIDES") return cacheOfflineLibrary(port);
+    try {
+      const cache = await caches.open(OFFLINE_CACHE_NAME);
+      if (type === "GET_OFFLINE_GUIDES_STATUS") {
+        const cached = await countOfflineLibrary(cache);
+        port?.postMessage({ type: "offline-guides-status", cached, total: OFFLINE_GUIDE_FILES.length });
+        return;
+      }
+      const cached = await countOfflineLibrary(cache);
+      await Promise.all(OFFLINE_GUIDE_FILES.map(file => cache.delete(cacheKey(absolute(file)))));
+      port?.postMessage({ type: "offline-guides-cleared", removed: cached });
+    } catch (_) {
+      port?.postMessage({ type: "offline-guides-error" });
+    }
+  })());
 });
 
 function cacheKey(url) {
@@ -98,6 +120,9 @@ self.addEventListener("fetch", event => {
       } catch (_) {
         const saved = await cache.match(key);
         if (saved) return saved;
+        const offlineLibrary = await caches.open(OFFLINE_CACHE_NAME);
+        const libraryPage = await offlineLibrary.match(key);
+        if (libraryPage) return libraryPage;
         const english = /\/en(?:\/|$)/.test(url.pathname);
         const fallback = await cache.match(absolute(english ? "en/offline.html" : "offline.html"));
         if (fallback) return fallback;

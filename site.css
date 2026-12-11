@@ -239,6 +239,7 @@ html[data-theme="dark"] .guide-favorite[aria-pressed="true"]{background:#1e40af;
 .site-install-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .site-install-action{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:0;padding:10px 15px;border:1px solid #9bb8ff;border-radius:12px;background:#fff;color:#1d4ed8;font:inherit;font-size:14px;font-weight:750;cursor:pointer;box-shadow:0 5px 16px #0f172a12;transition:transform .16s,background .16s}
 .site-install-action:hover{transform:translateY(-1px);background:#f3f7ff}
+.site-install-action[hidden]{display:none!important}
 .site-install-action:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
 .site-install-status{flex:1 1 100%;max-width:620px;margin:0;color:#d6e1f5;font-size:13px;line-height:1.5}
 .site-install-status[hidden]{display:none!important}
