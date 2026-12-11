@@ -15,7 +15,7 @@ function boot({ language = "ru", systemDark = false, storedTheme = null, storage
     attrs: {},
     setAttribute(name, value) { this.attrs[name] = value; }
   };
-  const root = { dataset: {}, lang: language };
+  const root = { dataset: {}, lang: language, style: {} };
   const document = {
     documentElement: root,
     readyState: "loading",
@@ -28,6 +28,7 @@ function boot({ language = "ru", systemDark = false, storedTheme = null, storage
   };
   const window = {
     matchMedia() { return media; },
+    addEventListener() {},
     localStorage: {
       getItem(key) { if (storageBlocked) throw new Error("blocked"); return values.get(key) || null; },
       setItem(key, value) { if (storageBlocked) throw new Error("blocked"); values.set(key, value); }

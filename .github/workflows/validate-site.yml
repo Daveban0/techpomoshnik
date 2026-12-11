@@ -50,6 +50,9 @@ jobs:
       - name: Test theme toggle labels
         run: node scripts/test_theme_toggle.js
 
+      - name: Test text-size controls
+        run: npm run test:text-size
+
       - name: Test localized result counts
         run: node scripts/test_result_counts.js
 

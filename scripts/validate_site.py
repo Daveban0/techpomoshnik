@@ -283,6 +283,9 @@ def check_primary_navigation() -> None:
         ('english ? "Light theme" : "Светлая тема"', "light-theme action label"),
         ('english ? "Dark theme" : "Тёмная тема"', "dark-theme action label"),
         ('aria-pressed', "accessible theme state"),
+        ('techpomoshnik-text-size', "persistent reading text-size preference"),
+        ('text-size-controls', "injected reading text-size controls"),
+        ('textSizes = [90, 100, 110, 120, 130]', "bounded, stepwise text scaling"),
     ):
         if marker not in theme_script_content:
             fail(f"site-theme.js: missing {description}")
@@ -291,6 +294,8 @@ def check_primary_navigation() -> None:
             or '.theme-toggle::before{content:"☀"' not in theme_css
             or '.theme-toggle[aria-pressed="true"]::before{content:"☾"}' not in theme_css):
         fail("site.css: dark theme or theme-toggle icon/state indicators are missing or inconsistent")
+    if '.text-size-controls' not in theme_css or '.text-size-step:disabled' not in theme_css:
+        fail("site.css: accessible reading-size control layout or limit state is missing")
     if len(errors) == error_count:
         passed(f"Shared bilingual navigation, guide search, theme and saved-guide controls are present on {len(html_files)} pages")
 
@@ -382,7 +387,7 @@ def check_pwa_support() -> None:
         if marker not in pwa_script:
             fail(f"pwa.js: missing offline library management behavior {marker!r}")
     worker = read_text("service-worker.js")
-    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v5`", "OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
+    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v6`", "OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
     passed("Installable PWA supports bilingual offline library download, status and cache removal")
@@ -746,7 +751,7 @@ def check_diagnostics() -> None:
 
     if "sessionStorage" not in read_text("diagnostics-progress.js"):
         fail("diagnostics-progress.js must keep diagnostic state in per-tab session storage")
-    for privacy_path, markers in (("privacy.html", ("вкладке", "не отправляются на сервер", "кэше браузера")), ("en/privacy.html", ("current tab", "not sent to a server", "caches the site shell"))):
+    for privacy_path, markers in (("privacy.html", ("вкладке", "не отправляются на сервер", "кэше браузера", "размер текста для чтения")), ("en/privacy.html", ("current tab", "not sent to a server", "caches the site shell", "reading text size"))):
         privacy = read_text(privacy_path)
         if any(marker not in privacy for marker in markers):
             fail(f"{privacy_path}: local diagnostics progress storage is not transparently explained")
