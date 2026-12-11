@@ -87,6 +87,83 @@
     stepProgress.append(stepTitle, stepMeter, stepStatus, resetSteps);
     stepItems[0].parentElement.insertAdjacentElement("beforebegin", stepProgress);
   }
+  const noteKey = `techpomoshnik-guide-notes-${currentId}`;
+  const noteCopy = isEnglish
+    ? { title: "My notes for this guide", label: "Private notes", hint: "Add device details or what you tried. Do not enter passwords, verification codes or sensitive personal information.", clear: "Clear note", empty: "Notes stay in this browser only.", saved: "Note saved on this device.", cleared: "Note cleared.", changed: "Note updated in another tab.", failed: "Could not save the note in this browser." }
+    : { title: "Мои заметки к инструкции", label: "Личные заметки", hint: "Запиши модель устройства или что уже пробовал. Не указывай пароли, коды подтверждения и конфиденциальные данные.", clear: "Очистить заметку", empty: "Заметка хранится только в этом браузере.", saved: "Заметка сохранена на этом устройстве.", cleared: "Заметка удалена.", changed: "Заметка обновлена в другой вкладке.", failed: "Не удалось сохранить заметку в этом браузере." };
+  const noteSection = document.createElement("section");
+  noteSection.className = "guide-notes";
+  noteSection.setAttribute("aria-labelledby", "guide-notes-title");
+  const noteTitle = document.createElement("h2");
+  noteTitle.id = "guide-notes-title";
+  noteTitle.textContent = noteCopy.title;
+  const noteLabel = document.createElement("label");
+  noteLabel.htmlFor = "guide-note-input";
+  noteLabel.textContent = noteCopy.label;
+  const noteHint = document.createElement("p");
+  noteHint.className = "guide-notes-hint";
+  noteHint.id = "guide-note-hint";
+  noteHint.textContent = noteCopy.hint;
+  const noteField = document.createElement("textarea");
+  noteField.id = "guide-note-input";
+  noteField.setAttribute("aria-describedby", "guide-note-hint guide-note-count");
+  noteField.maxLength = 1000;
+  noteField.rows = 4;
+  noteField.autocomplete = "off";
+  noteField.spellcheck = true;
+  const noteCount = document.createElement("span");
+  noteCount.className = "guide-notes-count";
+  noteCount.id = "guide-note-count";
+  const noteStatus = document.createElement("p");
+  noteStatus.className = "guide-notes-status";
+  noteStatus.setAttribute("role", "status");
+  noteStatus.setAttribute("aria-live", "polite");
+  noteStatus.setAttribute("aria-atomic", "true");
+  const clearNote = document.createElement("button");
+  clearNote.type = "button";
+  clearNote.className = "guide-notes-clear";
+  clearNote.textContent = noteCopy.clear;
+  const readNote = () => {
+    try { return (window.localStorage.getItem(noteKey) || "").slice(0, 1000); }
+    catch (_) { return null; }
+  };
+  const updateNoteView = message => {
+    noteCount.textContent = `${noteField.value.length}/1000`;
+    clearNote.disabled = noteField.value.length === 0;
+    if (message) noteStatus.textContent = message;
+  };
+  let noteSaveTimer = 0;
+  const savedNote = readNote();
+  noteField.value = savedNote || "";
+  updateNoteView(savedNote === null ? noteCopy.failed : noteField.value ? noteCopy.saved : noteCopy.empty);
+  noteField.addEventListener("input", () => {
+    let saved = false;
+    try { window.localStorage.setItem(noteKey, noteField.value); saved = true; }
+    catch (_) {}
+    updateNoteView();
+    window.clearTimeout(noteSaveTimer);
+    noteSaveTimer = window.setTimeout(() => {
+      noteStatus.textContent = saved ? noteCopy.saved : noteCopy.failed;
+    }, 650);
+  });
+  clearNote.addEventListener("click", () => {
+    noteField.value = "";
+    let saved = false;
+    try { window.localStorage.removeItem(noteKey); saved = true; }
+    catch (_) {}
+    window.clearTimeout(noteSaveTimer);
+    updateNoteView(saved ? noteCopy.cleared : noteCopy.failed);
+    noteField.focus();
+  });
+  window.addEventListener("storage", event => {
+    if (event.key !== noteKey && event.key !== null) return;
+    const changedNote = readNote();
+    noteField.value = changedNote || "";
+    updateNoteView(changedNote === null ? noteCopy.failed : noteCopy.changed);
+  });
+  noteSection.append(noteTitle, noteLabel, noteField, noteHint, noteCount, clearNote, noteStatus);
+  if (stepItems.length) stepItems[0].parentElement.insertAdjacentElement("beforebegin", noteSection);
+  else article.append(noteSection);
   const progressTrack = document.createElement("div");
   progressTrack.className = "reading-progress";
   progressTrack.setAttribute("role", "progressbar");
@@ -188,7 +265,7 @@
     };
     const cleanGuideText = () => {
       const copy = article.cloneNode(true);
-      copy.querySelectorAll(".reading-progress,.guide-step-progress,.guide-step-checkbox,.guide-audio,.guide-share,.guide-feedback,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
+      copy.querySelectorAll(".reading-progress,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
       return copy.textContent.replace(/\s+/g, " ").trim();
     };
     const finishAudio = message => {
