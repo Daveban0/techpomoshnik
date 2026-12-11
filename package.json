@@ -5,7 +5,8 @@
     "test:diagnostics-summary": "node scripts/test_diagnostics_summary.js",
     "test:offline-library": "node scripts/test_offline_library.js",
     "test:text-size": "node scripts/test_text_size.js",
-    "test:guide-audio": "node scripts/test_guide_audio.js"
+    "test:guide-audio": "node scripts/test_guide_audio.js",
+    "test:guide-steps": "node scripts/test_guide_steps.js"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

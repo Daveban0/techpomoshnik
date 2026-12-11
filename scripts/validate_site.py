@@ -387,7 +387,7 @@ def check_pwa_support() -> None:
         if marker not in pwa_script:
             fail(f"pwa.js: missing offline library management behavior {marker!r}")
     worker = read_text("service-worker.js")
-    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v7`", "OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
+    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v8`", "OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
     passed("Installable PWA supports bilingual offline library download, status and cache removal")
@@ -751,7 +751,7 @@ def check_diagnostics() -> None:
 
     if "sessionStorage" not in read_text("diagnostics-progress.js"):
         fail("diagnostics-progress.js must keep diagnostic state in per-tab session storage")
-    for privacy_path, markers in (("privacy.html", ("вкладке", "не отправляются на сервер", "кэше браузера", "размер текста для чтения")), ("en/privacy.html", ("current tab", "not sent to a server", "caches the site shell", "reading text size"))):
+    for privacy_path, markers in (("privacy.html", ("вкладке", "не отправляются на сервер", "кэше браузера", "размер текста для чтения", "отметки шагов")), ("en/privacy.html", ("current tab", "not sent to a server", "caches the site shell", "reading text size", "checked guide steps"))):
         privacy = read_text(privacy_path)
         if any(marker not in privacy for marker in markers):
             fail(f"{privacy_path}: local diagnostics progress storage is not transparently explained")
@@ -923,12 +923,17 @@ def check_guide_sharing() -> None:
             fail(f"Guide read-aloud feature is missing {marker}")
     if ".guide-audio" not in css or ".guide-audio-button" not in css or ".guide-audio" not in css[css.find("@media print"):]:
         fail("site.css is missing read-aloud controls or print suppression")
+    for marker in ("guide-step-progress", "techpomoshnik-guide-progress-", "article.querySelectorAll(\":scope > ol > li, :scope > section.step\")", "localStorage.setItem(stepKey", "aria-live", "stepChecks.filter"):
+        if marker not in script:
+            fail(f"Guide checklist is missing {marker}")
+    if ".guide-step-checkbox:focus-visible" not in css or ".guide-step-reset" not in css:
+        fail("site.css is missing accessible guide checklist controls")
     for path in ("guide-01.html", "en/guide-01.html"):
         content = read_text(path)
         expected = 'src="related-guides.js"' if path == "guide-01.html" else 'src="../related-guides.js"'
         if expected not in content:
             fail(f"{path}: shared guide script is not loaded")
-    passed("All 100 guides receive native sharing and a copy-link fallback with accessible status feedback")
+    passed("All 100 guides receive saved step checklists, accessible read-aloud controls and native sharing")
 
 
 def check_shared_assets_and_info_pages() -> None:

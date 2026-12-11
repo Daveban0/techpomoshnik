@@ -55,7 +55,7 @@ assert.equal(ru.spoken.length, 1);
 assert.equal(ru.spoken[0].lang, "ru-RU", "Russian pages request a Russian speech voice");
 assert.match(ru.spoken[0].text, /Test troubleshooting guide/);
 assert.match(ru.spoken[0].text, /Open the settings menu/);
-assert.doesNotMatch(ru.spoken[0].text, /Do not read this control|Back to guides|Читать вслух/,
+assert.doesNotMatch(ru.spoken[0].text, /Do not read this control|Back to guides|Читать вслух|Отметки шагов|Выполнено шагов/,
   "speech excludes navigation and interactive controls");
 assert.equal(ruToggle.textContent, "Пауза");
 assert.equal(ruStop.disabled, false);

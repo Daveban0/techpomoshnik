@@ -72,7 +72,7 @@ async function exerciseWorker(failingPath = "") {
   assert.ok(downloadMessages.some(message => message.type === "offline-guides-progress" && message.done === 112));
   assert.equal([...result.stored.keys()].filter(key => key.startsWith("techpomoshnik-shell-offline-v1:")).length, 112,
     "explicit offline downloads use a dedicated cache");
-  assert.equal([...result.stored.keys()].filter(key => key === "techpomoshnik-shell-v7:https://example.test/techpomoshnik/guide-01.html").length, 0,
+  assert.equal([...result.stored.keys()].filter(key => key === "techpomoshnik-shell-v8:https://example.test/techpomoshnik/guide-01.html").length, 0,
     "the offline pack does not overwrite normal runtime guide cache entries");
 
   const status = await result.send("GET_OFFLINE_GUIDES_STATUS");

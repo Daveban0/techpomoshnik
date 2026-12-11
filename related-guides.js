@@ -14,6 +14,79 @@
   const article = document.querySelector("main article");
   if (!article) return;
   const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
+  const stepItems = Array.from(article.querySelectorAll(":scope > ol > li, :scope > section.step"));
+  if (stepItems.length) {
+    const stepKey = `techpomoshnik-guide-progress-${currentId}`;
+    const copy = isEnglish
+      ? { title: "Step checklist", label: index => `Mark step ${index} complete`, reset: "Reset checks", count: (done, total) => `${done} of ${total} steps complete.`, cleared: "Step checks reset.", storageError: "Could not save this progress in browser storage." }
+      : { title: "Отметки шагов", label: index => `Отметить шаг ${index} выполненным`, reset: "Сбросить отметки", count: (done, total) => `Выполнено шагов: ${done} из ${total}.`, cleared: "Отметки шагов сброшены.", storageError: "Не удалось сохранить прогресс в хранилище браузера." };
+    const stepProgress = document.createElement("section");
+    stepProgress.className = "guide-step-progress";
+    stepProgress.setAttribute("role", "group");
+    stepProgress.setAttribute("aria-labelledby", "guide-step-progress-title");
+    const stepTitle = document.createElement("strong");
+    stepTitle.className = "guide-step-progress-title";
+    stepTitle.id = "guide-step-progress-title";
+    stepTitle.textContent = copy.title;
+    const stepMeter = document.createElement("progress");
+    stepMeter.className = "guide-step-meter";
+    stepMeter.max = stepItems.length;
+    stepMeter.value = 0;
+    stepMeter.setAttribute("aria-label", isEnglish ? "Completed steps" : "Выполненные шаги");
+    const stepStatus = document.createElement("p");
+    stepStatus.className = "guide-step-status";
+    stepStatus.setAttribute("role", "status");
+    stepStatus.setAttribute("aria-live", "polite");
+    stepStatus.setAttribute("aria-atomic", "true");
+    const resetSteps = document.createElement("button");
+    resetSteps.type = "button";
+    resetSteps.className = "guide-step-reset";
+    resetSteps.textContent = copy.reset;
+    const stepChecks = stepItems.map((item, index) => {
+      item.classList.add("guide-step-item");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "guide-step-checkbox";
+      checkbox.dataset.guideStepControl = "true";
+      checkbox.setAttribute("aria-label", copy.label(index + 1));
+      item.prepend(checkbox);
+      return checkbox;
+    });
+    const readChecks = () => {
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(stepKey) || "[]");
+        return Array.isArray(saved) ? stepChecks.map((_, index) => saved[index] === true) : stepChecks.map(() => false);
+      } catch (_) { return stepChecks.map(() => false); }
+    };
+    const writeChecks = () => {
+      try { window.localStorage.setItem(stepKey, JSON.stringify(stepChecks.map(check => check.checked))); return true; }
+      catch (_) { return false; }
+    };
+    const renderStepProgress = (prefix = "") => {
+      const done = stepChecks.filter(check => check.checked).length;
+      stepMeter.value = done;
+      resetSteps.disabled = done === 0;
+      stepStatus.textContent = `${prefix}${prefix ? " " : ""}${copy.count(done, stepChecks.length)}`;
+    };
+    readChecks().forEach((checked, index) => { stepChecks[index].checked = checked; });
+    renderStepProgress();
+    stepChecks.forEach(check => check.addEventListener("change", () => {
+      const saved = writeChecks();
+      renderStepProgress(saved ? "" : copy.storageError);
+    }));
+    resetSteps.addEventListener("click", () => {
+      stepChecks.forEach(check => { check.checked = false; });
+      const saved = writeChecks();
+      renderStepProgress(saved ? copy.cleared : copy.storageError);
+    });
+    window.addEventListener("storage", event => {
+      if (event.key !== stepKey && event.key !== null) return;
+      readChecks().forEach((checked, index) => { stepChecks[index].checked = checked; });
+      renderStepProgress();
+    });
+    stepProgress.append(stepTitle, stepMeter, stepStatus, resetSteps);
+    stepItems[0].parentElement.insertAdjacentElement("beforebegin", stepProgress);
+  }
   const progressTrack = document.createElement("div");
   progressTrack.className = "reading-progress";
   progressTrack.setAttribute("role", "progressbar");
@@ -115,7 +188,7 @@
     };
     const cleanGuideText = () => {
       const copy = article.cloneNode(true);
-      copy.querySelectorAll(".reading-progress,.guide-audio,.guide-share,.guide-feedback,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
+      copy.querySelectorAll(".reading-progress,.guide-step-progress,.guide-step-checkbox,.guide-audio,.guide-share,.guide-feedback,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
       return copy.textContent.replace(/\s+/g, " ").trim();
     };
     const finishAudio = message => {
