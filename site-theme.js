@@ -12,6 +12,13 @@
     if (usesNativeTextZoom) {
       root.style.fontSize = "100%";
       try { nativeBridge.setTextZoom(size); } catch (_) {}
+      return;
+    }
+    const contentRegions = typeof document.querySelectorAll === "function"
+      ? document.querySelectorAll("main") : [];
+    if (contentRegions.length) {
+      root.style.fontSize = "100%";
+      contentRegions.forEach(region => { region.style.zoom = String(size / 100); });
     } else {
       root.style.fontSize = `${size}%`;
     }

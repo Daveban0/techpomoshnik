@@ -39,33 +39,40 @@ assert.equal(ru.value.textContent, "100%");
 assert.equal(ru.decrease.getAttribute("aria-label"), "Уменьшить размер текста");
 assert.equal(ru.increase.getAttribute("aria-label"), "Увеличить размер текста");
 assert.equal(ru.window.document.documentElement.style.fontSize, "100%");
+assert.equal(ru.window.document.querySelector("main").style.zoom, "1");
 ru.increase.click();
 assert.equal(ru.value.textContent, "110%");
-assert.equal(ru.window.document.documentElement.style.fontSize, "110%");
+assert.equal(ru.window.document.documentElement.style.fontSize, "100%");
+assert.equal(ru.window.document.querySelector("main").style.zoom, "1.1", "main reading content scales visually");
 assert.equal(ru.window.localStorage.getItem("techpomoshnik-text-size"), "110");
 for (let i = 0; i < 5; i++) ru.increase.click();
 assert.equal(ru.value.textContent, "130%", "the increase action stops at the supported maximum");
+assert.equal(ru.window.document.querySelector("main").style.zoom, "1.3");
 assert.equal(ru.increase.disabled, true);
 for (let i = 0; i < 8; i++) ru.decrease.click();
 assert.equal(ru.value.textContent, "90%", "the decrease action stops at the supported minimum");
+assert.equal(ru.window.document.querySelector("main").style.zoom, "0.9");
 assert.equal(ru.decrease.disabled, true);
 ru.dom.window.close();
 
 const en = boot({ language: "en", saved: 120 });
 assert.equal(en.value.textContent, "120%", "saved text size is restored on another page");
-assert.equal(en.window.document.documentElement.style.fontSize, "120%");
+assert.equal(en.window.document.documentElement.style.fontSize, "100%");
+assert.equal(en.window.document.querySelector("main").style.zoom, "1.2");
 assert.equal(en.controls.getAttribute("aria-label"), "Reading text size");
 assert.equal(en.increase.getAttribute("aria-label"), "Increase text size");
 en.window.localStorage.setItem("techpomoshnik-text-size", "90");
 en.window.dispatchEvent(new en.window.StorageEvent("storage", { key: "techpomoshnik-text-size", newValue: "90" }));
 assert.equal(en.value.textContent, "90%", "text-size changes from another tab synchronize immediately");
+assert.equal(en.window.document.querySelector("main").style.zoom, "0.9");
 assert.equal(en.decrease.disabled, true);
 en.dom.window.close();
 
 const blocked = boot({ blocked: true });
 assert.doesNotThrow(() => blocked.increase.click(), "font size can be changed when local storage is blocked");
 assert.equal(blocked.value.textContent, "110%");
-assert.equal(blocked.window.document.documentElement.style.fontSize, "110%");
+assert.equal(blocked.window.document.documentElement.style.fontSize, "100%");
+assert.equal(blocked.window.document.querySelector("main").style.zoom, "1.1");
 blocked.dom.window.close();
 
 const nativeDom = new JSDOM(`<!doctype html><html lang="ru"><body><header><div class="top"><nav><button id="themeToggle" type="button"></button></nav></div></header><main><article><h1>Native app text-size test</h1><p>Readable guide text.</p></article></main></body></html>`, {
