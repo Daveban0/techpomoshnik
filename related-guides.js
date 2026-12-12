@@ -89,8 +89,8 @@
   }
   const noteKey = `techpomoshnik-guide-notes-${currentId}`;
   const noteCopy = isEnglish
-    ? { title: "My notes for this guide", label: "Private notes", hint: "Add device details or what you tried. Do not enter passwords, verification codes or sensitive personal information.", clear: "Clear note", empty: "Notes stay in this browser only.", saved: "Note saved on this device.", cleared: "Note cleared.", changed: "Note updated in another tab.", failed: "Could not save the note in this browser." }
-    : { title: "Мои заметки к инструкции", label: "Личные заметки", hint: "Запиши модель устройства или что уже пробовал. Не указывай пароли, коды подтверждения и конфиденциальные данные.", clear: "Очистить заметку", empty: "Заметка хранится только в этом браузере.", saved: "Заметка сохранена на этом устройстве.", cleared: "Заметка удалена.", changed: "Заметка обновлена в другой вкладке.", failed: "Не удалось сохранить заметку в этом браузере." };
+    ? { title: "My notes for this guide", label: "Private notes", hint: "Add device details or what you tried. Do not enter passwords, verification codes or sensitive personal information.", copy: "Copy note", copied: "Note copied to clipboard.", copyFailed: "Could not copy automatically. Select and copy the note manually.", clear: "Clear note", empty: "Notes stay in this browser only.", saved: "Note saved on this device.", cleared: "Note cleared.", changed: "Note updated in another tab.", failed: "Could not save the note in this browser." }
+    : { title: "Мои заметки к инструкции", label: "Личные заметки", hint: "Запиши модель устройства или что уже пробовал. Не указывай пароли, коды подтверждения и конфиденциальные данные.", copy: "Скопировать заметку", copied: "Заметка скопирована в буфер обмена.", copyFailed: "Не удалось скопировать автоматически. Выдели и скопируй заметку вручную.", clear: "Очистить заметку", empty: "Заметка хранится только в этом браузере.", saved: "Заметка сохранена на этом устройстве.", cleared: "Заметка удалена.", changed: "Заметка обновлена в другой вкладке.", failed: "Не удалось сохранить заметку в этом браузере." };
   const noteSection = document.createElement("section");
   noteSection.className = "guide-notes";
   noteSection.setAttribute("aria-labelledby", "guide-notes-title");
@@ -119,6 +119,12 @@
   noteStatus.setAttribute("role", "status");
   noteStatus.setAttribute("aria-live", "polite");
   noteStatus.setAttribute("aria-atomic", "true");
+  const noteActions = document.createElement("div");
+  noteActions.className = "guide-notes-actions";
+  const copyNoteButton = document.createElement("button");
+  copyNoteButton.type = "button";
+  copyNoteButton.className = "guide-notes-copy";
+  copyNoteButton.textContent = noteCopy.copy;
   const clearNote = document.createElement("button");
   clearNote.type = "button";
   clearNote.className = "guide-notes-clear";
@@ -130,12 +136,38 @@
   const updateNoteView = message => {
     noteCount.textContent = `${noteField.value.length}/1000`;
     clearNote.disabled = noteField.value.length === 0;
+    copyNoteButton.disabled = noteField.value.length === 0;
     if (message) noteStatus.textContent = message;
   };
   let noteSaveTimer = 0;
   const savedNote = readNote();
   noteField.value = savedNote || "";
   updateNoteView(savedNote === null ? noteCopy.failed : noteField.value ? noteCopy.saved : noteCopy.empty);
+  copyNoteButton.addEventListener("click", async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(noteField.value);
+      } else {
+        const copyField = document.createElement("textarea");
+        copyField.value = noteField.value;
+        copyField.setAttribute("readonly", "");
+        copyField.style.position = "fixed";
+        copyField.style.opacity = "0";
+        document.body.append(copyField);
+        copyField.select();
+        let copied = false;
+        try { copied = document.execCommand("copy"); }
+        finally { copyField.remove(); }
+        if (!copied) throw new Error("Clipboard unavailable");
+      }
+      window.clearTimeout(noteSaveTimer);
+      noteStatus.textContent = noteCopy.copied;
+    } catch (_) {
+      noteField.focus();
+      noteField.select();
+      noteStatus.textContent = noteCopy.copyFailed;
+    }
+  });
   noteField.addEventListener("input", () => {
     let saved = false;
     try { window.localStorage.setItem(noteKey, noteField.value); saved = true; }
@@ -161,7 +193,8 @@
     noteField.value = changedNote || "";
     updateNoteView(changedNote === null ? noteCopy.failed : noteCopy.changed);
   });
-  noteSection.append(noteTitle, noteLabel, noteField, noteHint, noteCount, clearNote, noteStatus);
+  noteActions.append(copyNoteButton, clearNote);
+  noteSection.append(noteTitle, noteLabel, noteField, noteHint, noteCount, noteActions, noteStatus);
   if (stepItems.length) stepItems[0].parentElement.insertAdjacentElement("beforebegin", noteSection);
   else article.append(noteSection);
   const progressTrack = document.createElement("div");
