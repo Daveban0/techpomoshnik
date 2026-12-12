@@ -37,7 +37,10 @@ function boot({ language = "ru", id = 5, blocked = false, initialNote = null } =
   assert.equal(ru.field.maxLength, 1000);
   assert.match(ru.section.textContent, /Не указывай пароли/);
   assert.equal(ru.section.querySelector("[role=status]").textContent, "Заметка хранится только в этом браузере.");
-  const clear = ru.section.querySelector("button");
+  const copyButton = ru.section.querySelector(".guide-notes-copy");
+  const clear = ru.section.querySelector(".guide-notes-clear");
+  assert.equal(copyButton.textContent, "Скопировать заметку");
+  assert.equal(copyButton.disabled, true);
   assert.equal(clear.disabled, true);
   ru.field.value = "Pixel 8; уже перезапустил устройство";
   ru.field.dispatchEvent(new ru.window.Event("input", { bubbles: true }));
@@ -46,11 +49,20 @@ function boot({ language = "ru", id = 5, blocked = false, initialNote = null } =
   assert.equal(clear.disabled, false);
   await new Promise(resolve => ru.window.setTimeout(resolve, 700));
   assert.equal(ru.section.querySelector("[role=status]").textContent, "Заметка сохранена на этом устройстве.");
+  let copiedText = "";
+  Object.defineProperty(ru.window.navigator, "clipboard", {
+    configurable: true, value: { writeText: async value => { copiedText = value; } }
+  });
+  ru.window.isSecureContext = true;
+  copyButton.click();
+  await new Promise(resolve => ru.window.setTimeout(resolve, 0));
+  assert.equal(copiedText, ru.field.value, "the user can copy a note to share it manually");
+  assert.equal(ru.section.querySelector("[role=status]").textContent, "Заметка скопирована в буфер обмена.");
   ru.dom.window.close();
 
   const restored = boot({ initialNote: "Saved diagnostic detail" });
   assert.equal(restored.field.value, "Saved diagnostic detail", "saved notes are restored for the same guide");
-  restored.section.querySelector("button").click();
+  restored.section.querySelector(".guide-notes-clear").click();
   assert.equal(restored.field.value, "");
   assert.equal(restored.window.localStorage.getItem("techpomoshnik-guide-notes-5"), null, "clear removes the note from storage");
   assert.equal(restored.section.querySelector("[role=status]").textContent, "Заметка удалена.");
@@ -64,6 +76,7 @@ function boot({ language = "ru", id = 5, blocked = false, initialNote = null } =
   const english = boot({ language: "en", initialNote: "Router model: AX3000" });
   assert.equal(english.section.querySelector("h2").textContent, "My notes for this guide");
   assert.equal(english.section.querySelector("label").textContent, "Private notes");
+  assert.equal(english.section.querySelector(".guide-notes-copy").textContent, "Copy note");
   assert.equal(english.field.value, "Router model: AX3000");
   assert.match(english.section.textContent, /Do not enter passwords/);
   const externalValue = "Changed in another tab";
@@ -86,9 +99,13 @@ function boot({ language = "ru", id = 5, blocked = false, initialNote = null } =
   await new Promise(resolve => blocked.window.setTimeout(resolve, 700));
   assert.equal(blocked.section.querySelector("[role=status]").textContent, "Не удалось сохранить заметку в этом браузере.",
     "the note editor remains usable and explains blocked storage");
+  blocked.section.querySelector(".guide-notes-copy").click();
+  assert.equal(blocked.window.document.activeElement, blocked.field, "copy failure selects the note for manual copying");
+  assert.equal(blocked.section.querySelector("[role=status]").textContent,
+    "Не удалось скопировать автоматически. Выдели и скопируй заметку вручную.");
   blocked.dom.window.close();
 
-  console.log("Guide notes tests pass localization, per-guide persistence, clear, cross-tab sync and blocked-storage handling.");
+  console.log("Guide notes tests pass localization, per-guide persistence, copy, clear, cross-tab sync and blocked-storage handling.");
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;

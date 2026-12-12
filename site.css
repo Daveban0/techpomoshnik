@@ -77,13 +77,16 @@ html[data-theme="dark"] .guide-step-reset{background:#1b2a3e;border-color:#47556
 .guide-notes textarea:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
 .guide-notes-hint{margin:7px 0;color:#64748b;font-size:.86rem;line-height:1.45}
 .guide-notes-count{display:inline-block;margin:0 10px 0 0;color:#64748b;font-size:.82rem;font-variant-numeric:tabular-nums}
-.guide-notes-clear{min-height:40px;padding:7px 11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#334155;font:inherit;font-size:.86rem;font-weight:650}
+.guide-notes-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.guide-notes-copy,.guide-notes-clear{min-height:40px;padding:7px 11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#334155;font:inherit;font-size:.86rem;font-weight:650}
+.guide-notes-copy:disabled,.guide-notes-clear:disabled{opacity:.55;cursor:not-allowed}
+.guide-notes-copy:focus-visible,.guide-notes-clear:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
 .guide-notes-status{min-height:1.35em;margin:8px 0 0;color:#526174;font-size:.86rem}
 html[data-theme="dark"] .guide-notes{background:#142033;border-color:#334155;color:#e5edf7}
 html[data-theme="dark"] .guide-notes textarea{background:#0f172a;color:#e2e8f0;border-color:#475569}
 html[data-theme="dark"] .guide-notes-hint,html[data-theme="dark"] .guide-notes-count,html[data-theme="dark"] .guide-notes-status{color:#b3c0d2}
-html[data-theme="dark"] .guide-notes-clear{background:#1b2a3e;border-color:#475569;color:#dbeafe}
-@media(max-width:520px){.guide-notes{padding:13px}.guide-notes-clear{width:100%;min-height:44px}}
+html[data-theme="dark"] .guide-notes-copy,html[data-theme="dark"] .guide-notes-clear{background:#1b2a3e;border-color:#475569;color:#dbeafe}
+@media(max-width:520px){.guide-notes{padding:13px}.guide-notes-actions{display:grid;grid-template-columns:1fr}.guide-notes-copy,.guide-notes-clear{width:100%;min-height:44px}}
 
 /* Native, bilingual read-aloud controls for troubleshooting guides. */
 .guide-audio{margin:18px 0;padding:16px;border:1px solid #cbdcf7;border-radius:14px;background:#f3f7ff;color:#243247}
