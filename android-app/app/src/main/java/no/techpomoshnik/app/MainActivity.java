@@ -5,12 +5,15 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -18,19 +21,31 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.webkit.WebViewAssetLoader;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 public final class MainActivity extends Activity {
-    private static final String START_URL = "https://appassets.androidplatform.net/assets/site/index.html";
+    private static final String SITE_BASE_URL = "https://appassets.androidplatform.net/assets/site/";
+    private static final String START_URL = SITE_BASE_URL + "index.html";
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String SAVED_URL = "saved_internal_url";
 
     private WebView webView;
     private ProgressBar progressBar;
+    private LinearLayout bottomNavigation;
+    private final List<LinearLayout> bottomNavItems = new ArrayList<>();
+    private final List<TextView> bottomNavIcons = new ArrayList<>();
+    private final List<TextView> bottomNavLabels = new ArrayList<>();
     private WebViewAssetLoader assetLoader;
+    private boolean lightTheme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,6 +82,7 @@ public final class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             settings.setSafeBrowsingEnabled(true);
         }
+        webView.addJavascriptInterface(new NativeBridge(), "TechPomoshnikAndroid");
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -78,6 +94,22 @@ public final class MainActivity extends Activity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, String url) {
                 return assetLoader.shouldInterceptRequest(Uri.parse(url));
+            }
+
+            @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                updateBottomNavigation(url);
+                super.onPageStarted(view, url, favicon);
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                updateBottomNavigation(url);
+                view.evaluateJavascript("window.localStorage.getItem('techpomoshnik-theme') || 'dark'", value -> {
+                    boolean light = "\"light\"".equals(value);
+                    applyBottomNavigationTheme(light);
+                });
+                super.onPageFinished(view, url);
             }
 
             @Override
@@ -98,12 +130,15 @@ public final class MainActivity extends Activity {
                 progressBar.setVisibility(newProgress >= 100 ? View.GONE : View.VISIBLE);
             }
         });
-        // Keep progress feedback in an overlay: hiding/showing it must not resize the
-        // WebView or make the fixed bottom navigation jump during page transitions.
+        // Keep page progress and native navigation as overlays so page changes never
+        // resize the WebView or recreate the bottom buttons during a tab transition.
         layout.addView(webView, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         layout.addView(progressBar, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(3), Gravity.TOP));
+        bottomNavigation = buildBottomNavigation();
+        layout.addView(bottomNavigation, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(78), Gravity.BOTTOM));
         setContentView(layout);
 
         String initialUrl = START_URL;
@@ -119,6 +154,115 @@ public final class MainActivity extends Activity {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
                     android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
                     () -> handleBack());
+        }
+    }
+
+    private LinearLayout buildBottomNavigation() {
+        LinearLayout navigation = new LinearLayout(this);
+        navigation.setOrientation(LinearLayout.HORIZONTAL);
+        navigation.setGravity(Gravity.CENTER_VERTICAL);
+        navigation.setElevation(dp(10));
+        bottomNavigation = navigation;
+
+        String[] symbols = {"⌂", "⌕", "▦", "▣", "⋯"};
+        for (int index = 0; index < symbols.length; index++) {
+            final int itemIndex = index;
+            LinearLayout item = new LinearLayout(this);
+            item.setOrientation(LinearLayout.VERTICAL);
+            item.setGravity(Gravity.CENTER);
+            item.setClickable(true);
+            item.setFocusable(true);
+            item.setPadding(dp(2), 0, dp(2), 0);
+
+            TextView symbol = new TextView(this);
+            symbol.setText(symbols[index]);
+            symbol.setTextSize(23);
+            symbol.setGravity(Gravity.CENTER);
+            symbol.setIncludeFontPadding(false);
+            TextView label = new TextView(this);
+            label.setTextSize(10);
+            label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            label.setGravity(Gravity.CENTER);
+            label.setSingleLine(true);
+            label.setIncludeFontPadding(false);
+
+            item.addView(symbol, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(29)));
+            item.addView(label, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(17)));
+            item.setOnClickListener(view -> {
+                if (itemIndex == 4) {
+                    webView.evaluateJavascript(
+                            "document.querySelectorAll('.app-tab')[4]?.click()", null);
+                } else {
+                    String[] destinations = {"index.html", "diagnostics.html", "apps.html", "devices.html"};
+                    updateBottomNavigation(SITE_BASE_URL + destinations[itemIndex]);
+                    webView.loadUrl(SITE_BASE_URL + destinations[itemIndex]);
+                }
+            });
+            navigation.addView(item, new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+            bottomNavItems.add(item);
+            bottomNavIcons.add(symbol);
+            bottomNavLabels.add(label);
+        }
+        applyBottomNavigationTheme(false);
+        updateBottomNavigation(START_URL);
+        return navigation;
+    }
+
+    private void updateBottomNavigation(String url) {
+        if (bottomNavigation == null) return;
+        String normalizedUrl = url == null ? "" : url.toLowerCase(Locale.ROOT);
+        boolean english = normalizedUrl.contains("/assets/site/en/");
+        int selected = normalizedUrl.endsWith("/diagnostics.html") ? 1
+                : normalizedUrl.endsWith("/apps.html") ? 2
+                : normalizedUrl.endsWith("/devices.html") ? 3 : 0;
+        String[][] labels = english
+                ? new String[][] {{"Home", "⌂"}, {"Diagnose", "⌕"}, {"Apps", "▦"}, {"Devices", "▣"}, {"More", "⋯"}}
+                : new String[][] {{"Главная", "⌂"}, {"Диагн.", "⌕"}, {"Прилож.", "▦"}, {"Устройства", "▣"}, {"Ещё", "⋯"}};
+        int activeColor = lightTheme ? Color.rgb(37, 99, 235) : Color.rgb(109, 152, 255);
+        int idleColor = lightTheme ? Color.rgb(115, 129, 153) : Color.rgb(136, 150, 175);
+        for (int index = 0; index < bottomNavItems.size(); index++) {
+            boolean active = index == selected;
+            bottomNavItems.get(index).setSelected(active);
+            bottomNavItems.get(index).setContentDescription(labels[index][0]);
+            bottomNavIcons.get(index).setText(labels[index][1]);
+            bottomNavLabels.get(index).setText(labels[index][0]);
+            int color = active ? activeColor : idleColor;
+            bottomNavIcons.get(index).setTextColor(color);
+            bottomNavLabels.get(index).setTextColor(color);
+        }
+    }
+
+    private void applyBottomNavigationTheme(boolean light) {
+        lightTheme = light;
+        if (bottomNavigation == null) return;
+        int background = light ? Color.WHITE : Color.rgb(13, 22, 41);
+        int border = light ? Color.rgb(219, 227, 238) : Color.rgb(42, 56, 82);
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setColor(background);
+        drawable.setStroke(dp(1), border);
+        bottomNavigation.setBackground(drawable);
+        int systemBarColor = light && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? Color.WHITE : Color.rgb(11, 18, 32);
+        getWindow().setNavigationBarColor(systemBarColor);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            getWindow().getDecorView().setSystemUiVisibility(
+                    light ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
+        }
+        updateBottomNavigation(webView == null ? START_URL : webView.getUrl());
+    }
+
+    private final class NativeBridge {
+        @JavascriptInterface
+        public boolean usesNativeBottomNavigation() {
+            return true;
+        }
+
+        @JavascriptInterface
+        public void setTheme(String theme) {
+            runOnUiThread(() -> applyBottomNavigationTheme("light".equals(theme)));
         }
     }
 
