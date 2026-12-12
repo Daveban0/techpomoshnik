@@ -264,6 +264,14 @@ public final class MainActivity extends Activity {
         public void setTheme(String theme) {
             runOnUiThread(() -> applyBottomNavigationTheme("light".equals(theme)));
         }
+
+        @JavascriptInterface
+        public void setTextZoom(int percentage) {
+            if (percentage < 90 || percentage > 130 || percentage % 10 != 0) return;
+            runOnUiThread(() -> {
+                if (webView != null) webView.getSettings().setTextZoom(percentage);
+            });
+        }
     }
 
     private boolean openOutsideApp(Uri uri) {

@@ -286,6 +286,7 @@ def check_primary_navigation() -> None:
         ('techpomoshnik-text-size', "persistent reading text-size preference"),
         ('text-size-controls', "injected reading text-size controls"),
         ('textSizes = [90, 100, 110, 120, 130]', "bounded, stepwise text scaling"),
+        ('nativeBridge.setTextZoom(size)', "native Android WebView text scaling"),
     ):
         if marker not in theme_script_content:
             fail(f"site-theme.js: missing {description}")
@@ -387,7 +388,7 @@ def check_pwa_support() -> None:
         if marker not in pwa_script:
             fail(f"pwa.js: missing offline library management behavior {marker!r}")
     worker = read_text("service-worker.js")
-    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v10`", "OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
+    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v11`", "OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
     passed("Installable PWA supports bilingual offline library download, status and cache removal")

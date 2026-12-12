@@ -5,13 +5,24 @@
   const textSizes = [90, 100, 110, 120, 130];
   const root = document.documentElement;
   const english = root.lang === "en";
+  const nativeBridge = window.TechPomoshnikAndroid;
+  let usesNativeTextZoom = false;
+  try { usesNativeTextZoom = typeof nativeBridge?.setTextZoom === "function"; } catch (_) {}
+  const applyTextSize = size => {
+    if (usesNativeTextZoom) {
+      root.style.fontSize = "100%";
+      try { nativeBridge.setTextZoom(size); } catch (_) {}
+    } else {
+      root.style.fontSize = `${size}%`;
+    }
+  };
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   let textSize = 100;
   try {
     const savedSize = Number(window.localStorage.getItem(textSizeKey));
     if (textSizes.includes(savedSize)) textSize = savedSize;
   } catch (_) {}
-  root.style.fontSize = `${textSize}%`;
+  applyTextSize(textSize);
   let savedTheme = null;
   try {
     const candidate = window.localStorage.getItem(themeKey);
@@ -65,7 +76,7 @@
     const change = direction => {
       const index = textSizes.indexOf(textSize);
       textSize = textSizes[Math.max(0, Math.min(textSizes.length - 1, index + direction))];
-      root.style.fontSize = `${textSize}%`;
+      applyTextSize(textSize);
       try { window.localStorage.setItem(textSizeKey, String(textSize)); } catch (_) {}
       render();
     };
@@ -111,7 +122,7 @@
         if (textSizes.includes(savedSize)) nextSize = savedSize;
       } catch (_) {}
       textSize = nextSize;
-      root.style.fontSize = `${textSize}%`;
+      applyTextSize(textSize);
       const value = document.querySelector(".text-size-value");
       const decrease = document.querySelector(".text-size-controls .text-size-step:first-child");
       const increase = document.querySelector(".text-size-controls .text-size-step:last-child");
