@@ -180,6 +180,15 @@
       const savedSize = Number(window.localStorage.getItem("techpomoshnik-text-size"));
       if (textSizes.includes(savedSize)) textSize = savedSize;
     } catch (_) {}
+    const applyTextSize = size => {
+      if (nativeBottomNavigation) {
+        root.style.fontSize = "100%";
+        try { nativeBridge.setTextZoom(size); } catch (_) {}
+      } else {
+        root.style.fontSize = `${size}%`;
+      }
+    };
+    applyTextSize(textSize);
     const textControls = doc.createElement("div");
     textControls.className = "app-reading-size";
     textControls.setAttribute("role", "group");
@@ -209,7 +218,7 @@
     const changeTextSize = direction => {
       const index = textSizes.indexOf(textSize);
       textSize = textSizes[Math.max(0, Math.min(textSizes.length - 1, index + direction))];
-      root.style.fontSize = `${textSize}%`;
+      applyTextSize(textSize);
       try { window.localStorage.setItem("techpomoshnik-text-size", String(textSize)); } catch (_) {}
       renderTextSize();
     };

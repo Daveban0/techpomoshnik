@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const { JSDOM } = require("jsdom");
 const source = fs.readFileSync("site-theme.js", "utf8");
+const appShellSource = fs.readFileSync("android-app/app-shell.js", "utf8");
 
 function boot({ language = "ru", saved = null, blocked = false } = {}) {
   const dom = new JSDOM(`<!doctype html><html lang="${language}"><body><nav><button id="themeToggle" type="button"></button><a href="index.html">Home</a></nav><main><p>Readable text</p></main></body></html>`, {
@@ -66,4 +67,41 @@ assert.doesNotThrow(() => blocked.increase.click(), "font size can be changed wh
 assert.equal(blocked.value.textContent, "110%");
 assert.equal(blocked.window.document.documentElement.style.fontSize, "110%");
 blocked.dom.window.close();
-console.log("Text-size controls pass bilingual labels, saved preference, range limits and blocked-storage checks.");
+
+const nativeDom = new JSDOM(`<!doctype html><html lang="ru"><body><header><div class="top"><nav><button id="themeToggle" type="button"></button></nav></div></header><main><article><h1>Native app text-size test</h1><p>Readable guide text.</p></article></main></body></html>`, {
+  url: "https://appassets.androidplatform.net/assets/site/guide-01.html",
+  pretendToBeVisual: true
+});
+const nativeWindow = nativeDom.window;
+const nativeZoomCalls = [];
+nativeWindow.matchMedia = () => ({ matches: false, addEventListener() {} });
+nativeWindow.scrollTo = () => {};
+nativeWindow.localStorage.setItem("techpomoshnik-text-size", "110");
+nativeWindow.TechPomoshnikAndroid = {
+  usesNativeBottomNavigation: () => true,
+  setTextZoom: value => nativeZoomCalls.push(value),
+  setTheme: () => {}
+};
+const nativeContext = {
+  window: nativeWindow, document: nativeWindow.document, navigator: nativeWindow.navigator,
+  location: nativeWindow.location, history: nativeWindow.history, URL, URLSearchParams,
+  DOMParser: nativeWindow.DOMParser, fetch: async () => ({ ok: false })
+};
+vm.runInNewContext(source, nativeContext);
+vm.runInNewContext(appShellSource, nativeContext);
+if (nativeWindow.document.readyState === "loading") {
+  nativeWindow.document.dispatchEvent(new nativeWindow.Event("DOMContentLoaded"));
+}
+assert.ok(nativeWindow.document.documentElement.classList.contains("native-bottom-nav"),
+  "the Android shell detects the native Activity bridge");
+assert.equal(nativeWindow.document.documentElement.style.fontSize, "100%",
+  "native text zoom avoids double-scaling the root font size");
+assert.ok(nativeZoomCalls.includes(110), "saved text size is applied to Android WebView's native text zoom");
+const nativeReadingSize = nativeWindow.document.querySelector(".app-reading-size");
+assert.equal(nativeReadingSize.querySelector(".app-reading-size-value").textContent, "110%");
+nativeReadingSize.querySelector("button:last-child").click();
+assert.equal(nativeReadingSize.querySelector(".app-reading-size-value").textContent, "120%");
+assert.equal(nativeWindow.localStorage.getItem("techpomoshnik-text-size"), "120");
+assert.equal(nativeZoomCalls.at(-1), 120, "Android More controls update WebView text zoom immediately");
+nativeDom.window.close();
+console.log("Text-size controls pass bilingual labels, persistence, range limits, blocked storage and Android WebView zoom.");
