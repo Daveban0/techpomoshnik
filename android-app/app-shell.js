@@ -8,6 +8,10 @@
     : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", guides: "Все инструкции", about: "О проекте", feedback: "Обратная связь", privacy: "Конфиденциальность", language: "English", light: "Светлая тема", dark: "Тёмная тема", textSize: "Размер текста для чтения", decreaseText: "Уменьшить размер текста", increaseText: "Увеличить размер текста" };
   const root = doc.documentElement;
   root.classList.add("app-shell");
+  const nativeBridge = window.TechPomoshnikAndroid;
+  let nativeBottomNavigation = false;
+  try { nativeBottomNavigation = nativeBridge?.usesNativeBottomNavigation?.() === true; } catch (_) {}
+  if (nativeBottomNavigation) root.classList.add("native-bottom-nav");
   const isHomePage = path.endsWith("/index.html") || path.endsWith("/");
   if (isHomePage && doc.body) doc.body.classList.add("app-home");
   const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : { matches: true };
@@ -236,6 +240,9 @@
       themeButton.textContent = `${dark ? "☀" : "☾"} ${dark ? labels.light : labels.dark}`;
       themeButton.setAttribute("aria-pressed", String(dark));
       themeButton.setAttribute("aria-label", dark ? labels.light : labels.dark);
+      if (nativeBottomNavigation) {
+        try { nativeBridge.setTheme(dark ? "dark" : "light"); } catch (_) {}
+      }
     }
     syncThemeButton();
     menu.append(themeButton);
