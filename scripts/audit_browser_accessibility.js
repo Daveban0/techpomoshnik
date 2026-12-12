@@ -168,10 +168,11 @@ async function main() {
           const increaseText = readingSize.querySelector("button:last-child");
           increaseText.click();
           assert.equal(readingSize.querySelector(".app-reading-size-value").textContent, "110%");
-          assert.equal(document.documentElement.style.fontSize, "110%");
+          assert.equal(document.documentElement.style.fontSize, "100%");
+          assert.equal(document.querySelector("main").style.zoom, "1.1");
           assert.equal(dom.window.localStorage.getItem("techpomoshnik-text-size"), "110");
           readingSize.querySelector("button:first-of-type").click();
-          assert.equal(document.documentElement.style.fontSize, "100%", "Android text-size choice should be reversible");
+          assert.equal(document.querySelector("main").style.zoom, "1", "Android text-size choice should be reversible");
           const firstMoreItem = morePanel.querySelector("a[href],button:not([disabled])");
           const lastMoreItem = [...morePanel.querySelectorAll("a[href],button:not([disabled])")].at(-1);
           assert.equal(document.activeElement, firstMoreItem, "More dialog should move focus into the menu");
