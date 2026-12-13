@@ -7,7 +7,8 @@
     "test:text-size": "node scripts/test_text_size.js",
     "test:guide-audio": "node scripts/test_guide_audio.js",
     "test:guide-steps": "node scripts/test_guide_steps.js",
-    "test:guide-notes": "node scripts/test_guide_notes.js"
+    "test:guide-notes": "node scripts/test_guide_notes.js",
+    "test:guide-share": "node scripts/test_guide_share.js"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

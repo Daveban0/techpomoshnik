@@ -56,6 +56,9 @@ jobs:
       - name: Test guide read-aloud controls
         run: npm run test:guide-audio
 
+      - name: Test guide sharing
+        run: npm run test:guide-share
+
       - name: Test guide step checklists
         run: npm run test:guide-steps
 
