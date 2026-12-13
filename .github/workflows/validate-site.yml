@@ -44,6 +44,9 @@ jobs:
       - name: Test diagnostic progress recovery
         run: node scripts/test_diagnostics_progress.js
 
+      - name: Test diagnostic browser-back navigation
+        run: npm run test:diagnostics-navigation
+
       - name: Test bilingual guide search
         run: node scripts/test_smart_search.js
 

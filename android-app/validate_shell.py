@@ -32,6 +32,9 @@ def main() -> None:
             progress_script = f"{prefix}diagnostics-progress.js"
             require(content.count(f'src="{progress_script}"') == 1, f"{page.relative_to(ASSETS)} must load tab-scoped diagnostic progress")
             require((page.parent / progress_script).is_file(), f"Missing diagnostic progress script for {page.relative_to(ASSETS)}")
+            navigation_script = f"{prefix}diagnostics-navigation.js"
+            require(content.count(f'src="{navigation_script}"') == 1, f"{page.relative_to(ASSETS)} must load diagnostic browser-back navigation")
+            require((page.parent / navigation_script).is_file(), f"Missing diagnostic navigation script for {page.relative_to(ASSETS)}")
             summary_script = f"{prefix}diagnostics-summary.js"
             require(content.count(f'src="{summary_script}"') == 1, f"{page.relative_to(ASSETS)} must load diagnostic summary support")
             require((page.parent / summary_script).is_file(), f"Missing diagnostic summary script for {page.relative_to(ASSETS)}")
@@ -91,7 +94,9 @@ def main() -> None:
         ("new LinearLayout(this)", "persistent native navigation bar independent of HTML page changes"),
         ("webView.addJavascriptInterface(new NativeBridge()", "native navigation and text-size bridge registered before loading pages"),
         ("webView.getSettings().setTextZoom(percentage)", "validated Android WebView text zoom applied on the UI thread"),
-        ("public void shareGuide(String title, String url)", "native Android share-sheet bridge"),
+        ("public void shareGuide(String title, String url)", "native Android guide share-sheet bridge"),
+        ("public void shareDiagnostic(String title, String message, String url)", "native Android diagnostic share-sheet bridge"),
+        ("safeShareText(message, \"\", 4000)", "bounded diagnostic summary shared through Android"),
         ("Intent.ACTION_SEND", "native share intent"),
         ('"daveban0.github.io".equalsIgnoreCase(sharedUri.getHost())', "share links restricted to the public project domain"),
         ("Intent.EXTRA_TEXT", "guide title and public URL shared as plain text"),

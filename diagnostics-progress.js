@@ -64,6 +64,20 @@
     }
   }
 
+  function createLanguageSwitchURL(href, state) {
+    try {
+      const url = new URL(href);
+      if (!state || !state.device || !state.issue) return url.href;
+      const device = state.device === "Умные часы" ? "Smartwatches"
+        : state.device === "Smartwatches" ? "Умные часы" : state.device;
+      url.searchParams.set("device", device);
+      url.searchParams.set("issue", state.issue.id);
+      return url.href;
+    } catch (_) {
+      return "";
+    }
+  }
+
   function save(state, screen, language) {
     try {
       if (!state.device) {
@@ -84,5 +98,5 @@
     }
   }
 
-  window.TechPomoshnikDiagnosticsProgress = { restore, restoreFromURL, createShareURL, save };
+  window.TechPomoshnikDiagnosticsProgress = { restore, restoreFromURL, createShareURL, createLanguageSwitchURL, save };
 })();

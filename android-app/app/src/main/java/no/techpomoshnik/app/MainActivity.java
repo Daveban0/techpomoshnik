@@ -275,17 +275,45 @@ public final class MainActivity extends Activity {
 
         @JavascriptInterface
         public void shareGuide(String title, String url) {
-            Uri sharedUri = Uri.parse(url == null ? "" : url);
-            if (!"https".equals(sharedUri.getScheme())
-                    || !"daveban0.github.io".equalsIgnoreCase(sharedUri.getHost())) return;
-            String safeTitle = title == null || title.trim().isEmpty()
-                    ? "TechПомощник" : title.trim();
-            Intent shareIntent = new Intent(Intent.ACTION_SEND);
-            shareIntent.setType("text/plain");
-            shareIntent.putExtra(Intent.EXTRA_SUBJECT, safeTitle);
-            shareIntent.putExtra(Intent.EXTRA_TEXT, safeTitle + "\\n" + sharedUri);
+            Uri sharedUri = publicShareUri(url);
+            if (sharedUri == null) return;
+            String safeTitle = safeShareText(title, "TechПомощник", 240);
             String chooserTitle = sharedUri.getPath() != null && sharedUri.getPath().contains("/en/")
                     ? "Share guide" : "Поделиться инструкцией";
+            launchShareChooser(safeTitle, safeTitle + "\n" + sharedUri, chooserTitle);
+        }
+
+        @JavascriptInterface
+        public void shareDiagnostic(String title, String message, String url) {
+            Uri sharedUri = publicShareUri(url);
+            if (sharedUri == null) return;
+            String safeTitle = safeShareText(title, "TechПомощник", 240);
+            String safeMessage = safeShareText(message, "", 4000);
+            String content = safeTitle + (safeMessage.isEmpty() ? "" : "\n" + safeMessage)
+                    + "\n" + sharedUri;
+            String chooserTitle = sharedUri.getPath() != null && sharedUri.getPath().contains("/en/")
+                    ? "Share diagnostic" : "Поделиться проверкой";
+            launchShareChooser(safeTitle, content, chooserTitle);
+        }
+
+        private Uri publicShareUri(String url) {
+            Uri sharedUri = Uri.parse(url == null ? "" : url);
+            if (!"https".equals(sharedUri.getScheme())
+                    || !"daveban0.github.io".equalsIgnoreCase(sharedUri.getHost())) return null;
+            return sharedUri;
+        }
+
+        private String safeShareText(String value, String fallback, int maxLength) {
+            if (value == null || value.trim().isEmpty()) return fallback;
+            String trimmed = value.trim();
+            return trimmed.substring(0, Math.min(trimmed.length(), maxLength));
+        }
+
+        private void launchShareChooser(String title, String text, String chooserTitle) {
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, title);
+            shareIntent.putExtra(Intent.EXTRA_TEXT, text);
             runOnUiThread(() -> startActivity(Intent.createChooser(shareIntent, chooserTitle)));
         }
     }
