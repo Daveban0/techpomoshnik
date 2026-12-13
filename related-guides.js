@@ -403,7 +403,8 @@
   shareStatus.className = "guide-share-status";
   shareStatus.setAttribute("role", "status");
   shareStatus.setAttribute("aria-live", "polite");
-  const pageUrl = window.location.href.split("#")[0];
+  const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href;
+  const pageUrl = (canonicalUrl || window.location.href).split("#")[0];
   const copyPageLink = async () => {
     try {
       if (navigator.clipboard && window.isSecureContext) {
@@ -428,6 +429,13 @@
     }
   };
   shareButton.addEventListener("click", async () => {
+    if (window.TechPomoshnikAndroid && typeof window.TechPomoshnikAndroid.shareGuide === "function") {
+      try {
+        window.TechPomoshnikAndroid.shareGuide(guideTitle, pageUrl);
+        shareStatus.textContent = isEnglish ? "Share panel opened." : "Открыто меню отправки.";
+        return;
+      } catch (_) {}
+    }
     if (navigator.share) {
       try {
         await navigator.share({ title: guideTitle, text: guideTitle, url: pageUrl });

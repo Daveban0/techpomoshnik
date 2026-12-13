@@ -272,6 +272,22 @@ public final class MainActivity extends Activity {
                 if (webView != null) webView.getSettings().setTextZoom(percentage);
             });
         }
+
+        @JavascriptInterface
+        public void shareGuide(String title, String url) {
+            Uri sharedUri = Uri.parse(url == null ? "" : url);
+            if (!"https".equals(sharedUri.getScheme())
+                    || !"daveban0.github.io".equalsIgnoreCase(sharedUri.getHost())) return;
+            String safeTitle = title == null || title.trim().isEmpty()
+                    ? "TechПомощник" : title.trim();
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, safeTitle);
+            shareIntent.putExtra(Intent.EXTRA_TEXT, safeTitle + "\\n" + sharedUri);
+            String chooserTitle = sharedUri.getPath() != null && sharedUri.getPath().contains("/en/")
+                    ? "Share guide" : "Поделиться инструкцией";
+            runOnUiThread(() -> startActivity(Intent.createChooser(shareIntent, chooserTitle)));
+        }
     }
 
     private boolean openOutsideApp(Uri uri) {
