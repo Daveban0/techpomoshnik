@@ -719,7 +719,7 @@ def check_diagnostics() -> None:
     required_ui = [
         "device-grid", "issue-search", "diagnosticsSearchHelp", "filters", "issue-grid",
         "step-list", "check-progress", "more-box", "stop-text",
-        "safe-text", "related-list", "not-solved", "solved", "share-diagnostic", "diagnostic-share-status",
+        "safe-text", "related-list", "not-solved", "solved", "share-diagnostic", "share-diagnostic-summary", "diagnostic-share-status",
         "copy-diagnostic-summary", "diagnostic-summary-status", "diagnostic-summary-fallback", "diagnostic-summary-text"
     ]
     for path in ("diagnostics.html", "en/diagnostics.html"):
@@ -737,7 +737,7 @@ def check_diagnostics() -> None:
                 fail(f"{path}: diagnostic navigation is missing {marker}")
         if f'<script src="{prefix}diagnostics-summary.js"></script>' not in content or "TechPomoshnikDiagnosticSummary.format" not in content:
             fail(f"{path}: copyable troubleshooting summary helper is missing")
-        for marker in ("TechPomoshnikDiagnosticsProgress.restore", "TechPomoshnikDiagnosticsProgress.restoreFromURL", "TechPomoshnikDiagnosticsProgress.createShareURL", "TechPomoshnikDiagnosticsProgress.save", "new Set(savedProgress?.checked||[])", "async function shareDiagnostic()", "link[rel=\"canonical\"]"):
+        for marker in ("TechPomoshnikDiagnosticsProgress.restore", "TechPomoshnikDiagnosticsProgress.restoreFromURL", "TechPomoshnikDiagnosticsProgress.createShareURL", "TechPomoshnikDiagnosticsProgress.save", "new Set(savedProgress?.checked||[])", "async function shareDiagnostic()", "async function shareDiagnosticSummary()", "buildDiagnosticSummary()", "link[rel=\"canonical\"]"):
             if marker not in content:
                 fail(f"{path}: diagnostic progress does not restore and save {marker}")
         expected_search_script = f'<script src="{prefix}smart-search.js"></script>'

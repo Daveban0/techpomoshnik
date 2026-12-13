@@ -47,11 +47,11 @@ assert.match(window.TechPomoshnikDiagnosticSummary.format(issue, [1], labels), /
   assert.equal(browserShare.title, "Issue");
 
   let clipboardText = "";
-  assert.equal(await window.TechPomoshnikDiagnosticSummary.shareLink({ title: "Issue", text: "Open checks", url: "https://example.test/diagnostics.html" }, {
+  assert.equal(await window.TechPomoshnikDiagnosticSummary.shareLink({ title: "Issue", text: "Open checks", url: "https://example.test/diagnostics.html", copyText: "Support summary\\nhttps://example.test/diagnostics.html" }, {
     navigator: { async share() { throw new Error("share unavailable"); } },
     clipboard: { async writeText(value) { clipboardText = value; } }, secureContext: true
   }), "copied", "clipboard is used when browser sharing is unavailable");
-  assert.equal(clipboardText, "https://example.test/diagnostics.html");
+  assert.equal(clipboardText, "Support summary\\nhttps://example.test/diagnostics.html", "support summary fallback copies the summary and public link together");
 
   assert.equal(await window.TechPomoshnikDiagnosticSummary.shareLink({ title: "Issue", text: "Open checks", url: "https://example.test/diagnostics.html" }, {
     navigator: { async share() { const error = new Error("cancelled"); error.name = "AbortError"; throw error; } },

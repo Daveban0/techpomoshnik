@@ -43,7 +43,7 @@
           if (error && error.name === "AbortError") return "cancelled";
         }
       }
-      const copied = await this.copyToClipboard(data.url, runtime.clipboard, runtime.secureContext);
+      const copied = await this.copyToClipboard(data.copyText || data.url, runtime.clipboard, runtime.secureContext);
       return copied ? "copied" : "manual";
     }
   };

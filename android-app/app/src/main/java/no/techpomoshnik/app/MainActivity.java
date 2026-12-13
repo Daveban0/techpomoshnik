@@ -277,7 +277,7 @@ public final class MainActivity extends Activity {
         public void shareGuide(String title, String url) {
             Uri sharedUri = publicShareUri(url);
             if (sharedUri == null) return;
-            String safeTitle = safeShareText(title, "TechПомощник");
+            String safeTitle = safeShareText(title, "TechПомощник", 240);
             String chooserTitle = sharedUri.getPath() != null && sharedUri.getPath().contains("/en/")
                     ? "Share guide" : "Поделиться инструкцией";
             launchShareChooser(safeTitle, safeTitle + "\n" + sharedUri, chooserTitle);
@@ -287,8 +287,8 @@ public final class MainActivity extends Activity {
         public void shareDiagnostic(String title, String message, String url) {
             Uri sharedUri = publicShareUri(url);
             if (sharedUri == null) return;
-            String safeTitle = safeShareText(title, "TechПомощник");
-            String safeMessage = safeShareText(message, "");
+            String safeTitle = safeShareText(title, "TechПомощник", 240);
+            String safeMessage = safeShareText(message, "", 4000);
             String content = safeTitle + (safeMessage.isEmpty() ? "" : "\n" + safeMessage)
                     + "\n" + sharedUri;
             String chooserTitle = sharedUri.getPath() != null && sharedUri.getPath().contains("/en/")
@@ -303,9 +303,10 @@ public final class MainActivity extends Activity {
             return sharedUri;
         }
 
-        private String safeShareText(String value, String fallback) {
+        private String safeShareText(String value, String fallback, int maxLength) {
             if (value == null || value.trim().isEmpty()) return fallback;
-            return value.trim().substring(0, Math.min(value.trim().length(), 240));
+            String trimmed = value.trim();
+            return trimmed.substring(0, Math.min(trimmed.length(), maxLength));
         }
 
         private void launchShareChooser(String title, String text, String chooserTitle) {

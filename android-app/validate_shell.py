@@ -96,6 +96,7 @@ def main() -> None:
         ("webView.getSettings().setTextZoom(percentage)", "validated Android WebView text zoom applied on the UI thread"),
         ("public void shareGuide(String title, String url)", "native Android guide share-sheet bridge"),
         ("public void shareDiagnostic(String title, String message, String url)", "native Android diagnostic share-sheet bridge"),
+        ("safeShareText(message, \"\", 4000)", "bounded diagnostic summary shared through Android"),
         ("Intent.ACTION_SEND", "native share intent"),
         ('"daveban0.github.io".equalsIgnoreCase(sharedUri.getHost())', "share links restricted to the public project domain"),
         ("Intent.EXTRA_TEXT", "guide title and public URL shared as plain text"),
