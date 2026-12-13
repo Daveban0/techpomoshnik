@@ -32,6 +32,9 @@ def main() -> None:
             progress_script = f"{prefix}diagnostics-progress.js"
             require(content.count(f'src="{progress_script}"') == 1, f"{page.relative_to(ASSETS)} must load tab-scoped diagnostic progress")
             require((page.parent / progress_script).is_file(), f"Missing diagnostic progress script for {page.relative_to(ASSETS)}")
+            navigation_script = f"{prefix}diagnostics-navigation.js"
+            require(content.count(f'src="{navigation_script}"') == 1, f"{page.relative_to(ASSETS)} must load diagnostic browser-back navigation")
+            require((page.parent / navigation_script).is_file(), f"Missing diagnostic navigation script for {page.relative_to(ASSETS)}")
             summary_script = f"{prefix}diagnostics-summary.js"
             require(content.count(f'src="{summary_script}"') == 1, f"{page.relative_to(ASSETS)} must load diagnostic summary support")
             require((page.parent / summary_script).is_file(), f"Missing diagnostic summary script for {page.relative_to(ASSETS)}")
