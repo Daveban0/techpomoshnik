@@ -155,13 +155,11 @@ async function shareDiagnostic(){
  const url=window.TechPomoshnikDiagnosticsProgress.createShareURL(shareBase,state);
  const status=document.getElementById("diagnostic-share-status");
  status.hidden=false;
- try{
-  if(navigator.share){await navigator.share({title:state.issue.name,text:ui.shareMessage,url});status.textContent=ui.shareSent;return;}
-  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);status.textContent=ui.shareCopied;return;}
-  throw new Error("Clipboard unavailable");
- }catch(error){
-  status.textContent=error&&error.name==="AbortError"?ui.shareCancelled:ui.shareManual+" "+url;
- }
+ const result=await window.TechPomoshnikDiagnosticSummary.shareLink(
+  {title:state.issue.name,text:ui.shareMessage,url},
+  {nativeBridge:window.TechPomoshnikAndroid,navigator,clipboard:navigator.clipboard,secureContext:window.isSecureContext}
+ );
+ status.textContent=result==="shared"?ui.shareSent:result==="copied"?ui.shareCopied:result==="cancelled"?ui.shareCancelled:ui.shareManual+" "+url;
 }
 async function copyDiagnosticSummary(){
  const labels={title:ui.summaryTitle,checks:ui.summaryChecks,checked:ui.summaryChecked,notChecked:ui.summaryNotChecked,followUp:ui.summaryFollowUp};

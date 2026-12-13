@@ -26,6 +26,25 @@
       } catch (_) {
         return false;
       }
+    },
+    async shareLink(data, environment) {
+      const runtime = environment || {};
+      if (runtime.nativeBridge && typeof runtime.nativeBridge.shareDiagnostic === "function") {
+        try {
+          runtime.nativeBridge.shareDiagnostic(data.title, data.text, data.url);
+          return "shared";
+        } catch (_) { /* Continue to browser sharing or clipboard fallback. */ }
+      }
+      if (runtime.navigator && typeof runtime.navigator.share === "function") {
+        try {
+          await runtime.navigator.share(data);
+          return "shared";
+        } catch (error) {
+          if (error && error.name === "AbortError") return "cancelled";
+        }
+      }
+      const copied = await this.copyToClipboard(data.url, runtime.clipboard, runtime.secureContext);
+      return copied ? "copied" : "manual";
     }
   };
 })();
