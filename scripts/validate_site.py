@@ -737,7 +737,7 @@ def check_diagnostics() -> None:
                 fail(f"{path}: diagnostic navigation is missing {marker}")
         if f'<script src="{prefix}diagnostics-summary.js"></script>' not in content or "TechPomoshnikDiagnosticSummary.format" not in content:
             fail(f"{path}: copyable troubleshooting summary helper is missing")
-        for marker in ("TechPomoshnikDiagnosticsProgress.restore", "TechPomoshnikDiagnosticsProgress.restoreFromURL", "TechPomoshnikDiagnosticsProgress.createShareURL", "TechPomoshnikDiagnosticsProgress.save", "new Set(savedProgress?.checked||[])", "async function shareDiagnostic()", "async function shareDiagnosticSummary()", "buildDiagnosticSummary()", "link[rel=\"canonical\"]"):
+        for marker in ("TechPomoshnikDiagnosticsProgress.restore", "TechPomoshnikDiagnosticsProgress.restoreFromURL", "TechPomoshnikDiagnosticsProgress.createShareURL", "TechPomoshnikDiagnosticsProgress.save", "TechPomoshnikDiagnosticsProgress.createLanguageSwitchURL", "updateLanguageSwitch()", "new Set(savedProgress?.checked||[])", "async function shareDiagnostic()", "async function shareDiagnosticSummary()", "buildDiagnosticSummary()", "link[rel=\"canonical\"]"):
             if marker not in content:
                 fail(f"{path}: diagnostic progress does not restore and save {marker}")
         expected_search_script = f'<script src="{prefix}smart-search.js"></script>'

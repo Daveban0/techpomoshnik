@@ -41,6 +41,9 @@ assert.equal(new URL(shared.cleanUrl).searchParams.get("keep"), "1", "unrelated 
 assert.equal(ru.restoreFromURL(data, "https://example.test/diagnostics.html?device=Android&issue=missing"), null);
 assert.equal(ru.createShareURL("https://daveban0.github.io/techpomoshnik/diagnostics.html", { device: "Android", issue: data.Android[0] }), "https://daveban0.github.io/techpomoshnik/diagnostics.html?device=Android&issue=wifi");
 assert.equal(ru.createShareURL("https://daveban0.github.io/techpomoshnik/diagnostics.html", { device: "Умные часы", issue: data["Умные часы"][0] }), "https://daveban0.github.io/techpomoshnik/diagnostics.html?device=%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5+%D1%87%D0%B0%D1%81%D1%8B&issue=watch", "non-Latin device ids are encoded in share links");
+assert.equal(ru.createLanguageSwitchURL("https://example.test/en/diagnostics.html", { device: "Умные часы", issue: data["Умные часы"][0] }), "https://example.test/en/diagnostics.html?device=Smartwatches&issue=watch", "switching to English maps the localized smartwatch id while preserving the issue");
+assert.equal(ru.createLanguageSwitchURL("https://example.test/diagnostics.html", { device: "Smartwatches", issue: { id: "watch" } }), "https://example.test/diagnostics.html?device=%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5+%D1%87%D0%B0%D1%81%D1%8B&issue=watch", "switching to Russian maps the smartwatch id");
+assert.equal(ru.createLanguageSwitchURL("https://example.test/en/diagnostics.html", { device: "Android", issue: data.Android[0], checked: new Set([1]) }), "https://example.test/en/diagnostics.html?device=Android&issue=wifi", "language-switch links contain the issue but not checked-step data");
 ru.save({ device: null, issue: null, checked: new Set() }, "device", "ru");
 assert.equal(storage.has("techpomoshnik-diagnostics-v1-ru"), false, "starting over clears this tab's saved flow");
 
