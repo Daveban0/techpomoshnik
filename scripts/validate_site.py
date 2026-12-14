@@ -271,6 +271,9 @@ def check_primary_navigation() -> None:
         ('localStorage.setItem(storageKey, JSON.stringify(items))', "saved-guide persistence"),
         ('data-guide-favorite', "guide save controls"),
         ('data-saved-list', "homepage saved-guide list"),
+        ('data-saved-filter', "saved-guide search field"),
+        ('data-saved-filter-clear', "saved-guide search reset"),
+        ('item.ruTitle} ${item.enTitle}', "search across both localized saved-guide titles"),
         ('addEventListener("storage"', "cross-tab saved-guide synchronization"),
     ):
         if marker not in favorites_script:
@@ -388,7 +391,7 @@ def check_pwa_support() -> None:
         if marker not in pwa_script:
             fail(f"pwa.js: missing offline library management behavior {marker!r}")
     worker = read_text("service-worker.js")
-    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v15`", "OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
+    for marker in ("CACHE_NAME = `${CACHE_PREFIX}v16`", "OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
     passed("Installable PWA supports bilingual offline library download, status and cache removal")
@@ -951,8 +954,9 @@ def check_guide_sharing() -> None:
 def check_shared_assets_and_info_pages() -> None:
     for home in ("index.html", "en/index.html"):
         content = read_text(home)
-        if 'id="saved-guides"' not in content or 'data-saved-list' not in content or "site-favorites.js" not in content:
-            fail(f"{home}: saved-guide list or local storage script is missing")
+        for marker in ('id="saved-guides"', 'data-saved-list', 'data-saved-filter-wrap', 'data-saved-filter', 'data-saved-filter-clear', 'data-saved-no-match', 'site-favorites.js'):
+            if marker not in content:
+                fail(f"{home}: saved-guide list, filter or local storage script is missing {marker}")
     css = read_text("site.css")
     if ":focus-visible" not in css:
         fail("site.css is missing a visible keyboard-focus style")

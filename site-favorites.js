@@ -4,8 +4,8 @@
   const recentKey = "techpomoshnik-recent-guides";
   const lang = document.documentElement.lang === "en" ? "en" : "ru";
   const copy = lang === "en"
-    ? { save: "☆ Save guide", saved: "★ Saved", remove: "Remove", heading: "Saved guides", empty: "Save a guide with the ☆ button and it will appear here on this device.", recentHeading: "Recently opened guides", recentClear: "Clear history", recentCleared: "Recently opened guides were cleared.", recentStorageError: "Could not update local recent history." }
-    : { save: "☆ Сохранить инструкцию", saved: "★ Сохранено", remove: "Убрать", heading: "Сохранённые инструкции", empty: "Нажми ☆ в инструкции — она появится здесь на этом устройстве.", recentHeading: "Недавно открытые инструкции", recentClear: "Очистить историю", recentCleared: "История открытых инструкций очищена.", recentStorageError: "Не удалось очистить историю просмотров." };
+    ? { save: "☆ Save guide", saved: "★ Saved", remove: "Remove", heading: "Saved guides", empty: "Save a guide with the ☆ button and it will appear here on this device.", filterLabel: "Filter saved guides", filterPlaceholder: "Search saved guides…", filterClear: "Clear", filterNoMatches: "No saved guides match this search.", recentHeading: "Recently opened guides", recentClear: "Clear history", recentCleared: "Recently opened guides were cleared.", recentStorageError: "Could not update local recent history." }
+    : { save: "☆ Сохранить инструкцию", saved: "★ Сохранено", remove: "Убрать", heading: "Сохранённые инструкции", empty: "Нажми ☆ в инструкции — она появится здесь на этом устройстве.", filterLabel: "Поиск по сохранённым инструкциям", filterPlaceholder: "Найти сохранённую инструкцию…", filterClear: "Очистить", filterNoMatches: "Сохранённых инструкций по такому запросу нет.", recentHeading: "Недавно открытые инструкции", recentClear: "Очистить историю", recentCleared: "История открытых инструкций очищена.", recentStorageError: "Не удалось очистить историю просмотров." };
 
   function readSaved() {
     try {
@@ -55,10 +55,22 @@
     if (!section) return;
     const list = section.querySelector("[data-saved-list]");
     const empty = section.querySelector("[data-saved-empty]");
+    const filterWrap = section.querySelector("[data-saved-filter-wrap]");
+    const filterInput = section.querySelector("[data-saved-filter]");
+    const filterClear = section.querySelector("[data-saved-filter-clear]");
+    const noMatches = section.querySelector("[data-saved-no-match]");
     const items = readSaved().sort((a, b) => b.savedAt - a.savedAt);
+    const query = String(filterInput?.value || "").trim().toLocaleLowerCase().replace(/ё/g, "е");
+    const visibleItems = items.filter(item => !query || `${item.ruTitle} ${item.enTitle}`.toLocaleLowerCase().replace(/ё/g, "е").includes(query));
     list.replaceChildren();
     empty.hidden = items.length > 0;
-    items.forEach(item => {
+    if (filterWrap) filterWrap.hidden = items.length === 0;
+    if (filterClear) filterClear.hidden = !query;
+    if (noMatches) {
+      noMatches.hidden = !query || visibleItems.length > 0;
+      noMatches.textContent = copy.filterNoMatches;
+    }
+    visibleItems.forEach(item => {
       const row = document.createElement("div");
       row.className = "saved-guide-row";
       const link = document.createElement("a");
@@ -94,6 +106,22 @@
       link.textContent = lang === "en" ? item.enTitle : item.ruTitle;
       row.append(link);
       list.append(row);
+    });
+  }
+
+  const savedFilterInput = document.querySelector("[data-saved-filter]");
+  const savedFilterClear = document.querySelector("[data-saved-filter-clear]");
+  if (savedFilterInput) {
+    savedFilterInput.setAttribute("aria-label", copy.filterLabel);
+    savedFilterInput.placeholder = copy.filterPlaceholder;
+    savedFilterInput.addEventListener("input", renderSavedList);
+  }
+  if (savedFilterClear) {
+    savedFilterClear.textContent = copy.filterClear;
+    savedFilterClear.addEventListener("click", () => {
+      savedFilterInput.value = "";
+      renderSavedList();
+      savedFilterInput.focus();
     });
   }
 
