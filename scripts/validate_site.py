@@ -273,6 +273,7 @@ def check_primary_navigation() -> None:
         ('data-saved-list', "homepage saved-guide list"),
         ('data-saved-filter', "saved-guide search field"),
         ('data-saved-filter-clear', "saved-guide search reset"),
+        ('normalizeSavedSearch', "punctuation-insensitive saved-guide search"),
         ('item.ruTitle} ${item.enTitle}', "search across both localized saved-guide titles"),
         ('addEventListener("storage"', "cross-tab saved-guide synchronization"),
     ):

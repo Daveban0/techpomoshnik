@@ -40,6 +40,11 @@ assert.equal(filterWrap.hidden, false, "the filter appears when there are saved 
 assert.equal(list.querySelectorAll(".saved-guide-row").length, 3);
 assert.equal(list.querySelector("a").textContent, "Android will not connect to Wi-Fi", "saved guides remain sorted newest first");
 
+filter.value = "wifi";
+filter.dispatchEvent(new home.window.Event("input", { bubbles: true }));
+assert.deepEqual(Array.from(list.querySelectorAll("a"), link => link.textContent), ["Android will not connect to Wi-Fi"],
+  "punctuation-independent search finds Wi-Fi when typed as wifi");
+
 filter.value = "не работает";
 filter.dispatchEvent(new home.window.Event("input", { bubbles: true }));
 assert.deepEqual(Array.from(list.querySelectorAll("a"), link => link.textContent), ["Android will not connect to Wi-Fi"],

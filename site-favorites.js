@@ -39,6 +39,11 @@
     catch (_) { return false; }
   }
 
+  function normalizeSavedSearch(value) {
+    return String(value || "").toLocaleLowerCase().replace(/ё/g, "е").normalize("NFD")
+      .replace(/и\u0306/gu, "й").replace(/\p{Diacritic}/gu, "").replace(/[^a-zа-я0-9]+/giu, "");
+  }
+
   function guideUrl(id) {
     const filename = `guide-${String(id).padStart(2, "0")}.html`;
     return lang === "en" ? filename : `guide-${id <= 30 ? String(id).padStart(2, "0") : id}.html`;
@@ -60,8 +65,8 @@
     const filterClear = section.querySelector("[data-saved-filter-clear]");
     const noMatches = section.querySelector("[data-saved-no-match]");
     const items = readSaved().sort((a, b) => b.savedAt - a.savedAt);
-    const query = String(filterInput?.value || "").trim().toLocaleLowerCase().replace(/ё/g, "е");
-    const visibleItems = items.filter(item => !query || `${item.ruTitle} ${item.enTitle}`.toLocaleLowerCase().replace(/ё/g, "е").includes(query));
+    const query = normalizeSavedSearch(filterInput?.value);
+    const visibleItems = items.filter(item => !query || normalizeSavedSearch(`${item.ruTitle} ${item.enTitle}`).includes(query));
     list.replaceChildren();
     empty.hidden = items.length > 0;
     if (filterWrap) filterWrap.hidden = items.length === 0;
