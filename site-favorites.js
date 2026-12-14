@@ -4,8 +4,8 @@
   const recentKey = "techpomoshnik-recent-guides";
   const lang = document.documentElement.lang === "en" ? "en" : "ru";
   const copy = lang === "en"
-    ? { save: "☆ Save guide", saved: "★ Saved", remove: "Remove", heading: "Saved guides", empty: "Save a guide with the ☆ button and it will appear here on this device.", filterLabel: "Filter saved guides", filterPlaceholder: "Search saved guides…", filterClear: "Clear", filterNoMatches: "No saved guides match this search.", recentHeading: "Recently opened guides", recentClear: "Clear history", recentCleared: "Recently opened guides were cleared.", recentStorageError: "Could not update local recent history." }
-    : { save: "☆ Сохранить инструкцию", saved: "★ Сохранено", remove: "Убрать", heading: "Сохранённые инструкции", empty: "Нажми ☆ в инструкции — она появится здесь на этом устройстве.", filterLabel: "Поиск по сохранённым инструкциям", filterPlaceholder: "Найти сохранённую инструкцию…", filterClear: "Очистить", filterNoMatches: "Сохранённых инструкций по такому запросу нет.", recentHeading: "Недавно открытые инструкции", recentClear: "Очистить историю", recentCleared: "История открытых инструкций очищена.", recentStorageError: "Не удалось очистить историю просмотров." };
+    ? { save: "☆ Save guide", saved: "★ Saved", remove: "Remove", heading: "Saved guides", empty: "Save a guide with the ☆ button and it will appear here on this device.", filterLabel: "Filter saved guides", filterPlaceholder: "Search saved guides…", filterClear: "Clear", filterNoMatches: "No saved guides match this search.", sortLabel: "Sort saved guides", recentHeading: "Recently opened guides", recentClear: "Clear history", recentCleared: "Recently opened guides were cleared.", recentStorageError: "Could not update local recent history." }
+    : { save: "☆ Сохранить инструкцию", saved: "★ Сохранено", remove: "Убрать", heading: "Сохранённые инструкции", empty: "Нажми ☆ в инструкции — она появится здесь на этом устройстве.", filterLabel: "Поиск по сохранённым инструкциям", filterPlaceholder: "Найти сохранённую инструкцию…", filterClear: "Очистить", filterNoMatches: "Сохранённых инструкций по такому запросу нет.", sortLabel: "Порядок сохранённых инструкций", recentHeading: "Недавно открытые инструкции", recentClear: "Очистить историю", recentCleared: "История открытых инструкций очищена.", recentStorageError: "Не удалось очистить историю просмотров." };
 
   function readSaved() {
     try {
@@ -63,8 +63,16 @@
     const filterWrap = section.querySelector("[data-saved-filter-wrap]");
     const filterInput = section.querySelector("[data-saved-filter]");
     const filterClear = section.querySelector("[data-saved-filter-clear]");
+    const sortSelect = section.querySelector("[data-saved-sort]");
     const noMatches = section.querySelector("[data-saved-no-match]");
-    const items = readSaved().sort((a, b) => b.savedAt - a.savedAt);
+    const collator = new Intl.Collator(lang, { sensitivity: "base", numeric: true });
+    const recentOrder = (a, b) => b.savedAt - a.savedAt;
+    const items = readSaved().sort((a, b) => {
+      if (sortSelect?.value !== "title") return recentOrder(a, b);
+      const left = lang === "en" ? a.enTitle : a.ruTitle;
+      const right = lang === "en" ? b.enTitle : b.ruTitle;
+      return collator.compare(left, right) || recentOrder(a, b);
+    });
     const query = normalizeSavedSearch(filterInput?.value);
     const visibleItems = items.filter(item => !query || normalizeSavedSearch(`${item.ruTitle} ${item.enTitle}`).includes(query));
     list.replaceChildren();
@@ -116,10 +124,15 @@
 
   const savedFilterInput = document.querySelector("[data-saved-filter]");
   const savedFilterClear = document.querySelector("[data-saved-filter-clear]");
+  const savedSortSelect = document.querySelector("[data-saved-sort]");
   if (savedFilterInput) {
     savedFilterInput.setAttribute("aria-label", copy.filterLabel);
     savedFilterInput.placeholder = copy.filterPlaceholder;
     savedFilterInput.addEventListener("input", renderSavedList);
+  }
+  if (savedSortSelect) {
+    savedSortSelect.setAttribute("aria-label", copy.sortLabel);
+    savedSortSelect.addEventListener("change", renderSavedList);
   }
   if (savedFilterClear) {
     savedFilterClear.textContent = copy.filterClear;
