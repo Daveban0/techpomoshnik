@@ -77,6 +77,9 @@ jobs:
       - name: Test recent guide history
         run: npm run test:recent-guides
 
+      - name: Test saved guide filtering
+        run: npm run test:saved-guides-search
+
       - name: Test diagnostic support summary
         run: npm run test:diagnostics-summary
 

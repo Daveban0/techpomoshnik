@@ -274,6 +274,13 @@ html[data-theme="dark"] .theme-toggle[aria-pressed="true"]{background:#1e40af;co
 .saved-guides h2{margin:0;font-size:21px}
 .saved-guides p{margin:10px 0 0;color:#64748b;font-size:14px}
 .saved-guide-list{display:grid;gap:8px;margin-top:12px}
+.saved-guide-filter{margin-top:12px;max-width:560px}
+.saved-guide-filter-controls{display:flex;gap:8px}
+.saved-guide-filter input{flex:1;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172033;font:inherit}
+.saved-guide-filter input:focus-visible,.saved-guide-filter button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.saved-guide-filter button{flex:0 0 auto;min-height:44px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f1f5f9;color:#334155;font:inherit;font-weight:650;cursor:pointer}
+.saved-guide-no-match{padding:10px 0}
+.saved-guide-filter[hidden],.saved-guide-filter button[hidden],.saved-guide-no-match[hidden]{display:none!important}
 .recent-guides{margin-top:20px;padding-top:18px;border-top:1px solid #e4eaf2}
 .recent-guides h3{margin:0;font-size:17px}
 .recent-guides>[data-recent-empty]{margin-top:8px}
@@ -287,6 +294,8 @@ html[data-theme="dark"] .saved-guides,html[data-theme="dark"] .saved-guide-row{b
 html[data-theme="dark"] .recent-guides{border-color:#334155}
 html[data-theme="dark"] .saved-guides p{color:#b3c0d2!important}
 html[data-theme="dark"] .saved-guide-remove{background:#1b2a3e!important;color:#dbeafe!important}
+html[data-theme="dark"] .saved-guide-filter input{background:#0f1b2a!important;color:#e5edf7!important;border-color:#475569!important}
+html[data-theme="dark"] .saved-guide-filter button{background:#1b2a3e!important;color:#dbeafe!important;border-color:#475569!important}
 html[data-theme="dark"] .guide-favorite{background:#1b2a3e;color:#bfdbfe;border-color:#416183}
 html[data-theme="dark"] .guide-favorite[aria-pressed="true"]{background:#1e40af;color:#fff;border-color:#60a5fa}
 
