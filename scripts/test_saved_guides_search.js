@@ -7,7 +7,9 @@ const { JSDOM } = require("jsdom");
 const script = fs.readFileSync("site-favorites.js", "utf8");
 const savedMarkup = language => `<!doctype html><html lang="${language}"><body>
   <section class="saved-guides" id="saved-guides">
-    <div class="saved-guide-filter" data-saved-filter-wrap hidden>
+    <div class="saved-guide-tools" data-saved-filter-wrap hidden>
+      <label class="sr-only" for="savedGuideSort">Sort saved guides</label>
+      <select id="savedGuideSort" data-saved-sort><option value="recent">Recently saved</option><option value="title">By title</option></select>
       <label class="sr-only" for="savedGuideFilter">Search saved guides</label>
       <div class="saved-guide-filter-controls">
         <input id="savedGuideFilter" type="search" data-saved-filter>
@@ -34,11 +36,20 @@ const clear = document.querySelector("[data-saved-filter-clear]");
 const list = document.querySelector("[data-saved-list]");
 const filterWrap = document.querySelector("[data-saved-filter-wrap]");
 const noMatch = document.querySelector("[data-saved-no-match]");
+const sort = document.querySelector("[data-saved-sort]");
 assert.equal(filter.getAttribute("aria-label"), "Filter saved guides");
+assert.equal(sort.getAttribute("aria-label"), "Sort saved guides");
 assert.equal(filter.placeholder, "Search saved guides…");
 assert.equal(filterWrap.hidden, false, "the filter appears when there are saved guides");
 assert.equal(list.querySelectorAll(".saved-guide-row").length, 3);
 assert.equal(list.querySelector("a").textContent, "Android will not connect to Wi-Fi", "saved guides remain sorted newest first");
+sort.value = "title";
+sort.dispatchEvent(new home.window.Event("change", { bubbles: true }));
+assert.deepEqual(Array.from(list.querySelectorAll("a"), link => link.textContent), [
+  "Android will not connect to Wi-Fi", "Back up important files safely", "Your keyboard types the wrong characters"
+], "saved guides can also be sorted by localized title");
+sort.value = "recent";
+sort.dispatchEvent(new home.window.Event("change", { bubbles: true }));
 
 filter.value = "wifi";
 filter.dispatchEvent(new home.window.Event("input", { bubbles: true }));
@@ -79,6 +90,14 @@ russian.window.document.querySelector("[data-saved-filter]").value = "Wi-Fi";
 russian.window.document.querySelector("[data-saved-filter]").dispatchEvent(new russian.window.Event("input", { bubbles: true }));
 assert.equal(russian.window.document.querySelector("[data-saved-list] a").textContent, "Не работает Wi-Fi",
   "Russian users can also search the English title stored with a favorite");
+russian.window.document.querySelector("[data-saved-filter]").value = "";
+russian.window.document.querySelector("[data-saved-filter]").dispatchEvent(new russian.window.Event("input", { bubbles: true }));
+const russianSort = russian.window.document.querySelector("[data-saved-sort]");
+russianSort.value = "title";
+russianSort.dispatchEvent(new russian.window.Event("change", { bubbles: true }));
+assert.deepEqual(Array.from(russian.window.document.querySelectorAll("[data-saved-list] a"), link => link.textContent), [
+  "Безопасное резервное копирование", "Клавиатура печатает не те символы", "Не работает Wi-Fi"
+], "alphabetical sorting follows the selected language");
 
 const empty = new JSDOM(savedMarkup("en"), { url: "https://example.test/index.html", runScripts: "outside-only" });
 empty.window.eval(script);
