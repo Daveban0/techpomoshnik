@@ -11,7 +11,7 @@ header{background:linear-gradient(125deg,#10234c,#087b69);color:#fff;padding:19p
 .wrap{max-width:1060px;margin:auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{color:#fff;text-decoration:none;font-weight:800;font-size:20px}.lang{color:#e8fff8;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:7px 12px;font-size:13px}
 .hero h1{font-size:clamp(29px,4vw,40px);line-height:1.15;margin:25px 0 8px}.hero p{max-width:760px;margin:0;color:#e2f7f1;font-size:17px}
-main{padding:27px 0 45px}.crumb{font-size:14px;color:#64748b;margin:0 0 16px}.crumb a{color:#1d4ed8;text-decoration:none}
+main.wrap{width:auto;padding:27px 20px 45px}.crumb{font-size:14px;color:#64748b;margin:0 0 16px}.crumb a{color:#1d4ed8;text-decoration:none}
 .panel{background:#fff;border:1px solid #e4eaf2;border-radius:20px;padding:clamp(20px,3.8vw,34px);box-shadow:0 8px 26px #1c31500a}
 .progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#31527d}
 .progress-track{height:8px;background:#e8eef8;border-radius:99px;overflow:hidden;margin:12px 0 24px}.progress-track span{display:block;width:8%;height:100%;background:#14836e;border-radius:99px;transition:width .2s ease}
@@ -72,6 +72,31 @@ footer{padding:5px 0 27px;color:#64748b;font-size:13px}footer a{color:#1d4ed8;te
 <nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html" aria-current="page">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
 
 <main class="wrap" id="main"><p class="crumb"><a href="index.html">Home</a> / Diagnostics</p>
+<section class="screen-check" id="screen-test" data-screen-check aria-labelledby="screen-test-title">
+  <h2 id="screen-test-title">Display test</h2>
+  <p>If you see a dot or patch on your display, open the test and select a few solid backgrounds. Colors only change when you select one.</p>
+  <button class="action primary" data-screen-start type="button" hidden>Test your display</button>
+  <p>First, wipe the screen with a soft, dry cloth. If a spot stays in the same place on different backgrounds, check for it in your device’s own settings menu. This test can help you spot a defect but cannot identify its cause. It does not save or send results.</p>
+  <dialog class="screen-check-view" aria-labelledby="screen-dialog-title">
+    <button class="screen-check-reveal" data-screen-reveal type="button" hidden><span class="sr-only">Show color controls</span></button>
+    <div class="screen-check-panel" data-screen-panel>
+      <h3 id="screen-dialog-title">Solid background</h3>
+      <div class="screen-check-buttons" role="group" aria-label="Background colors">
+        <button type="button" data-screen-color="white" aria-pressed="true">White</button>
+        <button type="button" data-screen-color="black" aria-pressed="false">Black</button>
+        <button type="button" data-screen-color="red" aria-pressed="false">Red</button>
+        <button type="button" data-screen-color="green" aria-pressed="false">Green</button>
+        <button type="button" data-screen-color="blue" aria-pressed="false">Blue</button>
+        <button type="button" data-screen-color="gray" aria-pressed="false">Gray</button>
+      </div>
+      <p>Hide the controls to inspect the corners. Tap or click anywhere on the background to restore them, or press Esc to close the test.</p>
+      <div class="screen-check-buttons">
+        <button type="button" data-screen-hide>Hide controls</button>
+        <button type="button" data-screen-close>Close test</button>
+      </div>
+    </div>
+  </dialog>
+</section>
 <section class="panel">
 <div class="progress-head"><span id="stage-label">Device</span><span id="stage-count">1 / 3</span></div>
 <div class="progress-track" role="progressbar" aria-label="Troubleshooting progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12" id="progress"><span id="bar"></span></div>
@@ -233,4 +258,6 @@ navigation=window.TechPomoshnikDiagnosticsNavigation.create(restoredScreen,name=
  showScreen(name,true);
 });
 showScreen(restoredScreen);
-</script></body></html>
+</script>
+<script src="../screen-check.js" defer></script>
+</body></html>
