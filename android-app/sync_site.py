@@ -14,7 +14,7 @@ DESTINATION = PROJECT / "app" / "src" / "main" / "assets" / "site"
 ROOT_FILES = [
     "index.html", "about.html", "apps.html", "contact.html", "devices.html",
     "diagnostics.html", "privacy.html", "404.html", "offline.html", "site.css", "site-theme.js", "motion.js",
-    "site-favorites.js", "smart-search.js", "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "input-check.js", "input-check.css", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "pwa.js", "service-worker.js",
+    "site-favorites.js", "smart-search.js", "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "pwa.js", "service-worker.js",
     "site.webmanifest", "site-en.webmanifest", "favicon.ico",
 ]
 APP_SHELL_FILES = ["app-shell.css", "app-shell.js"]

@@ -81,6 +81,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <meta name="theme-color" content="#10234c">
 <script src="pwa.js" defer></script>
 <script src="motion.js" defer></script>
+<link rel="stylesheet" href="microphone-check.css">
+<script src="microphone-check.js" defer></script>
 </head>
 <body><a class="skip-link" href="#main">Перейти к содержимому</a>
 <header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ TechПомощник</a><nav><a class="lang" href="en/diagnostics.html">English</a></nav></div>
@@ -88,8 +90,16 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html" aria-current="page">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
 
 <main class="wrap" id="main"><p class="crumb"><a href="index.html">Главная</a> / Диагностика</p>
-<nav class="diagnostic-jumps" aria-label="Быстрые ссылки по диагностике">
-  <a href="#guided-check">По симптомам</a><a href="#screen-test">Экран</a><a href="#input-test">Тачскрин и мышь</a>
+<nav class="diagnostic-tools" id="quick-checks" aria-labelledby="quick-checks-title">
+  <h2 id="quick-checks-title">Быстрые проверки</h2>
+  <div class="diagnostic-jumps">
+    <a href="#screen-test">Экран</a>
+    <a href="#input-test">Тачскрин и мышь</a>
+    <a href="#mic-test">Микрофон</a>
+    <a href="guide-06.html#sound-check">Динамики</a>
+    <a href="guide-38.html#keyboard-test">Клавиатура</a>
+    <a href="#guided-check">По симптомам</a>
+  </div>
 </nav>
 <section class="screen-check" id="screen-test" data-screen-check aria-labelledby="screen-test-title">
   <h2 id="screen-test-title">Проверка экрана</h2>
@@ -153,6 +163,23 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <div class="actions"><button class="action" id="not-solved" type="button">Проверки не помогли</button></div>
 </section>
 <section id="done-screen" hidden><div class="success"><div class="symbol">✓</div><h2 id="done-title" tabindex="-1">Хорошо, что получилось!</h2><p>Прогресс хранится только в этой вкладке и не отправляется на сервер. Его можно сбросить кнопкой «Начать заново».</p><button class="action primary" id="done-restart" type="button">Начать заново</button></div></section>
+</section>
+<section class="panel mic-check" id="mic-test" data-mic-check aria-labelledby="mic-test-title">
+  <h2 id="mic-test-title">Проверка микрофона</h2>
+  <p>Скажи несколько слов и посмотри, реагирует ли шкала. Звук не записывается и никуда не отправляется. Микрофон включается только после разрешения браузера.</p>
+  <p data-mic-unavailable>Проверка доступна в браузере с поддержкой микрофона. Если ты в приложении, открой эту страницу в браузере.</p>
+  <div class="mic-controls" data-mic-controls hidden>
+    <div class="mic-display" aria-hidden="true"><span data-mic-segment style="--height:23%"></span><span data-mic-segment style="--height:30%"></span><span data-mic-segment style="--height:37%"></span><span data-mic-segment style="--height:44%"></span><span data-mic-segment style="--height:51%"></span><span data-mic-segment style="--height:58%"></span><span data-mic-segment style="--height:65%"></span><span data-mic-segment style="--height:72%"></span><span data-mic-segment style="--height:79%"></span><span data-mic-segment style="--height:86%"></span><span data-mic-segment style="--height:93%"></span><span data-mic-segment style="--height:100%"></span></div>
+    <p class="mic-status" data-mic-status role="status"></p>
+    <div class="mic-actions">
+      <button class="action primary" data-mic-start type="button">Начать проверку</button>
+      <button class="action primary" data-mic-stop type="button" hidden>Остановить</button>
+      <span class="mic-timer" data-mic-timer aria-hidden="true" hidden></span>
+    </div>
+  </div>
+  <details class="mic-steps"><summary>Что делать, если сигнала нет</summary>
+    <ul><li>Проверь, не включена ли кнопка отключения звука на гарнитуре.</li><li>В настройках звука выбери нужный микрофон. Для сравнения попробуй встроенный микрофон без гарнитуры.</li><li><a href="guide-13.html">Микрофон на Android</a></li></ul>
+  </details>
 </section>
 <section class="panel input-test" id="input-test" data-input-test aria-labelledby="input-test-title">
   <h2 id="input-test-title">Проверка тачскрина и мыши</h2>

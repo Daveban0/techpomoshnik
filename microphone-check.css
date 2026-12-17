@@ -1,0 +1,18 @@
+.mic-check{scroll-margin-top:5rem;margin-block:0 20px}
+.mic-check h2{margin-block:0 8px}
+.mic-check p{margin-block:0 12px}
+.mic-check .mic-display{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:clamp(3px,1vw,8px);height:78px;margin-block:14px 12px;padding:12px;border-radius:12px;background:#102234}
+.mic-display span{height:var(--height);border-radius:3px;background:#34475c}
+.mic-display span.lit{background:#5eead4}
+.mic-display span.lit:nth-child(n+9){background:#fbbf24}
+.mic-check .mic-status{min-height:2.7em;font-weight:650}
+.mic-controls .action{min-height:44px}
+.mic-check .mic-steps{margin-block:14px 0}
+.mic-check .mic-steps summary{font-weight:700;cursor:pointer}
+.mic-check .mic-steps ul{margin-block:8px 0;padding-inline-start:24px}
+.mic-check .mic-steps li+li{margin-block-start:5px}
+@media print{.mic-check{display:none!important}}
+.mic-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mic-timer{font-weight:650;font-variant-numeric:tabular-nums}
+.diagnostic-tools{scroll-margin-top:5rem}
+.diagnostic-tools h2{margin-block:0 .55rem;font-size:1.13rem}

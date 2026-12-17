@@ -1,3 +1,10 @@
+// Browser-driven page transitions can be skipped when a viewport resizes.
+for (const type of ["pageswap", "pagereveal"]) {
+  window.addEventListener?.(type, event => {
+    event.viewTransition?.ready.catch(() => {});
+  });
+}
+
 // Keep free-text search in the URL fragment, outside the HTTP request.
 (() => {
   "use strict";
