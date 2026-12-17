@@ -547,3 +547,32 @@ html.app-shell body.app-home-compact .motion-scope-graph{height:72px}
 @keyframes tp-scene-ping{0%{opacity:.85;transform:scale(.78)}100%{opacity:0;transform:scale(1.76)}}
 @keyframes tp-page-out{to{opacity:0;transform:translateY(-13px) scale(.987)}}
 @keyframes tp-page-in{from{opacity:.24;transform:translateY(25px) scale(.98)}to{opacity:1;transform:none}}
+
+/* Runnable checks are separate from guide links in homepage search. */
+#topics{scroll-margin-top:5rem}
+#topics:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.tool-search-results{margin:0 0 16px;padding:14px;border:1px solid #c9d8ee;border-radius:14px;background:#eff6ff;color:#20314a}
+.tool-search-results h3,.tool-search-results p{margin:0 0 5px}
+.tool-search-results ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.tool-search-results a{display:grid;gap:3px;min-height:44px;padding:9px 12px;border:1px solid #afc5e7;border-radius:10px;background:#fff;color:#19459c;text-decoration:none}
+.tool-search-results a strong{text-decoration:underline;text-underline-offset:2px}
+.tool-search-results a:hover{background:#e2eeff}
+.tool-search-results a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.tool-search-results a span{color:#334864;font-size:.92em}
+html[data-theme="dark"] .tool-search-results{background:#15263e;border-color:#58749c;color:#e3edf8}
+html[data-theme="dark"] .tool-search-results a{background:#203452;border-color:#7999c8;color:#e3efff}
+html[data-theme="dark"] .tool-search-results a:hover{background:#2b466e}
+html[data-theme="dark"] .tool-search-results a span{color:#c3d2e8}
+.guide-search-assist .guide-assist-tool{color:#00644c}
+html[data-theme="dark"] .guide-search-assist .guide-assist-tool{color:#9ff0d8}
+.guide-query-bar[hidden]{display:none}
+.guide-query-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin:0 0 12px;padding:8px 12px;border:1px solid #c9d8ee;border-radius:12px;background:#f8fbff;color:#20314a}
+.guide-query-bar p{flex:1 1 11rem;margin:0;min-width:0;overflow-wrap:anywhere}
+.guide-query-bar bdi{font-weight:700}
+.guide-query-actions{display:flex;flex-wrap:wrap;gap:6px}
+.guide-query-actions button{min-height:44px;padding:6px 9px;border:1px solid #a9bfdf;border-radius:9px;background:#fff;color:#19459c;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.guide-query-actions button:hover{background:#e2eeff}
+.guide-query-actions button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html[data-theme="dark"] .guide-query-bar{background:#15263e;border-color:#58749c;color:#e3edf8}
+html[data-theme="dark"] .guide-query-actions button{background:#203452;border-color:#7999c8;color:#e3efff}
+html[data-theme="dark"] .guide-query-actions button:hover{background:#2b466e}

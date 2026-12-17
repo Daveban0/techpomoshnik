@@ -112,6 +112,99 @@ function alternateLayout(query){
  const from=english?latinKeys:cyrillicKeys,to=english?cyrillicKeys:latinKeys;
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
+const toolDefs = [
+ {url:"diagnostics.html#mic-test", native:false,
+  ru:{title:"Тест микрофона", desc:"Скажи несколько слов и посмотри на шкалу сигнала.",
+      terms:/^микрофон[а-я]*$/u},
+  en:{title:"Microphone test",desc:"Speak and see whether the signal meter responds.",
+      terms:/^(?:microphones?|mics?)$/u}},
+ {kind:"display",url:"diagnostics.html#screen-test",
+  ru:{title:"Тест экрана",desc:"Проверь, остаются ли точки или пятна на однотонных фонах.",
+      terms:/^(?:экран|диспле[йяе]|монитор|пиксел|битый|пятн)[а-я]*$/u,
+      skip:/^(?:блокировк|запис|заставк|яркост|разрешен|второй|черн|темн)[а-я]*$/u},
+  en:{title:"Display test",desc:"Look for dots or patches against solid colors.",
+      terms:/^(?:screens?|displays?|monitors?|pixels?|spots?)$/u,
+      skip:/^(?:lock|record\w*|wallpaper|brightness|resolution|second|black|dark|time)$/u}},
+ {kind:"input",url:"diagnostics.html#input-test",
+  ru:{title:"Тест тачскрина и мыши",desc:"Проверь касания, клики и прокрутку.",
+      terms:/^(?:(?:тачскрин|тачпад|сенсор|клик|касани|прокрутк)[а-я]*|мышь|мыши|мышью|мышка|мышку|мышки|мышкой)$/u,
+      skip:/^(?:отпечат|приближен|свет|камер|отключ)[а-я]*$/u},
+  en:{title:"Touchscreen and mouse test",desc:"Check taps, clicks and scrolling.",
+      terms:/^(?:touchscreens?|touchpads?|trackpads?|mouse|mice|clicks?|scroll\w*)$/u,
+      skip:/^(?:disable|fingerprint|proximity|camera|speed)$/u}},
+ {url:"guide-38.html#keyboard-test",
+  ru:{title:"Тест клавиатуры",desc:"Узнай, какие нажатия и клавиши видит браузер.",
+      terms:/^(?:клавиатур|клавиш)[а-я]*$/u,
+      skip:/^(?:раскладк|язык|яркост|замен|покупк|подсвет)[а-я]*$/u},
+  en:{title:"Keyboard test",desc:"See which key presses the browser detects.",
+      terms:/^(?:keyboards?|keycaps?|keystrokes?)$/u,
+      skip:/^(?:api|layout|language|password|product|recovery|license|encryption|security|backlight)$/u}},
+ {url:"guide-06.html#sound-check",
+  ru:{title:"Тест динамиков и наушников",desc:"Включи короткий сигнал отдельно слева и справа.",
+      terms:/^(?:динамик|наушник|стерео|звук)[а-я]*$/u,
+      skip:/^(?:уведомлен|мелоди|рингтон|запис|микрофон|яркост|блюту|bluetooth)[а-я]*$/u},
+  en:{title:"Speaker and headphone test",desc:"Play a short sound in the left and right channels.",
+      terms:/^(?:speakers?|headphones?|stereo|audio|sound)$/u,
+      skip:/^(?:notifications?|ringtones?|record\w*|microphones?|mics?|bluetooth)$/u}}
+];
+function rankToolSearch(query,language,native){
+ const words=normalize(query).split(" ").filter(Boolean);
+ if(!words.length)return [];
+ const lang=language==="en"?"en":"ru";
+ const inputTerms=toolDefs.find(tool=>tool.kind==="input")[lang].terms;
+ return toolDefs.filter(tool=>{
+  if(native&&tool.native===false)return false;
+  const {terms,skip}=tool[lang];
+  if(tool.kind==="display"&&words.some(word=>inputTerms.test(word)))return false;
+  return words.some(word=>terms.test(word))&&!words.some(word=>skip?.test(word));
+ }).map(tool=>({url:tool.url,title:tool[lang].title,desc:tool[lang].desc}));
+}
+window.createToolSearch=function(language){
+ const panel=document.getElementById("toolSearchResults");
+ const list=document.getElementById("toolSearchList");
+ if(!panel||!list)return ()=>[];
+ const native=!!document.querySelector('meta[name="techpomoshnik-native-app"]');
+ return query=>{
+  const tools=rankToolSearch(query,language,native);
+  panel.hidden=!tools.length;
+  list.replaceChildren();
+  for(const tool of tools){
+   const li=document.createElement("li"),link=document.createElement("a");
+   const name=document.createElement("strong"),description=document.createElement("span");
+   link.href=tool.url;
+   name.textContent=tool.title;
+   description.textContent=tool.desc;
+   link.append(name,description);
+   li.append(link);list.append(li);
+  }
+  return tools;
+ };
+};
+window.createGuideQueryControls=function(input){
+ const bar=document.getElementById("guideQueryControls");
+ if(!bar)return ()=>{};
+ const query=bar.querySelector("bdi");
+ bar.querySelector("[data-edit-query]").addEventListener("click",()=>{
+  input.focus();
+  input.select();
+ });
+ bar.querySelector("[data-clear-query]").addEventListener("click",()=>{
+  input.value="";
+  input.focus();
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+ });
+ return (value,hasResults)=>{
+  query.textContent=value;
+  bar.hidden=!value||!hasResults;
+ };
+};
+window.scrollGuideResults=function(){
+ const target=document.getElementById("topics");
+ if(!target)return;
+ target.focus({preventScroll:true});
+ const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+ target.scrollIntoView({behavior:reduce?"instant":"smooth",block:"start"});
+};
 window.guideSearchRecovery=function(items,query,category,language){
  const all=language==="en"?"All":"Все";
  if(category!==all&&window.rankGuideSearch(items,query,all,language).length)return {kind:"all",query};
@@ -137,19 +230,20 @@ window.createGuideSearchAssist=function({input,items,language,apply}){
   input.focus({preventScroll:true});
   apply(query,kind!=="layout");
  });
- return (query,category,matches)=>{
+ return (query,category,matches,tools=[])=>{
   selected=null;
   list.replaceChildren();
   list.hidden=true;
   action.hidden=true;
   if(query.length<2){panel.hidden=true;announce("");return;}
-  if(matches.length){
+  if(tools.length||matches.length){
    panel.hidden=false;
    announce(en?"Quick results":"Быстрые результаты");
-   for(const guide of matches.slice(0,3)){
+   for(const guide of [...tools.slice(0,2),...matches].slice(0,3)){
     const row=document.createElement("li"),link=document.createElement("a");
     link.href=guide.url;
     link.textContent=guide.title;
+    if(tools.includes(guide))link.classList.add("guide-assist-tool");
     row.append(link);list.append(row);
    }
    list.hidden=false;

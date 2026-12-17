@@ -832,7 +832,7 @@ def check_homepages() -> None:
         count_marker = 'guideNoun=countLast===1&&countLastTwo!==11?' if path == "index.html" else 'found.length===1?" guide":" guides"'
         if count_marker not in content:
             fail(f"{path}: result count needs correct singular and plural labels")
-        if 'getElementById("searchForm").addEventListener("submit"' not in content or 'scrollIntoView({behavior:"smooth",block:"start"})' not in content:
+        if 'getElementById("searchForm").addEventListener("submit"' not in content or 'window.scrollGuideResults();' not in content:
             fail(f"{path}: search submission does not run the search and move to the results")
         topic_key = "filter" if path == "index.html" else "cat"
         topic_value = "category" if path == "index.html" else "cat"

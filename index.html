@@ -120,7 +120,14 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <p data-saved-empty>Нажми ☆ в инструкции — она появится здесь на этом устройстве.</p><p class="saved-guide-no-match" data-saved-no-match role="status" aria-live="polite" hidden></p><div class="saved-guide-list" data-saved-list></div>
   <div class="recent-guides" data-recent-section aria-labelledby="recent-guides-title"><div class="saved-guides-heading"><h3 id="recent-guides-title">Недавно открытые инструкции</h3><button class="saved-guide-remove" type="button" data-recent-clear>Очистить историю</button></div><p data-recent-empty>Недавно просмотренные инструкции появятся здесь.</p><div class="saved-guide-list" data-recent-list></div><p class="recent-status" data-recent-status role="status" aria-live="polite"></p></div>
  </section>
- <div class="section-head" id="topics"><h2>Популярные инструкции</h2><span class="hint" id="count" aria-live="polite"></span></div>
+ <div class="section-head" id="topics" tabindex="-1"><h2>Популярные инструкции</h2><span class="hint" id="count" aria-live="polite"></span></div>
+ <div class="guide-query-bar" id="guideQueryControls" hidden>
+  <p>Запрос: <bdi></bdi></p>
+  <div class="guide-query-actions">
+    <button type="button" data-edit-query>Изменить запрос</button>
+    <button type="button" data-clear-query>Очистить запрос</button>
+  </div>
+ </div>
  <div class="filters" role="group" aria-label="Категории">
   <button type="button" class="filter active" data-filter="Все" aria-pressed="true">Все темы</button>
   <button type="button" class="filter" data-filter="Android" aria-pressed="false">Android</button>
@@ -128,6 +135,11 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <button type="button" class="filter" data-filter="Умные часы" aria-pressed="false">Умные часы</button>
   <button type="button" class="filter" data-filter="Безопасность" aria-pressed="false">Безопасность</button>
  </div>
+ <section class="tool-search-results" id="toolSearchResults" aria-labelledby="toolSearchTitle" hidden>
+  <h3 id="toolSearchTitle">Проверки по запросу</h3>
+  <p>Можно запустить прямо в браузере.</p>
+  <ul id="toolSearchList"></ul>
+ </section>
  <div class="grid" id="grid">
   <article class="card"><div class="icon" aria-hidden="true">🔔</div><div class="category">Android</div><h3>Не приходят уведомления на Android</h3><p>Проверь разрешения, каналы уведомлений, режимы тишины и ограничения фоновой работы.</p><a class="open" href="guide-01.html" aria-label="Читать инструкцию: Не приходят уведомления на Android">Читать инструкцию →</a></article>
   <article class="card"><div class="icon" aria-hidden="true">🔋</div><div class="category">Android</div><h3>Телефон быстро разряжается</h3><p>Найди приложения и настройки, которые расходуют больше энергии.</p><a class="open" href="guide-02.html" aria-label="Читать инструкцию: Телефон быстро разряжается">Читать инструкцию →</a></article>
@@ -250,6 +262,9 @@ search.value=window.localGuideSearch.read(window.location);
 const initialTopic=initialParams.get("topic");
 const initialTopicButton=[...document.querySelectorAll(".filters .filter")].find(button=>button.dataset.filter===initialTopic);
 if(initialTopicButton){category=initialTopic;document.querySelector(".filter.active")?.classList.remove("active");initialTopicButton.classList.add("active");document.querySelectorAll(".filters .filter").forEach(button=>button.setAttribute("aria-pressed",String(button===initialTopicButton)));}
+let toolsFound=[];
+const updateQueryControls=window.createGuideQueryControls?.(search)||(()=>{});
+const renderTools=window.createToolSearch?.("ru")||(()=>[]);
 const assist=window.createGuideSearchAssist?.({input:search,items:articles,language:"ru",apply(value,all){
  search.value=value;
  if(all&&category!=="Все")document.querySelector('.filters [data-filter="Все"]').click();
@@ -263,21 +278,23 @@ function render(){
  if(category==="Все")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);
  window.history.replaceState(null,"",shareUrl);
  const found=window.rankGuideSearch(articles,q,category,"ru");
- assist(rawQuery,category,found);
+ document.querySelector("#topics h2").textContent=rawQuery?"Результаты поиска":"Популярные инструкции";
+ toolsFound=renderTools(rawQuery);updateQueryControls(rawQuery,found.length||toolsFound.length);
+ assist(rawQuery,category,found,toolsFound);
  grid.innerHTML="";
  found.forEach(a=>{
   const card=document.createElement("article");card.className="card";
-  const icon=document.createElement("div");icon.className="icon";icon.textContent=a.icon;
+  const icon=document.createElement("div");icon.className="icon";icon.setAttribute("aria-hidden","true");icon.textContent=a.icon;
   const cat=document.createElement("div");cat.className="category";cat.textContent=a.cat;
   const title=document.createElement("h3");title.textContent=a.title;
   const desc=document.createElement("p");desc.textContent=a.desc;
-  const link=document.createElement("a");link.className="open";link.textContent="Читать инструкцию →";link.href=a.url;
+  const link=document.createElement("a");link.className="open";link.textContent="Читать инструкцию →";link.href=a.url;link.setAttribute("aria-label","Читать инструкцию: "+a.title);
   card.append(icon,cat,title,desc,link);grid.append(card);
  });
  const countLastTwo=found.length%100,countLast=found.length%10;
  const guideNoun=countLast===1&&countLastTwo!==11?"инструкция":countLast>=2&&countLast<=4&&(countLastTwo<12||countLastTwo>14)?"инструкции":"инструкций";
  count.textContent=found.length+" "+guideNoun;
- empty.style.display=found.length?"none":"block";
+ empty.style.display=(found.length||toolsFound.length)?"none":"block";
  document.getElementById("emptyQuery").textContent=rawQuery?`Не нашли инструкцию по запросу: «${rawQuery}».`:"Пока не удалось найти подходящие инструкции.";
 
 }
@@ -291,13 +308,13 @@ function show(a){
  document.getElementById("modal").showModal();
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");document.querySelectorAll(".filters .filter").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));category=b.dataset.filter;render();}));
-search.addEventListener("input",render);document.getElementById("clearGuideSearch").addEventListener("click",()=>{search.value="";render();search.focus();});document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();render();if(!grid.children.length&&!document.getElementById("guideSearchAssist").hidden){search.focus();return;}document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});});
+search.addEventListener("input",render);document.getElementById("clearGuideSearch").addEventListener("click",()=>{search.value="";render();search.focus();});document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();render();if(!grid.children.length&&!toolsFound.length&&!document.getElementById("guideSearchAssist").hidden){search.focus();return;}window.scrollGuideResults();});
 document.getElementById("close").addEventListener("click",()=>document.getElementById("modal").close());
 document.getElementById("modal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
 window.addEventListener("hashchange",()=>{
   if(!window.localGuideSearch.isSearch(window.location))return;
   search.value=window.localGuideSearch.read(window.location);
-  render();if(!grid.children.length&&!document.getElementById("guideSearchAssist").hidden)return;document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});
+  render();if(!grid.children.length&&!toolsFound.length&&!document.getElementById("guideSearchAssist").hidden)return;window.scrollGuideResults();
 });
 render();
 </script>

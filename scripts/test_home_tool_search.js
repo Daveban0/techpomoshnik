@@ -1,0 +1,112 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const path = require("node:path");
+const { JSDOM } = require("jsdom");
+const root = path.join(__dirname, "..");
+const read = file => readFileSync(path.join(root, file), "utf8");
+
+function page(locale, { native = false, initial = "", reduce = false } = {}) {
+  const { window } = new JSDOM(read(locale + "index.html"), {
+    url: "https://example.test/techpomoshnik/" + locale + initial, runScripts: "outside-only"
+  });
+  const doc = window.document;
+  window.matchMedia = query => ({ matches: reduce && query.includes("reduced-motion"), addEventListener() {} });
+  const topics = doc.getElementById("topics");
+  const scrolls = [];
+  topics.scrollIntoView = ({ behavior }) => scrolls.push(behavior);
+  if (native) {
+    const meta = doc.createElement("meta");
+    meta.name = "techpomoshnik-native-app";
+    doc.head.append(meta);
+  }
+  window.eval(read("site-theme.js"));
+  window.eval(read("smart-search.js"));
+  const home = [...doc.scripts].find(script => script.textContent.includes("function render(){"));
+  assert.ok(home);
+  window.eval(home.textContent);
+  const input = doc.querySelector("#searchForm input");
+  return {
+    window, doc, topics, scrolls,
+    type(query) {
+      input.value = query;
+      input.dispatchEvent(new window.Event("input", { bubbles: true }));
+    },
+    submit() {
+      doc.getElementById("searchForm").dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true }));
+    },
+    matches() {
+      return [...doc.querySelectorAll("#toolSearchList a")].map(link => link.getAttribute("href"));
+    }
+  };
+}
+
+for (const locale of ["", "en/"]) {
+  const en = !!locale;
+  const { doc, window, topics, scrolls, type, submit, matches } = page(locale, { reduce:true });
+  const panel = doc.getElementById("toolSearchResults");
+  assert.equal(panel.hidden, true, "No tools on an empty query");
+  for (const card of doc.querySelectorAll("#grid .card")) {
+    assert.ok(card.querySelector("a").getAttribute("aria-label").endsWith(card.querySelector("h3").textContent));
+    assert.equal(card.querySelector(".icon").getAttribute("aria-hidden"), "true");
+  }
+  const checks = [
+    [en ? "test microphone" : "как проверить микрофон", "diagnostics.html#mic-test"],
+    [en ? "dead pixels" : "битые пиксели", "diagnostics.html#screen-test"],
+    [en ? "mouse test" : "проверка мыши", "diagnostics.html#input-test"],
+    [en ? "touchscreen test" : "проверить тачскрин", "diagnostics.html#input-test"],
+    [en ? "keyboard test" : "проверить клавиатуру", "guide-38.html#keyboard-test"],
+    [en ? "speaker test" : "нет звука", "guide-06.html#sound-check"]
+  ];
+  for (const [query, href] of checks) {
+    type(query);
+    assert.deepEqual(matches(), [href], query);
+    assert.equal(doc.querySelector("#guideAssistList a").getAttribute("href"), href, "A live link appears near the search field");
+    assert.equal(panel.hidden, false);
+    assert.equal(window.location.search, "", "Queries are still outside the HTTP request");
+    assert.equal(new URLSearchParams(window.location.hash.slice(1)).get("q"), query);
+  }
+  for (const query of (en ? ["screen brightness", "notification sound", "keyboard layout", "Wi-Fi"] : ["запись экрана", "звук уведомлений", "раскладка клавиатуры", "вайфай"])) {
+    type(query);
+    assert.deepEqual(matches(), [], query);
+    assert.equal(panel.hidden, true);
+  }
+  type("zznotfoundzz");
+  assert.equal(doc.getElementById("empty").style.display, "block");
+  const [query, href] = checks[0];
+  type(query);
+  const filter = [...doc.querySelectorAll(".filters button")].at(-1);
+  filter.click();
+  assert.equal(filter.getAttribute("aria-pressed"), "true");
+  assert.deepEqual(matches(), [href], "Tool links stay available across guide filters");
+  assert.equal(doc.getElementById("empty").style.display, "none", "A test-only query is not an empty result");
+  submit();
+  assert.ok(topics.contains(doc.activeElement), "Submit moves keyboard focus to results");
+  assert.deepEqual(scrolls, ["instant"], "Reduced-motion mode does not scroll with animation");
+  const input = doc.querySelector("#searchForm input");
+  assert.equal(doc.querySelector("#guideQueryControls bdi").textContent, query);
+  doc.querySelector("[data-edit-query]").click();
+  assert.equal(doc.activeElement, input);
+  assert.equal(input.selectionEnd, query.length);
+  doc.querySelector("[data-clear-query]").click();
+  assert.equal(doc.activeElement, input);
+  assert.equal(input.value, "");
+  assert.equal(doc.getElementById("guideQueryControls").hidden, true);
+  assert.equal(panel.hidden, true);
+  assert.equal(window.location.hash, "");
+  window.close();
+
+  const deep = page(locale, { initial: "#q=" + encodeURIComponent(query) });
+  assert.deepEqual(deep.matches(), [href], "Direct search links work on first load");
+  deep.submit();
+  assert.deepEqual(deep.scrolls, ["smooth"]);
+  deep.window.close();
+  const native = page(locale, { native: true });
+  native.type(query);
+  assert.deepEqual(native.matches(), [], "Microphone test is not offered in the offline Android shell");
+  native.type(checks[1][0]);
+  assert.deepEqual(native.matches(), [checks[1][1]], "Other native-compatible browser tools remain available");
+  native.window.close();
+}
+console.log("Bilingual homepage tool search, real result links, guide filters, history-safe URLs, reduced motion and Android fallback all pass.");

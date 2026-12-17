@@ -59,6 +59,9 @@ jobs:
       - name: Test bilingual guide search
         run: node scripts/test_smart_search.js
 
+      - name: Test homepage tool search in both languages
+        run: node scripts/test_home_tool_search.js
+
       - name: Test theme toggle labels
         run: node scripts/test_theme_toggle.js
 
