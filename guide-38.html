@@ -27,6 +27,22 @@ h2{font-size:19px;margin:22px 0 6px}.step p{margin:0;color:#334155}
 
 <main id="main-content" tabindex="-1" class="wrap"><p class="crumb"><a href="index.html">Главная</a> / Windows</p><article>
 <div class="category">Windows · Инструкция 38</div><h1>На клавиатуре печатаются неправильные символы</h1><p class="lead">Проверь язык ввода, раскладку, Num Lock и специальные клавиши.</p><aside class="version-note"><strong>Пункты меню могут отличаться.</strong> Названия и доступность настроек зависят от модели устройства, версии системы и языка интерфейса. Если шаги не совпадают, не меняй настройки наугад — сверься с официальной справкой производителя.</aside>
+<section class="keyboard-check" id="keyboard-test" data-keyboard-check hidden aria-labelledby="keyboardCheckTitle"
+  data-space="Пробел" data-detected="Клавиша: {key}" data-no-key="Браузер не определил символ." data-cleared="Поле очищено.">
+<h2 id="keyboardCheckTitle">Проверка клавиатуры в браузере</h2>
+<p id="keyboardCheckHint">Нажми на поле и попробуй одну и ту же клавишу в двух раскладках. Не вводи пароли или личные данные.</p>
+<label for="keyboardCheckInput">Поле для пробного ввода</label>
+<textarea id="keyboardCheckInput" rows="2" maxlength="64" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="keyboardCheckHint"></textarea>
+<dl class="keyboard-check-results">
+  <div><dt>Символ или клавиша</dt><dd data-key>—</dd></div>
+  <div><dt>Код позиции</dt><dd data-code>—</dd></div>
+  <div><dt>Модификаторы</dt><dd data-modifiers>—</dd></div>
+</dl>
+<button type="button" class="keyboard-check-clear">Очистить поле</button>
+<p class="sr-only" role="status"></p>
+<p>Если код, например KeyA, одинаковый, а символ меняется, это работа раскладки. Если клавиша не видна только здесь, проверь её в Блокноте: браузер не получает некоторые системные сочетания. Экранная клавиатура может не передавать код позиции.</p>
+<p class="keyboard-check-note">Тест не сохраняет и не отправляет ввод.</p>
+</section>
 <h2>Что нужно сделать</h2><section class="step"><h2>1. Проверь текущий язык</h2><p>Посмотри на индикатор языка рядом с часами. Если выбрана не та раскладка, переключи её сочетанием Win + Space.</p></section><section class="step"><h2>2. Проверь список раскладок</h2><p>Открой Параметры → Время и язык → Язык и регион. Выбери нужный язык и проверь параметры клавиатуры.</p></section><section class="step"><h2>3. Проверь Num Lock и Fn</h2><p>Если цифры или часть букв вводятся не так, проверь Num Lock и клавишу Fn. На некоторых ноутбуках часть клавиш работает как цифровой блок.</p></section><section class="step"><h2>4. Проверь специальные возможности</h2><p>Открой Параметры → Специальные возможности → Клавиатура и проверь, не включены ли случайно залипание или фильтрация клавиш.</p></section><section class="step"><h2>5. Проверь другое приложение</h2><p>Попробуй Блокнот или экранную клавиатуру. Если проблема остаётся везде, проверь подключение и поддержку производителя.</p></section>
 <div class="notice"><strong>Важно:</strong> Не удаляй все языки и раскладки сразу: можно случайно убрать нужный способ ввода. Не скачивай драйверы с неизвестных сайтов.</div>
 <p class="resource"><strong>Официальная справка:</strong> <a href="https://support.microsoft.com/ru-ru/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows" target="_blank" rel="noopener noreferrer">Открыть справку</a></p>
@@ -42,4 +58,5 @@ h2{font-size:19px;margin:22px 0 6px}.step p{margin:0;color:#334155}
 <a class="back" href="index.html">← Вернуться ко всем инструкциям</a>
 </article></main><script src="related-guides.js" defer></script>
 <script src="site-favorites.js" defer></script>
+<script src="keyboard-check.js" defer></script>
 </body></html>

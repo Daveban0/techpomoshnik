@@ -27,6 +27,22 @@ h2{font-size:19px;margin:22px 0 6px}.step p{margin:0;color:#334155}
 
 <main id="main-content" tabindex="-1" class="wrap"><p class="crumb"><a href="index.html">Home</a> / Windows</p><article>
 <div class="category">Windows · Guide 38</div><h1>Your keyboard types the wrong characters</h1><p class="lead">Check the input language, keyboard layout, Num Lock and accessibility keys.</p><aside class="version-note"><strong>Settings can vary.</strong> Menu names and available features depend on the device model, operating-system version and display language. If a step does not match, do not guess—check the manufacturer’s official support guidance.</aside>
+<section class="keyboard-check" id="keyboard-test" data-keyboard-check hidden aria-labelledby="keyboardCheckTitle"
+  data-space="Space" data-detected="Key: {key}" data-no-key="The browser did not identify the key." data-cleared="Test field cleared.">
+<h2 id="keyboardCheckTitle">Test your keyboard in the browser</h2>
+<p id="keyboardCheckHint">Focus the field and press the same key with two different keyboard layouts. Do not enter passwords or personal details.</p>
+<label for="keyboardCheckInput">Practice typing field</label>
+<textarea id="keyboardCheckInput" rows="2" maxlength="64" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="keyboardCheckHint"></textarea>
+<dl class="keyboard-check-results">
+  <div><dt>Character or key</dt><dd data-key>—</dd></div>
+  <div><dt>Position code</dt><dd data-code>—</dd></div>
+  <div><dt>Modifiers</dt><dd data-modifiers>—</dd></div>
+</dl>
+<button type="button" class="keyboard-check-clear">Clear field</button>
+<p class="sr-only" role="status"></p>
+<p>If the position code, such as KeyA, stays the same while the character changes, the layout is doing its job. If a key does not register here, try it in Notepad: browsers do not receive some system shortcuts. An on-screen keyboard may not report a position code.</p>
+<p class="keyboard-check-note">This test does not save or send what you type.</p>
+</section>
 <h2>Step-by-step instructions</h2><section class="step"><h2>1. Check the current input language</h2><p>Look at the language indicator near the clock. If the wrong layout is selected, press Win + Space to switch.</p></section><section class="step"><h2>2. Review installed layouts</h2><p>Open Settings → Time & language → Language & region. Select the language and review its keyboard options.</p></section><section class="step"><h2>3. Check Num Lock and Fn</h2><p>If numbers or some letters behave unexpectedly, check Num Lock and Fn. Some laptops use part of the keyboard as a numeric keypad.</p></section><section class="step"><h2>4. Review accessibility settings</h2><p>Open Settings → Accessibility → Keyboard and check whether Sticky Keys or Filter Keys were enabled accidentally.</p></section><section class="step"><h2>5. Test in another app</h2><p>Try Notepad or the On-Screen Keyboard. If the problem happens everywhere, check the keyboard connection and the computer maker's support page.</p></section>
 <div class="notice"><strong>Safety:</strong> Do not remove every language or layout at once; you could remove the one you need. Avoid driver downloads from unfamiliar websites.</div><p class="resource"><strong>Official help:</strong> <a href="https://support.microsoft.com/en-us/windows/hardware/input-devices/manage-the-language-and-keyboard-input-layout-settings-in-windows" target="_blank" rel="noopener noreferrer">Read the official guide</a></p>
 <section class="guide-details" id="more-checks" aria-labelledby="guide-details-title">
@@ -41,4 +57,5 @@ h2{font-size:19px;margin:22px 0 6px}.step p{margin:0;color:#334155}
 <a class="back" href="index.html">← Browse all guides</a>
 </article></main><script src="../related-guides.js" defer></script>
 <script src="../site-favorites.js" defer></script>
+<script src="../keyboard-check.js" defer></script>
 </body></html>

@@ -298,7 +298,7 @@
     };
     const cleanGuideText = () => {
       const copy = article.cloneNode(true);
-      copy.querySelectorAll(".reading-progress,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
+      copy.querySelectorAll(".reading-progress,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
       return copy.textContent.replace(/\s+/g, " ").trim();
     };
     const finishAudio = message => {
