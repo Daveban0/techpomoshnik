@@ -320,3 +320,11 @@ html[data-theme="dark"] .site-install-action:focus-visible{outline-color:#93c5fd
 .connection-status[hidden]{display:none!important}
 html[data-theme="dark"] .connection-status{border-color:#8b6d32;background:#2a261b;color:#fde68a}
 html[data-theme="dark"] .connection-status[data-state="online"]{border-color:#3c8050;background:#142b1c;color:#bbf7d0}
+
+/* Direct links to common fixes on the two home pages. */
+.quick-guides{max-width:650px;margin-top:18px}
+.quick-guides p{margin:0 0 7px;color:#fff;font-size:14px;font-weight:700}
+.quick-guides ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.quick-guides a{display:inline-flex;align-items:center;min-height:44px;padding:7px 12px;border:1px solid #fff9;border-radius:12px;background:#10234c;color:#fff;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.quick-guides a:hover{background:#1e3a72}
+.quick-guides a:focus-visible{outline:2px solid #fff;outline-offset:2px}
