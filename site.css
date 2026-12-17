@@ -204,7 +204,7 @@ html[data-theme="dark"]{
 html[data-theme="dark"] body{background:var(--bg)!important;color:var(--ink)!important}
 html[data-theme="dark"] main,html[data-theme="dark"] footer{color:var(--ink)!important}
 html[data-theme="dark"] article,html[data-theme="dark"] .card,html[data-theme="dark"] .box,
-html[data-theme="dark"] .panel,html[data-theme="dark"] dialog,html[data-theme="dark"] .modal,
+html[data-theme="dark"] .panel,html[data-theme="dark"] dialog:not(.screen-check-view),html[data-theme="dark"] .modal,
 html[data-theme="dark"] .empty,html[data-theme="dark"] .related-guides,
 html[data-theme="dark"] .related-guide-card,html[data-theme="dark"] .guide-feedback,
 html[data-theme="dark"] .guide-share,html[data-theme="dark"] .success,
@@ -377,6 +377,9 @@ html[data-theme="dark"] .keyboard-check textarea:focus-visible,html[data-theme="
 .screen-check p{margin:4px 0 10px}
 .screen-check [hidden]{display:none!important}
 .screen-check-view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;overflow:auto;background:var(--screen-sample,#fff);color:#172033}
+/* Preserve the literal color sample; keep the controls responsive to forced colors. */
+.screen-check-view{forced-color-adjust:none}
+.screen-check-panel{forced-color-adjust:auto}
 .screen-check-view[open]{display:flex;align-items:flex-end;align-items:safe flex-end;justify-content:center}
 .screen-check-panel{position:relative;width:min(100%,36rem);max-height:100%;overflow:auto;box-sizing:border-box;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#fff;color:#172033;border:1px solid #94a3b8;border-radius:14px 14px 0 0}
 .screen-check-panel h3{margin:0 0 4px}
