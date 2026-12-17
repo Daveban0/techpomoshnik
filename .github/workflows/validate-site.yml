@@ -47,6 +47,9 @@ jobs:
       - name: Test local touch and mouse checks
         run: node scripts/test_input_check.js
 
+      - name: Test bilingual site motion and reduced-motion preference
+        run: node scripts/test_site_motion.js
+
       - name: Test diagnostic browser-back navigation
         run: npm run test:diagnostics-navigation
 

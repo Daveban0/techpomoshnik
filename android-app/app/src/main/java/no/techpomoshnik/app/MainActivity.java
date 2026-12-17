@@ -1,5 +1,6 @@
 package no.techpomoshnik.app;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -10,13 +11,16 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.PathInterpolator;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -44,12 +48,13 @@ public final class MainActivity extends Activity {
 
     private WebView webView;
     private ProgressBar progressBar;
-    private LinearLayout bottomNavigation;
+    private BottomNavigationView bottomNavigation;
     private final List<LinearLayout> bottomNavItems = new ArrayList<>();
     private final List<NavIconView> bottomNavIcons = new ArrayList<>();
     private final List<TextView> bottomNavLabels = new ArrayList<>();
     private WebViewAssetLoader assetLoader;
     private boolean lightTheme;
+    private boolean activityVisible;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -161,8 +166,8 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private LinearLayout buildBottomNavigation() {
-        LinearLayout navigation = new LinearLayout(this);
+    private BottomNavigationView buildBottomNavigation() {
+        BottomNavigationView navigation = new BottomNavigationView();
         navigation.setOrientation(LinearLayout.HORIZONTAL);
         navigation.setGravity(Gravity.CENTER_VERTICAL);
         navigation.setElevation(dp(10));
@@ -176,6 +181,7 @@ public final class MainActivity extends Activity {
             item.setClickable(true);
             item.setFocusable(true);
             item.setPadding(dp(2), 0, dp(2), 0);
+            item.setForeground(tabFeedback());
 
             NavIconView symbol = new NavIconView(index);
             symbol.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -230,14 +236,117 @@ public final class MainActivity extends Activity {
         int activeColor = lightTheme ? Color.rgb(30, 70, 168) : Color.rgb(177, 201, 255);
         int idleColor = lightTheme ? Color.rgb(67, 83, 107) : Color.rgb(174, 188, 210);
         int indicator = lightTheme ? Color.rgb(233, 239, 255) : Color.rgb(36, 54, 80);
+        bottomNavigation.selectTab(selected, indicator);
         for (int index = 0; index < bottomNavItems.size(); index++) {
             boolean active = index == selected;
             bottomNavItems.get(index).setSelected(active);
             bottomNavItems.get(index).setContentDescription(labels[index][1]);
             bottomNavLabels.get(index).setText(labels[index][0]);
             int color = active ? activeColor : idleColor;
-            bottomNavIcons.get(index).applyColors(color, active ? indicator : Color.TRANSPARENT);
+            bottomNavIcons.get(index).applyColor(color);
             bottomNavLabels.get(index).setTextColor(color);
+        }
+    }
+
+    private RippleDrawable tabFeedback() {
+        GradientDrawable mask = new GradientDrawable();
+        mask.setColor(Color.WHITE);
+        mask.setCornerRadius(dp(16));
+        int color = lightTheme ? Color.rgb(30, 70, 168) : Color.rgb(177, 201, 255);
+        // Press and keyboard feedback remain visible without motion.
+        return new RippleDrawable(ColorStateList.valueOf((color & 0x00ffffff) | 0x26000000), null, mask);
+    }
+
+    private boolean canAnimateNavigation() {
+        if (!activityVisible || bottomNavigation == null || !bottomNavigation.isShown()
+                || !bottomNavigation.isLaidOut()) return false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) return ValueAnimator.areAnimatorsEnabled();
+        return Settings.Global.getFloat(getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f;
+    }
+
+    private final class BottomNavigationView extends LinearLayout {
+        private final Paint indicatorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private ValueAnimator slide;
+        private float position;
+        private float stretch;
+        private int selectedTab = -1;
+
+        BottomNavigationView() {
+            super(MainActivity.this);
+            setWillNotDraw(false);
+        }
+
+        void selectTab(int tab, int color) {
+            indicatorPaint.setColor(color);
+            if (tab == selectedTab) {
+                if (!canAnimateNavigation()) finishMotion();
+                invalidate();
+                return;
+            }
+
+            boolean animate = selectedTab >= 0 && canAnimateNavigation();
+            selectedTab = tab;
+            cancelSlide();
+            if (!animate || Math.abs(position - tab) < .01f) {
+                finishMotion();
+                return;
+            }
+
+            final float from = position;
+            slide = ValueAnimator.ofFloat(0f, 1f);
+            slide.setDuration(320);
+            slide.setInterpolator(new PathInterpolator(.22f, .68f, .2f, 1f));
+            slide.addUpdateListener(animation -> {
+                float fraction = (float) animation.getAnimatedValue();
+                position = from + (tab - from) * fraction;
+                stretch = (float) Math.sin(Math.PI * fraction);
+                invalidate();
+            });
+            slide.start();
+        }
+
+        private void cancelSlide() {
+            if (slide != null) {
+                slide.cancel();
+                slide.removeAllUpdateListeners();
+                slide = null;
+            }
+        }
+
+        void finishMotion() {
+            cancelSlide();
+            position = selectedTab;
+            stretch = 0f;
+            invalidate();
+        }
+
+        private float iconCenter(int index) {
+            LinearLayout item = bottomNavItems.get(index);
+            NavIconView icon = bottomNavIcons.get(index);
+            return item.getLeft() + icon.getLeft() + icon.getWidth() / 2f;
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            if (selectedTab < 0 || bottomNavItems.isEmpty()) return;
+            int left = Math.min((int) position, bottomNavItems.size() - 1);
+            int right = Math.min(left + 1, bottomNavItems.size() - 1);
+            float start = iconCenter(left);
+            float center = start + (iconCenter(right) - start) * (position - left);
+            NavIconView icon = bottomNavIcons.get(selectedTab);
+            float top = bottomNavItems.get(selectedTab).getTop() + icon.getTop() + dp(1);
+            float radius = (icon.getHeight() - dp(2)) / 2f;
+            if (radius <= 0f) return;
+            float half = icon.getWidth() / 2f + dp(10) * stretch;
+            canvas.drawRoundRect(center - half, top, center + half, top + 2 * radius,
+                    radius, radius, indicatorPaint);
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            finishMotion();
+            super.onDetachedFromWindow();
         }
     }
 
@@ -246,25 +355,20 @@ public final class MainActivity extends Activity {
         private final Path path = new Path();
         private final int type;
         private int ink;
-        private int indicator;
 
         NavIconView(int type) {
             super(MainActivity.this);
             this.type = type;
         }
 
-        void applyColors(int ink, int indicator) {
+        void applyColor(int ink) {
             this.ink = ink;
-            this.indicator = indicator;
             invalidate();
         }
 
         @Override
         protected void onDraw(Canvas canvas) {
             super.onDraw(canvas);
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(indicator);
-            canvas.drawRoundRect(0, dp(1), getWidth(), getHeight() - dp(1), dp(14), dp(14), paint);
             canvas.save();
             float size = dp(22);
             canvas.translate((getWidth() - size) / 2f, (getHeight() - size) / 2f);
@@ -308,8 +412,10 @@ public final class MainActivity extends Activity {
     }
 
     private void applyBottomNavigationTheme(boolean light) {
+        boolean themeChanged = lightTheme != light;
         lightTheme = light;
         if (bottomNavigation == null) return;
+        if (themeChanged) for (LinearLayout item : bottomNavItems) item.setForeground(tabFeedback());
         int background = light ? Color.WHITE : Color.rgb(22, 31, 49);
         int border = light ? Color.rgb(219, 227, 238) : Color.rgb(42, 56, 82);
         GradientDrawable drawable = new GradientDrawable();
@@ -432,6 +538,19 @@ public final class MainActivity extends Activity {
             outState.putString(SAVED_URL, webView.getUrl());
         }
         super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        activityVisible = true;
+    }
+
+    @Override
+    protected void onStop() {
+        activityVisible = false;
+        if (bottomNavigation != null) bottomNavigation.finishMotion();
+        super.onStop();
     }
 
     @Override

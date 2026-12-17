@@ -455,3 +455,66 @@ main.wrap.legal-main{box-sizing:border-box;width:100%;padding-block:26px 40px}
 .legal-contact p{margin:6px 0}
 html[data-theme="dark"] .legal-copy p,html[data-theme="dark"] .legal-copy li{color:#d4deed}
 html[data-theme="dark"] .legal-contact{border-color:#52617a}
+
+/* Shared motion: instrument trace, state choreography, and progressive page transitions. */
+.motion-home-wrap{position:relative}
+.motion-scope{
+  --scope-ink:#c9d8f8;--scope-edge:#7593bd;--scope-accent:#77ebd8;--scope-bg:#101c32;
+  box-sizing:border-box;margin:13px 0 1px;padding:7px 10px 8px;min-width:0;max-width:100%;
+  border:1px solid color-mix(in srgb,var(--scope-edge) 46%,transparent);border-radius:11px;
+  background:linear-gradient(125deg,var(--scope-bg),color-mix(in srgb,var(--scope-bg) 90%,var(--scope-accent)));
+  color:var(--scope-ink);overflow:hidden;isolation:isolate;
+}
+.motion-scope-top,.motion-scope-stages{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:9px;line-height:1.3}
+.motion-scope-top{font:650 9px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}
+.motion-scope-top i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:5px;background:var(--scope-accent);vertical-align:1px}
+.motion-scope-graph{position:relative;height:32px;margin:3px 0 2px}
+.motion-scope-graph svg{display:block;width:100%;height:100%;overflow:visible}
+.motion-scope-grid{stroke:var(--scope-edge);stroke-opacity:.24;stroke-width:.7;vector-effect:non-scaling-stroke}
+.motion-scope-line{stroke:var(--scope-accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.motion-scope-node{fill:var(--scope-bg);stroke:var(--scope-accent);stroke-width:1.45;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center}
+.motion-scope-stages span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.motion-scope-stages b{color:var(--scope-accent);font-family:ui-monospace,monospace}
+.motion-scope[data-stage="1"] .motion-scope-stages span:nth-child(1),
+.motion-scope[data-stage="2"] .motion-scope-stages span:nth-child(2),
+.motion-scope[data-stage="3"] .motion-scope-stages span:nth-child(3){color:var(--scope-accent);text-decoration:underline;text-underline-offset:3px}
+html.app-shell[data-theme="light"] .motion-scope{
+  --scope-ink:#344864;--scope-edge:#4a6897;--scope-accent:#145c77;--scope-bg:#e8eef9;
+}
+html.app-shell body.app-home-compact .motion-scope{margin-top:9px}
+html.app-shell body.app-home-compact .motion-scope-graph{height:26px}
+#guided-check .success .symbol{transform-origin:center}
+@media(min-width:920px){
+  html:not(.app-shell) .motion-home-wrap>.motion-scope{
+    position:absolute;right:18px;top:59px;width:31%;padding:14px 14px 13px;margin:0;border-radius:16px
+  }
+  html:not(.app-shell) .motion-home-wrap>.motion-scope .motion-scope-graph{height:78px;margin:10px 0}
+  html:not(.app-shell) .motion-home-wrap>.motion-scope :is(.motion-scope-top,.motion-scope-stages){font-size:11px}
+  html:not(.app-shell) .motion-home-wrap > :is(h1,.lead,h1 + p,#searchForm,#searchHelp,#guideSearchAssist){max-width:min(63%,680px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .motion-home-entrance .motion-scope{animation:tp-scope-in .7s cubic-bezier(.18,.8,.24,1) both}
+  .motion-home-entrance .motion-scope-line{animation:tp-scope-trace 1.35s cubic-bezier(.25,.7,.25,1) 100ms both;stroke-dasharray:1 1}
+  .motion-home-entrance .motion-scope-node{animation:tp-scope-node .51s cubic-bezier(.24,.85,.3,1) both}
+  .motion-home-entrance .motion-scope-node:nth-of-type(1){animation-delay:.41s}
+  .motion-home-entrance .motion-scope-node:nth-of-type(2){animation-delay:.7s}
+  .motion-home-entrance .motion-scope-node:nth-of-type(3){animation-delay:1.01s}
+  .motion-scope .motion-scope-graph::after{
+    content:"";position:absolute;inset:0;width:20%;pointer-events:none;opacity:0;
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--scope-accent) 24%,transparent),transparent)
+  }
+  .motion-home-entrance .motion-scope-graph::after{animation:tp-scope-scan 1.24s ease-out .14s both}
+  @view-transition{navigation:auto}
+  ::view-transition{pointer-events:none}
+  ::view-transition-old(root){animation:tp-page-out .19s ease-in both}
+  ::view-transition-new(root){animation:tp-page-in .32s cubic-bezier(.2,.76,.24,1) both}
+}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+}
+@keyframes tp-scope-in{from{opacity:.48;clip-path:inset(0 0 33% 0 round 11px);transform:translateY(8px)}to{opacity:1;clip-path:inset(0 0 0 0 round 11px);transform:translateY(0)}}
+@keyframes tp-scope-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tp-scope-node{0%{opacity:0;transform:scale(.65)}65%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
+@keyframes tp-scope-scan{0%{opacity:0;transform:translateX(-35%)}24%{opacity:1}82%{opacity:.8}100%{opacity:0;transform:translateX(480%)}}
+@keyframes tp-page-out{to{opacity:0;transform:translateY(-7px) scale(.992)}}
+@keyframes tp-page-in{from{opacity:.25;transform:translateY(12px) scale(.995)}to{opacity:1;transform:none}}
