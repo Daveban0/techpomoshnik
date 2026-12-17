@@ -30,23 +30,6 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));box-shadow:0 20px 70px #0f172a55}dialog::backdrop{background:#0b1730a8}.modal{padding:25px}.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:start}.modal h2{margin:0 0 6px}.close{border:0;background:#eef2f7;border-radius:10px;padding:8px 11px;font-size:18px;cursor:pointer}.modal p{color:#475569}.steps{padding-left:22px}.steps li{margin:9px 0}.safety{font-size:13px;background:#fff7e6;border:1px solid #f5dfad;border-radius:12px;padding:12px;color:#684b10}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.grid{grid-template-columns:1fr}.search{flex-direction:column}.search button{padding:13px}.section-head{display:block}}
 
-.diagnostic-promo{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#eaf1ff,#f5f8ff);border:1px solid #cbdcff;border-radius:18px;padding:22px;margin:0 0 30px}
-.diagnostic-promo-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;background:#fff;border-radius:16px;font-size:30px}
-.diagnostic-promo-copy{flex:1}.diagnostic-label{font-size:11px;letter-spacing:.08em;color:#1d4ed8;font-weight:800}
-.diagnostic-promo h2{margin:2px 0 4px;font-size:21px}.diagnostic-promo p{margin:0;color:#52627a;font-size:14px}
-.diagnostic-button{display:inline-block;background:#1d4ed8;color:white;text-decoration:none;font-weight:750;padding:12px 16px;border-radius:11px;white-space:nowrap}
-@media(max-width:650px){.diagnostic-promo{align-items:flex-start;flex-wrap:wrap}.diagnostic-button{width:100%;text-align:center}}
-
-
-.apps-promo{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#ecfdf5,#f4fbf7);border:1px solid #bcebd2;border-radius:18px;padding:22px;margin:0 0 30px}
-.apps-promo-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;background:#fff;border-radius:16px;font-size:30px}
-.apps-promo-copy{flex:1}.apps-label{font-size:11px;letter-spacing:.08em;color:#087443;font-weight:800}
-.apps-promo h2{margin:2px 0 4px;font-size:21px}.apps-promo p{margin:0;color:#52627a;font-size:14px}
-.apps-button{display:inline-block;background:#087443;color:white;text-decoration:none;font-weight:750;padding:12px 16px;border-radius:11px;white-space:nowrap}
-@media(max-width:650px){.apps-promo{align-items:flex-start;flex-wrap:wrap}.apps-button{width:100%;text-align:center}}
-
-
-.devices-promo{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#f3e8ff,#faf5ff);border:1px solid #e5d0ff;border-radius:18px;padding:22px;margin:0 0 30px}.devices-promo-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;background:#fff;border-radius:16px;font-size:30px}.devices-promo-copy{flex:1}.devices-label{font-size:11px;letter-spacing:.08em;color:#7e22ce;font-weight:800}.devices-promo h2{margin:2px 0 4px;font-size:21px}.devices-promo p{margin:0;color:#52627a;font-size:14px}.devices-button{display:inline-block;background:#7e22ce;color:white;text-decoration:none;font-weight:750;padding:12px 16px;border-radius:11px;white-space:nowrap}@media(max-width:650px){.devices-promo{align-items:flex-start;flex-wrap:wrap}.devices-button{width:100%;text-align:center}}
 </style>
 <link rel="stylesheet" href="site.css">
 <meta property="og:url" content="https://daveban0.github.io/techpomoshnik/">
@@ -86,25 +69,41 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 
 <main class="wrap" id="main-content">
 
-<section class="diagnostic-promo" aria-labelledby="diagnostic-title">
-  <div class="diagnostic-promo-icon">🧭</div>
-  <div class="diagnostic-promo-copy">
-    <span class="diagnostic-label">НОВАЯ ФУНКЦИЯ</span>
-    <h2 id="diagnostic-title">Не знаешь, с чего начать?</h2>
-    <p>Ответь на несколько вопросов — TechПомощник подберёт безопасные первые шаги для проверки устройства.</p>
+<section class="start-hubs" id="start-hubs" aria-labelledby="start-hubs-title">
+  <h2 id="start-hubs-title">С чего начать</h2>
+  <p class="start-hubs-intro">Выбери, что нужно: найти причину сбоя, проверить устройство или подобрать программу.</p>
+  <div class="start-hubs-grid">
+    <section class="start-card start-card--diag" aria-labelledby="start-diag-title">
+      <div class="start-card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-2 4.8-4.8 2 2-4.8 4.8-2Z"/></svg></div>
+      <p class="start-card-label">Когда что-то не работает</p>
+      <h3 id="start-diag-title">Диагностика</h3>
+      <p class="start-card-copy">Выбери симптом и пройди простые проверки, прежде чем менять настройки или что-то сбрасывать.</p>
+      <div class="start-card-actions">
+        <a class="start-card-primary" href="diagnostics.html">Запустить диагностику <span aria-hidden="true">→</span></a>
+        <a class="start-card-secondary" href="diagnostics.html#guided-check">Быстрые проверки</a>
+      </div>
+    </section>
+    <section class="start-card start-card--devices" aria-labelledby="start-devices-title">
+      <div class="start-card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4.5" width="13.5" height="10" rx="1.5"/><path d="M7 18h6m-3-3.5V18"/><rect x="17" y="9" width="4" height="11" rx="1.3"/><path d="M19 17.5h.01"/></svg></div>
+      <p class="start-card-label">Когда нужно уточнить</p>
+      <h3 id="start-devices-title">Справочник устройств</h3>
+      <p class="start-card-copy">Узнай, где посмотреть модель, какие характеристики важны и что проверить на совместимость.</p>
+      <div class="start-card-actions">
+        <a class="start-card-primary" href="devices.html">Открыть справочник <span aria-hidden="true">→</span></a>
+        <a class="start-card-secondary" href="devices.html#compare-devices">Сравнить устройства</a>
+      </div>
+    </section>
+    <section class="start-card start-card--apps" aria-labelledby="start-apps-title">
+      <div class="start-card-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></div>
+      <p class="start-card-label">Когда нужна программа</p>
+      <h3 id="start-apps-title">Каталог приложений</h3>
+      <p class="start-card-copy">Найди программу под задачу и перейди за ней на официальный сайт или в магазин.</p>
+      <div class="start-card-actions">
+        <a class="start-card-primary" href="apps.html">Открыть каталог <span aria-hidden="true">→</span></a>
+        <a class="start-card-secondary" href="apps.html#app-tasks">Подбор по задаче</a>
+      </div>
+    </section>
   </div>
-  <a class="diagnostic-button" href="diagnostics.html">Начать диагностику →</a>
-</section>
-
-<section class="devices-promo" aria-labelledby="devices-title"><div class="devices-promo-icon">📚</div><div class="devices-promo-copy"><span class="devices-label">СПРАВОЧНИК УСТРОЙСТВ</span><h2 id="devices-title">Узнай больше о своей технике</h2><p>Модели, характеристики, совместимость и полезные проверки для разных устройств.</p></div><a class="devices-button" href="devices.html">Открыть базу знаний →</a></section>
-<section class="apps-promo" aria-labelledby="apps-title">
-  <div class="apps-promo-icon">🧰</div>
-  <div class="apps-promo-copy">
-    <span class="apps-label">КАТАЛОГ ПРИЛОЖЕНИЙ</span>
-    <h2 id="apps-title">Подбери полезные программы</h2>
-    <p>Подборка приложений для Android, Windows и умных часов со ссылками на официальные сайты.</p>
-  </div>
-  <a class="apps-button" href="apps.html">Открыть каталог →</a>
 </section>
 
  <section class="saved-guides" id="saved-guides" aria-labelledby="saved-guides-title">

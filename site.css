@@ -237,7 +237,6 @@ html[data-theme="dark"] .hint,html[data-theme="dark"] .count,html[data-theme="da
 html[data-theme="dark"] .crumb,html[data-theme="dark"] footer,html[data-theme="dark"] .related-guide-card p,
 html[data-theme="dark"] .sort-row,html[data-theme="dark"] .modal p{color:#b3c0d2!important}
 html[data-theme="dark"] .category,html[data-theme="dark"] .cat,html[data-theme="dark"] .kicker{color:#93c5fd!important}
-html[data-theme="dark"] .diagnostic-promo,html[data-theme="dark"] .apps-promo,html[data-theme="dark"] .devices-promo,
 html[data-theme="dark"] .notice,html[data-theme="dark"] .note,html[data-theme="dark"] .safety{
   background:#2a261b!important;color:#f3e8c8!important;border-color:#68552b!important;
 }
@@ -390,3 +389,38 @@ html[data-theme="dark"] .keyboard-check textarea:focus-visible,html[data-theme="
 .screen-check-reveal{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
 .screen-check-reveal:focus-visible{outline:2px dashed #fff;outline-offset:-5px;box-shadow:inset 0 0 0 8px #111}
 @media print{.screen-check{display:none!important}}
+
+/* The three service entries on the bilingual homepage. */
+.start-hubs{margin:0 0 28px;color:#172033}
+.start-hubs h2{margin:0 0 3px;font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.2}
+.start-hubs-intro{margin:0 0 15px;color:#46566d}
+.start-hubs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.start-card{display:flex;flex-direction:column;min-width:0;padding:clamp(14px,2.4vw,22px);border:1px solid var(--hub-line);border-block-start:3px solid var(--hub-accent);border-radius:16px;background:var(--hub-bg);color:#172033}
+.start-card--diag{--hub-bg:#eff5ff;--hub-line:#bfcef1;--hub-accent:#1d4ed8;--hub-chip:#dce8ff;--hub-button:#1e40af}
+.start-card--devices{--hub-bg:#f8f2ff;--hub-line:#dbc7f0;--hub-accent:#6b21a8;--hub-chip:#f0dfff;--hub-button:#6b21a8}
+.start-card--apps{--hub-bg:#edf9f3;--hub-line:#b8dfce;--hub-accent:#00684b;--hub-chip:#d1f2e3;--hub-button:#00684b}
+.start-card-icon{display:grid;place-items:center;inline-size:46px;block-size:46px;margin-block-end:13px;border-radius:12px;background:var(--hub-chip);color:var(--hub-accent)}
+.start-card-label{margin:0 0 3px;color:var(--hub-accent);font-weight:750;font-size:.81rem}
+.start-card h3{margin:0;font-size:1.17rem;line-height:1.3;overflow-wrap:anywhere}
+.start-card-copy{margin:7px 0 16px;color:#3b4b62;font-size:.95rem;overflow-wrap:anywhere}
+.start-card-actions{display:grid;gap:3px;margin-block-start:auto}
+.start-card-primary,.start-card-secondary{min-block-size:44px;box-sizing:border-box;font-size:.9rem;font-weight:700;overflow-wrap:anywhere}
+.start-card-primary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:1px solid transparent;border-radius:9px;background:var(--hub-button);color:#fff;text-decoration:none}
+.start-card-secondary{display:flex;align-items:center;padding:5px 2px;color:var(--hub-accent);text-decoration:underline;text-underline-offset:3px}
+.start-card-primary:hover{text-decoration:underline;text-underline-offset:3px}
+.start-card a:focus-visible{outline:3px solid var(--hub-accent);outline-offset:3px}
+html[data-theme="dark"] .start-hubs,html[data-theme="dark"] .start-card{color:#f1f5fb}
+html[data-theme="dark"] .start-hubs-intro,html[data-theme="dark"] .start-card-copy{color:#c8d4e4}
+html[data-theme="dark"] .start-card--diag{--hub-bg:#15253e;--hub-line:#38577b;--hub-accent:#b9d6ff;--hub-chip:#223b5c;--hub-button:#acd0ff}
+html[data-theme="dark"] .start-card--devices{--hub-bg:#281d39;--hub-line:#624b7d;--hub-accent:#e9caff;--hub-chip:#3f2a58;--hub-button:#e4c1ff}
+html[data-theme="dark"] .start-card--apps{--hub-bg:#142f29;--hub-line:#42675c;--hub-accent:#a8ebd1;--hub-chip:#20493e;--hub-button:#a0e9ce}
+html[data-theme="dark"] a.start-card-primary{color:#101929!important}
+html[data-theme="dark"] a.start-card-secondary{color:var(--hub-accent)!important}
+@media(max-width:770px){
+  .start-hubs-grid{grid-template-columns:1fr}
+  .start-card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:13px;align-items:start}
+  .start-card-icon{grid-row:1 / 3;margin-block-end:0}
+  .start-card-label,.start-card h3,.start-card-copy,.start-card-actions{grid-column:2}
+  .start-card-copy{margin-block-end:10px}
+  .start-card-actions{grid-column:1 / -1}
+}
