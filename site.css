@@ -424,3 +424,11 @@ html[data-theme="dark"] a.start-card-secondary{color:var(--hub-accent)!important
   .start-card-copy{margin-block-end:10px}
   .start-card-actions{grid-column:1 / -1}
 }
+
+.guide-diagnostic-link{margin:16px 0;padding:13px 15px;border:1px solid #aac5ed;border-inline-start:4px solid #2159af;border-radius:12px;background:#eef5ff;color:#20334c}
+.guide-diagnostic-link h2{margin:0 0 4px;font-size:1.04rem;line-height:1.35}
+.guide-diagnostic-link p{margin:0;font-size:.95rem}
+.guide-diagnostic-link a{display:inline-flex;align-items:center;min-height:44px;color:#164491;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.guide-diagnostic-link a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html[data-theme="dark"] .guide-diagnostic-link{background:#182941;color:#e3edf8;border-color:#94bdf4}
+@media print{.guide-diagnostic-link{display:none!important}}

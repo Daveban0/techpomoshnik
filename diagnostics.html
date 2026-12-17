@@ -73,7 +73,7 @@ html[data-theme="dark"] .quick-diagnostics p{color:#c3d2e8}
 html[data-theme="dark"] .quick-diagnostics button{background:#203452;border-color:#7999c8;color:#e3efff}
 html[data-theme="dark"] .quick-diagnostics button:hover{background:#2b466e}
 html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a6c8ff}
-#guided-check{scroll-margin-top:5rem}
+#guided-check,#detail-title{scroll-margin-top:5rem}
 </style><script src="site-theme.js"></script>
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="icons/app-192.png">
@@ -290,7 +290,13 @@ navigation=window.TechPomoshnikDiagnosticsNavigation.create(restoredScreen,name=
  if(name==="detail"&&state.issue)renderDetail();
  showScreen(name,true);
 });
-showScreen(restoredScreen);
+showScreen(restoredScreen, Boolean(sharedProgress));
+if(sharedProgress)window.addEventListener("load",()=>{
+ window.requestAnimationFrame(()=>{
+  const heading=document.getElementById("detail-title");
+  if(document.activeElement===heading)heading.scrollIntoView?.({block:"start"});
+ });
+},{once:true});
 </script>
 <script src="screen-check.js" defer></script>
 </body></html>

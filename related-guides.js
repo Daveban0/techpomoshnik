@@ -14,6 +14,39 @@
   const article = document.querySelector("main article");
   if (!article) return;
   const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
+  // Link only guides that match the actual symptom of a diagnostic checklist.
+  const diagnosticByGuide = {
+    1: ["Android", "notifications"], 2: ["Android", "battery"], 3: ["Android", "network"],
+    5: ["Windows", "pc-performance"], 6: ["Windows", "pc-audio"], 7: ["Windows", "pc-update"],
+    8: ["watch", "watch-notifications"], 9: ["watch", "watch-pairing"], 11: ["Android", "apps"],
+    12: ["Android", "camera-mic"], 13: ["Android", "camera-mic"], 14: ["Android", "network"],
+    15: ["Android", "notifications"], 16: ["Android", "location"], 19: ["Windows", "printer"],
+    20: ["Windows", "pc-bluetooth"], 24: ["Android", "bluetooth"], 26: ["watch", "watch-battery"],
+    27: ["watch", "watch-app"], 33: ["Windows", "pc-update"], 34: ["Windows", "storage"],
+    35: ["Windows", "security"], 36: ["Windows", "pc-network"], 38: ["Windows", "keyboard"],
+    39: ["Windows", "deleted-file"], 40: ["watch", "watch-notifications"], 41: ["watch", "watch-transfer"],
+    42: ["watch", "watch-battery"], 43: ["watch", "watch-update"], 45: ["watch", "watch-sync"],
+  };
+  const diagnostic = diagnosticByGuide[currentId];
+  const lead = article.querySelector(":scope > .intro, :scope > .lead") || article.querySelector("h1");
+  if (diagnostic && lead) {
+    const [platform, issue] = diagnostic;
+    const device = platform === "watch" ? (isEnglish ? "Smartwatches" : "Умные часы") : platform;
+    const params = new URLSearchParams({ device, issue });
+    const panel = document.createElement("section");
+    const title = document.createElement("h2");
+    const hint = document.createElement("p");
+    const link = document.createElement("a");
+    panel.className = "guide-diagnostic-link";
+    panel.setAttribute("aria-labelledby", "guide-diagnostic-title");
+    title.id = "guide-diagnostic-title";
+    title.textContent = isEnglish ? "Prefer a checklist?" : "Удобнее пройти по чек-листу?";
+    hint.textContent = isEnglish ? "Open the checks for this problem without searching for them again." : "Открой проверки для этой проблемы, не выбирая устройство заново.";
+    link.href = "diagnostics.html?" + params.toString();
+    link.textContent = isEnglish ? "Open this checklist" : "Открыть чек-лист";
+    panel.append(title, hint, link);
+    lead.insertAdjacentElement("afterend", panel);
+  }
   const stepItems = Array.from(article.querySelectorAll(":scope > ol > li, :scope > section.step"));
   if (stepItems.length) {
     const stepKey = `techpomoshnik-guide-progress-${currentId}`;
@@ -286,7 +319,7 @@
     };
     const cleanGuideText = () => {
       const copy = article.cloneNode(true);
-      copy.querySelectorAll(".reading-progress,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
+      copy.querySelectorAll(".reading-progress,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.guide-diagnostic-link,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
       return copy.textContent.replace(/\s+/g, " ").trim();
     };
     const finishAudio = message => {
