@@ -51,7 +51,7 @@
     const header = doc.querySelector("body > header");
     const title = header?.querySelector("h1");
     const lead = header?.querySelector(".lead, h1 + p");
-    const input = doc.getElementById("search");
+    const input = doc.querySelector("#searchForm input[type=search]");
     if (!title || !lead || !input) return;
     title.textContent = en ? "What isn’t working?" : "Что не работает?";
     lead.classList.add("lead");
