@@ -5,13 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Feedback — Tech Helper</title>
-  <meta name="description" content="Ask a question, report an issue or suggest an improvement for Tech Helper.">
+  <meta name="description" content="Online feedback is temporarily unavailable. This website is not accepting messages or email addresses through a form.">
   <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/contact.html">
   <link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/contact.html">
   <link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/contact.html">
   <link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/contact.html">
   <meta property="og:title" content="Feedback — Tech Helper">
-  <meta property="og:description" content="Questions, issue reports and suggestions for improving Tech Helper.">
+  <meta property="og:description" content="Online feedback is temporarily unavailable. This website is not accepting messages or email addresses through a form.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="../site.css">
   <style>
@@ -21,12 +21,7 @@
     .logo{color:white;text-decoration:none;font-weight:800;font-size:20px}.lang{color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px}
     main{padding:30px 0 42px}article{background:white;border:1px solid #e4eaf2;border-radius:18px;padding:clamp(22px,4vw,36px);box-shadow:0 5px 18px #1c31500a}
     h1{font-size:clamp(28px,5vw,38px);line-height:1.2;margin:0 0 10px}.intro{color:#475569;margin:0 0 24px}
-    form{display:grid;gap:17px}.field{display:grid;gap:7px}label{font-weight:700}.hint{font-size:13px;color:#64748b}
-    input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:11px;padding:12px 13px;background:#fff;color:#172033}
-    textarea{min-height:160px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:#2563eb}
-    button{justify-self:start;border:0;border-radius:11px;padding:13px 19px;background:#1d4ed8;color:#fff;font-weight:750}
-    .privacy{margin:0;color:#64748b;font-size:13px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}.actions a{color:#1d4ed8;font-weight:650;text-decoration:none}
-    .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}.actions a{color:#1d4ed8;font-weight:650;text-decoration:none}
     footer{padding:16px 0 28px;color:#64748b;font-size:14px}footer a{color:#1d4ed8;text-decoration:none}
   </style>
 <script src="../site-theme.js"></script>
@@ -38,69 +33,16 @@
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../contact.html">Русская версия</a></nav></div></header>
-<nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" name="q" type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
+<nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
 
 <main class="wrap" id="main-content">
   <article>
     <h1>Feedback</h1>
-    <p class="intro">Have a question, spotted an issue or thought of an improvement? Send a message to the project owner.</p>
-    <form action="https://formspree.io/f/mqpbkzve" method="POST">
-      <input type="hidden" name="_subject" value="New message from the Tech Helper website">
-      <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-      <div class="field">
-        <label for="category">Message type</label>
-        <select id="category" name="Message type" required>
-          <option value="" selected disabled>Select a type</option>
-          <option value="Question">Question</option>
-          <option value="Issue report">Report an issue</option>
-          <option value="Suggestion">Suggestion</option>
-          <option value="Guide feedback">Guide feedback</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="message">Your message</label>
-        <textarea id="message" name="Message" minlength="10" maxlength="5000" placeholder="Describe your question, the issue or your idea..." required></textarea>
-        <span class="hint">10–5000 characters. Do not include passwords or verification codes.</span>
-      </div>
-      <div class="field">
-        <label for="email">Email for a reply <span class="hint">(optional)</span></label>
-        <input id="email" type="email" name="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
-        <span class="hint">Only add it if you would like a reply. It will not be shown publicly.</span>
-      </div>
-      <p class="privacy">When you submit this form, your message and, if provided, reply email address are processed by Formspree. Do not send private documents, payment details or other sensitive information.</p>
-      <button type="submit">Send message</button>
-    </form>
+    <p class="intro" data-feedback-paused>Online feedback is temporarily unavailable. This website is not accepting messages or email addresses through a form.</p>
     <div class="actions"><a href="index.html">Home</a><a href="diagnostics.html">Diagnostics</a><a href="about.html">About</a> · <a href="privacy.html">Privacy</a></div>
   </article>
 </main>
 <footer><div class="wrap">© 2026 Tech Helper · <a href="contact.html">Feedback</a> · <a href="about.html">About</a></div></footer>
-<script>
-  (() => {
-    const params = new URLSearchParams(window.location.search);
-    const rating = params.get("rating");
-    const category = document.getElementById("category");
-    const message = document.getElementById("message");
-    if (!category || !message) return;
 
-    if (rating === "helpful" || rating === "not-helpful") {
-      const guide = (params.get("guide") || "guide").slice(0, 180);
-      category.value = "Guide feedback";
-      message.value = rating === "helpful"
-        ? `The guide "${guide}" was helpful. Additional comment: `
-        : `The guide "${guide}" was not helpful. What could be improved: `;
-      message.focus();
-      return;
-    }
-
-    if (params.get("ask") === "guide") {
-      const search = (params.get("search") || "").slice(0, 180);
-      category.value = "Suggestion";
-      message.value = search
-        ? `I couldn’t find a guide for "${search}". Please consider adding this topic. Additional details: `
-        : "I suggest adding a new guide about: ";
-      message.focus();
-    }
-  })();
-</script>
 </body>
 </html>

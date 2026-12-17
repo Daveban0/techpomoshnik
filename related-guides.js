@@ -246,18 +246,6 @@
   window.addEventListener("scroll", updateBackToTop, { passive: true });
   updateBackToTop();
   document.body.append(backToTop);
-  const feedback = document.createElement("section");
-  feedback.className = "guide-feedback";
-  feedback.setAttribute("aria-labelledby", "guide-feedback-title");
-  const feedbackTitle = document.createElement("h2");
-  feedbackTitle.id = "guide-feedback-title";
-  feedbackTitle.textContent = isEnglish ? "Was this guide helpful?" : "Эта инструкция помогла?";
-  const feedbackText = document.createElement("p");
-  feedbackText.textContent = isEnglish
-    ? "Choose an answer to open the feedback form. Your response is sent only if you submit that form."
-    : "Выберите ответ — откроется форма обратной связи. Ответ отправится только после её отправки.";
-  const feedbackChoices = document.createElement("div");
-  feedbackChoices.className = "guide-feedback-choices";
   const guideTitle = article.querySelector("h1")?.textContent.trim() || document.title;
   const speech = window.speechSynthesis;
   if (speech && typeof window.SpeechSynthesisUtterance === "function") {
@@ -365,15 +353,6 @@
     if (titleNode) titleNode.insertAdjacentElement("afterend", audioSection);
     window.addEventListener("pagehide", () => speech.cancel(), { once: true });
   }
-  [["helpful", isEnglish ? "Yes, it helped" : "Да, помогла"],
-   ["not-helpful", isEnglish ? "Not really" : "Нет, не помогла"]].forEach(([rating, label]) => {
-    const link = document.createElement("a");
-    link.className = "guide-feedback-choice";
-    link.href = "contact.html?" + new URLSearchParams({ rating, guide: guideTitle }).toString();
-    link.textContent = label;
-    feedbackChoices.append(link);
-  });
-  feedback.append(feedbackTitle, feedbackText, feedbackChoices);
   const share = document.createElement("section");
   share.className = "guide-share";
   share.setAttribute("aria-labelledby", "guide-share-title");
@@ -451,7 +430,6 @@
   shareActions.append(shareButton, copyButton, printButton);
   share.append(shareTitle, shareText, shareActions, shareStatus);
   article.append(share);
-  article.append(feedback);
 
   const categoryNode = article.querySelector(".kicker, .category");
   const category = categoryNode?.textContent.trim().toLocaleLowerCase();

@@ -123,7 +123,7 @@
       event.preventDefault();
       const target = new URL(href("index.html", "index.html"), location.href);
       const value = searchInput.value.trim().slice(0, 180);
-      if (value) target.searchParams.set("q", value);
+      if (value) target.hash = new URLSearchParams({ q: value }).toString();
       location.href = target.href;
     });
 

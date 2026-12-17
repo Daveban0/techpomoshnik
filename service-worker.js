@@ -1,11 +1,12 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v21`;
+const CACHE_NAME = `${CACHE_PREFIX}v22`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   "index.html", "en/index.html", "offline.html", "en/offline.html",
+  "contact.html", "en/contact.html",
   "site.css", "site-theme.js", "site-favorites.js", "smart-search.js",
   "related-guides.js", "stereo-check.js", "keyboard-check.js", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
   "icons/app-192.png", "icons/app-512.png", "icons/app-maskable-512.png"
@@ -36,6 +37,18 @@ self.addEventListener("activate", event => {
     const names = await caches.keys();
     await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME)
       .map(name => caches.delete(name)));
+    // Replace any offline copy that still contains the retired external form.
+    if (names.includes(OFFLINE_CACHE_NAME)) {
+      const library = await caches.open(OFFLINE_CACHE_NAME);
+      const shell = await caches.open(CACHE_NAME);
+      await Promise.all(["contact.html", "en/contact.html"].map(async path => {
+        const url = absolute(path);
+        if (!await library.match(url)) return;
+        const current = await shell.match(url);
+        if (current) await library.put(url, current);
+        else await library.delete(url);
+      }));
+    }
     await self.clients.claim();
   })());
 });

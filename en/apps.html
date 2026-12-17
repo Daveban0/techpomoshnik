@@ -48,7 +48,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <script src="../pwa.js" defer></script>
 </head><body>
 <a class="skip-link" href="#main-content">Skip to content</a><header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../apps.html" style="color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px">Русская версия</a></nav></div><h1>Useful app directory</h1><p class="lead">Discover useful apps for phones, computers and smartwatches. Search by name or filter by platform.</p></div></header>
-<nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" name="q" type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html" aria-current="page">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
+<nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html" aria-current="page">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
 
 <main class="wrap" id="main-content"><div class="search"><input id="search" type="search" maxlength="180" placeholder="Search apps, e.g. file transfer or notes..." aria-label="Search apps"><button class="clear-search" id="clearSearch" type="button">Clear</button></div>
 <div class="sort-row"><label for="sort">Sort:</label><select id="sort"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div>
@@ -82,14 +82,14 @@ const apps = [
 const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count"),empty=document.getElementById("empty"),sort=document.getElementById("sort"),clearSearch=document.getElementById("clearSearch");
 let category="All";
 const initialParams=new URLSearchParams(window.location.search);
-search.value=initialParams.get("q")?.slice(0,180)||"";
+search.value=window.localGuideSearch.read(window.location);
 const initialTopic=initialParams.get("topic"),initialTopicButton=[...document.querySelectorAll(".filters .filter")].find(button=>button.dataset.filter===initialTopic);
 if(initialTopicButton){category=initialTopic;document.querySelector(".filter.active")?.classList.remove("active");initialTopicButton.classList.add("active");document.querySelectorAll(".filters .filter").forEach(button=>button.setAttribute("aria-pressed",String(button===initialTopicButton)));}
 sort.value=initialParams.get("sort")==="za"?"za":"az";
 function render(){
  const rawQuery=search.value.trim().slice(0,180),q=rawQuery.toLowerCase();
  const shareUrl=new URL(window.location.href);
- if(rawQuery)shareUrl.searchParams.set("q",rawQuery);else shareUrl.searchParams.delete("q");
+ window.localGuideSearch.write(shareUrl,rawQuery);
  if(category==="All")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);
  if(sort.value==="az")shareUrl.searchParams.delete("sort");else shareUrl.searchParams.set("sort",sort.value);
  window.history.replaceState(null,"",shareUrl);

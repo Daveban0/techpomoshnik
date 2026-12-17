@@ -241,7 +241,7 @@ def check_primary_navigation() -> None:
             continue
         nav = nav_match.group(1)
         search_label = "Search all guides" if language == "en" else "Поиск по всем инструкциям"
-        if 'class="site-nav-search"' not in nav or 'name="q"' not in nav or 'action="index.html"' not in nav:
+        if 'class="site-nav-search"' not in nav or 'data-local-guide-search' not in nav or 'name="q"' in nav or 'action="index.html"' not in nav:
             fail(f"{relative}: global guide search form is missing or misconfigured")
         if search_label not in nav or 'id="globalSearch"' not in nav:
             fail(f"{relative}: global guide search needs a localized accessible label")
@@ -560,7 +560,7 @@ def check_app_directories() -> None:
         if 'clearSearch.addEventListener("click"' not in content or 'sort.addEventListener("change"' not in content:
             fail(f"{path}: app-directory sort or clear-search control is not wired up")
         for marker, description in (
-            ('initialParams.get("q")', "restored app search query"),
+            ('window.localGuideSearch.read(window.location)', "restored app search query"),
             ('initialParams.get("topic")', "restored app platform filter"),
             ('searchParams.set("topic",category)', "shareable app platform filter"),
             ('searchParams.set("sort",sort.value)', "shareable app sort order"),
@@ -632,7 +632,7 @@ def check_device_knowledge() -> None:
         if 'addEventListener("input",render)' not in content or 'data-filter' not in content:
             fail(f"{path}: device search or category filters are not interactive")
         for marker, description in (
-            ('initialParams.get("q")', "restored device search query"),
+            ('window.localGuideSearch.read(window.location)', "restored device search query"),
             ('initialParams.get("topic")', "restored device category filter"),
             ('searchParams.set("topic",category)', "shareable device category filter"),
             ('id="clearDeviceFilters"', "clear action for empty search results"),
@@ -833,7 +833,7 @@ def check_homepages() -> None:
         topic_key = "filter" if path == "index.html" else "cat"
         topic_value = "category" if path == "index.html" else "cat"
         for marker, description in (
-            ('initialParams.get("q")', "shared-search URL restoration"),
+            ('window.localGuideSearch.read(window.location)', "shared-search URL restoration"),
             ('initialParams.get("topic")', "shared category-filter URL restoration"),
             (f'button.dataset.{topic_key}===initialTopic', "category filter selection from URL"),
             (f'searchParams.set("topic",{topic_value})', "shareable category-filter URL updates"),
@@ -843,15 +843,7 @@ def check_homepages() -> None:
         ):
             if marker not in content:
                 fail(f"{path}: missing {description}")
-    for path, link_id, prompt in (("index.html", 'id="requestGuide"', "Не нашёл нужную инструкцию?"), ("en/index.html", 'id="requestGuide"', "Can’t find the guide you need?")):
-        content = read_text(path)
-        if link_id not in content or prompt not in content or 'ask=guide&search=' not in content:
-            fail(f"{path}: no-results guide suggestion link is missing")
-    for path, category in (("contact.html", "Предлагаю добавить"), ("en/contact.html", "I suggest adding")):
-        content = read_text(path)
-        if 'params.get("ask") === "guide"' not in content or category not in content:
-            fail(f"{path}: guide suggestion form prefill is missing")
-    passed("Both homepages contain 50 guide cards, search suggestions and no-results guide requests")
+    passed("Both homepages contain 50 guide cards, search suggestions and clear no-results actions")
 
 
 def check_smart_search() -> None:
@@ -879,28 +871,33 @@ def check_smart_search() -> None:
 
 def check_privacy_search_state() -> None:
     requirements = (
-        ("privacy.html", ("текст поиска и выбранная категория отображаются в адресной строке", "Не вводите в поиск конфиденциальные сведения", "параметры передаются сайту как часть обычного запроса")),
-        ("en/privacy.html", ("search text and the selected category appear in the address bar", "Do not search for confidential information", "parameters are sent to the site as part of the regular page request")),
+        ("privacy.html", ("после знака <code>#</code>", "Не вводите в поиск конфиденциальные сведения", "с первым запросом")),
+        ("en/privacy.html", ("after the <code>#</code> sign", "Do not search for confidential information", "initial page request")),
     )
     for path, markers in requirements:
         content = read_text(path)
         if any(marker not in content for marker in markers):
-            fail(f"{path}: privacy notice must explain shareable search URLs and confidential queries")
-    passed("Privacy notices explain that shareable search terms can appear in browser URLs")
+            fail(f"{path}: privacy notice must explain local search and legacy query links")
+    for path in ("index.html", "en/index.html", "apps.html", "en/apps.html", "devices.html", "en/devices.html"):
+        content = read_text(path)
+        if 'window.localGuideSearch.write(shareUrl,rawQuery)' not in content or 'searchParams.set("q"' in content:
+            fail(f"{path}: user search text must not be written to the HTTP query string")
+    passed("Privacy notices explain local search URLs and the exception for old links")
 
 
 def check_guide_feedback() -> None:
     script = read_text("related-guides.js")
-    if "guide-feedback" not in script or "not-helpful" not in script or "URLSearchParams" not in script:
-        fail("Guide feedback controls are missing or not wired to the feedback form")
-    for path, category in (("contact.html", "Оценка инструкции"), ("en/contact.html", "Guide feedback")):
+    if "contact.html?" in script or "guide-feedback-choice" in script:
+        fail("Guide page still prompts readers to submit to a retired feedback form")
+    for path in ("contact.html", "en/contact.html"):
         content = read_text(path)
-        if category not in content or "new URLSearchParams" not in content:
-            fail(f"{path}: missing prefilled guide-feedback handling")
-    css = read_text("site.css")
-    if ".guide-feedback-choice" not in css:
-        fail("site.css is missing visible guide-feedback button styles")
-    passed("All 100 guides share helpful/not-helpful links that prefill the bilingual feedback form")
+        if "data-feedback-paused" not in content or re.search(r"formspree\.io/f/|method=.{0,1}post|<textarea", content, re.I):
+            fail(f"{path}: feedback must be paused, without a submission endpoint or message field")
+    for path in ("index.html", "en/index.html"):
+        content = read_text(path)
+        if "ask=guide&search=" in content or 'id="requestGuide"' in content:
+            fail(f"{path}: no-results state must not forward search text to an inactive feedback page")
+    passed("The public website does not submit feedback to an external service")
 
 
 def check_guide_sharing() -> None:

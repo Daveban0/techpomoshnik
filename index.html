@@ -52,7 +52,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="ТехПомощник — пошаговые инструкции по технике">
 <meta name="twitter:description" content="Бесплатные инструкции по Android, Windows и умным часам; безопасная диагностика частых проблем.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://daveban0.github.io/techpomoshnik/#website","url":"https://daveban0.github.io/techpomoshnik/","name":"ТехПомощник","alternateName":["TechПомощник","Tech Helper","TechPomoshnik"],"inLanguage":"ru","description":"Бесплатные пошаговые инструкции по Android, Windows, умным часам и цифровой безопасности.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://daveban0.github.io/techpomoshnik/?q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://daveban0.github.io/techpomoshnik/#webpage","url":"https://daveban0.github.io/techpomoshnik/","name":"ТехПомощник — пошаговые инструкции по технике","inLanguage":"ru","isPartOf":{"@id":"https://daveban0.github.io/techpomoshnik/#website"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://daveban0.github.io/techpomoshnik/#website","url":"https://daveban0.github.io/techpomoshnik/","name":"ТехПомощник","alternateName":["TechПомощник","Tech Helper","TechPomoshnik"],"inLanguage":"ru","description":"Бесплатные пошаговые инструкции по Android, Windows, умным часам и цифровой безопасности.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://daveban0.github.io/techpomoshnik/#q={search_term_string}"},"query-input":"required name=search_term_string"}},{"@type":"WebPage","@id":"https://daveban0.github.io/techpomoshnik/#webpage","url":"https://daveban0.github.io/techpomoshnik/","name":"ТехПомощник — пошаговые инструкции по технике","inLanguage":"ru","isPartOf":{"@id":"https://daveban0.github.io/techpomoshnik/#website"}}]}</script>
 <script src="site-theme.js"></script>
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="icons/app-192.png">
@@ -80,7 +80,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <div class="site-install-box"><button class="site-install-action" id="installSite" type="button">Установить TechПомощник</button><button class="site-install-action offline-library-action" id="downloadOfflineGuides" type="button">Сохранить библиотеку для офлайн-доступа</button><button class="site-install-action offline-library-action" id="removeOfflineGuides" type="button" hidden>Удалить офлайн-копию библиотеки</button><p class="site-install-status" id="installStatus" role="status" aria-live="polite" hidden></p><p class="site-install-status" id="offlineLibraryStatus" role="status" aria-live="polite" hidden></p><span class="sr-only">После загрузки инструкции и справочники будут доступны без интернета.</span></div>
  </div>
 </header>
-<nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" name="q" type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html" aria-current="page">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
+<nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html" aria-current="page">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
 
 <main class="wrap" id="main-content">
 
@@ -120,7 +120,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <button type="button" class="filter" data-filter="Безопасность" aria-pressed="false">Безопасность</button>
  </div>
  <div class="grid" id="grid"></div>
- <div class="empty" id="empty" role="status"><p class="empty-query" id="emptyQuery"></p><p class="empty-help">Попробуй более короткий запрос или ключевые слова: например, «Wi‑Fi», «звук» или «уведомления».</p><div class="empty-actions"><a id="requestGuide" href="contact.html?ask=guide">Не нашёл нужную инструкцию? Предложи тему.</a><button type="button" class="clear-guide-search" id="clearGuideSearch">Очистить поиск</button></div></div>
+ <div class="empty" id="empty" role="status"><p class="empty-query" id="emptyQuery"></p><p class="empty-help">Попробуй более короткий запрос или ключевые слова: например, «Wi‑Fi», «звук» или «уведомления».</p><div class="empty-actions"><button type="button" class="clear-guide-search" id="clearGuideSearch">Очистить поиск</button></div></div>
  <div class="notice"><strong>Совет:</strong> перед изменением важных настроек прочитай инструкцию полностью. Не отключай защиту устройства и не устанавливай программы с неизвестных сайтов.</div>
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Независимый информационный проект. Названия брендов принадлежат их владельцам. Инструкции носят справочный характер. <a href="index.html#topics">Все инструкции</a> · <a href="about.html">О проекте</a> · <a href="contact.html">Обратная связь</a></div></footer>
@@ -186,7 +186,7 @@ const grid=document.getElementById('grid'),search=document.getElementById('searc
 articles.forEach((a,i)=>a.url=`guide-${String(i+1).padStart(2,"0")}.html`);
 let category="Все";
 const initialParams=new URLSearchParams(window.location.search);
-search.value=initialParams.get("q")?.slice(0,180)||"";
+search.value=window.localGuideSearch.read(window.location);
 const initialTopic=initialParams.get("topic");
 const initialTopicButton=[...document.querySelectorAll(".filters .filter")].find(button=>button.dataset.filter===initialTopic);
 if(initialTopicButton){category=initialTopic;document.querySelector(".filter.active")?.classList.remove("active");initialTopicButton.classList.add("active");document.querySelectorAll(".filters .filter").forEach(button=>button.setAttribute("aria-pressed",String(button===initialTopicButton)));}
@@ -194,7 +194,7 @@ function render(){
  const rawQuery=search.value.trim().slice(0,180);
  const q=rawQuery.toLowerCase();
  const shareUrl=new URL(window.location.href);
- if(rawQuery)shareUrl.searchParams.set("q",rawQuery);else shareUrl.searchParams.delete("q");
+ window.localGuideSearch.write(shareUrl,rawQuery);
  if(category==="Все")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);
  window.history.replaceState(null,"",shareUrl);
  const found=window.rankGuideSearch(articles,q,category,"ru");
@@ -213,7 +213,7 @@ function render(){
  count.textContent=found.length+" "+guideNoun;
  empty.style.display=found.length?"none":"block";
  document.getElementById("emptyQuery").textContent=rawQuery?`Не нашли инструкцию по запросу: «${rawQuery}».`:"Пока не удалось найти подходящие инструкции.";
- document.getElementById("requestGuide").href="contact.html?ask=guide&search="+encodeURIComponent(rawQuery);
+
 }
 function show(a){
  document.getElementById("mcat").textContent=a.cat;
@@ -228,6 +228,11 @@ document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
 search.addEventListener("input",render);document.getElementById("clearGuideSearch").addEventListener("click",()=>{search.value="";render();search.focus();});document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();render();document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});});
 document.getElementById("close").addEventListener("click",()=>document.getElementById("modal").close());
 document.getElementById("modal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
+window.addEventListener("hashchange",()=>{
+  if(!window.localGuideSearch.isSearch(window.location))return;
+  search.value=window.localGuideSearch.read(window.location);
+  render();document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});
+});
 render();
 </script>
 </body></html>

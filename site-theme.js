@@ -1,3 +1,33 @@
+// Keep free-text search in the URL fragment, outside the HTTP request.
+(() => {
+  "use strict";
+  const isSearch = url => url.hash.startsWith("#q=");
+  const read = url => {
+    const value = isSearch(url) ? new URLSearchParams(url.hash.slice(1)).get("q") :
+      new URLSearchParams(url.search).get("q");
+    return (value || "").slice(0, 180);
+  };
+  const write = (url, query) => {
+    url.searchParams.delete("q"); // Old result links still work, but are rewritten locally.
+    if (query) url.hash = new URLSearchParams({ q: query.slice(0, 180) }).toString();
+    else if (isSearch(url)) url.hash = "";
+    return url;
+  };
+  window.localGuideSearch = { read, write, isSearch };
+  document.addEventListener("submit", event => {
+    const form = event.target;
+    if (!form.matches?.("form.site-nav-search")) return;
+    const field = form.querySelector("[data-local-guide-search]");
+    if (!field) return;
+    event.preventDefault();
+    const target = new URL(form.getAttribute("action") || "index.html", window.location.href);
+    const query = field.value.trim().slice(0, 180);
+    if (query) write(target, query);
+    else target.hash = "topics";
+    window.location.assign(target.href);
+  });
+})();
+
 (() => {
   "use strict";
   const themeKey = "techpomoshnik-theme";
