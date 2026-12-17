@@ -41,6 +41,12 @@ jobs:
       - name: Check inline JavaScript syntax
         run: python scripts/check_inline_js.py
 
+      - name: Check that public pages do not embed trackers or submit external forms
+        run: python scripts/audit_privacy_surface.py
+
+      - name: Test selective local data deletion
+        run: node scripts/test_privacy_controls.js
+
       - name: Test diagnostic progress recovery
         run: node scripts/test_diagnostics_progress.js
 

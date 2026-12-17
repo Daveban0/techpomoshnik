@@ -6,7 +6,7 @@ const vm = require("node:vm");
 const { JSDOM } = require("jsdom");
 const source = fs.readFileSync("related-guides.js", "utf8");
 
-function boot(language = "ru", supported = true) {
+function boot(language = "ru", supported = true, localVoice = true) {
   const dom = new JSDOM(`<!doctype html><html lang="${language}"><head><title>Test guide</title></head><body><main><article><div class="kicker">Android</div><h1>Test troubleshooting guide</h1><p class="intro">A useful introduction with steps.</p><ol><li>Open the settings menu.</li><li>Check the connection.</li></ol><button class="guide-favorite" data-guide-favorite>Do not read this control</button><a class="back" href="index.html">Back to guides</a></article></main></body></html>`, {
     url: "https://example.test/techpomoshnik/guide-01.html",
     pretendToBeVisual: true
@@ -17,6 +17,14 @@ function boot(language = "ru", supported = true) {
     speaking: false,
     paused: false,
     cancelCount: 0,
+    getVoices() {
+      const lang = language === "en" ? "en-US" : "ru-RU";
+      return [
+        { lang, localService: false, default: true },
+        { lang: language === "en" ? "ru-RU" : "de-DE", localService: true, default: true },
+        ...(localVoice ? [{ lang, localService: true, default: false }] : [])
+      ];
+    },
     speak(utterance) { this.utterance = utterance; this.speaking = true; utterance.onstart?.(); spoken.push(utterance); },
     pause() { this.paused = true; },
     resume() { this.paused = false; },
@@ -52,6 +60,7 @@ assert.equal(ruStop.getAttribute("aria-label"), "Остановить");
 assert.equal(ruStop.disabled, true);
 ruToggle.click();
 assert.equal(ru.spoken.length, 1);
+assert.equal(ru.spoken[0].voice.localService, true, "Remote default voices are not used");
 assert.equal(ru.spoken[0].lang, "ru-RU", "Russian pages request a Russian speech voice");
 assert.match(ru.spoken[0].text, /Test troubleshooting guide/);
 assert.match(ru.spoken[0].text, /Open the settings menu/);
@@ -89,6 +98,12 @@ enSection.querySelector("button").click();
 assert.equal(en.spoken[0].lang, "en-US", "English pages request an English speech voice");
 assert.equal(enSection.querySelector("[role=status]").getAttribute("aria-live"), "polite");
 en.dom.window.close();
+
+const remote = boot("en", true, false);
+remote.window.document.querySelector(".guide-audio button").click();
+assert.equal(remote.spoken.length, 0, "Cloud and wrong-language voices are not a fallback");
+assert.match(remote.window.document.querySelector(".guide-audio [role=status]").textContent, /No local voice/);
+remote.dom.window.close();
 
 const unsupported = boot("en", false);
 assert.equal(unsupported.window.document.querySelector(".guide-audio"), null,

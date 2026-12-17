@@ -143,7 +143,7 @@
   noteField.maxLength = 1000;
   noteField.rows = 4;
   noteField.autocomplete = "off";
-  noteField.spellcheck = true;
+  noteField.spellcheck = false; // Do not send note text to browser spell-check services.
   const noteCount = document.createElement("span");
   noteCount.className = "guide-notes-count";
   noteCount.id = "guide-note-count";
@@ -290,8 +290,8 @@
     audioTitle.textContent = isEnglish ? "Listen to this guide" : "Прослушать инструкцию";
     const audioDescription = document.createElement("p");
     audioDescription.textContent = isEnglish
-      ? "Use your device's speech voice to hear the steps."
-      : "Прослушай шаги с помощью голоса, доступного на устройстве.";
+      ? "Read this guide with a local voice installed on your device."
+      : "Озвучивание работает с локальным голосом, установленным на устройстве.";
     const audioActions = document.createElement("div");
     audioActions.className = "guide-audio-actions";
     const toggleAudio = document.createElement("button");
@@ -347,10 +347,20 @@
         renderAudioState();
         return;
       }
+      const language = isEnglish ? "en" : "ru";
+      let voices = [];
+      try { voices = (speech.getVoices?.() || []).filter(voice => voice.localService === true && voice.lang.toLowerCase().split(/[-_]/)[0] === language); }
+      catch (_) { /* Do not fall back to a potentially remote default voice. */ }
+      const voice = voices.find(voice => voice.default) || voices[0];
+      if (!voice) {
+        audioStatus.textContent = isEnglish ? "No local voice for English is available. You can install one in your device’s speech settings." : "Нет локального голоса для русского языка. Его можно установить в настройках синтеза речи на устройстве.";
+        return;
+      }
       const text = cleanGuideText();
       if (!text) return;
       const utterance = new window.SpeechSynthesisUtterance(text);
-      utterance.lang = isEnglish ? "en-US" : "ru-RU";
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
       utterance.onstart = () => {
         if (activeUtterance !== utterance) return;
         audioStatus.textContent = labels.started;

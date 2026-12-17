@@ -935,7 +935,7 @@ def check_guide_sharing() -> None:
     css = read_text("site.css")
     if ".guide-share-button" not in css or ".guide-share-status" not in css:
         fail("site.css is missing visible guide-sharing controls or status styles")
-    for marker in ("speechSynthesis", "SpeechSynthesisUtterance", "utterance.lang = isEnglish ? \"en-US\" : \"ru-RU\"", "speech.pause()", "speech.resume()", "speech.cancel()", "setAttribute(\"aria-label\", label)", "aria-live"):
+    for marker in ("speechSynthesis", "SpeechSynthesisUtterance", "utterance.lang = voice.lang", "utterance.voice = voice", "voice.localService === true", "speech.pause()", "speech.resume()", "speech.cancel()", "setAttribute(\"aria-label\", label)", "aria-live"):
         if marker not in script:
             fail(f"Guide read-aloud feature is missing {marker}")
     if ".guide-audio" not in css or ".guide-audio-button" not in css or ".guide-audio" not in css[css.find("@media print"):]:

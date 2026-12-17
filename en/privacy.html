@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Notice — Tech Helper</title>
-  <meta name="description" content="Learn what information may be processed when using Tech Helper and its feedback form.">
+  <meta name="description" content="How the website handles data, what stays in your browser and how to delete saved entries.">
   <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/privacy.html">
   <link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/privacy.html">
   <link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/privacy.html">
@@ -24,6 +24,8 @@
 <link rel="apple-touch-icon" href="../icons/app-192.png">
 <meta name="theme-color" content="#10234c">
 <script src="../pwa.js" defer></script>
+<link rel="stylesheet" href="../privacy-controls.css">
+<script src="../privacy-controls.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -38,8 +40,28 @@
 <p>You do not need an account or need to provide your name, phone number or email address to read the guides. This site does not run its own advertising trackers or search analytics. GitHub Pages <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs visitors’ IP addresses for security</a>. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a> for details about its handling of technical data.</p>
 <p>The site searches the guides and directories in your browser. New shareable links keep search text after the <code>#</code> sign, outside the page request. Do not search for confidential information: the text can still appear in your browser history or in a link you copy. Old links with a <code>?q=</code> parameter may send the text as part of the initial page request before the browser updates the link. A diagnostic link contains only the selected device and issue; checked steps are not included.</p>
 <h2>Local settings and progress</h2>
-<p>This browser stores your theme, reading text size, saved apps, saved and recently opened guides, and checked guide steps. A note for each guide stays in this browser and is not sent to a server. The recent guide history stays in the browser; it is not sent to the site owner. The current tab stores the device, symptom, filter, search text and checked diagnostic steps so it can recover the flow after a reload. The service worker caches the site shell and opened pages for offline use. Locally stored selections and notes are not sent to a server. You can remove this data by clearing the site’s data in your browser settings.</p>
+<p>This browser stores your theme, reading text size, saved apps, saved and recently opened guides, and checked guide steps. A note for each guide stays in this browser and is not sent to a server. Built-in spell checking is disabled for these note fields. The recent guide history stays in the browser; it is not sent to the site owner. The current tab stores the device, symptom, filter, search text and checked diagnostic steps so it can recover the flow after a reload. The service worker caches the site shell and opened pages for offline use. Locally stored selections and notes are not sent to a server. You can remove this data by clearing the site’s data in your browser settings.</p>
 <p>The microphone test accesses an audio stream only with browser permission, to show a signal level on screen. Audio is not recorded, stored or sent. The site stops the stream when you stop the test or leave the page, or within 20 seconds of capture starting.</p>
+<p>Read-aloud only uses voices the browser identifies as local. If no local voice is available, the site does not send the text to a cloud speech service; the guide remains available to read.</p>
+<section class="privacy-management" id="local-data" aria-labelledby="local-data-title">
+  <h2 id="local-data-title">Manage data on this device</h2>
+  <p>This site does not set its own cookies for sign-in, analytics or advertising. Settings and personal entries use browser storage; pages saved for offline reading use the cache. There are no third-party analytics or advertising scripts.</p>
+  <div data-privacy-controls hidden>
+    <p id="privacy-erase-warning">Choose what to delete. Deleted notes cannot be recovered here. Copy any notes you want to keep and close other Tech Helper tabs before deleting, so they cannot save old data again.</p>
+    <form method="get" action="#local-data">
+      <fieldset aria-describedby="privacy-erase-warning">
+        <legend>What to delete</legend>
+        <label><input type="checkbox" data-erase="history"> Recently opened guides</label>
+        <label><input type="checkbox" data-erase="saved"> Saved guides and apps</label>
+        <label><input type="checkbox" data-erase="work"> Notes, checked steps and diagnostic progress in this tab</label>
+        <label><input type="checkbox" data-erase="settings"> Theme and text size</label>
+      </fieldset>
+      <button type="submit" disabled>Delete selected data</button>
+    </form>
+    <p class="privacy-erase-status" role="status"></p>
+  </div>
+  <p>This does not delete the cache, microphone permission, browser history, email or hosting logs. You can remove the offline library on the homepage. Use your browser’s site settings to reset microphone permission or clear the cache. <a href="index.html#downloadOfflineGuides">Offline library</a></p>
+</section>
 <h2>Feedback</h2>
 <p>This website has no message submission form. The link on the <a href="contact.html">Feedback page</a> opens your email app; it does not send an email by itself. If you send an email, the recipient receives your sender address and message and can use those to review and answer it. The recipient uses Gmail, provided by Google; see the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>. Avoid sending unnecessary personal information, passwords or copies of documents in ordinary email.</p>
 <p>The retired form does not send new messages or email addresses to Formspree. Formspree handled earlier submissions under <a href="https://formspree.io/legal/privacy-policy/">its privacy policy</a>. Disabling the form does not itself delete earlier submissions.</p>

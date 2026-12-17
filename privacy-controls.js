@@ -1,0 +1,57 @@
+(() => {
+  "use strict";
+  const controls = document.querySelector("[data-privacy-controls]");
+  if (!controls) return;
+  const form = controls.querySelector("form");
+  const button = form.querySelector("button");
+  const status = controls.querySelector("[role=status]");
+  const en = document.documentElement.lang === "en";
+  const checks = [...form.querySelectorAll('input[type="checkbox"][data-erase]')];
+  const scopes = {
+    history: /^techpomoshnik-recent-guides$/,
+    saved: /^techpomoshnik-(?:saved-guides|apps-shortlist-v1)$/,
+    work: /^techpomoshnik-guide-(?:notes|progress)-(?:[1-9]|[1-4][0-9]|50)$/,
+    settings: /^techpomoshnik-(?:theme|text-size)$/
+  };
+  function remove(storage, shouldRemove) {
+    const keys = [];
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i);
+      if (key !== null && shouldRemove(key)) keys.push(key);
+    }
+    for (const key of keys) storage.removeItem(key);
+    return keys.length;
+  }
+  function selected() {
+    return checks.filter(input => input.checked).map(input => input.dataset.erase).filter(key => Object.prototype.hasOwnProperty.call(scopes, key));
+  }
+  function refresh() { button.disabled = !selected().length; }
+  form.addEventListener("change", refresh);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const groups = selected();
+    if (!groups.length) return;
+    let removed = 0, failed = false;
+    try {
+      removed += remove(window.localStorage, key => groups.some(group => scopes[group].test(key)));
+    } catch (_) { failed = true; }
+    if (groups.includes("work")) {
+      try {
+        removed += remove(window.sessionStorage, key => /^techpomoshnik-diagnostics-v1-(?:ru|en)$/.test(key));
+      } catch (_) { failed = true; }
+    }
+    if (failed) {
+      status.textContent = en ? "Could not finish. You can also clear this site’s data in your browser settings." : "Не удалось закончить удаление. Можно очистить данные сайта через настройки браузера.";
+      return;
+    }
+    status.textContent = removed
+      ? en ? "The selected data was deleted. Reload open pages to refresh what they show." : "Выбранные данные удалены. Обновите открытые страницы, чтобы они показывали актуальное состояние."
+      : en ? "There was no saved data in the selected categories." : "В выбранных разделах не было сохранённых данных.";
+    const focusButton = document.activeElement === button;
+    form.reset();
+    refresh();
+    if (focusButton) checks[0]?.focus();
+  });
+  controls.hidden = false;
+  refresh();
+})();
