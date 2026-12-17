@@ -446,3 +446,12 @@ html[data-theme="dark"] .guide-search-assist{background:#15263e;border-color:#58
 html[data-theme="dark"] .guide-search-assist p{color:#dbe8fa}
 html[data-theme="dark"] .guide-search-assist li+li{border-color:#405578}
 html[data-theme="dark"] .guide-search-assist button{background:#223a5b;color:#dbeafe;border-color:#83a9e3}
+
+main.wrap.legal-main{box-sizing:border-box;width:100%;padding-block:26px 40px}
+.legal-copy a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:2px}
+.legal-copy a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.legal-contact{margin:21px 0;padding-top:13px;border-top:1px solid #cbd5e1;scroll-margin-top:6rem}
+.legal-contact h2{margin:0 0 7px;font-size:1.2rem}
+.legal-contact p{margin:6px 0}
+html[data-theme="dark"] .legal-copy p,html[data-theme="dark"] .legal-copy li{color:#d4deed}
+html[data-theme="dark"] .legal-contact{border-color:#52617a}

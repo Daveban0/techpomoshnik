@@ -1,12 +1,12 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v29`;
+const CACHE_NAME = `${CACHE_PREFIX}v30`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   "index.html", "en/index.html", "offline.html", "en/offline.html",
-  "contact.html", "en/contact.html",
+  "contact.html", "en/contact.html", "privacy.html", "en/privacy.html",
   "diagnostics.html", "en/diagnostics.html", "devices.html", "en/devices.html", "apps.html", "en/apps.html",
   "site.css", "site-theme.js", "site-favorites.js", "smart-search.js",
   "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
@@ -38,11 +38,11 @@ self.addEventListener("activate", event => {
     const names = await caches.keys();
     await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME)
       .map(name => caches.delete(name)));
-    // Replace any offline copy that still contains the retired external form.
+    // Refresh legal pages in an existing offline library as well as in the shell.
     if (names.includes(OFFLINE_CACHE_NAME)) {
       const library = await caches.open(OFFLINE_CACHE_NAME);
       const shell = await caches.open(CACHE_NAME);
-      await Promise.all(["contact.html", "en/contact.html"].map(async path => {
+      await Promise.all(["contact.html", "en/contact.html", "privacy.html", "en/privacy.html"].map(async path => {
         const url = absolute(path);
         if (!await library.match(url)) return;
         const current = await shell.match(url);
