@@ -101,7 +101,7 @@ def main() -> None:
         ('"daveban0.github.io".equalsIgnoreCase(sharedUri.getHost())', "share links restricted to the public project domain"),
         ("Intent.EXTRA_TEXT", "guide title and public URL shared as plain text"),
         ("document.querySelectorAll('.app-tab')[4]?.click()", "native More button opening the localized WebView menu"),
-        ("setContentDescription(labels[index][0])", "accessible localized native navigation labels"),
+        ("setContentDescription(labels[index][1])", "accessible localized native navigation labels"),
         ("setSelected(active)", "selected-state feedback for the current native tab"),
         ("Gravity.BOTTOM", "native navigation pinned to the Activity bottom edge"),
         ("webView.setBackgroundColor(Color.rgb(8, 14, 28))", "dark page-transition background without white flashes"),

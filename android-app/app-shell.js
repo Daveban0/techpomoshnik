@@ -45,12 +45,59 @@
     return a;
   };
 
+  function compactHome() {
+    const hubs = doc.getElementById("start-hubs");
+    if (!hubs) return;
+    const header = doc.querySelector("body > header");
+    const title = header?.querySelector("h1");
+    const lead = header?.querySelector(".lead, h1 + p");
+    const input = doc.getElementById("search");
+    if (!title || !lead || !input) return;
+    title.textContent = en ? "What isn’t working?" : "Что не работает?";
+    lead.classList.add("lead");
+    lead.textContent = en ? "Step-by-step help for Android, Windows and watches."
+      : "Пошаговая помощь для Android, Windows и часов.";
+    input.placeholder = en ? "Wi-Fi, sound, battery…" : "Wi-Fi, звук, батарея…";
+    input.setAttribute("enterkeyhint", "search");
+    const help = doc.getElementById("searchHelp");
+    if (help) help.textContent = en ? "For example: no sound or Wi-Fi won’t connect." : "Например: «нет звука» или «не работает Wi-Fi».";
+    const intro = hubs.querySelector(".start-hubs-intro");
+    intro.hidden = true;
+    const summaries = en
+      ? ["Find the cause of a problem", "Models, specs and compatibility", "Find the right tool for the job"]
+      : ["Найди причину сбоя", "Модели и совместимость", "Подбери программу под задачу"];
+
+    const headings = en ? ["Troubleshooting", "Devices", "Apps"] : ["Диагностика", "Устройства", "Приложения"];
+    hubs.querySelectorAll(".start-card").forEach((card, index) => {
+      const primary = card.querySelector(".start-card-primary");
+      const secondary = card.querySelector(".start-card-secondary");
+      const title = card.querySelector("h3");
+      const description = card.querySelector(".start-card-copy");
+      const badge = card.querySelector(".start-card-icon");
+      if (!primary || !secondary || !title || !description || !badge) return;
+      title.textContent = headings[index] || title.textContent;
+      description.textContent = summaries[index] || description.textContent;
+      const details = doc.createElement("div");
+      details.className = "app-hub-details";
+      details.append(title, description);
+      const chevron = doc.createElement("span");
+      chevron.className = "app-hub-chevron";
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg>';
+      primary.replaceChildren(badge, details, chevron);
+      card.replaceChildren(primary, secondary);
+    });
+    const quickGuides = header.querySelector(".quick-guides");
+    if (quickGuides) hubs.after(quickGuides);
+    doc.body.classList.add("app-home-compact");
+  }
+
   function initialize() {
     if (doc.querySelector(".app-topbar")) return;
 
     const topbar = doc.createElement("div");
     topbar.className = "app-topbar";
-    topbar.innerHTML = `<a class="app-brand" href="${href("index.html", "index.html")}" aria-label="TechПомощник"><span class="app-brand-mark">⚡</span><span>TechПомощник</span></a><button class="app-search-open" type="button" aria-label="${labels.search}">${icon("search")}</button>`;
+    topbar.innerHTML = `<a class="app-brand" href="${href("index.html", "index.html")}" aria-label="${en ? "Tech Helper" : "Техпомощник"}"><span class="app-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg></span><span>TechПомощник</span></a><button class="app-search-open" type="button" aria-label="${labels.search}">${icon("search")}</button>`;
     const shellHost = doc.querySelector("body > header") || doc.querySelector("body > main") || doc.body;
     const skipLink = doc.querySelector("body > .skip-link");
     if (skipLink && shellHost !== doc.body) shellHost.insertBefore(skipLink, shellHost.firstChild);
@@ -320,10 +367,9 @@
         promos.forEach(item => strip.append(item));
       }
     }
-    const isHome = path.endsWith("/index.html") || path.endsWith("/");
-    if (isHome) doc.body.classList.add("app-home");
+    if (isHomePage) compactHome();
     const brandText = topbar.querySelector(".app-brand span:last-child");
-    brandText.textContent = en ? "Tech Helper" : "TechПомощник";
+    brandText.textContent = en ? "Tech Helper" : "Техпомощник";
     if (location.hash) {
       setTimeout(() => {
         const target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));

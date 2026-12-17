@@ -4,12 +4,16 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -42,7 +46,7 @@ public final class MainActivity extends Activity {
     private ProgressBar progressBar;
     private LinearLayout bottomNavigation;
     private final List<LinearLayout> bottomNavItems = new ArrayList<>();
-    private final List<TextView> bottomNavIcons = new ArrayList<>();
+    private final List<NavIconView> bottomNavIcons = new ArrayList<>();
     private final List<TextView> bottomNavLabels = new ArrayList<>();
     private WebViewAssetLoader assetLoader;
     private boolean lightTheme;
@@ -105,7 +109,7 @@ public final class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 updateBottomNavigation(url);
-                view.evaluateJavascript("window.localStorage.getItem('techpomoshnik-theme') || 'dark'", value -> {
+                view.evaluateJavascript("document.documentElement.dataset.theme || 'dark'", value -> {
                     boolean light = "\"light\"".equals(value);
                     applyBottomNavigationTheme(light);
                 });
@@ -138,7 +142,7 @@ public final class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(3), Gravity.TOP));
         bottomNavigation = buildBottomNavigation();
         layout.addView(bottomNavigation, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(78), Gravity.BOTTOM));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(66), Gravity.BOTTOM));
         setContentView(layout);
 
         String initialUrl = START_URL;
@@ -164,8 +168,7 @@ public final class MainActivity extends Activity {
         navigation.setElevation(dp(10));
         bottomNavigation = navigation;
 
-        String[] symbols = {"⌂", "⌕", "▦", "▣", "⋯"};
-        for (int index = 0; index < symbols.length; index++) {
+        for (int index = 0; index < 5; index++) {
             final int itemIndex = index;
             LinearLayout item = new LinearLayout(this);
             item.setOrientation(LinearLayout.VERTICAL);
@@ -174,30 +177,32 @@ public final class MainActivity extends Activity {
             item.setFocusable(true);
             item.setPadding(dp(2), 0, dp(2), 0);
 
-            TextView symbol = new TextView(this);
-            symbol.setText(symbols[index]);
-            symbol.setTextSize(23);
-            symbol.setGravity(Gravity.CENTER);
-            symbol.setIncludeFontPadding(false);
+            NavIconView symbol = new NavIconView(index);
+            symbol.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             TextView label = new TextView(this);
             label.setTextSize(10);
             label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             label.setGravity(Gravity.CENTER);
             label.setSingleLine(true);
+            label.setEllipsize(TextUtils.TruncateAt.END);
+            label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             label.setIncludeFontPadding(false);
 
             item.addView(symbol, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(29)));
+                    dp(44), dp(29)));
             item.addView(label, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(17)));
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             item.setOnClickListener(view -> {
                 if (itemIndex == 4) {
                     webView.evaluateJavascript(
                             "document.querySelectorAll('.app-tab')[4]?.click()", null);
                 } else {
                     String[] destinations = {"index.html", "diagnostics.html", "apps.html", "devices.html"};
-                    updateBottomNavigation(SITE_BASE_URL + destinations[itemIndex]);
-                    webView.loadUrl(SITE_BASE_URL + destinations[itemIndex]);
+                    String current = webView.getUrl();
+                    String localePrefix = current != null && current.startsWith(SITE_BASE_URL + "en/") ? "en/" : "";
+                    String next = SITE_BASE_URL + localePrefix + destinations[itemIndex];
+                    updateBottomNavigation(next);
+                    webView.loadUrl(next);
                 }
             });
             navigation.addView(item, new LinearLayout.LayoutParams(0,
@@ -213,32 +218,99 @@ public final class MainActivity extends Activity {
 
     private void updateBottomNavigation(String url) {
         if (bottomNavigation == null) return;
-        String normalizedUrl = url == null ? "" : url.toLowerCase(Locale.ROOT);
+        String normalizedUrl = url == null ? "" : Uri.parse(url).getPath();
+        if (normalizedUrl == null) normalizedUrl = "";
         boolean english = normalizedUrl.contains("/assets/site/en/");
         int selected = normalizedUrl.endsWith("/diagnostics.html") ? 1
                 : normalizedUrl.endsWith("/apps.html") ? 2
                 : normalizedUrl.endsWith("/devices.html") ? 3 : 0;
         String[][] labels = english
-                ? new String[][] {{"Home", "⌂"}, {"Diagnose", "⌕"}, {"Apps", "▦"}, {"Devices", "▣"}, {"More", "⋯"}}
-                : new String[][] {{"Главная", "⌂"}, {"Диагн.", "⌕"}, {"Прилож.", "▦"}, {"Устройства", "▣"}, {"Ещё", "⋯"}};
-        int activeColor = lightTheme ? Color.rgb(37, 99, 235) : Color.rgb(109, 152, 255);
-        int idleColor = lightTheme ? Color.rgb(115, 129, 153) : Color.rgb(136, 150, 175);
+                ? new String[][] {{"Home", "Home"}, {"Tests", "Diagnostics"}, {"Apps", "Apps"}, {"Devices", "Devices"}, {"More", "More"}}
+                : new String[][] {{"Главная", "Главная"}, {"Тесты", "Диагностика"}, {"Прилож.", "Приложения"}, {"Устройства", "Устройства"}, {"Ещё", "Ещё"}};
+        int activeColor = lightTheme ? Color.rgb(30, 70, 168) : Color.rgb(177, 201, 255);
+        int idleColor = lightTheme ? Color.rgb(67, 83, 107) : Color.rgb(174, 188, 210);
+        int indicator = lightTheme ? Color.rgb(233, 239, 255) : Color.rgb(36, 54, 80);
         for (int index = 0; index < bottomNavItems.size(); index++) {
             boolean active = index == selected;
             bottomNavItems.get(index).setSelected(active);
-            bottomNavItems.get(index).setContentDescription(labels[index][0]);
-            bottomNavIcons.get(index).setText(labels[index][1]);
+            bottomNavItems.get(index).setContentDescription(labels[index][1]);
             bottomNavLabels.get(index).setText(labels[index][0]);
             int color = active ? activeColor : idleColor;
-            bottomNavIcons.get(index).setTextColor(color);
+            bottomNavIcons.get(index).applyColors(color, active ? indicator : Color.TRANSPARENT);
             bottomNavLabels.get(index).setTextColor(color);
+        }
+    }
+
+    private final class NavIconView extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path path = new Path();
+        private final int type;
+        private int ink;
+        private int indicator;
+
+        NavIconView(int type) {
+            super(MainActivity.this);
+            this.type = type;
+        }
+
+        void applyColors(int ink, int indicator) {
+            this.ink = ink;
+            this.indicator = indicator;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(indicator);
+            canvas.drawRoundRect(0, dp(1), getWidth(), getHeight() - dp(1), dp(14), dp(14), paint);
+            canvas.save();
+            float size = dp(22);
+            canvas.translate((getWidth() - size) / 2f, (getHeight() - size) / 2f);
+            canvas.scale(size / 24f, size / 24f);
+            paint.setColor(ink);
+            paint.setStrokeWidth(1.75f);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            paint.setStyle(Paint.Style.STROKE);
+            path.rewind();
+            switch (type) {
+                case 0:
+                    path.moveTo(3, 10); path.lineTo(12, 3); path.lineTo(21, 10);
+                    path.moveTo(5, 9); path.lineTo(5, 21); path.lineTo(10, 21); path.lineTo(10, 15);
+                    path.lineTo(14, 15); path.lineTo(14, 21); path.lineTo(19, 21); path.lineTo(19, 9);
+                    canvas.drawPath(path, paint);
+                    break;
+                case 1:
+                    canvas.drawCircle(12, 12, 9, paint);
+                    path.moveTo(15.5f, 8.5f); path.lineTo(13.7f, 13.7f);
+                    path.lineTo(8.5f, 15.5f); path.lineTo(10.3f, 10.3f); path.close();
+                    canvas.drawPath(path, paint);
+                    break;
+                case 2:
+                    for (int x : new int[]{3, 14}) for (int y : new int[]{3, 14}) {
+                        canvas.drawRoundRect(x, y, x + 7, y + 7, 1.3f, 1.3f, paint);
+                    }
+                    break;
+                case 3:
+                    canvas.drawRoundRect(3, 5, 17, 15, 1.5f, 1.5f, paint);
+                    canvas.drawLine(7, 19, 13, 19, paint);
+                    canvas.drawLine(10, 15, 10, 19, paint);
+                    canvas.drawRoundRect(18, 10, 22, 21, 1.2f, 1.2f, paint);
+                    break;
+                default:
+                    paint.setStyle(Paint.Style.FILL);
+                    for (int x : new int[]{5, 12, 19}) canvas.drawCircle(x, 12, 1.45f, paint);
+            }
+            canvas.restore();
         }
     }
 
     private void applyBottomNavigationTheme(boolean light) {
         lightTheme = light;
         if (bottomNavigation == null) return;
-        int background = light ? Color.WHITE : Color.rgb(13, 22, 41);
+        int background = light ? Color.WHITE : Color.rgb(22, 31, 49);
         int border = light ? Color.rgb(219, 227, 238) : Color.rgb(42, 56, 82);
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(background);
@@ -247,10 +319,10 @@ public final class MainActivity extends Activity {
         int systemBarColor = light && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? Color.WHITE : Color.rgb(11, 18, 32);
         getWindow().setNavigationBarColor(systemBarColor);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            getWindow().getDecorView().setSystemUiVisibility(
-                    light ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0);
-        }
+        getWindow().setStatusBarColor(light ? Color.rgb(244, 246, 250) : Color.rgb(14, 21, 36));
+        int systemFlags = light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0;
+        if (light && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) systemFlags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        getWindow().getDecorView().setSystemUiVisibility(systemFlags);
         updateBottomNavigation(webView == null ? START_URL : webView.getUrl());
     }
 
