@@ -54,6 +54,15 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <li>Review the app's battery settings and make sure background activity is not restricted too aggressively. Do not disable battery controls for every app.</li>
 <li>Check notification settings inside the app, then test with a new message or alert.</li></ol>
 <div class="safety"><strong>Safety:</strong> Avoid unknown apps that promise to unlock notifications, and do not grant message access unless it is genuinely needed.</div>
+<section class="guide-details" id="more-checks" aria-labelledby="guide-details-title">
+<h2 id="guide-details-title">What else to check</h2>
+<ul>
+  <li><strong>Find where the notification goes missing.</strong> Send a new message with the affected app closed and check the notification shade. If the card is there, delivery works: look at sound, pop-up, or lock-screen settings instead.</li>
+  <li><strong>Compare the lock screen and history.</strong> If the card appears only after unlocking, review the lock-screen display settings. You can still hide private message contents. If notification history is available, turn it on and repeat the test: it will not show alerts missed before you enabled it.</li>
+  <li><strong>Check for delayed delivery.</strong> Compare two apps, then repeat the test on Wi-Fi and mobile data. If messages arrive only when you open one particular app, verify the account and check whether background data is restricted for that app.</li>
+</ul>
+<p class="guide-details-source"><a href="https://support.google.com/android/answer/9079661">Official support</a></p>
+</section>
 <button class="guide-favorite" type="button" data-guide-favorite data-guide-id="1" data-ru-title="Не приходят уведомления на Android" data-en-title="Android notifications are not showing" aria-pressed="false">☆ Save guide</button>
 <a class="back" href="index.html">← Browse all guides</a>
 </article>

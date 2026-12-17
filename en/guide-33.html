@@ -34,6 +34,15 @@ h2{font-size:19px;margin:22px 0 6px}.step p{margin:0;color:#334155}
 <section class="step"><h2>4. Run the built-in troubleshooter</h2><p>On Windows 11, open Settings → System → Troubleshoot → Other troubleshooters → Windows Update. On Windows 10, go to Settings → Update & Security → Troubleshoot.</p></section>
 <section class="step"><h2>5. Check for updates again</h2><p>Open Windows Update and select Check for updates. If the same error returns, look up its exact code in Microsoft’s official support information or ask the device administrator.</p></section>
 <div class="notice"><strong>Safety:</strong> Do not disable antivirus protection, download unknown “fixers” or delete Windows folders. Windows 10 support ended on 14 October 2025; standard security updates are available only to eligible devices enrolled in the ESU programme or another applicable support option. <a href="https://support.microsoft.com/en-gb/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025" target="_blank" rel="noopener noreferrer">Microsoft support information</a>.</div>
+<section class="guide-details" id="more-checks" aria-labelledby="guide-details-title">
+<h2 id="guide-details-title">What else to check</h2>
+<ul>
+  <li><strong>Confirm which failure is repeating.</strong> Compare the dates, KB numbers and codes for the last two attempts. Update history may retain an earlier error even when a later entry shows that the same package installed successfully. In that case, do not reinstall solely because of the old entry.</li>
+  <li><strong>Separate downloading from installing.</strong> If the download never starts or keeps dropping, check whether the connection is stable and whether updates are paused. If the download finishes but installation returns 0x80070070, start by freeing up drive space with built-in tools. These symptoms point to different problems.</li>
+  <li><strong>Gather details for support.</strong> If the failure persists, record the version and build from winver, the KB number, error code and stage at which it fails. Give these to your administrator or Microsoft Support. Do not alter update policies on a managed PC. Back up files before any Windows repair.</li>
+</ul>
+<p class="guide-details-source"><a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows">Official support</a></p>
+</section>
 <button class="guide-favorite" type="button" data-guide-favorite data-guide-id="33" data-ru-title="Как исправить ошибку обновления Windows" data-en-title="Fix a Windows Update error" aria-pressed="false">☆ Save guide</button>
 <a class="back" href="index.html">← Browse all guides</a>
 </article></main><script src="../related-guides.js" defer></script>

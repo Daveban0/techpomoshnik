@@ -344,3 +344,13 @@ html[data-theme="dark"] .stereo-check-controls button{background:#1b2a3e;border-
 html[data-theme="dark"] .stereo-check-controls button:hover{background:#263c5a}
 html[data-theme="dark"] .stereo-check-controls button:focus-visible{outline-color:#93c5fd}
 @media print{.stereo-check{display:none!important}}
+
+/* Topic-specific follow-up checks in the guide library. */
+.guide-details{margin:22px 0;padding:16px clamp(12px,4vw,20px);border:1px solid #cbdcf7;border-inline-start:4px solid #2563eb;border-radius:12px;background:#f8fbff;color:#27364b;scroll-margin-top:16px}
+.guide-details h2{margin:0 0 8px;font-size:1.15rem}
+.guide-details ul{margin:0;padding-inline-start:1.25em}
+.guide-details li+li{margin-block-start:8px}
+.guide-details .guide-details-source{margin:12px 0 0;font-size:.95em}
+.guide-details a{color:#1d4ed8;text-decoration:underline;text-underline-offset:2px}
+html[data-theme="dark"] .guide-details{background:#142033;border-color:#475569;border-inline-start-color:#93c5fd;color:#e5edf7}
+html[data-theme="dark"] .guide-details a{color:#bfdbfe}
