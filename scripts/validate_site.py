@@ -419,6 +419,10 @@ def check_sitemap() -> None:
         for item in root.iter()
         if item.tag.endswith("loc") and item.text and item.text.strip()
     ]
+    text_sitemap = ROOT / "sitemap.txt"
+    if not text_sitemap.is_file() or text_sitemap.read_text(encoding="utf-8").splitlines() != locs:
+        fail("sitemap.txt must list the same URLs as sitemap.xml, one per line")
+
     if len(locs) != 114:
         fail(f"sitemap.xml should contain 114 URLs, found {len(locs)}")
     if len(locs) != len(set(locs)):
