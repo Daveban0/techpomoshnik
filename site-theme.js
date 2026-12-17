@@ -59,7 +59,6 @@
     const savedSize = Number(window.localStorage.getItem(textSizeKey));
     if (textSizes.includes(savedSize)) textSize = savedSize;
   } catch (_) {}
-  applyTextSize(textSize);
   let savedTheme = null;
   try {
     const candidate = window.localStorage.getItem(themeKey);
@@ -141,14 +140,16 @@
     applyTheme(nextTheme);
   });
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-      syncButton(root.dataset.theme || "light");
-      setupTextSizeControls();
-    }, { once: true });
-  } else {
+  function initializeReadingControls() {
+    // The theme script can load in the head, before the reading region exists.
+    applyTextSize(textSize);
     syncButton(root.dataset.theme || "light");
     setupTextSizeControls();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeReadingControls, { once: true });
+  } else {
+    initializeReadingControls();
   }
 
   window.addEventListener("storage", event => {

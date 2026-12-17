@@ -7,7 +7,7 @@ const { JSDOM } = require("jsdom");
 const source = fs.readFileSync("site-theme.js", "utf8");
 const appShellSource = fs.readFileSync("android-app/app-shell.js", "utf8");
 
-function boot({ language = "ru", saved = null, blocked = false } = {}) {
+function boot({ language = "ru", saved = null, blocked = false, headOrder = false } = {}) {
   const dom = new JSDOM(`<!doctype html><html lang="${language}"><body><nav><button id="themeToggle" type="button"></button><a href="index.html">Home</a></nav><main><p>Readable text</p></main></body></html>`, {
     url: "https://example.test/techpomoshnik/guide-01.html",
     pretendToBeVisual: true
@@ -18,7 +18,13 @@ function boot({ language = "ru", saved = null, blocked = false } = {}) {
   if (blocked) {
     Object.defineProperty(window, "localStorage", { configurable: true, get() { throw new Error("storage blocked"); } });
   }
+  const main = headOrder ? window.document.querySelector("main") : null;
+  if (main) {
+    main.remove();
+    Object.defineProperty(window.document, "readyState", { configurable: true, value: "loading" });
+  }
   vm.runInNewContext(source, { window, document: window.document });
+  if (main) window.document.body.append(main);
   if (window.document.readyState === "loading") {
     window.document.dispatchEvent(new window.Event("DOMContentLoaded"));
   }
@@ -67,6 +73,16 @@ assert.equal(en.value.textContent, "90%", "text-size changes from another tab sy
 assert.equal(en.window.document.querySelector("main").style.zoom, "0.9");
 assert.equal(en.decrease.disabled, true);
 en.dom.window.close();
+
+for (const language of ["ru", "en"]) {
+  const reloaded = boot({ language, saved: 130, headOrder: true });
+  assert.equal(reloaded.value.textContent, "130%");
+  assert.equal(reloaded.window.document.querySelector("main").style.zoom, "1.3",
+    "a saved size applies to the reading region even when the script loads in the head");
+  assert.equal(reloaded.window.document.documentElement.style.fontSize, "100%",
+    "reloading at a large size must not zoom the navigation");
+  reloaded.window.close();
+}
 
 const blocked = boot({ blocked: true });
 assert.doesNotThrow(() => blocked.increase.click(), "font size can be changed when local storage is blocked");
