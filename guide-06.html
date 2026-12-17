@@ -46,6 +46,18 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <div class="kicker">Windows</div><div class="symbol">🔊</div>
 <h1>В Windows пропал звук</h1>
 <p class="intro">Если звук пропал внезапно, причиной часто бывает неверно выбранное устройство вывода или отключённая громкость приложения.</p><aside class="version-note"><strong>Пункты меню могут отличаться.</strong> Названия и доступность настроек зависят от модели устройства, версии системы и языка интерфейса. Если шаги не совпадают, не меняй настройки наугад — сверься с официальной справкой производителя.</aside>
+<section class="stereo-check" id="sound-check" data-stereo-check hidden aria-labelledby="soundCheckTitle"
+  data-finished="Тестовый тон завершён." data-unsupported="Этот браузер не поддерживает проверку стереозвука." data-failed="Не удалось запустить звук. Попробуй нажать ещё раз или перейди к инструкции ниже.">
+<h2 id="soundCheckTitle">Проверка звука в браузере</h2>
+<p>Убавь громкость перед проверкой. Выбери канал, чтобы воспроизвести короткий тихий тон.</p>
+<div class="stereo-check-controls">
+<button type="button" data-pan="-1" data-playing="Тестовый тон: левый канал.">Левый канал</button>
+<button type="button" data-pan="0" data-playing="Тестовый тон: оба канала.">Оба канала</button>
+<button type="button" data-pan="1" data-playing="Тестовый тон: правый канал.">Правый канал</button>
+</div>
+<p class="stereo-check-status" role="status"></p>
+<p>Слышишь тон только с одной стороны? Проверь баланс каналов и подключение наушников. Если тишина везде, начни с выбора устройства вывода и микшера громкости. Один динамик или монофонический режим не позволяют проверить стороны по отдельности.</p>
+</section>
 <h2>Пошаговая инструкция</h2>
 <ol><li>Нажми значок динамика на панели задач и проверь, не выключен ли звук и не установлена ли слишком низкая громкость.</li>
 <li>Открой список устройств вывода и выбери нужные динамики, наушники или монитор.</li>
@@ -60,4 +72,5 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <footer><div class="wrap">© 2026 TechПомощник · Инструкции носят информационный характер.</div></footer>
 <script src="related-guides.js" defer></script>
 <script src="site-favorites.js" defer></script>
+<script src="stereo-check.js" defer></script>
 </body></html>

@@ -47,6 +47,18 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <div class="kicker">Windows</div><div class="symbol">🔊</div>
 <h1>Fix missing sound in Windows</h1>
 <p class="intro">If sound suddenly disappears, Windows may have selected the wrong output device or an app may be muted.</p><aside class="version-note"><strong>Settings can vary.</strong> Menu names and available features depend on the device model, operating-system version and display language. If a step does not match, do not guess—check the manufacturer’s official support guidance.</aside>
+<section class="stereo-check" id="sound-check" data-stereo-check hidden aria-labelledby="soundCheckTitle"
+  data-finished="Test tone finished." data-unsupported="This browser does not support stereo testing." data-failed="The tone could not start. Try again or follow the steps below.">
+<h2 id="soundCheckTitle">Test sound in your browser</h2>
+<p>Turn down the volume first. Choose a channel to play a brief, quiet tone.</p>
+<div class="stereo-check-controls">
+<button type="button" data-pan="-1" data-playing="Test tone: left channel.">Left channel</button>
+<button type="button" data-pan="0" data-playing="Test tone: both channels.">Both channels</button>
+<button type="button" data-pan="1" data-playing="Test tone: right channel.">Right channel</button>
+</div>
+<p class="stereo-check-status" role="status"></p>
+<p>Hear the tone on only one side? Check the channel balance and headphone connection. If every test is silent, check the selected output device and volume mixer first. A single speaker or mono audio cannot test the two sides separately.</p>
+</section>
 <h2>Step-by-step instructions</h2>
 <ol><li>Select the speaker icon on the taskbar and make sure audio is not muted and the volume is audible.</li>
 <li>Open the output-device list and choose the correct speakers, headphones or monitor.</li>
@@ -61,4 +73,5 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <footer><div class="wrap">© 2026 Tech Helper · Guides are for general information.</div></footer>
 <script src="../related-guides.js" defer></script>
 <script src="../site-favorites.js" defer></script>
+<script src="../stereo-check.js" defer></script>
 </body></html>

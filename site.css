@@ -328,3 +328,19 @@ html[data-theme="dark"] .connection-status[data-state="online"]{border-color:#3c
 .quick-guides a{display:inline-flex;align-items:center;min-height:44px;padding:7px 12px;border:1px solid #fff9;border-radius:12px;background:#10234c;color:#fff;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .quick-guides a:hover{background:#1e3a72}
 .quick-guides a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.stereo-check{margin:18px 0;padding:16px;border:1px solid #d8e3f2;border-radius:14px;background:#f8fbff;color:#27364b;scroll-margin-top:16px}
+.stereo-check h2{margin:0 0 8px;font-size:1.15rem}
+.stereo-check p{margin:0 0 10px}
+.stereo-check p:last-child{margin-bottom:0}
+.stereo-check-controls{display:flex;flex-wrap:wrap;gap:8px}
+.stereo-check-controls button{flex:1 1 8rem;min-height:44px;padding:8px 12px;border:1px solid #1d4ed8;border-radius:10px;background:#fff;color:#1d4ed8;font:inherit;font-weight:650;cursor:pointer}
+.stereo-check-controls button:hover{background:#eaf1ff}
+.stereo-check-controls button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.stereo-check-controls button[aria-disabled=true],.stereo-check-controls button:disabled{cursor:default}
+.stereo-check .stereo-check-status{min-height:1.5em;margin:8px 0 2px;font-weight:650}
+html[data-theme="dark"] .stereo-check{background:#142033;border-color:#475569;color:#e5edf7}
+html[data-theme="dark"] .stereo-check-controls button{background:#1b2a3e;border-color:#93c5fd;color:#dbeafe}
+html[data-theme="dark"] .stereo-check-controls button:hover{background:#263c5a}
+html[data-theme="dark"] .stereo-check-controls button:focus-visible{outline-color:#93c5fd}
+@media print{.stereo-check{display:none!important}}
