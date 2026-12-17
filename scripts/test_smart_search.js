@@ -59,3 +59,11 @@ assert.equal(exactTitleResults.length, 1, "an exact guide title returns only tha
 assert.equal(exactTitleResults[0].url, "guide-39.html");
 assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "All", "en"), item => item.url), ["guide-03.html"], "a single-word Wi-Fi alias returns the direct matching guide");
 console.log("Smart guide search tests passed: bilingual synonyms, typos, exact-match precision, relevance, categories and no-results behavior.");
+const recover = window.guideSearchRecovery;
+assert.equal(recover(russianGuides, "ytn pderf", "Все", "ru")?.query, "нет звука");
+assert.equal(recover(englishGuides, "тщ ыщгтв", "All", "en")?.query, "no sound");
+assert.equal(recover(russianGuides, "вайфай", "Windows", "ru")?.kind, "all");
+assert.equal(recover(russianGuides, "ytn pderf", "Android", "ru")?.kind, "layout-all");
+assert.equal(recover(englishGuides, "qzxvblorp", "All", "en"), null);
+assert.equal(recover(russianGuides, "xx", "Все", "ru"), null);
+console.log("Search recovery tests passed: both keyboard layouts, category recovery and unrelated queries.");

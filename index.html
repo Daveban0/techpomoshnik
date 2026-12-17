@@ -51,6 +51,11 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <h1>Техпомощник: разберись с техникой без лишней сложности</h1>
   <div class="lead">Бесплатные пошаговые инструкции для Android, Windows и умных часов. Узнай, как вернуть звук, подключить Wi‑Fi или понять, почему телефон быстро разряжается.</div>
   <form class="search" id="searchForm" role="search" aria-label="Поиск по инструкциям"><input id="search" type="search" maxlength="180" list="guideSuggestions" placeholder="Что не работает?" aria-label="Поиск инструкций" aria-describedby="searchHelp" autocomplete="off"><datalist id="guideSuggestions"></datalist><button type="submit" id="searchBtn">Найти</button></form><p class="search-help" id="searchHelp">Ищи своими словами: «телефон быстро садится», «вайфай не работает», «пропал звук».</p>
+  <div class="guide-search-assist" id="guideSearchAssist" hidden>
+    <p id="guideAssistStatus" role="status"></p>
+    <ul id="guideAssistList" hidden></ul>
+    <button id="guideAssistAction" type="button" hidden>Уточнить запрос</button>
+  </div>
   <nav class="quick-guides" aria-labelledby="quickGuidesTitle">
    <p id="quickGuidesTitle">Частые проблемы</p>
    <ul>
@@ -242,6 +247,11 @@ search.value=window.localGuideSearch.read(window.location);
 const initialTopic=initialParams.get("topic");
 const initialTopicButton=[...document.querySelectorAll(".filters .filter")].find(button=>button.dataset.filter===initialTopic);
 if(initialTopicButton){category=initialTopic;document.querySelector(".filter.active")?.classList.remove("active");initialTopicButton.classList.add("active");document.querySelectorAll(".filters .filter").forEach(button=>button.setAttribute("aria-pressed",String(button===initialTopicButton)));}
+const assist=window.createGuideSearchAssist?.({input:search,items:articles,language:"ru",apply(value,all){
+ search.value=value;
+ if(all&&category!=="Все")document.querySelector('.filters [data-filter="Все"]').click();
+ else render();
+}})||(()=>{});
 function render(){
  const rawQuery=search.value.trim().slice(0,180);
  const q=rawQuery.toLowerCase();
@@ -250,6 +260,7 @@ function render(){
  if(category==="Все")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);
  window.history.replaceState(null,"",shareUrl);
  const found=window.rankGuideSearch(articles,q,category,"ru");
+ assist(rawQuery,category,found);
  grid.innerHTML="";
  found.forEach(a=>{
   const card=document.createElement("article");card.className="card";
@@ -277,13 +288,13 @@ function show(a){
  document.getElementById("modal").showModal();
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");document.querySelectorAll(".filters .filter").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));category=b.dataset.filter;render();}));
-search.addEventListener("input",render);document.getElementById("clearGuideSearch").addEventListener("click",()=>{search.value="";render();search.focus();});document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();render();document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});});
+search.addEventListener("input",render);document.getElementById("clearGuideSearch").addEventListener("click",()=>{search.value="";render();search.focus();});document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();render();if(!grid.children.length&&!document.getElementById("guideSearchAssist").hidden){search.focus();return;}document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});});
 document.getElementById("close").addEventListener("click",()=>document.getElementById("modal").close());
 document.getElementById("modal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
 window.addEventListener("hashchange",()=>{
   if(!window.localGuideSearch.isSearch(window.location))return;
   search.value=window.localGuideSearch.read(window.location);
-  render();document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});
+  render();if(!grid.children.length&&!document.getElementById("guideSearchAssist").hidden)return;document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"});
 });
 render();
 </script>

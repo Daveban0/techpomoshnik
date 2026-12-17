@@ -103,4 +103,67 @@ window.rankGuideSearch=function(items,query,category,language){
   return score?{item,index,score,matched}:null;
  }).filter(result=>result&&result.matched>=minimumMatches).sort((a,b)=>b.score-a.score||b.matched-a.matched||a.index-b.index).map(result=>result.item);
 };
+const latinKeys="qwertyuiop[]asdfghjkl;'zxcvbnm,.`";
+const cyrillicKeys="йцукенгшщзхъфывапролджэячсмитьбюё";
+function alternateLayout(query){
+ const text=String(query||"").trim().slice(0,180).toLocaleLowerCase();
+ const english=/[a-z]/.test(text),russian=/[а-яё]/.test(text);
+ if(english===russian||(text.match(/[a-zа-яё]/g)||[]).length<3)return "";
+ const from=english?latinKeys:cyrillicKeys,to=english?cyrillicKeys:latinKeys;
+ return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
+}
+window.guideSearchRecovery=function(items,query,category,language){
+ const all=language==="en"?"All":"Все";
+ if(category!==all&&window.rankGuideSearch(items,query,all,language).length)return {kind:"all",query};
+ const alternative=alternateLayout(query);
+ if(!alternative||alternative===query)return null;
+ if(window.rankGuideSearch(items,alternative,category,language).length)return {kind:"layout",query:alternative};
+ if(category!==all&&window.rankGuideSearch(items,alternative,all,language).length)return {kind:"layout-all",query:alternative};
+ return null;
+};
+window.createGuideSearchAssist=function({input,items,language,apply}){
+ const panel=document.getElementById("guideSearchAssist");
+ const status=document.getElementById("guideAssistStatus");
+ const list=document.getElementById("guideAssistList");
+ const action=document.getElementById("guideAssistAction");
+ if(!panel||!status||!list||!action)return ()=>{};
+ const en=language==="en";
+ let selected=null;
+ const announce=message=>{if(status.textContent!==message)status.textContent=message;};
+ input.removeAttribute("list"); // Named links replace the overlapping native popup.
+ action.addEventListener("click",()=>{
+  if(!selected)return;
+  const {kind,query}=selected;
+  input.focus({preventScroll:true});
+  apply(query,kind!=="layout");
+ });
+ return (query,category,matches)=>{
+  selected=null;
+  list.replaceChildren();
+  list.hidden=true;
+  action.hidden=true;
+  if(query.length<2){panel.hidden=true;announce("");return;}
+  if(matches.length){
+   panel.hidden=false;
+   announce(en?"Quick results":"Быстрые результаты");
+   for(const guide of matches.slice(0,3)){
+    const row=document.createElement("li"),link=document.createElement("a");
+    link.href=guide.url;
+    link.textContent=guide.title;
+    row.append(link);list.append(row);
+   }
+   list.hidden=false;
+   return;
+  }
+  selected=window.guideSearchRecovery(items,query,category,language);
+  if(!selected){panel.hidden=true;announce("");return;}
+  panel.hidden=false;
+  const all=selected.kind==="all",reset=selected.kind==="layout-all";
+  announce(all?(en?"There are matches in other topics.":"В других темах есть совпадения.")
+    :(en?"That might be the wrong keyboard layout.":"Похоже, включена другая раскладка."));
+  action.textContent=all?(en?"Search all topics":"Искать во всех темах")
+    :(en?`Search for “${selected.query}”${reset?" in all topics":""}`:`Искать «${selected.query}»${reset?" во всех темах":""}`);
+  action.hidden=false;
+ };
+};
 })();

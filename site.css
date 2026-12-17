@@ -432,3 +432,17 @@ html[data-theme="dark"] a.start-card-secondary{color:var(--hub-accent)!important
 .guide-diagnostic-link a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 html[data-theme="dark"] .guide-diagnostic-link{background:#182941;color:#e3edf8;border-color:#94bdf4}
 @media print{.guide-diagnostic-link{display:none!important}}
+
+.guide-search-assist{max-width:650px;margin:9px 0 14px;padding:8px 13px;border:1px solid #c4d2ec;border-radius:12px;background:#fff;color:#20314a}
+.guide-search-assist[hidden],.guide-search-assist [hidden]{display:none!important}
+.guide-search-assist p{margin:0 0 4px;color:#334864;font-size:.88rem;font-weight:750}
+.guide-search-assist ul{margin:0;padding:0;list-style:none}
+.guide-search-assist li+li{border-top:1px solid #dae4f6}
+.guide-search-assist a,.guide-search-assist button{display:flex;align-items:center;min-height:44px;color:#184389;overflow-wrap:anywhere;font-weight:700}
+.guide-search-assist a{text-decoration:underline;text-underline-offset:2px}
+.guide-search-assist button{margin:6px 0 2px;padding:5px 9px;border:1px solid #7e9bc8;border-radius:8px;background:#edf4ff;font-family:inherit;font-size:.93rem;text-align:start;cursor:pointer}
+.guide-search-assist a:focus-visible,.guide-search-assist button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html[data-theme="dark"] .guide-search-assist{background:#15263e;border-color:#58749c;color:#e3edf8}
+html[data-theme="dark"] .guide-search-assist p{color:#dbe8fa}
+html[data-theme="dark"] .guide-search-assist li+li{border-color:#405578}
+html[data-theme="dark"] .guide-search-assist button{background:#223a5b;color:#dbeafe;border-color:#83a9e3}
