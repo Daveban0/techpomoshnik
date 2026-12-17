@@ -36,8 +36,8 @@ assert.ok(ru.controls, "text-size controls are inserted beside the theme toggle"
 assert.equal(ru.controls.getAttribute("role"), "group");
 assert.equal(ru.controls.getAttribute("aria-label"), "Размер текста для чтения");
 assert.equal(ru.value.textContent, "100%");
-assert.equal(ru.decrease.getAttribute("aria-label"), "Уменьшить размер текста");
-assert.equal(ru.increase.getAttribute("aria-label"), "Увеличить размер текста");
+assert.equal(ru.decrease.getAttribute("aria-label"), "A−: Уменьшить размер текста");
+assert.equal(ru.increase.getAttribute("aria-label"), "A+: Увеличить размер текста");
 assert.equal(ru.window.document.documentElement.style.fontSize, "100%");
 assert.equal(ru.window.document.querySelector("main").style.zoom, "1");
 ru.increase.click();
@@ -60,7 +60,7 @@ assert.equal(en.value.textContent, "120%", "saved text size is restored on anoth
 assert.equal(en.window.document.documentElement.style.fontSize, "100%");
 assert.equal(en.window.document.querySelector("main").style.zoom, "1.2");
 assert.equal(en.controls.getAttribute("aria-label"), "Reading text size");
-assert.equal(en.increase.getAttribute("aria-label"), "Increase text size");
+assert.equal(en.increase.getAttribute("aria-label"), "A+: Increase text size");
 en.window.localStorage.setItem("techpomoshnik-text-size", "90");
 en.window.dispatchEvent(new en.window.StorageEvent("storage", { key: "techpomoshnik-text-size", newValue: "90" }));
 assert.equal(en.value.textContent, "90%", "text-size changes from another tab synchronize immediately");
@@ -106,6 +106,7 @@ assert.equal(nativeWindow.document.documentElement.style.fontSize, "100%",
 assert.ok(nativeZoomCalls.includes(110), "saved text size is applied to Android WebView's native text zoom");
 const nativeReadingSize = nativeWindow.document.querySelector(".app-reading-size");
 assert.equal(nativeReadingSize.querySelector(".app-reading-size-value").textContent, "110%");
+assert.equal(nativeReadingSize.querySelector("button:last-child").getAttribute("aria-label"), "A+: Увеличить размер текста");
 nativeReadingSize.querySelector("button:last-child").click();
 assert.equal(nativeReadingSize.querySelector(".app-reading-size-value").textContent, "120%");
 assert.equal(nativeWindow.localStorage.getItem("techpomoshnik-text-size"), "120");

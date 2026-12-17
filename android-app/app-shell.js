@@ -206,7 +206,7 @@
     decreaseText.type = "button";
     decreaseText.className = "app-reading-size-step";
     decreaseText.textContent = "A−";
-    decreaseText.setAttribute("aria-label", labels.decreaseText);
+    decreaseText.setAttribute("aria-label", "A−: " + labels.decreaseText);
     const textSizeValue = doc.createElement("span");
     textSizeValue.className = "app-reading-size-value";
     textSizeValue.setAttribute("aria-live", "polite");
@@ -215,7 +215,7 @@
     increaseText.type = "button";
     increaseText.className = "app-reading-size-step";
     increaseText.textContent = "A+";
-    increaseText.setAttribute("aria-label", labels.increaseText);
+    increaseText.setAttribute("aria-label", "A+: " + labels.increaseText);
     const renderTextSize = () => {
       textSizeValue.textContent = `${textSize}%`;
       decreaseText.disabled = textSize === textSizes[0];

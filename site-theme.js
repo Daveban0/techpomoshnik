@@ -95,7 +95,7 @@
     decrease.className = "text-size-step";
     decrease.type = "button";
     decrease.textContent = "A−";
-    decrease.setAttribute("aria-label", english ? "Decrease text size" : "Уменьшить размер текста");
+    decrease.setAttribute("aria-label", english ? "A−: Decrease text size" : "A−: Уменьшить размер текста");
     const value = document.createElement("span");
     value.className = "text-size-value";
     value.setAttribute("aria-live", "polite");
@@ -104,7 +104,7 @@
     increase.className = "text-size-step";
     increase.type = "button";
     increase.textContent = "A+";
-    increase.setAttribute("aria-label", english ? "Increase text size" : "Увеличить размер текста");
+    increase.setAttribute("aria-label", english ? "A+: Increase text size" : "A+: Увеличить размер текста");
     const render = () => {
       value.textContent = `${textSize}%`;
       decrease.disabled = textSize === textSizes[0];

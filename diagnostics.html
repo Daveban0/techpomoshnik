@@ -5,6 +5,7 @@
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/diagnostics.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/diagnostics.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
 <meta property="og:title" content="Диагностика техники — TechПомощник"><meta property="og:description" content="Пошаговая диагностика Android, Windows и умных часов: поиск проблемы, безопасные проверки и подходящие инструкции."><meta property="og:type" content="website">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="input-check.css">
 <style>
 body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 header{background:linear-gradient(125deg,#10234c,#087b69);color:#fff;padding:19px 0 28px}
@@ -86,6 +87,9 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html" aria-current="page">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
 
 <main class="wrap" id="main"><p class="crumb"><a href="index.html">Главная</a> / Диагностика</p>
+<nav class="diagnostic-jumps" aria-label="Быстрые ссылки по диагностике">
+  <a href="#guided-check">По симптомам</a><a href="#screen-test">Экран</a><a href="#input-test">Тачскрин и мышь</a>
+</nav>
 <section class="screen-check" id="screen-test" data-screen-check aria-labelledby="screen-test-title">
   <h2 id="screen-test-title">Проверка экрана</h2>
   <p>Если заметил точку или пятно на дисплее, открой тест и по очереди выбери однотонные фоны. Цвета меняются только по нажатию.</p>
@@ -148,7 +152,54 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <div class="actions"><button class="action" id="not-solved" type="button">Проверки не помогли</button></div>
 </section>
 <section id="done-screen" hidden><div class="success"><div class="symbol">✓</div><h2 id="done-title" tabindex="-1">Хорошо, что получилось!</h2><p>Прогресс хранится только в этой вкладке и не отправляется на сервер. Его можно сбросить кнопкой «Начать заново».</p><button class="action primary" id="done-restart" type="button">Начать заново</button></div></section>
-</section></main>
+</section>
+<section class="panel input-test" id="input-test" data-input-test aria-labelledby="input-test-title">
+  <h2 id="input-test-title">Проверка тачскрина и мыши</h2>
+  <p>Проверь, какие касания и нажатия видит браузер. Ничего устанавливать не нужно.</p>
+  <p data-input-unavailable>Для интерактивной проверки нужен браузер с поддержкой событий указателя и включённым JavaScript.</p>
+  <div data-input-controls hidden>
+    <div class="input-test-layout">
+      <div class="input-test-card">
+        <h3>Сетка касаний</h3>
+        <p>Коснись по очереди всех девяти зон. Они также отмечаются левым кликом, например если проверяешь тачпад.</p>
+        <div class="input-test-grid" data-input-grid aria-hidden="true">
+        <span data-input-zone>1<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>2<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>3<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>4<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>5<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>6<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>7<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>8<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>9<span class="input-test-tick" hidden> ✓</span></span>
+        </div>
+        <p class="input-test-status" role="status">Отмечено зон: <strong data-input-marked>0 / 9</strong></p>
+      </div>
+      <div class="input-test-card">
+        <h3>Кнопки и прокрутка</h3>
+        <p>Наведи указатель на площадку и проверяй кнопки и колёсико по очереди. Для тачпада попробуй прокрутку двумя пальцами.</p>
+        <div class="input-test-target" data-input-target>Площадка для мыши или тачпада</div>
+        <dl class="input-test-counts">
+        <div><dt>Левая кнопка</dt><dd data-input-count="left">0</dd></div>
+        <div><dt>Средняя кнопка</dt><dd data-input-count="middle">0</dd></div>
+        <div><dt>Правая кнопка</dt><dd data-input-count="right">0</dd></div>
+        <div><dt>Прокрутка вверх</dt><dd data-input-count="up">0</dd></div>
+        <div><dt>Прокрутка вниз</dt><dd data-input-count="down">0</dd></div>
+        </dl>
+      </div>
+    </div>
+    <button class="action" data-input-reset type="button">Сбросить результаты</button>
+  </div>
+    <details class="input-test-help"><summary>Что делать, если проверка выявила сбой</summary>
+    <ul>
+      <li><strong>Пропускаются касания.</strong> Проверь сухим пальцем на сухом, чистом экране. Если проблема только в одном приложении, сравни с касаниями в системных настройках. Не дави на экран. При трещине, попадании жидкости или вздутии прекрати проверку и обратись в сервис.</li>
+      <li><strong>Не срабатывает мышь.</strong> Для беспроводной модели проверь заряд. Подключи провод или USB-приёмник напрямую в другой порт, без хаба. Если возможно, сравни работу с другой мышью на том же компьютере.</li>
+      <li><strong>Колёсико работает в тесте, но не в приложении.</strong> Проверь прокрутку ещё в одном приложении, прежде чем менять настройки или драйверы.</li>
+    </ul>
+  </details>
+  <p class="input-test-note">Проверка не находит причину неисправности и не охватывает весь экран. Если одна зона пропускает касания снова и снова, поверни устройство и проверь то же физическое место в другом приложении. Результаты не сохраняются и не отправляются.</p>
+</section>
+</main>
 <footer><div class="wrap">Диагностика предлагает первые шаги и не заменяет проверку специалистом. Названия пунктов зависят от модели и версии системы. · <a href="about.html">О проекте</a> · <a href="contact.html">Контакты</a></div></footer>
 <script src="diagnostics-progress.js"></script>
 <script src="diagnostics-navigation.js"></script>
@@ -299,4 +350,5 @@ if(sharedProgress)window.addEventListener("load",()=>{
 },{once:true});
 </script>
 <script src="screen-check.js" defer></script>
+<script src="input-check.js" defer></script>
 </body></html>

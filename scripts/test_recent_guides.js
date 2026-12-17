@@ -11,6 +11,18 @@ const recent = JSON.parse(guide.window.localStorage.getItem("techpomoshnik-recen
 assert.equal(recent.length, 1, "opening a guide should add it to local recent history");
 assert.equal(recent[0].id, 3);
 assert.equal(recent[0].enTitle, "Android will not connect to Wi-Fi");
+const favorite = guide.window.document.querySelector("[data-guide-favorite]");
+const checkFavoriteName = pressed => {
+  assert.equal(favorite.getAttribute("aria-pressed"), String(pressed));
+  assert.ok(favorite.getAttribute("aria-label").startsWith(favorite.textContent),
+    "the spoken name starts with the visible label");
+};
+checkFavoriteName(false);
+favorite.click();
+checkFavoriteName(true);
+favorite.click();
+checkFavoriteName(false);
+
 
 const home = new JSDOM(`<!doctype html><html lang="en"><body>
   <section data-recent-section>

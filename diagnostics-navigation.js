@@ -6,19 +6,33 @@
   window.TechPomoshnikDiagnosticsNavigation = {
     create(initialScreen, onNavigate, runtime = window) {
       const history = runtime.history;
-      const currentUrl = runtime.location.href;
+      const currentUrl = () => runtime.location.href;
       let stack = [screens.has(initialScreen) ? initialScreen : "device"];
       let resetting = false;
 
       const saveCurrent = () => history.replaceState({
         ...(history.state || {}),
         [stateKey]: { stack: [...stack] }
-      }, "", currentUrl);
+      }, "", currentUrl());
       const render = screen => {
         if (typeof onNavigate === "function") onNavigate(screen);
       };
 
       saveCurrent();
+      // Jump links scroll within the page without inserting a blank step into
+      // the troubleshooting wizard's Back / Forward history.
+      const doc = runtime.document;
+      doc?.querySelector(".diagnostic-jumps")?.addEventListener("click", event => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const href = event.target.closest("a[href^='#']")?.getAttribute("href");
+        const section = href && doc.getElementById(href.slice(1));
+        if (!section) return;
+        event.preventDefault();
+        history.replaceState(history.state, "", href);
+        if (!section.hasAttribute("tabindex")) section.setAttribute("tabindex", "-1");
+        section.focus({ preventScroll: true });
+        section.scrollIntoView?.({ block: "start" });
+      });
       runtime.addEventListener("popstate", event => {
         if (resetting) {
           resetting = false;
@@ -40,7 +54,7 @@
           history.pushState({
             ...(history.state || {}),
             [stateKey]: { stack: [...stack] }
-          }, "", currentUrl);
+          }, "", currentUrl());
         },
         back(screen) {
           if (!screens.has(screen)) return;

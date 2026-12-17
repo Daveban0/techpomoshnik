@@ -9,13 +9,21 @@ const key = "techpomoshnikDiagnosticsNavigation";
 const waitForPop = window => new Promise(resolve => window.addEventListener("popstate", resolve, { once: true }));
 
 (async () => {
-  const dom = new JSDOM("<!doctype html>", { url: "https://example.test/diagnostics.html", runScripts: "outside-only" });
+  const dom = new JSDOM('<!doctype html><nav class="diagnostic-jumps"><a href="#input-test">Test</a><a href="#guided-check">Guided</a></nav><section id="guided-check"></section><section id="input-test"></section>', { url: "https://example.test/diagnostics.html#input-test", runScripts: "outside-only" });
   const { window } = dom;
   window.eval(source);
   const visited = [];
   const navigation = window.TechPomoshnikDiagnosticsNavigation.create("device", screen => visited.push(screen));
+  const jump = id => window.document.querySelector('a[href="#' + id + '"]').click();
+  const length = window.history.length;
+  jump("guided-check");
+  assert.equal(window.history.length, length, "jumping must not create an empty wizard entry");
+  assert.equal(window.location.hash, "#guided-check");
+  assert.equal(window.document.activeElement.id, "guided-check", "the jump moves keyboard focus");
   navigation.forward("issues");
   navigation.forward("detail");
+  assert.equal(window.location.hash, "#guided-check", "following wizard steps keeps the current anchor");
+  jump("input-test");
   assert.deepEqual(Array.from(window.history.state[key].stack), ["device", "issues", "detail"]);
 
   let popped = waitForPop(window);

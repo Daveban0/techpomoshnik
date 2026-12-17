@@ -52,7 +52,9 @@
   function updateGuideButton(button, saved) {
     button.textContent = saved ? copy.saved : copy.save;
     button.setAttribute("aria-pressed", String(saved));
-    button.setAttribute("aria-label", saved ? (lang === "en" ? "Remove this guide from saved guides" : "Убрать инструкцию из сохранённых") : (lang === "en" ? "Save this guide on this device" : "Сохранить инструкцию на этом устройстве"));
+    const context = lang === "en" ? (saved ? "remove from saved guides" : "on this device")
+      : (saved ? "убрать из сохранённых" : "на этом устройстве");
+    button.setAttribute("aria-label", button.textContent + (saved ? ": " : " ") + context);
   }
 
   function renderSavedList() {

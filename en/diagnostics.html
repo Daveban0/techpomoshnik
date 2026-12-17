@@ -5,6 +5,7 @@
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/diagnostics.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
 <meta property="og:title" content="Device troubleshooting — Tech Helper"><meta property="og:description" content="Step-by-step troubleshooting for Android, Windows and smartwatches: find an issue, try safe checks and open relevant guides."><meta property="og:type" content="website">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../input-check.css">
 <style>
 body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 header{background:linear-gradient(125deg,#10234c,#087b69);color:#fff;padding:19px 0 28px}
@@ -86,6 +87,9 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html" aria-current="page">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
 
 <main class="wrap" id="main"><p class="crumb"><a href="index.html">Home</a> / Diagnostics</p>
+<nav class="diagnostic-jumps" aria-label="Troubleshooting shortcuts">
+  <a href="#guided-check">By symptom</a><a href="#screen-test">Display</a><a href="#input-test">Touchscreen and mouse</a>
+</nav>
 <section class="screen-check" id="screen-test" data-screen-check aria-labelledby="screen-test-title">
   <h2 id="screen-test-title">Display test</h2>
   <p>If you see a dot or patch on your display, open the test and select a few solid backgrounds. Colors only change when you select one.</p>
@@ -148,7 +152,54 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <div class="actions"><button class="action" id="not-solved" type="button">The checks did not help</button></div>
 </section>
 <section id="done-screen" hidden><div class="success"><div class="symbol">✓</div><h2 id="done-title" tabindex="-1">Glad it worked!</h2><p>Progress is saved only in this tab and is never sent to a server. Use “Start over” to clear it.</p><button class="action primary" id="done-restart" type="button">Start over</button></div></section>
-</section></main>
+</section>
+<section class="panel input-test" id="input-test" data-input-test aria-labelledby="input-test-title">
+  <h2 id="input-test-title">Touchscreen and mouse test</h2>
+  <p>See which taps and clicks your browser detects. No installation needed.</p>
+  <p data-input-unavailable>This interactive test needs JavaScript and a browser that supports pointer events.</p>
+  <div data-input-controls hidden>
+    <div class="input-test-layout">
+      <div class="input-test-card">
+        <h3>Touch grid</h3>
+        <p>Tap all nine zones one at a time. A left click also marks a zone, so you can test a touchpad here.</p>
+        <div class="input-test-grid" data-input-grid aria-hidden="true">
+        <span data-input-zone>1<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>2<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>3<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>4<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>5<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>6<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>7<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>8<span class="input-test-tick" hidden> ✓</span></span>
+        <span data-input-zone>9<span class="input-test-tick" hidden> ✓</span></span>
+        </div>
+        <p class="input-test-status" role="status">Zones marked: <strong data-input-marked>0 / 9</strong></p>
+      </div>
+      <div class="input-test-card">
+        <h3>Buttons and scrolling</h3>
+        <p>Move the pointer over the test area, then try the buttons and scroll wheel one at a time. On a touchpad, try scrolling with two fingers.</p>
+        <div class="input-test-target" data-input-target>Mouse or touchpad test area</div>
+        <dl class="input-test-counts">
+        <div><dt>Left button</dt><dd data-input-count="left">0</dd></div>
+        <div><dt>Middle button</dt><dd data-input-count="middle">0</dd></div>
+        <div><dt>Right button</dt><dd data-input-count="right">0</dd></div>
+        <div><dt>Scroll up</dt><dd data-input-count="up">0</dd></div>
+        <div><dt>Scroll down</dt><dd data-input-count="down">0</dd></div>
+        </dl>
+      </div>
+    </div>
+    <button class="action" data-input-reset type="button">Reset results</button>
+  </div>
+    <details class="input-test-help"><summary>What to do if the test reveals a problem</summary>
+    <ul>
+      <li><strong>Missed taps.</strong> Try again with a dry finger on a clean, dry screen. If only one app seems affected, compare taps in system settings. Do not press hard. If the screen is cracked, liquids got inside, or the device is swollen, stop testing and seek service.</li>
+      <li><strong>Mouse clicks do not register.</strong> On a wireless model, check the battery. Try connecting the cable or USB receiver directly to another port, without a hub. If possible, try a different mouse on the same computer.</li>
+      <li><strong>The wheel works here but not in an app.</strong> Check scrolling in another app before changing settings or drivers.</li>
+    </ul>
+  </details>
+  <p class="input-test-note">The test does not identify the cause of a fault or cover the entire screen. If the same zone repeatedly misses taps, rotate the device and check the same physical spot in a different app. Results are not saved or sent.</p>
+</section>
+</main>
 <footer><div class="wrap">This tool suggests first steps; it is not a professional diagnosis. Menu names vary by model and system version. · <a href="about.html">About</a> · <a href="contact.html">Contact</a></div></footer>
 <script src="../diagnostics-progress.js"></script>
 <script src="../diagnostics-navigation.js"></script>
@@ -299,4 +350,5 @@ if(sharedProgress)window.addEventListener("load",()=>{
 },{once:true});
 </script>
 <script src="../screen-check.js" defer></script>
+<script src="../input-check.js" defer></script>
 </body></html>
