@@ -69,7 +69,8 @@ jobs:
           retention-days: 30
 
       - name: Publish downloadable APK release
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/68403caf-techpomoshnik')
+        # A site update can still build a test APK without putting a new debug signature on the public downloads page.
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/arena/68403caf-techpomoshnik') && !contains(github.event.head_commit.message, '[site-only]')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -17,31 +17,64 @@ function boot(file, reduced = false) {
     seen.push({ target: this, frames, options, animation });
     return animation;
   };
+  // Control the story clock and visibility so replay is verified without wall-time sleeps.
+  const scheduled = new Map();
+  let tick = 0;
+  window.setTimeout = (fn, delay) => { scheduled.set(++tick, {fn, delay}); return tick; };
+  window.clearTimeout = id => scheduled.delete(id);
+  window.IntersectionObserver = class { observe() {} disconnect() {} };
   window.eval(code);
-  return { window, doc: window.document, seen, setting };
+  const at = phase => {
+    for (const [id, timer] of [...scheduled]) {
+      if (timer.delay > phase) continue;
+      scheduled.delete(id);
+      timer.fn();
+    }
+  };
+  return { window, doc: window.document, seen, setting, at };
 }
 (async () => {
   for (const prefix of ["", "en/"]) {
     const home = boot(prefix + "index.html");
     const meter = home.doc.querySelector(".motion-scope");
-    assert.equal(meter.getAttribute("aria-hidden"), "true");
+    assert.equal(meter.querySelector("svg[viewBox='0 0 350 112']").getAttribute("aria-hidden"), "true");
     assert.equal(meter.querySelectorAll(".motion-scope-node").length, 3);
     assert.equal(home.doc.getElementById("searchForm").getAttribute("role"), "search");
     assert.ok(home.seen.some(a => a.options.id === "tp-sequence"));
-    const cardLink = home.doc.querySelectorAll(".start-card-primary")[2];
-    cardLink.dispatchEvent(new home.window.FocusEvent("focusin", { bubbles: true }));
+    const replay = meter.querySelector(".motion-replay");
+    replay.click();
+    assert.equal(meter.dataset.stage, "1");
+    assert.ok(meter.classList.contains("motion-scene-playing"));
+    home.at(850);
+    assert.equal(meter.dataset.stage, "2");
+    replay.click();
+    assert.equal(meter.dataset.stage, "1", "replaying restarts the running scene");
+    home.at(2080);
     assert.equal(meter.dataset.stage, "3");
+    assert.equal(meter.querySelector(".motion-scope-stages [aria-current]").textContent.trim().slice(0, 2), "03");
+    home.at(3450);
+    assert.ok(!meter.classList.contains("motion-scene-playing"), "the story finishes rather than looping");
+    const cardLink = home.doc.querySelectorAll(".start-card-primary")[0];
+    cardLink.dispatchEvent(new home.window.FocusEvent("focusin", { bubbles: true }));
+    assert.equal(meter.dataset.stage, "1");
     assert.ok(home.seen.some(a => a.options.id === "tp-signal-focus"));
+    replay.click();
     home.setting.matches = true;
     const changed = new home.window.Event("change");
     changed.matches = true;
     home.setting.dispatchEvent(changed);
     assert.ok(home.seen.every(a => a.animation.cancelled), "changing system preference cancels in-flight motion");
+    assert.ok(!meter.classList.contains("motion-scene-playing"));
+    home.at(4000);
+    assert.equal(meter.dataset.stage, "1", "changing the preference clears old timeline callbacks");
     home.window.close();
 
     const quiet = boot(prefix + "index.html", true);
-    assert.ok(quiet.doc.querySelector(".motion-scope"), "a static visual remains with motion reduced");
-    assert.equal(quiet.doc.documentElement.classList.contains("motion-home-entrance"), false);
+    const quietMeter = quiet.doc.querySelector(".motion-scope");
+    assert.equal(quietMeter.dataset.stage, "1");
+    quietMeter.querySelector("button").click();
+    assert.equal(quietMeter.dataset.stage, "2", "each step remains usable without animation");
+    assert.ok(!quietMeter.classList.contains("motion-scene-playing"));
     assert.equal(quiet.seen.length, 0);
     quiet.window.close();
 
@@ -54,7 +87,7 @@ function boot(file, reduced = false) {
     issues.hidden = true;
     detail.hidden = false;
     await Promise.resolve();
-    assert.deepEqual(flow.seen.map(a => a.options.id), ["tp-stage-forward"],
+    assert.deepEqual(flow.seen.map(a => a.options.id), ["tp-stage-panel", "tp-stage-forward"],
       "opening a shortcut animates the final stage only");
     detail.hidden = true;
     issues.hidden = false;

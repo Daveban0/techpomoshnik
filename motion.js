@@ -20,70 +20,152 @@
   });
   function reveal(items, direction = 1, duration = 440) {
     [...items].slice(0, 7).forEach((item, i) => play(item, [
-      { opacity: i === 0 ? .62 : .38, transform: `translate3d(0,${direction * (i === 0 ? 13 : 21)}px,0) scale(.985)` },
+      { opacity: i === 0 ? .52 : .23, transform: `translate3d(0,${direction * (i === 0 ? 22 : 36)}px,0) scale(.956)` },
       { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }
-    ], { id: "tp-sequence", duration, delay: i * 38, fill: "backwards" }));
+    ], { id: "tp-sequence", duration, delay: i * 46, fill: "backwards" }));
   }
 
   function homeMotion() {
     const hubs = doc.querySelector("#start-hubs");
     const wrap = doc.querySelector("body > header > .wrap");
     if (!hubs || !wrap) return;
-    const meter = doc.createElement("div");
-    meter.className = "motion-scope";
-    meter.setAttribute("aria-hidden", "true");
     const english = doc.documentElement.lang === "en";
-    const base = english ? ["SIGNAL TRACE", "Find", "Check", "Fix"] : ["КАРТА СИГНАЛА", "Найти", "Проверить", "Решить"];
+    const words = english ? {
+      title: "Troubleshooting demo", button: "Replay", next: "Next step",
+      label: ["Find", "Check", "Fix"], stages: ["Wi-Fi not responding", "Checking the connection", "Connection restored"]
+    } : {
+      title: "Демо диагностики", button: "Повторить", next: "Дальше",
+      label: ["Найти", "Проверить", "Решить"], stages: ["Wi-Fi не отвечает", "Проверяем соединение", "Связь восстановлена"]
+    };
+    const meter = doc.createElement("section");
+    meter.className = "motion-scope";
+    meter.setAttribute("aria-label", words.title);
     meter.innerHTML = `
-      <div class="motion-scope-top"><span><i></i>${base[0]}</span><span>01 / 03</span></div>
-      <div class="motion-scope-graph">
-        <svg viewBox="0 0 320 82" fill="none" aria-hidden="true" focusable="false" preserveAspectRatio="none">
-          <path class="motion-scope-grid" d="M0 15h320M0 41h320M0 66h320M24 0v82M92 0v82M160 0v82M228 0v82M296 0v82"/>
-          <path class="motion-scope-line" pathLength="1" d="M4 54h20L37 43l15 11h18l13-26 16 26h23l16-48 19 68 18-43 13 23h13l15-18 13 18h19l15-13 14 13h39" />
-          <circle class="motion-scope-node" cx="83" cy="28" r="4"/>
-          <circle class="motion-scope-node" cx="138" cy="6" r="4"/>
-          <circle class="motion-scope-node" cx="263" cy="41" r="4"/>
+      <div class="motion-scope-top">
+        <span class="motion-scope-title"><i></i>${words.title}</span>
+        <button type="button" class="motion-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 1 1 2 7.5M4 5v5h5"/></svg><span>${words.button}</span></button>
+      </div>
+      <div class="motion-scope-graph" aria-hidden="true">
+        <svg viewBox="0 0 350 112" fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="motion-trace-gradient" x1="0" x2="1" y1="0" y2="0">
+              <stop stop-color="#ffb57d"/><stop offset=".48" stop-color="#52ddff"/><stop offset="1" stop-color="#93ffd6"/>
+            </linearGradient>
+          </defs>
+          <path class="motion-scope-grid" d="M0 16h350M0 36h350M0 56h350M0 76h350M0 96h350M10 0v112M34 0v112M58 0v112M82 0v112M106 0v112M130 0v112M154 0v112M178 0v112M202 0v112M226 0v112M250 0v112M274 0v112M298 0v112M322 0v112M346 0v112"/>
+          <path class="motion-scope-track" d="M12 78h28l14-25 16 25h23l15-46 17 46h24l20-62 24 79 21-48 18 31h30l16-17 13 17h42"/>
+          <path class="motion-scope-line" pathLength="1" d="M12 78h28l14-25 16 25h23l15-46 17 46h24l20-62 24 79 21-48 18 31h30l16-17 13 17h42"/>
+          <circle class="motion-scope-node" cx="54" cy="53" r="6"/>
+          <circle class="motion-scope-node" cx="169" cy="16" r="6"/>
+          <circle class="motion-scope-node" cx="278" cy="61" r="6"/>
+          <g class="motion-scope-dial">
+            <circle class="motion-scope-ping" cx="320" cy="46" r="20"/>
+            <circle class="motion-scope-face" cx="320" cy="46" r="21"/>
+            <path class="motion-scope-alert" d="M320 35v12m0 8v.1"/>
+            <path class="motion-scope-scan-icon" d="M310 46h20m-10-10v20m-8-18 16 16m0-16-16 16"/>
+            <path class="motion-scope-check" pathLength="1" d="m310 46 7 7 13-14"/>
+          </g>
         </svg>
       </div>
-      <div class="motion-scope-stages">
-        <span><b>01</b> ${base[1]}</span><span><b>02</b> ${base[2]}</span><span><b>03</b> ${base[3]}</span>
-      </div>`;
+      <div class="motion-scope-status"><strong></strong><span>01 / 03</span></div>
+      <div class="motion-scope-stages">${words.label.map((label, index) => `<span><b>0${index + 1}</b> ${label}</span>`).join("")}</div>`;
     wrap.classList.add("motion-home-wrap");
-    wrap.insertBefore(meter, wrap.querySelector(".quick-guides, .site-install-box"));
-    const hash = location.hash;
-    if (!hash && canAnimate()) {
-      doc.documentElement.classList.add("motion-home-entrance");
-      reveal(wrap.querySelectorAll("h1, .lead, h1 + p, #searchForm"), 1, 520);
+    const packaged = doc.querySelector('meta[name="techpomoshnik-native-app"]');
+    const before = packaged
+      ? wrap.querySelector(".quick-guides, .site-install-box")
+      : wrap.querySelector("#searchForm");
+    wrap.insertBefore(meter, before);
+
+    const button = meter.querySelector(".motion-replay");
+    const status = meter.querySelector(".motion-scope-status strong");
+    const count = meter.querySelector(".motion-scope-status span");
+    const stages = [...meter.querySelectorAll(".motion-scope-stages span")];
+    let current = 0;
+    let playing = false;
+    let timers = [];
+    function setStage(index, keyboard = false) {
+      current = index;
+      meter.dataset.stage = String(index + 1);
+      status.setAttribute("aria-live", keyboard ? "polite" : "off");
+      status.textContent = words.stages[index];
+      count.textContent = `0${index + 1} / 03`;
+      stages.forEach((stage, i) => {
+        if (i === index) stage.setAttribute("aria-current", "step");
+        else stage.removeAttribute("aria-current");
+      });
+    }
+    function stopScene() {
+      timers.forEach(id => window.clearTimeout(id));
+      timers = [];
+      playing = false;
+      meter.classList.remove("motion-scene-playing");
+    }
+    function startScene(manual = false) {
+      stopScene();
+      if (!canAnimate()) {
+        if (manual) setStage((current + 1) % 3, true);
+        return;
+      }
+      setStage(0);
+      // Flush the old animation class before replaying, including while it is still running.
+      void meter.offsetWidth;
+      meter.classList.add("motion-scene-playing");
+      playing = true;
+      timers = [
+        window.setTimeout(() => setStage(1), 850),
+        window.setTimeout(() => setStage(2, manual), 2080),
+        window.setTimeout(stopScene, 3450)
+      ];
+    }
+    function syncPreference() {
+      button.querySelector("span").textContent = setting?.matches ? words.next : words.button;
+      if (setting?.matches) stopScene();
+    }
+    setStage(0);
+    syncPreference();
+    setting?.addEventListener?.("change", syncPreference);
+    button.addEventListener("click", () => startScene(true));
+    doc.addEventListener("visibilitychange", () => {
+      if (doc.hidden && playing) {
+        stopScene();
+        setStage(2);
+      }
+    });
+    if (!location.hash && canAnimate()) {
+      reveal(wrap.querySelectorAll("h1, .lead, h1 + p, #searchForm"), 1, 560);
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          observer.disconnect();
+          if (!playing && current === 0) startScene();
+        }, { threshold: .35 });
+        observer.observe(meter);
+      } else startScene();
     }
 
-    const cards = hubs.querySelectorAll(".start-card");
+    const cards = [...hubs.querySelectorAll(".start-card")];
     if ("IntersectionObserver" in window && canAnimate()) {
       const watcher = new IntersectionObserver(entries => {
         if (!entries.some(x => x.isIntersecting)) return;
         watcher.disconnect();
-        reveal(cards, 1, 500);
+        reveal(cards, 1, 570);
       }, { threshold: .14 });
       watcher.observe(hubs);
     }
-
-    // Trace accents follow the visitor's chosen section. There is no looping motion.
+    // A selected destination highlights the corresponding phase after the demonstration ends.
     hubs.addEventListener("focusin", react);
     hubs.addEventListener("pointerover", event => {
       if (event.pointerType === "mouse") react(event);
     });
-    let last = -1;
     function react(event) {
-      const card = event.target.closest(".start-card");
-      const index = [...cards].indexOf(card);
-      if (index < 0 || index === last) return;
-      last = index;
-      meter.dataset.stage = String(index + 1);
-      const status = meter.querySelector(".motion-scope-top span:last-child");
-      status.textContent = `0${index + 1} / 03`;
+      if (playing) return;
+      const index = cards.indexOf(event.target.closest(".start-card"));
+      if (index < 0 || index === current) return;
+      setStage(index);
       play(meter.querySelectorAll(".motion-scope-node")[index], [
-        { transform: "scale(.85)", opacity: .75 }, { transform: "scale(1.75)", opacity: 1 },
+        { transform: "scale(.84)", opacity: .7 }, { transform: "scale(2.15)", opacity: 1 },
         { transform: "scale(1)", opacity: 1 }
-      ], { id: "tp-signal-focus", duration: 490 });
+      ], { id: "tp-signal-focus", duration: 550 });
     }
   }
 
@@ -96,14 +178,19 @@
       const next = panels.findIndex(panel => !panel.hidden);
       if (next < 0 || previous === next) return;
       const movingForward = next > previous;
-      if (previous >= 0) animations.get(panels[previous])?.cancel();
+      if (previous >= 0) {
+        animations.get(panels[previous])?.cancel();
+        animations.get(panels[previous].querySelector("h2"))?.cancel();
+      }
       previous = next;
       const incoming = panels[next];
-      play(incoming, [
-        { opacity: .36, transform: `translate3d(${movingForward ? 28 : -28}px,0,0) scale(.986)` },
-        { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }
-      ], { id: movingForward ? "tp-stage-forward" : "tp-stage-back", duration: 390 });
-      if (next === 2) reveal(incoming.querySelectorAll(".check-item"), 1, 440);
+      // Shift the heading, not its controls: Back and checklist stay tappable while the panel fades in.
+      play(incoming, [{ opacity: .46 }, { opacity: 1 }], { id: "tp-stage-panel", duration: 360 });
+      play(incoming.querySelector("h2"), [
+        { opacity: .22, transform: `translate3d(${movingForward ? 52 : -52}px,0,0) scale(.973)`, clipPath: movingForward ? "inset(0 0 0 12% round 12px)" : "inset(0 12% 0 0 round 12px)" },
+        { opacity: 1, transform: "translate3d(0,0,0) scale(1)", clipPath: "inset(0 0 0 0 round 0)" }
+      ], { id: movingForward ? "tp-stage-forward" : "tp-stage-back", duration: 490 });
+      if (next === 2) reveal(incoming.querySelectorAll(".check-item"), movingForward ? 1 : -1, 530);
       if (next === 3) play(incoming.querySelector(".symbol"), [
         { transform: "scale(.58)", opacity: .45 },
         { transform: "scale(1.12)", opacity: 1, offset: .65 },
