@@ -472,7 +472,7 @@ def check_sitemap() -> None:
 
 def check_homepage_search_metadata() -> None:
     expected = {
-        "index.html": ("ru", BASE_URL, "ТехПомощник", "ТехПомощник"),
+        "index.html": ("ru", BASE_URL, "Техпомощник", "Техпомощник"),
         "en/index.html": ("en", BASE_URL + "en/", "TechПомощник", "Tech Helper"),
     }
     for path, (language, url, brand, title_term) in expected.items():
