@@ -139,6 +139,7 @@ jobs:
         run: |
           node scripts/test_microphone_check.js
           node scripts/test_media_native.js
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_microphone_real_audio.js
 
       - name: Test bilingual site motion and reduced-motion preference
         run: node scripts/test_site_motion.js

@@ -155,14 +155,27 @@ try {
   await touch(micButton);
   await choosePermission("microphone",false);
   await expectWeb("/Microphone access was not allowed/.test(document.querySelector('[data-mic-status]').textContent)","Microphone denial did not restore the controls");
+  await evalWeb(`(()=>{
+    const devices=navigator.mediaDevices, real=devices.getUserMedia.bind(devices);
+    devices.getUserMedia=(options)=>real(options).then(stream=>{
+      if(options.audio&&!options.video)window.qaMicrophoneStream=stream;
+      return stream;
+    });
+  })()`);
   await touch(micButton);
   await choosePermission("microphone",true);
   await expectWeb("document.querySelector('[data-mic-timer]')?.hidden===false","The emulated microphone did not start its local meter");
-  await expectWeb("document.querySelectorAll('[data-mic-segment].lit').length>0","The Android meter did not detect the isolated synthetic tone");
-  proof.media.microphone={timer:await evalWeb("document.querySelector('[data-mic-timer]').textContent"),syntheticSignal:true};
-  assert.match(proof.media.microphone.timer,/^(?:1[0-9]|20) s$/);
+  assert.deepEqual(await evalWeb(`(()=>({
+    audio:window.qaMicrophoneStream?.getAudioTracks().length,
+    video:window.qaMicrophoneStream?.getVideoTracks().length,
+    ready:window.qaMicrophoneStream?.getAudioTracks()[0]?.readyState
+  }))()`),{audio:1,video:0,ready:"live"},"The native microphone opens one real audio track and no video");
+  proof.media.microphone={timer:await evalWeb("document.querySelector('[data-mic-timer]').textContent"),nativeAudioStream:true};
+  assert.match(proof.media.microphone.timer,/^(?:[1-9]|1[0-9]|20) s$/);
   await touch("[data-mic-stop]");
   await expectWeb("document.querySelector('[data-mic-timer]').hidden&&!document.querySelector('[data-mic-start]').hidden","Stop did not close the microphone meter");
+  await expectWeb("window.qaMicrophoneStream?.getAudioTracks()[0]?.readyState==='ended'","Stop did not release the actual audio track");
+  proof.media.microphone.trackReleased=true;
   await fs.writeFile(outDir+"/native-connection-media.json",JSON.stringify(proof,null,2));
   console.log("Exact bundled APK: offline RU/EN connection guidance, native opt-in media, no camera audio, Stop and background cleanup verified.");
 } catch(error) {

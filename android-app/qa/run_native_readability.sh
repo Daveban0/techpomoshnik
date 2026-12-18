@@ -44,10 +44,14 @@ cleanup() {
 }
 trap cleanup EXIT
 if [ "${CHECK_LOCAL_MEDIA:-0}" = "1" ]; then
-  source "$root/virtual_audio_fixture.sh"
-  tp_start_virtual_audio "$proof"
-  # The only host audio source is a locally generated tone in the private CI daemon.
-  media_args=(-camera-back emulated -camera-front emulated -allow-host-audio)
+  media_args=(-camera-back emulated -camera-front emulated)
+  # This accepts Android's virtual input silently and verifies the native
+  # permission/track lifetime. A separate Chromium test feeds known PCM audio.
+  if [ "${CHECK_HOST_AUDIO_FIXTURE:-0}" = "1" ]; then
+    source "$root/virtual_audio_fixture.sh"
+    tp_start_virtual_audio "$proof"
+    media_args+=(-allow-host-audio)
+  fi
 fi
 "$sdk/emulator/emulator" -avd "$name" -accel on -gpu swiftshader -no-window "${media_args[@]}" -no-boot-anim -no-snapshot -no-metrics >"$proof/emulator.log" 2>&1 &
 emulator=$!
@@ -66,7 +70,7 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell input keyevent 82
 adb shell svc wifi disable
 adb shell svc data disable
-if [ "${CHECK_LOCAL_MEDIA:-0}" = "1" ]; then adb emu avd hostmicon; fi
+if [ "${CHECK_HOST_AUDIO_FIXTURE:-0}" = "1" ]; then adb emu avd hostmicon; fi
 adb shell cmd uimode night no
 adb install "$apk"
 adb shell dumpsys package no.techpomoshnik.app >"$proof/app-version.txt"
