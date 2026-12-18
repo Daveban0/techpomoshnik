@@ -358,5 +358,95 @@
       ],
       "safe": "Formatting is not a diagnostic step when the drive contains your only copy. Save any readable files elsewhere first."
     }
+  },
+  {
+    "id": 55,
+    "platform": "android",
+    "icon": "🎙️",
+    "source": "https://support.google.com/chrome/answer/2693767",
+    "diagnostic": "diagnostics.html#microphone-test",
+    "related": [
+      15,
+      17,
+      6
+    ],
+    "ru": {
+      "title": "Браузер не видит камеру или микрофон",
+      "description": "Отличи запрет конкретного сайта от системных разрешений и проверь, какое устройство выбрано для звонка.",
+      "intro": "Если видеозвонок не слышит тебя или показывает чёрный экран, не открывай доступ сразу всем сайтам. Один и тот же симптом могут вызвать запрет для страницы, настройки браузера и отключённый микрофон.",
+      "version": "Примеры относятся к Chrome на Android и Windows, а на других браузерах названия и расположение разрешений могут отличаться.",
+      "steps": [
+        [
+          "Сначала проверь нужный сайт и контекст",
+          "Убедись, что открыт ожидаемый HTTPS-адрес. Перейди в основную вкладку знакомого браузера, если звонок открыт внутри другого приложения. Проверь, не выключены ли камера и звук в самом звонке."
+        ],
+        [
+          "Проверь разрешение только для этой страницы",
+          "Открой сведения о сайте рядом с адресом и проверь «Камера» и «Микрофон». Разреши только нужное для знакомого сервиса, если готов включить этот датчик. После изменения может потребоваться обновить страницу."
+        ],
+        [
+          "Проверь, разрешено ли браузеру пользоваться датчиками",
+          "На Android проверь разрешения самого браузера и системные переключатели камеры и микрофона. На Windows открой «Конфиденциальность и безопасность», затем «Камера» или «Микрофон» и проверь доступ для настольных приложений."
+        ],
+        [
+          "Выбери нужную камеру и вход звука",
+          "Проверь выбор устройства в настройках звонка. Если выбрана гарнитура Bluetooth, для сравнения временно переключись на встроенный микрофон. На ноутбуке проверь физическую шторку камеры и кнопку отключения микрофона."
+        ]
+      ],
+      "checks": [
+        [
+          "Датчик работает в обычном приложении, но не на одном сайте",
+          "Вероятнее проблема с отдельным разрешением или самим сервисом. Проверь вкладку без встроенного браузера, затем верни разрешение к варианту «Спрашивать», если постоянный доступ не нужен."
+        ],
+        [
+          "Проверки не работают только в окне приложения",
+          "Встроенные браузеры и APK могут не поддерживать отдельные проверки. Открой сайт в обычном браузере и при желании отдельно запусти локальные тесты «Техпомощника»."
+        ],
+        [
+          "Устройство недоступно нигде",
+          "Закрой другие вкладки и приложения, которые могли его занять. Для рабочей или школьной техники проверь, не управляет ли доступом администратор; не пытайся обходить ограничение."
+        ]
+      ],
+      "safe": "Разрешай доступ только ожидаемому сайту и только на время задачи. Локальные тесты «Техпомощника» не требуют отправлять видео или звук."
+    },
+    "en": {
+      "title": "Your browser cannot access the camera or microphone",
+      "description": "Separate a site permission from a system setting and check which camera or microphone the call is using.",
+      "intro": "A muted call or black video can come from the website, the browser or a disabled device. There is no need to allow the camera and microphone on every site.",
+      "version": "The examples use Chrome on Android and Windows. Other browsers may place these controls elsewhere.",
+      "steps": [
+        [
+          "Check the site and where it is open",
+          "Confirm that the expected HTTPS address is open. If the call is inside another app, try the main tab of a browser you trust. Check that the call itself has not muted the camera or microphone."
+        ],
+        [
+          "Review permissions only for that site",
+          "Open the site controls near the address and check Camera and Microphone. Allow only the device the trusted site needs. Reload the tab if the permission change does not take effect immediately."
+        ],
+        [
+          "Make sure the browser has operating system access",
+          "On Android, check the browser’s app permissions and system-wide camera and microphone controls. On Windows, check Privacy & security → Camera or Microphone and the setting for desktop app access."
+        ],
+        [
+          "Select the camera and audio input you want",
+          "Look in the call settings. If it selected a Bluetooth headset, briefly try the built-in microphone for comparison. Check a laptop’s camera shutter and hardware mute key."
+        ]
+      ],
+      "checks": [
+        [
+          "A normal app works but one website does not",
+          "Check that one site’s permission or the service itself. Use a regular browser tab and switch the permission back to Ask if the site does not need ongoing access."
+        ],
+        [
+          "The tests fail only inside an app",
+          "In-app browsers and the APK may not support individual tests. Open the website in a regular browser to run the local Tech Helper checks if you choose."
+        ],
+        [
+          "No app detects the device",
+          "Close other tabs and apps that might be using it. On a work or school device, ask the administrator about a restriction rather than bypassing it."
+        ]
+      ],
+      "safe": "Grant access only to the site you expect, for as long as needed. Tech Helper’s local tests do not require sending audio or video."
+    }
   }
 ]

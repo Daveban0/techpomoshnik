@@ -725,7 +725,8 @@
     51:[22,4,37],
     52:[18,38,6],
     53:[42,28,46],
-    54:[37,31,51]
+    54:[37,31,51],
+    55:[15,17,6]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -785,6 +786,7 @@
       52: ["Windows не видит второй монитор", "Проверь питание монитора, выбранный вход, кабель и настройки нескольких экранов в Windows."],
       53: ["Умные часы не заряжаются или не включаются", "Различи плохой контакт с док-станцией, разряженные часы и чёрный экран без сброса устройства."],
       54: ["Windows не видит флешку или просит её отформатировать", "Проверь, где виден USB-накопитель и что означает RAW, не форматируя носитель с важными файлами."],
+      55: ["Браузер не видит камеру или микрофон", "Отличи запрет конкретного сайта от системных разрешений и проверь, какое устройство выбрано для звонка."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -841,6 +843,7 @@
       52: ["Windows does not detect a second monitor", "Check monitor power, the selected input and cable, then verify the multiple-display settings in Windows."],
       53: ["Smartwatch won’t charge or turn on", "Tell apart a poor charging-dock connection, a flat watch and a blank display without resetting the device."],
       54: ["Windows cannot see a USB drive or asks to format it", "Check where Windows can see the drive and what RAW means without formatting important files."],
+      55: ["Your browser cannot access the camera or microphone", "Separate a site permission from a system setting and check which camera or microphone the call is using."],
     },
   };
   // END RELATED GUIDE PREVIEWS
