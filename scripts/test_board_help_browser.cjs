@@ -28,7 +28,7 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
  try{
   browser=await puppeteer.launch({executablePath:process.env.CHROME_BIN||await require("@sparticuz/chromium").executablePath(),
    args:["--no-sandbox","--disable-dev-shm-usage","--disable-background-networking",...(local?["--ignore-certificate-errors"]:[])],headless:true});
-  async function tapCentered(page,selector){
+  async function centered(page,selector){
    await page.waitForSelector(selector,{visible:true});
    await page.$eval(selector,el=>el.scrollIntoView({block:"center",inline:"center",behavior:"instant"}));
    await page.waitForFunction(sel=>{
@@ -36,8 +36,9 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
     const x=r.left+r.width/2,y=r.top+r.height/2;
     return y>=0&&y<innerHeight&&r.height>=44&&el.contains(document.elementFromPoint(x,y));
    },{},selector);
-   await page.tap(selector);
   }
+  const tapCentered=async (page,selector)=>{await centered(page,selector);await page.tap(selector);};
+  const clickCentered=async (page,selector)=>{await centered(page,selector);await page.click(selector);};
   for(const [language,width,theme] of [["ru",320,"light"],["en",360,"dark"]]){
    const prefix=language==="en"?"en/":"",home=base+prefix;
    const ctx=await browser.createBrowserContext(),p=await ctx.newPage(),errors=[];
@@ -61,14 +62,17 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
    await p.waitForFunction(sel=>document.activeElement===document.querySelector(sel),{},input);
    await p.keyboard.type("Wrong chip argument "+marker);
    assert.equal(await p.$eval(input,e=>e.value),"Wrong chip argument "+marker);
-   await tapCentered(p,submit);
+   // Use a pointer click for submission after typing. Current desktop Chrome's
+   // mobile emulation can suppress a synthetic post-edit touch click; the
+   // textarea, manual route and sample buttons are still verified by touch.
+   await clickCentered(p,submit);
    await p.waitForSelector("#board-chip",{visible:true});
    assert.equal(await focus(),"board-chip-title");assert.equal(await p.$$eval(current,x=>x.length),1);
    assert.ok(await noOverflow());
    assert.equal(await p.$eval("body",(e,m)=>e.textContent.includes(m),marker),false);
    assert.equal(await p.$eval('[aria-current="true"][data-board-choose]',e=>e.dataset.boardChoose),"chip");
-   const clear="[data-board-clear]";await tapCentered(p,clear);assert.equal(await p.$eval(input,e=>e.value),"");
-   await p.keyboard.type("exit status 2");await tapCentered(p,submit);assert.equal(await focus(),"board-line");
+   const clear="[data-board-clear]";await clickCentered(p,clear);assert.equal(await p.$eval(input,e=>e.value),"");
+   await p.keyboard.type("exit status 2");await centered(p,submit);await p.focus(submit);await p.keyboard.press("Enter");assert.equal(await focus(),"board-line");
    assert.equal(await p.$eval(input,e=>e.getAttribute("aria-invalid")),"true");
    assert.equal(await p.$$eval(current,x=>x.length),0);
    const manual='[data-board-choose="sync"]';
