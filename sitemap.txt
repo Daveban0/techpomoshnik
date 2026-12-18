@@ -118,3 +118,5 @@ https://daveban0.github.io/techpomoshnik/windows-guides.html
 https://daveban0.github.io/techpomoshnik/en/windows-guides.html
 https://daveban0.github.io/techpomoshnik/smartwatch-guides.html
 https://daveban0.github.io/techpomoshnik/en/smartwatch-guides.html
+https://daveban0.github.io/techpomoshnik/guide-51.html
+https://daveban0.github.io/techpomoshnik/en/guide-51.html

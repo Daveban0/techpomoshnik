@@ -1,0 +1,92 @@
+[
+  {
+    "id": 51,
+    "platform": "android",
+    "icon": "🔌",
+    "source": "https://support.google.com/android/answer/9064445",
+    "diagnostic": "devices.html#usb-c-data",
+    "related": [
+      22,
+      4,
+      37
+    ],
+    "ru": {
+      "title": "Компьютер не видит телефон по USB",
+      "description": "Проверь кабель с передачей данных, разблокировку Android и режим USB, а затем безопасно скопируй файлы.",
+      "intro": "Телефон может заряжаться от USB, даже если кабель не передаёт данные. Если компьютер не видит файлы, сначала отличи кабель только для зарядки от проблемы с портом или настройкой Android.",
+      "version": "Названия пунктов USB и расположение уведомления различаются у разных моделей Android. Проверки в Проводнике относятся к Windows 11.",
+      "steps": [
+        [
+          "Подключи к своему компьютеру кабелем для данных",
+          "Используй кабель, с которым уже удавалось копировать файлы, и подключи напрямую к USB-порту ПК, без переходника или док-станции. Разъём может выглядеть привычно, даже если кабель предназначен только для зарядки."
+        ],
+        [
+          "Разблокируй телефон и проверь уведомление USB",
+          "Открой шторку, нажми уведомление о зарядке через USB и выбери «Передача файлов», если этот режим есть. Не включай отладку по USB: обычному копированию она не нужна."
+        ],
+        [
+          "Открой устройство в Проводнике",
+          "В разделе «Этот компьютер» найди телефон. Он может отображаться как устройство без буквы диска. Для фотографий проверь DCIM или Pictures, а если папки пустые — снова разблокируй экран и проверь запрос на телефоне."
+        ],
+        [
+          "Скопируй сначала один файл",
+          "Сделай копию на ПК, не вырезая исходник. Открой скопированный файл, убедись, что он читается, и только затем копируй остальное. Не отключай кабель, пока перенос идёт."
+        ]
+      ],
+      "checks": [
+        [
+          "Уведомления USB совсем нет",
+          "Попробуй другой заведомо исправный кабель с передачей данных, затем другой порт ПК. Меняй по одному условию, чтобы понять, что влияет."
+        ],
+        [
+          "Режим USB есть, но файлов не видно",
+          "Проверь, что выбрана «Передача файлов», а не «Зарядка» или режим только фотографий. Разблокируй телефон ещё раз. Не ищи случайный «драйвер телефона» на незнакомых сайтах."
+        ],
+        [
+          "Не читается только часть файлов",
+          "Приложения могут хранить данные в закрытых местах, а облачные фотографии не обязательно скачаны на телефон. Проверяй обычный локальный файл, а для архива переписки или приложения используй его официальную функцию экспорта."
+        ]
+      ],
+      "safe": "Разрешай доступ к файлам только на компьютере, которому доверяешь. Не сбрасывай телефон и не форматируй хранилище для такой проверки."
+    },
+    "en": {
+      "title": "Computer does not see your Android phone over USB",
+      "description": "Check the data cable, unlock Android, switch the USB mode and copy a test file safely.",
+      "intro": "A phone can charge successfully without transferring data. If your files do not appear, separate a charge-only cable from a USB-port or phone-setting issue.",
+      "version": "Settings can vary by Android model. The File Explorer checks use Windows 11.",
+      "steps": [
+        [
+          "Connect to your own computer with a data cable",
+          "Try a cable you have successfully copied files with before. Plug it into a USB port on the PC itself, not a dock or adapter. A plug can look identical even when its cable only charges."
+        ],
+        [
+          "Unlock the phone and check its USB notification",
+          "Open Notifications, tap the USB charging notice and choose File transfer if your phone offers it. Do not enable USB debugging; normal file copying does not require it."
+        ],
+        [
+          "Find the device in File Explorer",
+          "Look under This PC. The phone may appear as a portable device without a drive letter. For photos, try DCIM or Pictures. If folders look empty, unlock the phone again and check for a prompt."
+        ],
+        [
+          "Copy one file first",
+          "Copy instead of moving the original. Open the copy on the PC, then transfer the rest once you know the link works. Leave the cable connected while files are copying."
+        ]
+      ],
+      "checks": [
+        [
+          "No USB notification at all",
+          "Try a known-good data cable, then a different port on the computer. Change one thing at a time so you know what made the difference."
+        ],
+        [
+          "The notification appears, but files do not",
+          "Check that File transfer is selected instead of charging or a photos-only mode. Unlock Android again. Do not download random phone drivers."
+        ],
+        [
+          "Only some files are missing",
+          "Apps may keep private files in areas USB cannot show, and cloud photos may not be stored on the phone. Check with an ordinary local file and use an app’s official export for its own data."
+        ]
+      ],
+      "safe": "Allow access only on a computer you trust. Do not factory-reset the phone or format storage to test the connection."
+    }
+  }
+]

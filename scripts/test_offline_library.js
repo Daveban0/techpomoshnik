@@ -5,6 +5,8 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("service-worker.js", "utf8");
+const PER_LANGUAGE = Number(source.match(/const GUIDE_TOTAL = (\d+)/)[1]) + 6;
+const TOTAL = 2 * PER_LANGUAGE;
 
 async function exerciseWorker(failingPath = "") {
   const listeners = {};
@@ -100,22 +102,22 @@ async function exerciseWorker(failingPath = "") {
   const result = await exerciseWorker();
   const downloadMessages = await result.send("CACHE_OFFLINE_GUIDES");
   const complete = downloadMessages.find(message => message.type === "offline-guides-complete");
-  assert.equal(complete.total, 112, "the offline pack includes 100 guides and 12 reference/tool pages");
-  assert.equal(complete.cached, 112);
+  assert.equal(complete.total, TOTAL, "the offline pack includes all guides and 12 reference/tool pages");
+  assert.equal(complete.cached, TOTAL);
   assert.equal(complete.failed, 0);
-  assert.equal(result.requested.length, 112);
+  assert.equal(result.requested.length, TOTAL);
   assert.ok(result.requested.includes("https://example.test/techpomoshnik/guide-30.html"));
   assert.ok(result.requested.includes("https://example.test/techpomoshnik/guide-31.html"));
   assert.ok(result.requested.includes("https://example.test/techpomoshnik/en/guide-50.html"));
   assert.ok(result.requested.includes("https://example.test/techpomoshnik/en/devices.html"));
-  assert.ok(downloadMessages.some(message => message.type === "offline-guides-progress" && message.done === 112));
-  assert.equal([...result.stored.keys()].filter(key => key.startsWith("techpomoshnik-shell-offline-v1:")).length, 112,
+  assert.ok(downloadMessages.some(message => message.type === "offline-guides-progress" && message.done === TOTAL));
+  assert.equal([...result.stored.keys()].filter(key => key.startsWith("techpomoshnik-shell-offline-v1:")).length, TOTAL,
     "explicit offline downloads use a dedicated cache");
   assert.equal([...result.stored.keys()].filter(key => key === `techpomoshnik-shell-v${result.shellName}:https://example.test/techpomoshnik/guide-01.html`).length, 0,
     "the offline pack does not overwrite normal runtime guide cache entries");
 
   const status = await result.send("GET_OFFLINE_GUIDES_STATUS");
-  assert.equal(status[0].cached, 112, "saved pack status is discoverable after a reload");
+  assert.equal(status[0].cached, TOTAL, "saved pack status is discoverable after a reload");
   result.setOffline(true);
   const offlineGuide = await result.navigate("en/guide-03.html");
   assert.equal(offlineGuide.url, "https://example.test/techpomoshnik/en/guide-03.html",
@@ -123,25 +125,25 @@ async function exerciseWorker(failingPath = "") {
   result.setOffline(false);
   const cleared = await result.send("CLEAR_OFFLINE_GUIDES");
   assert.equal(cleared[0].type, "offline-guides-cleared");
-  assert.equal(cleared[0].removed, 112);
+  assert.equal(cleared[0].removed, TOTAL);
   assert.equal([...result.stored.keys()].filter(key => key.startsWith("techpomoshnik-shell-offline-v1:")).length, 0);
   const emptyStatus = await result.send("GET_OFFLINE_GUIDES_STATUS");
   assert.equal(emptyStatus[0].cached, 0, "the pack is hidden after it is removed");
 
   const localized = await exerciseWorker();
   const onlyRu = await localized.send("CACHE_OFFLINE_GUIDES",Infinity,"ru");
-  assert.equal(onlyRu.at(-1).cached,56);
-  assert.equal(onlyRu.at(-1).total,56);
-  assert.equal(localized.requested.length,56);
+  assert.equal(onlyRu.at(-1).cached,PER_LANGUAGE);
+  assert.equal(onlyRu.at(-1).total,PER_LANGUAGE);
+  assert.equal(localized.requested.length,PER_LANGUAGE);
   assert.ok(localized.requested.every(url=>!url.includes("/en/")));
   assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"en"))[0].cached,0);
-  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"all"))[0].cached,56);
+  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"all"))[0].cached,PER_LANGUAGE);
   assert.equal((await localized.send("CACHE_OFFLINE_GUIDES",Infinity,"xx")).at(-1).type,"offline-guides-error");
-  assert.equal((await localized.send("CACHE_OFFLINE_GUIDES",Infinity,"en")).at(-1).cached,56);
-  assert.equal((await localized.send("CLEAR_OFFLINE_GUIDES",Infinity,"ru"))[0].removed,56);
+  assert.equal((await localized.send("CACHE_OFFLINE_GUIDES",Infinity,"en")).at(-1).cached,PER_LANGUAGE);
+  assert.equal((await localized.send("CLEAR_OFFLINE_GUIDES",Infinity,"ru"))[0].removed,PER_LANGUAGE);
   assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"ru"))[0].cached,0);
-  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"en"))[0].cached,56);
-  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS"))[0].cached,56,
+  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"en"))[0].cached,PER_LANGUAGE);
+  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS"))[0].cached,PER_LANGUAGE,
     "older pages without a locale still use the full library view");
   const resume = await exerciseWorker();
   const stopped = await resume.send("CACHE_OFFLINE_GUIDES", 8);
@@ -149,16 +151,16 @@ async function exerciseWorker(failingPath = "") {
   assert.equal(stopped.at(-1).cached, 8);
   assert.equal(resume.requested.length, 8);
   const resumed = await resume.send("CACHE_OFFLINE_GUIDES");
-  assert.equal(resumed.at(-1).cached, 112);
-  assert.equal(resume.requested.length, 112, "Retry only downloads missing pages in this version");
+  assert.equal(resumed.at(-1).cached, TOTAL);
+  assert.equal(resume.requested.length, TOTAL, "Retry only downloads missing pages in this version");
   await resume.send("CLEAR_OFFLINE_GUIDES");
   await resume.send("CACHE_OFFLINE_GUIDES");
-  assert.equal(resume.requested.length, 224, "A removed page is downloaded again despite an old marker");
+  assert.equal(resume.requested.length, TOTAL * 2, "A removed page is downloaded again despite an old marker");
 
   const partial = await exerciseWorker("en/guide-03.html");
   const partialMessages = await partial.send("CACHE_OFFLINE_GUIDES");
   const partialDone = partialMessages.find(message => message.type === "offline-guides-complete");
-  assert.equal(partialDone.cached, 111);
+  assert.equal(partialDone.cached, TOTAL - 1);
   assert.equal(partialDone.failed, 1, "a failed page is reported while the remaining library is still cached");
-  console.log("Offline guide library tests passed: all 112 targets, progress, partial failures, persistent status, isolated cache and removal.");
+  console.log("Offline guide library tests passed: all targets, progress, partial failures, persistent status, isolated cache and removal.");
 })().catch(error => { console.error(error); process.exitCode = 1; });

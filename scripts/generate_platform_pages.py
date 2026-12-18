@@ -27,7 +27,7 @@ CATALOGS = {
             ("diagnostics.html?device=Android&issue=network", "Нет интернета", "No internet")
         ],
         "groups": [
-            ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,14,20,24,16]),
+            ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,14,20,24,16,51]),
             ("Приложения и уведомления", "Apps and notifications", [1,15,11,12,13,21,17]),
             ("Батарея, память и обновления", "Battery, storage and updates", [2,4,22,25,23]),
             ("Безопасность телефона и аккаунта", "Phone and account safety", [10,29,47,48,50])

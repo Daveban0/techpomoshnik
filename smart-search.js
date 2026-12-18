@@ -6,6 +6,7 @@ const stopWords={
 };
 const synonymGroups={
  ru:[
+  {aliases:["компьютер не видит телефон","телефон не видит компьютер","передача файлов по usb","телефон только заряжается"],terms:["usb","файлы","телефон","передача"],preferred:["компьютер не видит телефон по usb"]},
   {aliases:["веб камера","вебкамера","не работает камера","камера черный экран"],terms:["камера","разрешения"],preferred:["камера не запускается"]},
   {aliases:["меня не слышно","микрофон не работает","не работает микрофон"],terms:["микрофон","запись","приложение"],preferred:["микрофон не работает"]},
   {aliases:["пароль слили","утек пароль","утечка пароля","слили пароль"],terms:["утечка","пароль","аккаунт"],preferred:["после утечки пароля"]},
@@ -33,6 +34,7 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
+  {aliases:["computer cannot see phone","pc wont recognize my phone","usb file transfer","phone only charges"],terms:["usb","files","transfer","android"],preferred:["computer does not see your android phone over usb"]},
   {aliases:["web camera","webcam","camera wont open","camera not working"],terms:["camera","permissions"],preferred:["camera that will not open"]},
   {aliases:["can hear me","hear me on calls","cant hear me","microphone not working","mic not working"],terms:["microphone","audio","permission"],preferred:["microphone access"]},
   {aliases:["password was leaked","password leaked","leaked password","password leak"],terms:["password","leak","account"],preferred:["after a password leak"]},

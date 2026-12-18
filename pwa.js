@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const GUIDE_TOTAL = 51; // synced with guide inventory
   const english = document.documentElement.lang === "en";
   const button = document.getElementById("installSite");
   const status = document.getElementById("installStatus");
@@ -189,7 +190,8 @@
   function setupSingleGuide() {
     if (embeddedWebView || !navigator.serviceWorker || typeof MessageChannel !== "function") return;
     const filename = location.pathname.split("/").at(-1);
-    if (!/^guide-(?:0[1-9]|[1-4]\d|50)\.html$/.test(filename)) return;
+    const index = /^guide-(\d{2})\.html$/.exec(filename);
+    if (!index || Number(index[1]) < 1 || Number(index[1]) > GUIDE_TOTAL) return;
     const article = document.querySelector("main article");
     if (!article || article.querySelector("[data-offline-pin]")) return;
     const file = (english ? "en/" : "") + filename;
@@ -269,7 +271,8 @@
     let paths = [];
     let busy = false;
     let request = 0;
-    const valid = /^(?:en\/)?guide-(0[1-9]|[1-4]\d|50)\.html$/;
+    const valid = /^(?:en\/)?guide-(\d{2})\.html$/;
+    const validFile = file => { const m = valid.exec(file); return m && Number(m[1]) >= 1 && Number(m[1]) <= GUIDE_TOTAL; };
     const manifest = document.querySelector('link[rel="manifest"]');
     if (!manifest) return;
     const siteRoot = new URL("./", manifest.href);
@@ -283,7 +286,7 @@
       removed: "Скачанная копия удалена.", failure: "Не удалось убрать копию. Попробуй снова."
     };
     function render(files, force = false) {
-      const unique = [...new Set(files)].filter(file => typeof file === "string" && valid.test(file))
+      const unique = [...new Set(files)].filter(file => typeof file === "string" && validFile(file))
         .sort((a,b) => Number(a.match(valid)[1]) - Number(b.match(valid)[1]) || a.localeCompare(b));
       if (!force && unique.length === paths.length && unique.every((file,i)=>file===paths[i])) return;
       const focusedFile = list.contains(document.activeElement)

@@ -568,7 +568,10 @@
     37:[31,39,34], 38:[18,33,24], 39:[31,37,34], 40:[8,1,15],
     41:[9,22,45], 42:[26,28,43], 43:[44,28,27], 44:[27,43,42],
     45:[9,41,28], 46:[42,28,26], 47:[29,50,48], 48:[30,47,50],
-    49:[10,35,32], 50:[47,29,30]
+    49:[10,35,32], 50:[47,29,30],
+    // BEGIN EXTENDED GUIDE LINKS
+    51:[22,4,37]
+    // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
   const relatedPreviews = {
@@ -623,6 +626,7 @@
       48: ["Как распознать мошенническое SMS или сообщение в мессенджере", "Проверь отправителя, ссылки и просьбы срочно сообщить код или перевести деньги."],
       49: ["Как безопасно скачивать программы", "Скачивай приложения из официальных магазинов и с проверенных сайтов разработчиков."],
       50: ["Как включить двухэтапную проверку аккаунта", "Добавь второй способ подтверждения входа, чтобы защитить учётную запись."],
+      51: ["Компьютер не видит телефон по USB", "Проверь кабель с передачей данных, разблокировку Android и режим USB, а затем безопасно скопируй файлы."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -675,6 +679,7 @@
       48: ["Recognise scam texts and messaging-app messages", "Check the sender, links and urgent requests for codes or money."],
       49: ["Download software safely", "Get apps from official stores and verified software publishers."],
       50: ["Secure an account with two-step verification", "Add a second sign-in check to make your account harder to access without permission."],
+      51: ["Computer does not see your Android phone over USB", "Check the data cable, unlock Android, switch the USB mode and copy a test file safely."],
     },
   };
   // END RELATED GUIDE PREVIEWS

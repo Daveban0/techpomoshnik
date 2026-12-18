@@ -1,10 +1,14 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
+const GUIDE_TOTAL = 51; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v52`;
+const CACHE_NAME = `${CACHE_PREFIX}v53`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
-const PINNED_GUIDE_FILE = /^(?:en\/)?guide-(?:0[1-9]|[1-4]\d|50)\.html$/;
+function isGuideFile(path) {
+  const match = /^(?:en\/)?guide-(\d{2})\.html$/.exec(path);
+  return Boolean(match && Number(match[1]) >= 1 && Number(match[1]) <= GUIDE_TOTAL);
+}
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   "index.html", "en/index.html", "offline.html", "en/offline.html",
@@ -17,8 +21,8 @@ const CORE_FILES = [
   "icons/app-192.png", "icons/app-512.png", "icons/app-maskable-512.png"
 ];
 const OFFLINE_GUIDE_FILES = [
-  ...Array.from({ length: 50 }, (_, index) => `guide-${index < 30 ? String(index + 1).padStart(2, "0") : index + 1}.html`),
-  ...Array.from({ length: 50 }, (_, index) => `en/guide-${String(index + 1).padStart(2, "0")}.html`),
+  ...Array.from({ length: GUIDE_TOTAL }, (_, index) => `guide-${String(index + 1).padStart(2, "0")}.html`),
+  ...Array.from({ length: GUIDE_TOTAL }, (_, index) => `en/guide-${String(index + 1).padStart(2, "0")}.html`),
   "apps.html", "devices.html", "diagnostics.html", "about.html", "contact.html", "privacy.html",
   "en/apps.html", "en/devices.html", "en/diagnostics.html", "en/about.html", "en/contact.html", "en/privacy.html"
 ];
@@ -124,12 +128,12 @@ async function managePinnedGuide(type, file, port) {
       const files = (await cache.keys()).map(request => request.url)
         .filter(url => url.startsWith(SCOPE_URL.href))
         .map(url => url.slice(SCOPE_URL.href.length))
-        .filter(path => PINNED_GUIDE_FILE.test(path));
+        .filter(path => isGuideFile(path));
       port.postMessage({ type: "guide-pin-list", files: [...new Set(files)].sort() });
     } catch (_) { port.postMessage({ type: "guide-pin-error" }); }
     return;
   }
-  if (typeof file !== "string" || !PINNED_GUIDE_FILE.test(file)) {
+  if (typeof file !== "string" || !isGuideFile(file)) {
     port.postMessage({ type: "guide-pin-error" });
     return;
   }
@@ -222,7 +226,7 @@ self.addEventListener("fetch", event => {
       const saved = await cache.match(key);
       if (saved) return saved;
       const guideFile = url.pathname.slice(SCOPE_URL.pathname.length);
-      if (PINNED_GUIDE_FILE.test(guideFile)) {
+      if (isGuideFile(guideFile)) {
         const pinnedCache = await caches.open(PINNED_GUIDE_CACHE);
         const pinned = await pinnedCache.match(key);
         if (pinned) return pinned;

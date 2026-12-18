@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const GUIDE_TOTAL = 51; // synced with guide inventory
   const panel = document.querySelector("[data-guide-backup]");
   if (!panel) return;
   const en = document.documentElement.lang === "en";
@@ -32,7 +33,7 @@
   const checkKey = id => `techpomoshnik-guide-progress-${id}`;
   const validChecks = checks => Array.isArray(checks) && checks.length > 0 && checks.length <= 50 &&
     checks.every(value => typeof value === "boolean");
-  const validId = id => Number.isInteger(id) && id >= 1 && id <= 50;
+  const validId = id => Number.isInteger(id) && id >= 1 && id <= GUIDE_TOTAL;
   const hasKeys = (value, names) => value && typeof value === "object" && !Array.isArray(value) &&
     Object.keys(value).length === names.length && names.every(key => Object.prototype.hasOwnProperty.call(value, key));
   const nonempty = (t, max) => typeof t === "string" && t.length <= max && t.trim().length > 0;
@@ -42,7 +43,7 @@
   const distinct = items => new Set(items.map(item => item.id)).size === items.length;
   const saved = () => {
     const records = JSON.parse(localStorage.getItem(savedKey) ?? "[]");
-    if (!Array.isArray(records) || records.length > 50 || !records.every(validFavorite) || !distinct(records)) throw Error("local");
+    if (!Array.isArray(records) || records.length > GUIDE_TOTAL || !records.every(validFavorite) || !distinct(records)) throw Error("local");
     return records;
   };
   const output = panel.querySelector("[data-backup-output]");
@@ -61,10 +62,10 @@
     if (v2) keys.push("checklists");
     if (!hasKeys(data, keys) ||
         data.format !== "techpomoshnik-guide-backup" || (!v2 && data.version !== 1) ||
-        !Array.isArray(data.notes) || data.notes.length > 50 || !Array.isArray(data.savedGuides) || data.savedGuides.length > 50 ||
+        !Array.isArray(data.notes) || data.notes.length > GUIDE_TOTAL || !Array.isArray(data.savedGuides) || data.savedGuides.length > GUIDE_TOTAL ||
         !data.notes.every(item => hasKeys(item, ["id", "text"]) && validId(item.id) && nonempty(item.text, 1000)) ||
         !data.savedGuides.every(validFavorite) || !distinct(data.notes) || !distinct(data.savedGuides)) throw Error("schema");
-    if (v2 && (!Array.isArray(data.checklists) || data.checklists.length > 50 ||
+    if (v2 && (!Array.isArray(data.checklists) || data.checklists.length > GUIDE_TOTAL ||
         !data.checklists.every(item => hasKeys(item, ["id", "checks"]) && validId(item.id) && validChecks(item.checks)) ||
         !distinct(data.checklists))) throw Error("checklists");
     return v2 ? data : { ...data, checklists: [] };
@@ -85,7 +86,7 @@
   };
   function exportText() {
       const notes = [], checklists = [];
-      for (let id = 1; id <= 50; id++) {
+      for (let id = 1; id <= GUIDE_TOTAL; id++) {
         const raw = localStorage.getItem(noteKey(id));
         if (raw?.trim()) notes.push({ id, text: raw.slice(0, 1000) });
         if (includeChecks?.checked) {

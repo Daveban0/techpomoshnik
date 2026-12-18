@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+GUIDE_TOTAL = max(int(p.stem[-2:]) for p in ROOT.glob("guide-[0-9][0-9].html"))
 BASE_URL = "https://daveban0.github.io/techpomoshnik/"
 SITE_HOST = "daveban0.github.io"
 BASE_PATH = "/techpomoshnik/"
@@ -160,7 +161,7 @@ def check_page_metadata(path: str, language: str, canonical: str, x_default: str
 
 
 def check_guide_pairs() -> None:
-    for number in range(1, 51):
+    for number in range(1, GUIDE_TOTAL + 1):
         ru = guide_path(number, "ru")
         en = guide_path(number, "en")
         ru_url = expected_url(ru)
@@ -196,7 +197,7 @@ def check_guide_pairs() -> None:
                 steps = len(re.findall(r"<li\b", content, re.I))
             if steps < 3:
                 fail(f"{relative}: expected at least 3 visible guide steps, found {steps}")
-    passed("100 guide pages have matching canonical, hreflang, page metadata and bilingual device/OS-version notes")
+    passed(f"{2 * GUIDE_TOTAL} guide pages have matching canonical, hreflang, page metadata and bilingual device/OS-version notes")
 
 
 def check_internal_links() -> None:
@@ -423,8 +424,8 @@ def check_sitemap() -> None:
     if not text_sitemap.is_file() or text_sitemap.read_text(encoding="utf-8").splitlines() != locs:
         fail("sitemap.txt must list the same URLs as sitemap.xml, one per line")
 
-    if len(locs) != 120:
-        fail(f"sitemap.xml should contain 120 URLs, found {len(locs)}")
+    if len(locs) != 20 + 2 * GUIDE_TOTAL:
+        fail(f"sitemap.xml should contain {20 + 2 * GUIDE_TOTAL} URLs, found {len(locs)}")
     if len(locs) != len(set(locs)):
         fail("sitemap.xml contains duplicate URLs")
 
@@ -446,8 +447,8 @@ def check_sitemap() -> None:
             if ("/en/guide-" in url) == (language == "en")
             and re.search(r"/guide-\d+\.html$", url)
         )
-        if count != 50:
-            fail(f"sitemap.xml should list 50 {language} guides, found {count}")
+        if count != GUIDE_TOTAL:
+            fail(f"sitemap.xml should list {GUIDE_TOTAL} {language} guides, found {count}")
 
     sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
     xhtml_ns = "http://www.w3.org/1999/xhtml"
@@ -804,10 +805,10 @@ def check_homepages() -> None:
         block = ru[start:end]
         titles = re.findall(r'title:"([^"]+)"', block)
         descriptions = re.findall(r'desc:"([^"]+)"', block)
-        if len(titles) != 50:
-            fail(f"Russian homepage should have 50 guide cards, found {len(titles)}")
-        if len(descriptions) != 50:
-            fail(f"Russian homepage should have 50 card descriptions, found {len(descriptions)}")
+        if len(titles) != GUIDE_TOTAL:
+            fail(f"Russian homepage should have {GUIDE_TOTAL} guide cards, found {len(titles)}")
+        if len(descriptions) != GUIDE_TOTAL:
+            fail(f"Russian homepage should have {GUIDE_TOTAL} card descriptions, found {len(descriptions)}")
         if any("Практические проверки" in text for text in descriptions):
             fail("Russian homepage still contains generic placeholder card descriptions")
 
@@ -821,10 +822,10 @@ def check_homepages() -> None:
         except json.JSONDecodeError as exc:
             fail(f"English homepage items array is invalid JSON: {exc}")
             items = []
-        expected = {f"guide-{n:02d}.html" for n in range(1, 51)}
+        expected = {f"guide-{n:02d}.html" for n in range(1, GUIDE_TOTAL + 1)}
         actual = {item.get("url") for item in items}
-        if len(items) != 50 or actual != expected:
-            fail(f"English homepage should have exactly 50 unique guide cards; found {len(items)}")
+        if len(items) != GUIDE_TOTAL or actual != expected:
+            fail(f"English homepage should have exactly {GUIDE_TOTAL} unique guide cards; found {len(items)}")
         for item in items:
             if not item.get("title") or not item.get("desc"):
                 fail(f"English homepage has an incomplete card: {item.get('url')}")
@@ -862,7 +863,7 @@ def check_homepages() -> None:
         ):
             if marker not in content:
                 fail(f"{path}: missing {description}")
-    passed("Both homepages contain 50 guide cards, search suggestions and clear no-results actions")
+    passed(f"Both homepages contain {GUIDE_TOTAL} guide cards, search suggestions and clear no-results actions")
 
 
 def check_smart_search() -> None:
@@ -970,7 +971,7 @@ def check_guide_sharing() -> None:
         expected = 'src="related-guides.js"' if path == "guide-01.html" else 'src="../related-guides.js"'
         if expected not in content:
             fail(f"{path}: shared guide script is not loaded")
-    passed("All 100 guides receive private bilingual notes with copy controls, saved step checklists, accessible read-aloud controls and native sharing")
+    passed(f"All {2 * GUIDE_TOTAL} guides receive private bilingual notes with copy controls, saved step checklists, accessible read-aloud controls and native sharing")
 
 
 def check_shared_assets_and_info_pages() -> None:

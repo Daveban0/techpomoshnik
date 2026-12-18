@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const GUIDE_TOTAL = 51; // synced with guide inventory
   const storageKey = "techpomoshnik-saved-guides";
   const recentKey = "techpomoshnik-recent-guides";
   const lang = document.documentElement.lang === "en" ? "en" : "ru";
@@ -11,7 +12,7 @@
     try {
       const parsed = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter(item => item && Number.isInteger(Number(item.id)) && Number(item.id) >= 1 && Number(item.id) <= 50)
+      return parsed.filter(item => item && Number.isInteger(Number(item.id)) && Number(item.id) >= 1 && Number(item.id) <= GUIDE_TOTAL)
         .map(item => ({ id: Number(item.id), ruTitle: String(item.ruTitle || "").slice(0, 180), enTitle: String(item.enTitle || "").slice(0, 180), savedAt: Number(item.savedAt) || 0 }))
         .filter(item => item.ruTitle && item.enTitle);
     } catch (_) { return []; }
@@ -26,7 +27,7 @@
     try {
       const parsed = JSON.parse(window.localStorage.getItem(recentKey) || "[]");
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter(item => item && Number.isInteger(Number(item.id)) && Number(item.id) >= 1 && Number(item.id) <= 50)
+      return parsed.filter(item => item && Number.isInteger(Number(item.id)) && Number(item.id) >= 1 && Number(item.id) <= GUIDE_TOTAL)
         .map(item => ({ id: Number(item.id), ruTitle: String(item.ruTitle || "").slice(0, 180), enTitle: String(item.enTitle || "").slice(0, 180), openedAt: Number(item.openedAt) || 0 }))
         .filter(item => item.ruTitle && item.enTitle)
         .sort((a, b) => b.openedAt - a.openedAt)
@@ -132,7 +133,7 @@
     const more = resumeSection.querySelector("[data-resume-more]");
     const recent = new Map(readRecent().map(item => [item.id, item.openedAt]));
     const items = [];
-    for (let id = 1; id <= 50; id++) {
+    for (let id = 1; id <= GUIDE_TOTAL; id++) {
       try {
         const raw = window.localStorage.getItem(`techpomoshnik-guide-progress-${id}`);
         if (!raw || raw.length > 2000) continue;

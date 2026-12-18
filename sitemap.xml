@@ -720,4 +720,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/smartwatch-guides.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/smartwatch-guides.html" />
   </url>
+  <!-- extended guides -->
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-51.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-51.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-51.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-51.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-51.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-51.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-51.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-51.html" />
+  </url>
+  <!-- end extended guides -->
 </urlset>
