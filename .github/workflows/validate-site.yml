@@ -86,6 +86,9 @@ jobs:
       - name: Test homepage tool search in both languages
         run: node scripts/test_home_tool_search.js
 
+      - name: Test bilingual USB-C task chooser
+        run: node scripts/test_port_chooser.js
+
       - name: Test narrow-screen navigation
         run: node scripts/test_mobile_navigation.js
 

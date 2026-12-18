@@ -651,3 +651,20 @@ html[data-theme="dark"] .site-update{background:#15263e;border-color:#7999c8;col
 html[data-theme="dark"] .site-update-actions button{background:#acd0ff;color:#10203a;border-color:#acd0ff}
 html[data-theme="dark"] .site-update-actions .site-update-later{background:#203452;color:#e3efff;border-color:#7999c8}
 @media print{.site-update{display:none!important}}
+
+/* USB-C choices: keep the full guide available without client-side scripts. */
+.port-chooser{--port-bg:#f0f7ff;--port-box:#fff;--port-line:#b8cce8;--port-ink:#172a48;--port-link:#1b4e98;--port-accent:#dbeafe;
+  color:var(--port-ink);background:var(--port-bg);border:1px solid var(--port-line);border-radius:18px;padding:clamp(14px,4vw,25px);margin:18px 0 24px;scroll-margin-block-start:6rem}
+[data-theme="dark"] .port-chooser{--port-bg:#17263d;--port-box:#1b2e49;--port-line:#526f98;--port-ink:#e7f1ff;--port-link:#bcd8ff;--port-accent:#2b466e}
+.port-chooser :is(h2,h3){margin:0 0 8px;line-height:1.25;color:inherit}
+.port-chooser p{margin:0 0 12px;color:inherit}
+.port-choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.port-choices a{display:inline-flex;align-items:center;min-block-size:44px;padding:6px 12px;border:1px solid var(--port-line);border-radius:12px;background:var(--port-box);color:var(--port-link)!important;font-weight:700;text-decoration:none}
+.port-choices a[aria-current]{background:var(--port-accent);color:var(--port-ink)!important;text-decoration:underline;text-underline-offset:3px;border-color:var(--port-link)}
+.port-choices a:hover{text-decoration:underline;text-underline-offset:3px}
+.port-panel{padding:clamp(12px,3vw,20px);margin:0 0 10px;border:1px solid var(--port-line);border-radius:14px;background:var(--port-box);overflow-wrap:anywhere;scroll-margin-block-start:6rem}
+.port-panel[hidden]{display:none}
+.port-panel ol{padding-inline-start:1.27rem;margin:10px 0}
+.port-panel li{padding-inline-start:.2rem;margin-block:0 .6rem}
+.port-panel .port-source{display:inline-flex;min-block-size:44px;align-items:center;color:var(--port-link)!important;text-decoration:underline;text-underline-offset:3px}
+.port-tip{border-inline-start:3px solid var(--port-link);padding:.55rem .68rem;background:var(--port-accent);border-radius:6px}
