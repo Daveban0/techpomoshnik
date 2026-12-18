@@ -17,9 +17,9 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci
-      - name: Record visual viewport, trusted pointer events and actual hit targets
+      - name: Verify the corrected 320px layout and trusted touch on both Chrome builds
         run: |
           system="$(command -v google-chrome || command -v chromium)"
           "$system" --version
-          CHROME_BIN="$system" node scripts/diagnose_board_browser.cjs || true
-          node scripts/diagnose_board_browser.cjs
+          CHROME_BIN="$system" node scripts/test_board_help_browser.cjs
+          node scripts/test_board_help_browser.cjs
