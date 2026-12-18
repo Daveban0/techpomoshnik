@@ -1168,5 +1168,95 @@
       ],
       "safe": "Do not open the phone or charge it if there are signs of swelling, damage or moisture."
     }
+  },
+  {
+    "id": 64,
+    "platform": "windows",
+    "icon": "🎙️",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/drivers/fix-microphone-problems",
+    "diagnostic": "diagnostics.html#mic-test",
+    "related": [
+      13,
+      55,
+      57
+    ],
+    "ru": {
+      "title": "В Windows не слышно микрофон или звук слишком тихий",
+      "description": "Проверь системный индикатор входа, выбранный микрофон и доступ для конкретной программы.",
+      "intro": "Если собеседники не слышат тебя, сначала выясни, слышит ли микрофон сама Windows. Эта проверка отделяет проблему устройства от настроек программы звонков.",
+      "version": "В Windows 11 настройки входа обычно в разделе «Система → Звук». На других версиях названия могут отличаться.",
+      "steps": [
+        [
+          "Проверь физическое отключение",
+          "Найди кнопку или переключатель Mute на гарнитуре. Если микрофон USB, подключи его напрямую к другому исправному порту. Сначала не меняй несколько подключений сразу."
+        ],
+        [
+          "Проверь вход в Windows",
+          "Открой «Параметры → Система → Звук → Ввод» и выбери нужный микрофон. Скажи несколько слов обычным голосом. Если есть встроенный тест, начни его, останови и прослушай свой короткий образец."
+        ],
+        [
+          "Отдельно проверь программу звонков",
+          "Если системный индикатор реагирует, выбери тот же микрофон в программе звонков и проверь её кнопку отключения. Для браузера проверь разрешение именно у сайта, а не для всех страниц."
+        ],
+        [
+          "Сравни громкость и расстояние",
+          "Поставь микрофон ближе и проверь уровень входа. Увеличивай громкость небольшими шагами и переслушивай образец. Если звук хрипит или индикатор всё время на максимуме, убавь уровень входа."
+        ]
+      ],
+      "checks": [
+        [
+          "Микрофон не появился в списке входов",
+          "Попробуй другой исправный порт, отключи ненужные аудиоустройства и проверь, видит ли Windows встроенный микрофон. Настройки браузера не добавят отсутствующее в системе устройство."
+        ],
+        [
+          "Windows слышит, а приложение не слышит",
+          "Проверь раздел конфиденциальности для микрофона и доступ нужной программы. На рабочем компьютере доступом может управлять администратор."
+        ],
+        [
+          "Наушники играют, но вход подписан иначе",
+          "Выход и вход настраиваются отдельно. Смотри, какой именно индикатор двигается, а не только на название гарнитуры."
+        ]
+      ],
+      "safe": "Для первой проверки не удаляй драйверы и не устанавливай их с неизвестного сайта. Для теста используй короткую нейтральную фразу."
+    },
+    "en": {
+      "title": "Your Windows microphone is silent or too quiet",
+      "description": "Check the system input meter, selected microphone and permission for the affected app.",
+      "intro": "If callers cannot hear you, first find out whether Windows itself hears the microphone. This separates a device problem from the settings in a calling app.",
+      "version": "Settings can vary. In Windows 11, start under System → Sound and look under Input.",
+      "steps": [
+        [
+          "Check the physical mute switch",
+          "Look for a mute switch on the headset or microphone. If it uses USB, try one other working port directly. Avoid changing several connections in the same test."
+        ],
+        [
+          "Test input in Windows",
+          "Open Settings → System → Sound → Input and select the intended microphone. Speak at your normal level. If a built-in test is offered, start it, stop it and listen to your short sample."
+        ],
+        [
+          "Check the calling app separately",
+          "If the Windows input meter responds, select that same microphone in the calling app and check its mute control. In a browser, review permission for that site rather than granting access to every page."
+        ],
+        [
+          "Compare input volume and distance",
+          "Move closer to the microphone and check the input level. Raise it in small steps and listen to another sample. If the sound distorts or the meter stays at its maximum, turn it down."
+        ]
+      ],
+      "checks": [
+        [
+          "No microphone appears under Input",
+          "Try another working port, disconnect unneeded audio devices and check whether Windows sees the built-in microphone. Browser settings cannot add a device missing from Windows."
+        ],
+        [
+          "Windows hears you but an app does not",
+          "Check microphone privacy settings for the affected app. On a work computer an administrator may control access."
+        ],
+        [
+          "Headphones work but the input has a different name",
+          "Input and output are set separately. Watch which input meter responds, rather than guessing by the headset’s name."
+        ]
+      ],
+      "safe": "Do not start by uninstalling drivers or installing them from unknown sites. Use a short, neutral phrase in your audio test."
+    }
   }
 ]

@@ -857,7 +857,8 @@
     60:[31,37,54],
     61:[3,7,55],
     62:[55,12,52],
-    63:[2,51,25]
+    63:[2,51,25],
+    64:[13,55,57]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -926,6 +927,7 @@
       61: ["Google Play завис на ожидании скачивания", "Проверь сеть, очередь и свободное место, прежде чем очищать данные или менять аккаунт."],
       62: ["Веб-камера Windows показывает чёрный экран", "Проверь шторку и освещение, отличи сбой камеры от проблем с доступом в одном приложении."],
       63: ["Телефон Android не заряжается или зарядка прерывается", "Сравни розетку, кабель и адаптер по одному. Различи отсутствие зарядки, перегрев и ограничение до 80%."],
+      64: ["В Windows не слышно микрофон или звук слишком тихий", "Проверь системный индикатор входа, выбранный микрофон и доступ для конкретной программы."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -991,6 +993,7 @@
       61: ["A Google Play download is stuck on Pending", "Check the queue, connection and available space before clearing data or changing accounts."],
       62: ["The Windows webcam shows a black picture", "Check the shutter and lighting and tell one app’s permission problem from a camera problem."],
       63: ["An Android phone won’t charge or charging keeps stopping", "Compare the outlet, cable and adapter one at a time. Tell a power problem from heat or a charge limit."],
+      64: ["Your Windows microphone is silent or too quiet", "Check the system input meter, selected microphone and permission for the affected app."],
     },
   };
   // END RELATED GUIDE PREVIEWS
