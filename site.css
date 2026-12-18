@@ -863,3 +863,22 @@ html[data-theme="dark"] .case-entry-point p{color:#c1d1eb}
 html[data-theme="dark"] .case-entry-point a{background:#a8c8ff;color:#142c55}
 html[data-theme="dark"] .case-entry-icon{background:#284d7d;color:#c9e0ff}
 @media(max-width:600px){.case-entry-point{grid-template-columns:2.8rem minmax(0,1fr)}.case-entry-point a{grid-column:1/-1}}
+
+.guide-step-focus[hidden]{display:none}
+.guide-step-focus{scroll-margin-top:5rem;margin:1rem 0 1.2rem;padding:clamp(.8rem,3.5vw,1.35rem);border:1px solid #a6bee3;border-inline-start:4px solid #3868bb;border-radius:13px;background:#edf5ff;color:#192e4c}
+.guide-step-focus h3{color:inherit;margin:.65rem 0 .35rem;font-size:clamp(1.05rem,4vw,1.35rem);scroll-margin-top:5rem}
+.guide-step-focus p{color:inherit;margin:.35rem 0 .6rem}
+.guide-focus-meta,.guide-focus-controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.guide-focus-count,.guide-focus-state{background:#d9e9ff;color:#264b84;padding:.17rem .55rem;border-radius:99px;font-weight:700}
+.guide-focus-state[data-checked="true"]{background:#d9f3e3;color:#1c563c}
+.guide-step-focus .guide-focus-hint{color:#3a5275;font-size:.92rem}
+.guide-focus-controls button{font:inherit;min-height:44px;padding:.45rem .7rem;border-radius:8px;border:1px solid #96afd7;background:#fff;color:#214379;text-align:left;cursor:pointer}
+.guide-focus-controls .guide-focus-check,.guide-step-actions .guide-focus-toggle{background:#214bb5;border-color:#214bb5;color:#fff}
+.guide-focus-controls button:disabled{opacity:.6;cursor:default}
+html[data-theme="dark"] .guide-step-focus{background:#182b4b;color:#e7f0ff;border-color:#5774a3}
+html[data-theme="dark"] .guide-focus-count,html[data-theme="dark"] .guide-focus-state{background:#2d4d77;color:#edf4ff}
+html[data-theme="dark"] .guide-focus-state[data-checked="true"]{background:#214a3a;color:#ddf7eb}
+html[data-theme="dark"] .guide-step-focus .guide-focus-hint{color:#c8d7ef}
+html[data-theme="dark"] .guide-focus-controls button{background:#10213e;color:#e1edff;border-color:#7794c4}
+html[data-theme="dark"] .guide-focus-controls .guide-focus-check,html[data-theme="dark"] .guide-step-actions .guide-focus-toggle{background:#a8c7ff;color:#10264b;border-color:#a8c7ff}
+@media print{.guide-step-focus{display:none!important}}

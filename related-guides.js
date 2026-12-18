@@ -252,6 +252,61 @@
     finished.append(finishedTitle, finishedText, finishedLink);
     const lastItem = stepItems[stepItems.length - 1];
     (lastItem.tagName === "LI" ? lastItem.parentElement : lastItem).after(finished);
+    const focusedCopy = isEnglish
+      ? { open:"One step at a time", close:"Close step view", back:"Previous step", next:"Next step",
+          original:"Go to the full step", checked:"Checked", pending:"Not checked",
+          mark:"Mark and continue", markLast:"Mark this step", markUndo:"Uncheck this step",
+          count:(n,total)=>`Step ${n} of ${total}`, all:"All steps are checked.",
+          detail:"Use this view to work on one check at a time. Links and any tools remain in the full guide." }
+      : { open:"По одному шагу", close:"Закрыть режим шагов", back:"Предыдущий шаг", next:"Следующий шаг",
+          original:"Перейти к полному шагу", checked:"Отмечен", pending:"Не отмечен",
+          mark:"Отметить и дальше", markLast:"Отметить этот шаг", markUndo:"Снять отметку",
+          count:(n,total)=>`Шаг ${n} из ${total}`, all:"Все шаги отмечены.",
+          detail:"Здесь можно выполнять по одной проверке. Ссылки и встроенные тесты остаются в полной инструкции." };
+    const focusMode = document.createElement("section");
+    focusMode.className = "guide-step-focus";
+    focusMode.id = "guide-step-focus";
+    focusMode.hidden = true;
+    focusMode.setAttribute("aria-labelledby", "guide-step-focus-title");
+    const focusTitle = document.createElement("h3");
+    focusTitle.id = "guide-step-focus-title";
+    focusTitle.tabIndex=-1;
+    const focusCount=document.createElement("span");
+    focusCount.className="guide-focus-count";
+    const focusState=document.createElement("span");
+    focusState.className="guide-focus-state";
+    const focusMeta=document.createElement("div");
+    focusMeta.className="guide-focus-meta";
+    focusMeta.append(focusCount,focusState);
+    const focusContent=document.createElement("div");
+    focusContent.className="guide-focus-content";
+    const focusHint=document.createElement("p");
+    focusHint.className="guide-focus-hint";
+    focusHint.textContent=focusedCopy.detail;
+    const makeFocusButton=(cls,text)=>{
+      const btn=document.createElement("button");
+      btn.type="button";btn.className=cls;btn.textContent=text;return btn;
+    };
+    const focusPrevious=makeFocusButton("guide-focus-prev",focusedCopy.back);
+    const focusNext=makeFocusButton("guide-focus-next",focusedCopy.next);
+    const focusCheck=makeFocusButton("guide-focus-check","");
+    const focusOriginal=makeFocusButton("guide-focus-original",focusedCopy.original);
+    const focusClose=makeFocusButton("guide-focus-close",focusedCopy.close);
+    const focusToggle=makeFocusButton("guide-focus-toggle",focusedCopy.open);
+    focusToggle.setAttribute("aria-expanded","false");
+    focusToggle.setAttribute("aria-controls",focusMode.id);
+    const focusControls=document.createElement("div");
+    focusControls.className="guide-focus-controls";
+    focusControls.append(focusPrevious,focusNext,focusCheck,focusOriginal,focusClose);
+    focusMode.append(focusMeta,focusTitle,focusContent,focusHint,focusControls);
+    const focusSteps=stepItems.map((item,index)=>{
+      const heading=item.querySelector(":scope > h2,:scope > h3");
+      if(!heading) return {title:focusedCopy.count(index+1,stepItems.length),text:[item.textContent.trim()]};
+      const panes=[...item.querySelectorAll(":scope > p,:scope > ol,:scope > ul")];
+      return {title:heading.textContent.trim().replace(/^\d+[.)]\s*/,""),
+        text:panes.map(x=>x.textContent.trim()).filter(Boolean)};
+    });
+    let focusIndex=0;
     const stepChecks = stepItems.map((item, index) => {
       item.classList.add("guide-step-item");
       const checkbox = document.createElement("input");
@@ -272,6 +327,45 @@
       try { window.localStorage.setItem(stepKey, JSON.stringify(stepChecks.map(check => check.checked))); return true; }
       catch (_) { return false; }
     };
+    function drawFocusStep(moveFocus=false) {
+      if (focusMode.hidden) return;
+      const step=focusSteps[focusIndex], checked=stepChecks[focusIndex].checked;
+      focusCount.textContent=focusedCopy.count(focusIndex+1,stepChecks.length);
+      focusState.textContent=stepChecks.every(field=>field.checked)?focusedCopy.all:checked?focusedCopy.checked:focusedCopy.pending;
+      focusState.dataset.checked=String(checked);
+      focusTitle.textContent=step.title;
+      focusContent.replaceChildren();
+      step.text.forEach(value=>{const block=document.createElement("p");block.textContent=value;focusContent.append(block);});
+      focusPrevious.disabled=focusIndex===0;
+      focusNext.disabled=focusIndex===stepChecks.length-1;
+      focusCheck.textContent=checked?focusedCopy.markUndo:focusNext.disabled?focusedCopy.markLast:focusedCopy.mark;
+      if(moveFocus)focusTitle.focus();
+    }
+    function closeFocus() {
+      focusMode.hidden=true;
+      focusToggle.textContent=focusedCopy.open;
+      focusToggle.setAttribute("aria-expanded","false");
+      focusToggle.focus();
+    }
+    focusToggle.addEventListener("click",()=>{
+      if(!focusMode.hidden){closeFocus();return;}
+      focusIndex=Math.max(0,stepChecks.findIndex(check=>!check.checked));
+      focusMode.hidden=false;
+      focusToggle.textContent=focusedCopy.close;
+      focusToggle.setAttribute("aria-expanded","true");
+      drawFocusStep(true);
+    });
+    focusPrevious.addEventListener("click",()=>{if(focusIndex>0){focusIndex--;drawFocusStep(true);}});
+    focusNext.addEventListener("click",()=>{if(focusIndex<stepChecks.length-1){focusIndex++;drawFocusStep(true);}});
+    focusCheck.addEventListener("click",()=>{
+      const advancing=!stepChecks[focusIndex].checked;
+      stepChecks[focusIndex].click();
+      if(advancing && focusIndex<stepChecks.length-1)focusIndex++;
+      drawFocusStep(true);
+    });
+    focusOriginal.addEventListener("click",()=>{stepChecks[focusIndex].focus();});
+    focusClose.addEventListener("click",closeFocus);
+    focusMode.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();closeFocus();}});
     const renderStepProgress = (prefix = "") => {
       const done = stepChecks.filter(check => check.checked).length;
       stepMeter.value = done;
@@ -280,6 +374,7 @@
       finished.hidden = done !== stepChecks.length;
       stepChecks.forEach((check,index) => { stepItems[index].classList.toggle("step-is-checked", check.checked); });
       stepStatus.textContent = `${prefix}${prefix ? " " : ""}${copy.count(done, stepChecks.length)}`;
+      drawFocusStep();
     };
     readChecks().forEach((checked, index) => { stepChecks[index].checked = checked; });
     renderStepProgress();
@@ -314,9 +409,10 @@
     });
     const actions = document.createElement("div");
     actions.className = "guide-step-actions";
-    actions.append(nextStep, resetSteps);
+    actions.append(focusToggle,nextStep,resetSteps);
     stepProgress.append(stepTitle, stepMeter, stepStatus, actions);
-    stepItems[0].parentElement.insertAdjacentElement("beforebegin", stepProgress);
+    const firstStep=stepItems[0];
+    (firstStep.tagName==="LI"?firstStep.parentElement:firstStep).before(stepProgress,focusMode);
     function followProgressLink() {
       const hash=window.location.hash;
       if (hash !== "#guide-checklist" && hash !== "#continue-checks") return;
@@ -530,7 +626,7 @@
     };
     const cleanGuideText = () => {
       const copy = article.cloneNode(true);
-      copy.querySelectorAll(".reading-progress,.guide-contents,.guide-find,.guide-step-progress,.guide-step-finished,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.guide-diagnostic-link,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
+      copy.querySelectorAll(".reading-progress,.guide-contents,.guide-find,.guide-step-progress,.guide-step-finished,.guide-step-focus,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.guide-diagnostic-link,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
       return copy.textContent.replace(/\s+/g, " ").trim();
     };
     const finishAudio = message => {
