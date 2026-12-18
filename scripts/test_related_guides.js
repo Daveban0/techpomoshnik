@@ -11,10 +11,11 @@ for (const prefix of ["", "en/"]) {
   const home = new JSDOM(fs.readFileSync(path.join(root, prefix, "index.html"), "utf8"));
   const catalog = new Map([...home.window.document.querySelectorAll("#grid .card")].map(card =>
     [card.querySelector("a[href]").getAttribute("href"), [card.querySelector("h3").textContent, card.querySelector("p").textContent]]));
-  assert.equal(catalog.size, 50);
+  const available = fs.readdirSync(path.join(root, prefix)).filter(name => /^guide-\d{2}\.html$/.test(name)).sort();
+  assert.deepEqual([...catalog.keys()].sort(), available, "every authored guide appears exactly once in the catalog");
   home.window.close();
 
-  for (const [id, expectedFirst] of [["01","15"],["08","40"],["31","39"],["47","29"],["50","47"]]) {
+  for (const [id, expectedFirst] of [["01","15"],["08","40"],["31","39"],["47","29"],["50","47"],["51","22"],["52","18"],["53","42"]]) {
     const file = `guide-${id}.html`;
     const html = fs.readFileSync(path.join(root, prefix, file), "utf8");
     const {window:w} = new JSDOM(html, {url:`https://test.invalid/techpomoshnik/${prefix}${file}?x=1#guide-checklist`,

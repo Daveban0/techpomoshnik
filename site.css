@@ -804,3 +804,6 @@ html[data-theme="dark"] article :is(.lead,.step p,.guide-share p){color:#c3d2e7!
 html[data-theme="dark"] .guide-find{border-color:#526987;background:#14223a;color:#ecf3ff}
 html[data-theme="dark"] .guide-find :is(li,button){border-color:#526987;background:#1b3050;color:#d4e5ff}
 @media print{.guide-find{display:none!important}}
+.guide-share-manual{padding:9px 10px;margin-block-start:5px;border:1px solid #7990b3;border-radius:8px}
+.guide-share-manual label{font-weight:700}
+.guide-share-manual input{display:block;box-sizing:border-box;inline-size:100%;min-block-size:44px;margin-block-start:5px;border:1px solid #6d85a7;border-radius:8px;padding:5px 8px;background:#fff;color:#15233d}

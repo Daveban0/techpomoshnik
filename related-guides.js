@@ -607,52 +607,96 @@
   shareStatus.setAttribute("role", "status");
   shareStatus.setAttribute("aria-live", "polite");
   const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href;
-  const pageUrl = (canonicalUrl || window.location.href).split("#")[0];
-  const copyPageLink = async () => {
+  const manual = document.createElement("div");
+  manual.className = "guide-share-manual";
+  manual.hidden = true;
+  const manualLabel = document.createElement("label");
+  manualLabel.htmlFor = "guide-share-link";
+  manualLabel.textContent = isEnglish ? "Link for manual copying" : "Ссылка для ручного копирования";
+  const manualField = document.createElement("input");
+  manualField.id = "guide-share-link";
+  manualField.type = "text";
+  manualField.readOnly = true;
+  manualField.spellcheck = false;
+  manual.append(manualLabel, manualField);
+  function currentSection() {
+    try {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const target = id && document.getElementById(id);
+      // Only authored public headings and result passages have this marker.
+      return target && article.contains(target) && target.classList.contains("guide-contents-target") ? target : null;
+    } catch (_) { return null; }
+  }
+  function publicGuideUrl(section) {
+    const url = new URL(canonicalUrl || window.location.href);
+    url.search = "";
+    url.hash = section ? encodeURIComponent(section.id) : "";
+    return url.href;
+  }
+  function syncShareSection() {
+    const part = currentSection();
+    shareButton.textContent = isEnglish ? (part ? "Share this section" : "Share") :
+      (part ? "Поделиться разделом" : "Поделиться");
+    copyButton.textContent = isEnglish ? (part ? "Copy section link" : "Copy link") :
+      (part ? "Скопировать ссылку на раздел" : "Скопировать ссылку");
+    shareText.textContent = isEnglish
+      ? (part ? "This link opens the selected public section. It does not include notes or checkmarks." : "Send this page to someone who may find it useful.")
+      : (part ? "Ссылка откроет выбранный раздел. Заметки и отметки в неё не входят." : "Отправь ссылку тому, кому эта инструкция может пригодиться.");
+    manual.hidden = true;
+    shareStatus.textContent = "";
+  }
+  const copyPageLink = async (targetUrl = publicGuideUrl(currentSection())) => {
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(pageUrl);
+        await navigator.clipboard.writeText(targetUrl);
       } else {
         const field = document.createElement("textarea");
-        field.value = pageUrl;
+        field.value = targetUrl;
         field.setAttribute("readonly", "");
         field.style.position = "fixed";
         field.style.opacity = "0";
         document.body.append(field);
         field.select();
-        const copied = document.execCommand("copy");
-        field.remove();
+        let copied = false;
+        try { copied = document.execCommand("copy"); }
+        finally { field.remove(); }
         if (!copied) throw new Error("Copy command unavailable");
       }
+      manual.hidden = true;
       shareStatus.textContent = isEnglish ? "Link copied." : "Ссылка скопирована.";
     } catch (_) {
+      manualField.value = targetUrl;
+      manual.hidden = false;
+      manualField.focus();
+      manualField.select();
       shareStatus.textContent = isEnglish
-        ? "Could not copy automatically. Copy the page address from your browser."
-        : "Не удалось скопировать автоматически. Скопируй адрес страницы из браузера.";
+        ? "Could not copy automatically. Copy the selected link."
+        : "Не удалось скопировать автоматически. Скопируй выделенную ссылку.";
     }
   };
   shareButton.addEventListener("click", async () => {
+    const targetUrl = publicGuideUrl(currentSection());
     if (window.TechPomoshnikAndroid && typeof window.TechPomoshnikAndroid.shareGuide === "function") {
       try {
-        window.TechPomoshnikAndroid.shareGuide(guideTitle, pageUrl);
+        window.TechPomoshnikAndroid.shareGuide(guideTitle, targetUrl);
         shareStatus.textContent = isEnglish ? "Share panel opened." : "Открыто меню отправки.";
         return;
       } catch (_) {}
     }
     if (navigator.share) {
       try {
-        await navigator.share({ title: guideTitle, text: guideTitle, url: pageUrl });
+        await navigator.share({ title: guideTitle, text: guideTitle, url: targetUrl });
         shareStatus.textContent = isEnglish ? "Share panel opened." : "Открыто меню отправки.";
       } catch (error) {
-        if (error?.name !== "AbortError") await copyPageLink();
+        if (error?.name !== "AbortError") await copyPageLink(targetUrl);
       }
-    } else {
-      await copyPageLink();
-    }
+    } else await copyPageLink(targetUrl);
   });
-  copyButton.addEventListener("click", copyPageLink);
+  copyButton.addEventListener("click", () => { void copyPageLink(); });
+  window.addEventListener("hashchange",syncShareSection);
+  syncShareSection();
   shareActions.append(shareButton, copyButton, printButton);
-  share.append(shareTitle, shareText, shareActions, shareStatus);
+  share.append(shareTitle, shareText, shareActions, shareStatus, manual);
   article.append(share);
 
   // Recommendations are selected by symptom, next check, or preventive step,

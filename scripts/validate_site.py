@@ -944,7 +944,7 @@ def check_guide_sharing() -> None:
     for marker in (
         "guide-share", "navigator.share", "navigator.clipboard.writeText",
         "copyPageLink", "aria-live", "window.location.href", "link[rel=\"canonical\"]",
-        "shareGuide(guideTitle, pageUrl)"
+        "shareGuide(guideTitle, targetUrl)"
     ):
         if marker not in script:
             fail(f"Guide sharing script is missing {marker}")

@@ -53,3 +53,34 @@ function boot({ native = false } = {}) {
   console.error(error);
   process.exitCode = 1;
 });
+
+(async () => {
+  const { JSDOM } = require("jsdom");
+  const fs = require("node:fs");
+  const { window } = new JSDOM(fs.readFileSync("en/guide-53.html","utf8"), {
+    url:"https://example.test/techpomoshnik/en/guide-53.html?q=private#guide-section-2",runScripts:"outside-only",pretendToBeVisual:true
+  });
+  const doc = window.document, received = [];
+  window.matchMedia=()=>({matches:true,addEventListener(){}});
+  window.TechPomoshnikAndroid={shareGuide:(title,url)=>received.push(url)};
+  doc.execCommand=()=>false;
+  window.eval(fs.readFileSync("related-guides.js","utf8"));
+  const share=doc.querySelector(".guide-share-button");
+  assert.equal(share.textContent,"Share this section");
+  share.click();
+  const canonical="https://daveban0.github.io/techpomoshnik/en/guide-53.html";
+  assert.deepEqual(received,[canonical+"#guide-section-2"]);
+  const copy=doc.querySelector(".guide-share-button.secondary");
+  copy.click();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(doc.getElementById("guide-share-link").value,canonical+"#guide-section-2");
+  assert.equal(doc.activeElement.id,"guide-share-link");
+  for(const hash of ["#guide-note-input","#continue-checks","#q=private"]){
+    window.history.replaceState(null,"",hash);
+    window.dispatchEvent(new window.Event("hashchange"));
+    share.click();
+    assert.equal(received.at(-1),canonical,"unrecognized or local-only anchors must not be shared");
+  }
+  window.close();
+  console.log("Public guide section links preserve the selected heading while stripping private anchors and search data.");
+})().catch(err=>{console.error(err);process.exitCode=1;});
