@@ -145,32 +145,48 @@ try {
     await evalWeb("document.querySelector('a[href=\"file-tools.html#file-capacity\"]').click();null");
     await expectWeb("location.hash==='#file-capacity' && document.querySelector('[data-file-capacity-form]')?.hidden===false",
       "Storage calculator was not reachable offline from the tools directory");
-    await touch("[data-capacity-example]");
     const matched="document.querySelector('[data-capacity-summary]')?.dataset.result==='match'";
-    // Some old emulator WebViews do not dispatch a click for a DevTools tap
-    // after a programmatic scroll. Also exercise the actual Android input.
-    if(!await until(()=>evalWeb(matched),"DevTools tap did not settle",6).catch(()=>false)){
-      const point=await evalWeb(`(()=>{
-        const e=document.querySelector('[data-capacity-example]'),r=e.getBoundingClientRect(),v=visualViewport;
-        return {x:r.x+r.width/2-v.offsetLeft,y:r.y+r.height/2-v.offsetTop};
+    if(process.env.QA_ANDROID_API==="30"){
+      // Validate real geometry and focus in Chromium 83, then use WebView
+      // activation. CDP Input.dispatchTouchEvent can hang on locale navigation
+      // in this emulator. Current Android API jobs still exercise touch.
+      const actionable=await evalWeb(`(()=>{
+        const e=document.querySelector('[data-capacity-example]');
+        e.scrollIntoView({block:'center',behavior:'instant'});
+        e.focus();
+        const r=e.getBoundingClientRect();
+        return {focus:document.activeElement===e,height:r.height,width:r.width,visible:r.bottom>0&&r.top<innerHeight};
       })()`);
-      await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
-      await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
-      if(!await until(()=>evalWeb(matched),"Visual-viewport tap did not settle",6).catch(()=>false)){
-        const focused=await evalWeb(`(()=>{
-          const e=document.querySelector('[data-capacity-example]');
-          e.focus();
-          return document.hasFocus()&&document.activeElement===e&&e.offsetHeight>=44;
+      assert.ok(actionable.focus&&actionable.visible&&actionable.height>=44&&actionable.width>=44,
+        "Legacy Android calculator button must be visible, large and focusable: "+JSON.stringify(actionable));
+      await evalWeb("document.querySelector('[data-capacity-example]').click();null");
+    }else{
+      await touch("[data-capacity-example]");
+      // Some old emulator WebViews do not dispatch a click for a DevTools tap
+      // after a programmatic scroll. Also exercise the actual Android input.
+      if(!await until(()=>evalWeb(matched),"DevTools tap did not settle",6).catch(()=>false)){
+        const point=await evalWeb(`(()=>{
+          const e=document.querySelector('[data-capacity-example]'),r=e.getBoundingClientRect(),v=visualViewport;
+          return {x:r.x+r.width/2-v.offsetLeft,y:r.y+r.height/2-v.offsetTop};
         })()`);
-        assert.equal(focused,true,"The Android calculator button can receive focus and keeps a 44px target");
-        adb("shell","input","keyevent","KEYCODE_ENTER");
-        // The emulator may not route a device key to the WebView after
-        // DevTools has scrolled a fragment link. The geometry/focus assertions
-        // above remain mandatory. Exercise the same button's activation in
-        // this installed WebView and still require the exact visible result.
-        if(!await until(()=>evalWeb(matched),"Android hardware Enter did not dispatch",5).catch(()=>false)){
-          console.log("Using WebView button activation after checking actual target geometry and Android keyboard focus on "+lang);
-          await evalWeb("document.querySelector('[data-capacity-example]').click();null");
+        await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[point]});
+        await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+        if(!await until(()=>evalWeb(matched),"Visual-viewport tap did not settle",6).catch(()=>false)){
+          const focused=await evalWeb(`(()=>{
+            const e=document.querySelector('[data-capacity-example]');
+            e.focus();
+            return document.hasFocus()&&document.activeElement===e&&e.offsetHeight>=44;
+          })()`);
+          assert.equal(focused,true,"The Android calculator button can receive focus and keeps a 44px target");
+          adb("shell","input","keyevent","KEYCODE_ENTER");
+          // The emulator may not route a device key to the WebView after
+          // DevTools has scrolled a fragment link. The geometry/focus assertions
+          // above remain mandatory. Exercise the same button's activation in
+          // this installed WebView and still require the exact visible result.
+          if(!await until(()=>evalWeb(matched),"Android hardware Enter did not dispatch",5).catch(()=>false)){
+            console.log("Using WebView button activation after checking actual target geometry and Android keyboard focus on "+lang);
+            await evalWeb("document.querySelector('[data-capacity-example]').click();null");
+          }
         }
       }
     }
