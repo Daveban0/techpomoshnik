@@ -122,6 +122,8 @@ https://daveban0.github.io/techpomoshnik/file-tools.html
 https://daveban0.github.io/techpomoshnik/en/file-tools.html
 https://daveban0.github.io/techpomoshnik/prep.html
 https://daveban0.github.io/techpomoshnik/en/prep.html
+https://daveban0.github.io/techpomoshnik/windows-errors.html
+https://daveban0.github.io/techpomoshnik/en/windows-errors.html
 https://daveban0.github.io/techpomoshnik/guide-51.html
 https://daveban0.github.io/techpomoshnik/en/guide-51.html
 https://daveban0.github.io/techpomoshnik/guide-52.html

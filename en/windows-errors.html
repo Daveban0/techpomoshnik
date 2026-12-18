@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows Update error codes · Tech Helper</title><meta name="description" content="Find what common Windows Update codes mean and what to check first.">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/windows-errors.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html">
+<link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta name="theme-color" content="#10234c"><link rel="manifest" href="../site-en.webmanifest">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../prep.css"><link rel="stylesheet" href="../windows-errors.css">
+<script src="../site-theme.js"></script><script src="../pwa.js" defer></script></head>
+<body class="prep-page error-page">
+<a class="skip-link" href="#main-content">Skip to content</a><header class="prep-hero"><div class="prep-wrap">
+<div class="library-brand"><a class="logo" href="index.html">⚡ Tech Helper</a><a href="../windows-errors.html" lang="ru" hreflang="ru">Русский</a></div>
+<div class="prep-hero-content"><div><p class="prep-badge">Windows Update</p><h1>Windows Update error codes</h1><p>Find what common Windows Update codes mean and what to check first.</p></div>
+<svg width="100" height="100" viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="12" y="19" width="72" height="52" rx="10"/><path d="M37 78h22M48 71v7m-13-41-8 9 8 9m26-18 8 9-8 9m-8-20-10 22"/></svg></div>
+</div></header>
+<nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
+<main class="prep-wrap" id="main-content" tabindex="-1" data-error-library>
+<nav class="prep-jump" aria-label="Codes"><a href="#code-80070070">0x80070070</a><a href="#code-80070005">0x80070005</a><a href="#code-80070002">0x80070002</a><a href="#code-80070422">0x80070422</a><a href="#code-8024402c">0x8024402C</a><a href="#code-c1900101">0xC1900101</a></nav>
+<p class="prep-privacy">This reference is for Windows Update. The same code in another app may have a different cause. If two codes appear, note both along with the update name. <a href="prep.html#prep-update">Prepare before an update</a>.</p>
+<div class="prep-grid"><article class="prep-card error-card" id="code-80070070" data-update-code="80070070" aria-labelledby="heading-80070070">
+<div class="prep-card-head"><div><p class="error-label"><code>0x80070070</code></p><h2 id="heading-80070070" tabindex="-1">The update needs more disk space</h2></div></div>
+<p>Check free space on the system drive, usually C:. Inspect Downloads and the Recycle Bin before removing anything, and clear only files you recognize.</p><p><strong>Avoid as a first step:</strong> Do not delete Windows folders by hand.</p>
+<p class="error-links"><a href="guide-34.html">Related guide</a><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/troubleshoot-windows-update-error-0x80070070">Official Microsoft help</a></p>
+</article>
+<article class="prep-card error-card" id="code-80070005" data-update-code="80070005" aria-labelledby="heading-80070005">
+<div class="prep-card-head"><div><p class="error-label"><code>0x80070005</code></p><h2 id="heading-80070005" tabindex="-1">The update could not access something it needed</h2></div></div>
+<p>If the error appeared in Windows Update, save your work, restart the PC, and run the Windows Update troubleshooter. Report the code to your administrator on a managed PC.</p><p><strong>Avoid as a first step:</strong> Do not grant everyone access to system folders or disable protection.</p>
+<p class="error-links"><a href="guide-33.html">Related guide</a><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/troubleshoot-windows-update-error-0x80070005">Official Microsoft help</a></p>
+</article>
+<article class="prep-card error-card" id="code-80070002" data-update-code="80070002" aria-labelledby="heading-80070002">
+<div class="prep-card-head"><div><p class="error-label"><code>0x80070002</code></p><h2 id="heading-80070002" tabindex="-1">The update could not finish installing</h2></div></div>
+<p>Check Windows Update history and note the update name, such as its KB number. Restart and check for updates again. If it persists, start with the built-in troubleshooter.</p><p><strong>Avoid as a first step:</strong> Do not download individual system files from unfamiliar sites.</p>
+<p class="error-links"><a href="guide-33.html">Related guide</a><a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows">Official Microsoft help</a></p>
+</article>
+<article class="prep-card error-card" id="code-80070422" data-update-code="80070422" aria-labelledby="heading-80070422">
+<div class="prep-card-head"><div><p class="error-label"><code>0x80070422</code></p><h2 id="heading-80070422" tabindex="-1">The update service may be stopped</h2></div></div>
+<p>Save your work, restart and run the Windows Update troubleshooter. On an organization-managed device, leave service settings to the administrator.</p><p><strong>Avoid as a first step:</strong> Do not turn on unrelated services as a guess.</p>
+<p class="error-links"><a href="guide-33.html">Related guide</a><a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows">Official Microsoft help</a></p>
+</article>
+<article class="prep-card error-card" id="code-8024402c" data-update-code="8024402C" aria-labelledby="heading-8024402c">
+<div class="prep-card-head"><div><p class="error-label"><code>0x8024402C</code></p><h2 id="heading-8024402c" tabindex="-1">Windows could not resolve the update server</h2></div></div>
+<p>Check whether a normal website opens on the same connection. If the device uses a managed update server, give the code to the administrator.</p><p><strong>Avoid as a first step:</strong> Do not change a managed proxy or DNS server at random.</p>
+<p class="error-links"><a href="guide-36.html">Related guide</a><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/error-0x8024402c-installing-update-feature-on-demand">Official Microsoft help</a></p>
+</article>
+<article class="prep-card error-card" id="code-c1900101" data-update-code="C1900101" aria-labelledby="heading-c1900101">
+<div class="prep-card-head"><div><p class="error-label"><code>0xC1900101</code></p><h2 id="heading-c1900101" tabindex="-1">Often a driver issue during an upgrade</h2></div></div>
+<p>Note the full code, including any suffix. After saving your work, disconnect nonessential external devices. Check the device maker’s official page for relevant updates.</p><p><strong>Avoid as a first step:</strong> Do not remove all drivers or install unofficial driver bundles.</p>
+<p class="error-links"><a href="guide-07.html">Related guide</a><a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/get-help-with-windows-upgrade-and-installation-errors">Official Microsoft help</a></p>
+</article></div>
+</main><footer class="prep-wrap prep-footer"><a href="windows-guides.html">Windows guides</a> · <a href="guide-33.html">Update troubleshooting</a></footer>
+</body></html>

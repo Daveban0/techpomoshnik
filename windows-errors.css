@@ -1,0 +1,8 @@
+.error-page .error-card{scroll-margin-top:5rem}
+.error-page .error-card:target{outline:2px solid var(--prep-accent);outline-offset:3px}
+.error-card .prep-card-head{grid-template-columns:1fr;margin-block-end:.55rem}
+.error-card .error-label{margin:0 0 .45rem!important;font-weight:800}
+.error-label code{display:inline-block;padding:.27rem .5rem;background:var(--prep-mark);color:var(--prep-accent);border-radius:.5rem;font-size:1.04em}
+.error-card .error-links{display:flex;flex-wrap:wrap;gap:.3rem .8rem;margin-block-start:.55rem}
+.error-links a{display:inline-flex;align-items:center;min-height:44px}
+.error-page .error-card p+p{margin-block-start:.65rem}

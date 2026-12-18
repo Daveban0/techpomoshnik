@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коды ошибок обновления Windows · Техпомощник</title><meta name="description" content="Что означают распространённые коды Windows Update и что проверить первым.">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/windows-errors.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/windows-errors.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html">
+<link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta name="theme-color" content="#10234c"><link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="prep.css"><link rel="stylesheet" href="windows-errors.css">
+<script src="site-theme.js"></script><script src="pwa.js" defer></script></head>
+<body class="prep-page error-page">
+<a class="skip-link" href="#main-content">Перейти к содержимому</a><header class="prep-hero"><div class="prep-wrap">
+<div class="library-brand"><a class="logo" href="index.html">⚡ Техпомощник</a><a href="en/windows-errors.html" lang="en" hreflang="en">English</a></div>
+<div class="prep-hero-content"><div><p class="prep-badge">Windows Update</p><h1>Коды ошибок обновления Windows</h1><p>Что означают распространённые коды Windows Update и что проверить первым.</p></div>
+<svg width="100" height="100" viewBox="0 0 96 96" fill="none" aria-hidden="true"><rect x="12" y="19" width="72" height="52" rx="10"/><path d="M37 78h22M48 71v7m-13-41-8 9 8 9m26-18 8 9-8 9m-8-20-10 22"/></svg></div>
+</div></header>
+<nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
+<main class="prep-wrap" id="main-content" tabindex="-1" data-error-library>
+<nav class="prep-jump" aria-label="Коды"><a href="#code-80070070">0x80070070</a><a href="#code-80070005">0x80070005</a><a href="#code-80070002">0x80070002</a><a href="#code-80070422">0x80070422</a><a href="#code-8024402c">0x8024402C</a><a href="#code-c1900101">0xC1900101</a></nav>
+<p class="prep-privacy">Справочник для Windows Update. Тот же код в другой программе может иметь другую причину. Если есть два кода, запиши оба вместе с названием обновления. <a href="prep.html#prep-update">Подготовиться к обновлению</a>.</p>
+<div class="prep-grid"><article class="prep-card error-card" id="code-80070070" data-update-code="80070070" aria-labelledby="heading-80070070">
+<div class="prep-card-head"><div><p class="error-label"><code>0x80070070</code></p><h2 id="heading-80070070" tabindex="-1">Обновлению не хватает места</h2></div></div>
+<p>Проверь свободное место именно на системном диске, обычно C:. Перед удалением проверь содержимое «Загрузок» и «Корзины»; освобождай место только за счёт известных файлов.</p><p><strong>Не начинай с этого:</strong> Не удаляй папки Windows вручную.</p>
+<p class="error-links"><a href="guide-34.html">Связанная инструкция</a><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/troubleshoot-windows-update-error-0x80070070">Официальная справка Microsoft</a></p>
+</article>
+<article class="prep-card error-card" id="code-80070005" data-update-code="80070005" aria-labelledby="heading-80070005">
+<div class="prep-card-head"><div><p class="error-label"><code>0x80070005</code></p><h2 id="heading-80070005" tabindex="-1">Обновление не получило доступ</h2></div></div>
+<p>Если ошибка появилась в Windows Update, сохрани работу, перезапусти ПК и запусти средство устранения неполадок обновления. На рабочем или школьном ПК передай код администратору.</p><p><strong>Не начинай с этого:</strong> Не выдавай полный доступ ко всем системным папкам и не отключай защиту.</p>
+<p class="error-links"><a href="guide-33.html">Связанная инструкция</a><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/troubleshoot-windows-update-error-0x80070005">Официальная справка Microsoft</a></p>
+</article>
+<article class="prep-card error-card" id="code-80070002" data-update-code="80070002" aria-labelledby="heading-80070002">
+<div class="prep-card-head"><div><p class="error-label"><code>0x80070002</code></p><h2 id="heading-80070002" tabindex="-1">Установка прервалась, проверь конкретное обновление</h2></div></div>
+<p>Посмотри журнал Windows Update и запиши название обновления, например номер KB. После перезапуска попробуй поиск обновлений ещё раз. Если ошибка повторяется, начни со встроенной диагностики.</p><p><strong>Не начинай с этого:</strong> Не скачивай системные файлы по отдельности с неизвестных сайтов.</p>
+<p class="error-links"><a href="guide-33.html">Связанная инструкция</a><a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows">Официальная справка Microsoft</a></p>
+</article>
+<article class="prep-card error-card" id="code-80070422" data-update-code="80070422" aria-labelledby="heading-80070422">
+<div class="prep-card-head"><div><p class="error-label"><code>0x80070422</code></p><h2 id="heading-80070422" tabindex="-1">Служба обновлений может быть остановлена</h2></div></div>
+<p>Перезапусти компьютер после сохранения работы и запусти средство устранения неполадок Windows Update. Если устройство управляется организацией, не меняй службы без администратора.</p><p><strong>Не начинай с этого:</strong> Не включай все отключённые службы наугад.</p>
+<p class="error-links"><a href="guide-33.html">Связанная инструкция</a><a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows">Официальная справка Microsoft</a></p>
+</article>
+<article class="prep-card error-card" id="code-8024402c" data-update-code="8024402C" aria-labelledby="heading-8024402c">
+<div class="prep-card-head"><div><p class="error-label"><code>0x8024402C</code></p><h2 id="heading-8024402c" tabindex="-1">Не удалось найти сервер обновлений</h2></div></div>
+<p>Открой обычный сайт и сравни подключение. Если компьютер рабочий или школьный и использует свой сервер обновлений, передай код администратору.</p><p><strong>Не начинай с этого:</strong> Не меняй корпоративный прокси или DNS наугад.</p>
+<p class="error-links"><a href="guide-36.html">Связанная инструкция</a><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/error-0x8024402c-installing-update-feature-on-demand">Официальная справка Microsoft</a></p>
+</article>
+<article class="prep-card error-card" id="code-c1900101" data-update-code="C1900101" aria-labelledby="heading-c1900101">
+<div class="prep-card-head"><div><p class="error-label"><code>0xC1900101</code></p><h2 id="heading-c1900101" tabindex="-1">Часто связан с драйвером при обновлении версии</h2></div></div>
+<p>Запиши полный код с суффиксом, если он есть. После сохранения работы отсоедини неиспользуемые внешние устройства. Сверь доступные обновления с официальной страницей производителя.</p><p><strong>Не начинай с этого:</strong> Не удаляй все драйверы и не устанавливай сборники драйверов.</p>
+<p class="error-links"><a href="guide-07.html">Связанная инструкция</a><a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/get-help-with-windows-upgrade-and-installation-errors">Официальная справка Microsoft</a></p>
+</article></div>
+</main><footer class="prep-wrap prep-footer"><a href="windows-guides.html">Инструкции для Windows</a> · <a href="guide-33.html">Решение проблем с обновлением</a></footer>
+</body></html>
