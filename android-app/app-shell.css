@@ -125,7 +125,6 @@ html.app-shell[data-theme="light"] .app-brand{color:#172033!important}
 html.app-shell[data-theme="light"] .app-brand-mark{color:#d69e00}
 html.app-shell[data-theme="light"] body.app-home>header h1{color:#f7f8fc!important}
 html.app-shell[data-theme="light"] body.app-home>header .lead{color:#d3dced!important}
-html.app-shell[data-theme="light"] body.app-home>header a{color:#f7f8fc!important}
 html.app-shell[data-theme="light"] body.app-home .app-brand{color:#f7f8fc!important}
 html.app-shell[data-theme="light"] body.app-home .app-search-open{background:#ffffff20;color:#fff;border-color:#ffffff1c}
 html.app-shell[data-theme="light"] body.app-home .safety,html.app-shell[data-theme="light"] body.app-home .notice,html.app-shell[data-theme="light"] body.app-home .note{background:#fff7e6!important;color:#684b10!important;border-color:#f5dfad!important}
@@ -135,11 +134,13 @@ html.app-shell .site-install-box{display:none!important}
 /* The packaged app uses compact, single-surface navigation rather than web promos. */
 html.app-shell{
   --home-bg:#0e1524;--home-card:#161f31;--home-line:#303e56;--home-ink:#f2f6ff;
-  --home-muted:#aebcd2;--home-accent:#b1c9ff;--home-tint:#243650;--home-btn:#adcbff;--home-on-btn:#102147
+  --home-muted:#aebcd2;--home-accent:#b1c9ff;--home-tint:#243650;--home-btn:#adcbff;--home-on-btn:#102147;
+  --home-choice-edge:#7895be;--home-choice-hover:#334e74;--home-focus:#9ec2ff
 }
 html.app-shell[data-theme="light"]{
   --home-bg:#f4f6fa;--home-card:#fff;--home-line:#d9e1ed;--home-ink:#142039;
-  --home-muted:#43536b;--home-accent:#1e46a8;--home-tint:#e9efff;--home-btn:#2349b0;--home-on-btn:#fff
+  --home-muted:#43536b;--home-accent:#1e46a8;--home-tint:#e9efff;--home-btn:#2349b0;--home-on-btn:#fff;
+  --home-choice-edge:#6783b5;--home-choice-hover:#d8e5fe;--home-focus:#2452b2
 }
 html.app-shell .app-brand-mark{
   width:34px;height:34px;display:grid;place-items:center;flex:0 0 auto;
@@ -185,6 +186,19 @@ html.app-shell body.app-home-compact>header .search button{
   border-radius:12px;background:var(--home-btn)!important;color:var(--home-on-btn)!important;font-size:.9rem
 }
 html.app-shell body.app-home-compact>header .search-help{margin:7px 0 0!important;color:var(--home-muted)!important;font-size:.79rem!important}
+/* The compact home header follows the app theme, unlike the website's dark hero. */
+html.app-shell .app-home-compact .hero-platforms>p{color:var(--home-ink);margin-bottom:.45rem}
+html.app-shell .app-home-compact .hero-platforms a:not(.hero-web-offline){
+  color:var(--home-accent)!important;background:var(--home-tint);
+  border-color:var(--home-choice-edge);text-decoration:none
+}
+html.app-shell .app-home-compact .hero-platforms a[data-open-home-example]{background:var(--home-card);text-decoration:underline;text-underline-offset:.16em}
+html.app-shell .app-home-compact .hero-platforms a:not(.hero-web-offline):hover{background:var(--home-choice-hover);text-decoration:underline}
+html.app-shell .app-home-compact .hero-platforms a:focus-visible{outline:2px solid var(--home-focus);outline-offset:3px}
+@media(forced-colors:active){
+  html.app-shell .app-home-compact .hero-platforms a:not(.hero-web-offline){border-color:LinkText}
+  html.app-shell .app-home-compact .hero-platforms a:focus-visible{outline-color:Highlight}
+}
 html.app-shell body.app-home-compact>main.wrap{
   box-sizing:border-box;width:min(100%,680px)!important;max-width:680px!important;
   margin:0 auto!important;padding:16px clamp(14px,4.5vw,26px) 26px!important
