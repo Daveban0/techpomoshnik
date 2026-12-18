@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 89; // synced with guide inventory
+  const GUIDE_TOTAL = 91; // synced with guide inventory
   const storageKey = "techpomoshnik-saved-guides";
   const recentKey = "techpomoshnik-recent-guides";
   const lang = document.documentElement.lang === "en" ? "en" : "ru";

@@ -920,7 +920,9 @@
     86:[79,45,43],
     87:[11,4,63],
     88:[89,33,81],
-    89:[88,31,50]
+    89:[88,31,50],
+    90:[17,49,60],
+    91:[52,72,75]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -1015,6 +1017,8 @@
       87: ["Android перезагружается сам или застрял на логотипе", "Отличи сбой приложения, зажатую кнопку и цикл на логотипе. Начни с действий, которые не стирают файлы."],
       88: ["Windows 11 не загружается: «Автоматическое восстановление»", "Узнай, когда уместно «Восстановление при загрузке» и что делать, если Windows просит ключ BitLocker."],
       89: ["Windows просит ключ восстановления BitLocker", "Отличи идентификатор от 48-значного ключа, найди свою копию и не рискуй зашифрованными файлами."],
+      90: ["APK не устанавливается: конфликт пакета или ошибка обновления", "Отличи несовместимую подпись, старую версию и повреждённую загрузку. Сохрани данные до удаления."],
+      91: ["Монитор в Windows 11 работает на 60 Гц вместо 120 или 144 Гц", "Проверь частоту выбранного экрана в Windows. Отличи настройку монитора от FPS игры или браузера."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1106,6 +1110,8 @@
       87: ["Android keeps restarting or stays on the boot logo", "Distinguish an app crash from a stuck button or a boot loop. Start without erasing any files."],
       88: ["Windows 11 will not start: Automatic Repair", "Find Startup Repair and know when to stop for a BitLocker recovery key rather than resetting."],
       89: ["Windows asks for a BitLocker recovery key", "Distinguish the key ID from the 48-digit recovery key, look for your copy, and protect encrypted files."],
+      90: ["Android APK will not install: package conflict or failed update", "Distinguish a signing mismatch, older version or bad download. Keep your data before removing any app."],
+      91: ["A Windows 11 monitor is stuck at 60 Hz instead of 120 or 144 Hz", "Check the selected display in Windows and distinguish refresh rate from a game or browser frame rate."],
     },
   };
   // END RELATED GUIDE PREVIEWS

@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 89; // synced with guide inventory
+  const GUIDE_TOTAL = 91; // synced with guide inventory
   const english = document.documentElement.lang === "en";
   const button = document.getElementById("installSite");
   const status = document.getElementById("installStatus");
@@ -267,6 +267,10 @@
     const shelf = document.getElementById("downloaded-guides");
     if (!shelf || embeddedWebView || !navigator.serviceWorker || typeof MessageChannel !== "function") return;
     const heading = shelf.querySelector("h3");
+    const packDetails=shelf.querySelector("[data-pack-shelf]");
+    const packList=shelf.querySelector("[data-pack-shelf-list]");
+    const packSummary=packDetails?.querySelector("summary");
+    let packedPaths=[], renderedPackKey=null;
     const list = shelf.querySelector("[data-pinned-guides-list]");
     const empty = shelf.querySelector("[data-pinned-guides-empty]");
     const status = shelf.querySelector("[data-pinned-guides-status]");
@@ -287,6 +291,45 @@
       remove: "Убрать копию", removeTitle: name => `Убрать копию: ${name}`,
       removed: "Скачанная копия удалена.", failure: "Не удалось убрать копию. Попробуй снова."
     };
+    const packedLabel = count => english ? `Guides in downloaded packs (${count})` : `Инструкции из пакетов (${count})`;
+    const format = file => {
+      const number=Number(file.match(valid)[1]);
+      return {title:window.guideResumeTitles?.[number-1]||copy.guide(number),label:file.startsWith("en/")?"EN":"RU"};
+    };
+    const makeLink = file => {
+      const {title,label}=format(file);
+      const link=document.createElement("a");
+      link.href=new URL(file,siteRoot).href;link.textContent=title;
+      const language=document.createElement("span");
+      language.className="pinned-language";language.textContent=label;
+      link.append(" ",language);
+      return link;
+    };
+    function fillPackList(){
+      if(!packDetails?.open||!packList)return;
+      const key=packedPaths.join("|");
+      if(renderedPackKey===key)return;
+      renderedPackKey=key;
+      const focused=document.activeElement?.closest?.("[data-pack-shelf-file]")?.dataset.packShelfFile;
+      const ordering=(a,b)=>{const aLocal=a.startsWith("en/")===english,bLocal=b.startsWith("en/")===english;
+        return Number(bLocal)-Number(aLocal)||Number(a.match(valid)[1])-Number(b.match(valid)[1]);};
+      const links=packedPaths.slice().sort(ordering).map(file=>{
+        const item=document.createElement("li");item.dataset.packShelfFile=file;item.append(makeLink(file));return item;
+      });
+      packList.replaceChildren(...links);
+      if(focused)(links.find(item=>item.dataset.packShelfFile===focused)?.querySelector("a")||packSummary)?.focus({preventScroll:true});
+    }
+    function syncPackVisibility(){
+      if(packDetails){
+        if(!packedPaths.length&&packDetails.contains(document.activeElement))heading.focus({preventScroll:true});
+        packDetails.hidden=packedPaths.length===0;
+        if(packSummary)packSummary.textContent=packedLabel(packedPaths.length);
+      }
+      empty.hidden=paths.length!==0||packedPaths.length!==0;
+      if(paths.length||packedPaths.length||location.hash==="#downloaded-guides")shelf.hidden=false;
+      fillPackList();
+    }
+    packDetails?.addEventListener("toggle",fillPackList);
     function render(files, force = false) {
       const unique = [...new Set(files)].filter(file => typeof file === "string" && validFile(file))
         .sort((a,b) => Number(a.match(valid)[1]) - Number(b.match(valid)[1]) || a.localeCompare(b));
@@ -296,18 +339,10 @@
       const previousIndex = focusedFile ? paths.indexOf(focusedFile) : -1;
       paths = unique;
       const rows = paths.map(file => {
-        const number = Number(file.match(valid)[1]);
-        const label = file.startsWith("en/") ? "EN" : "RU";
-        const title = window.guideResumeTitles?.[number - 1] || copy.guide(number);
-        const row = document.createElement("li");
-        row.dataset.pinFile = file;
-        const link = document.createElement("a");
-        link.href = new URL(file,siteRoot).href;
-        link.textContent = title;
-        const language = document.createElement("span");
-        language.className = "pinned-language";
-        language.textContent = label;
-        link.append(" ", language);
+        const {title,label}=format(file);
+        const row=document.createElement("li");
+        row.dataset.pinFile=file;
+        const link=makeLink(file);
         const remove = document.createElement("button");
         remove.type = "button";
         remove.textContent = copy.remove;
@@ -332,8 +367,8 @@
         return row;
       });
       list.replaceChildren(...rows);
-      empty.hidden = paths.length !== 0;
-      if (paths.length || force) shelf.hidden = false;
+      if(force)shelf.hidden=false;
+      syncPackVisibility();
       if (previousIndex >= 0) {
         const next = [...list.children].find(row => row.dataset.pinFile === focusedFile) ||
           list.children[Math.max(0, Math.min(previousIndex,list.children.length - 1))];
@@ -346,12 +381,17 @@
       const id = ++request;
       try {
         const data = await sendPinnedGuide("LIST_PINNED_GUIDES");
-        if (!busy && id === request && Array.isArray(data.files)) render(data.files);
+        if (!busy && id === request && Array.isArray(data.files)){
+          packedPaths=Array.isArray(data.packed)?[...new Set(data.packed.slice(0,GUIDE_TOTAL*2))].filter(file=>typeof file==="string"&&validFile(file)):[];
+          render(data.files);
+          syncPackVisibility();
+        }
       } catch (_) { /* Other saved sections still work without an active worker. */ }
     };
     navigator.serviceWorker.addEventListener?.("controllerchange", refresh);
     window.addEventListener("pageshow", refresh);
     window.addEventListener("focus", refresh);
+    window.addEventListener("techpomoshnik:offline-pack-change",refresh);
     if (navigator.serviceWorker.controller) void refresh();
   }
   setupPinnedShelf();
@@ -463,6 +503,7 @@
             const message = data.type === "offline-guides-cancelled" ? offlineMessages.cancelled(data.cached, data.total)
               : data.failed ? offlineMessages.partial(data.cached, data.total) : offlineMessages.complete(data.cached, data.total);
             finish(message);
+            window.dispatchEvent(new Event("techpomoshnik:offline-pack-change"));
           }
           if (data.type === "offline-guides-busy") finish(offlineMessages.busy);
           if (data.type === "offline-guides-error") finish(offlineMessages.failed);
@@ -516,7 +557,10 @@
         channel = new MessageChannel();
         channel.port1.onmessage = event => {
           const data = event.data || {};
-          if (data.type === "offline-guides-cleared") finish(data.removed ? offlineMessages.removed(data.removed) : offlineMessages.none, true);
+          if (data.type === "offline-guides-cleared"){
+            finish(data.removed ? offlineMessages.removed(data.removed) : offlineMessages.none,true);
+            window.dispatchEvent(new Event("techpomoshnik:offline-pack-change"));
+          }
           if (data.type === "offline-guides-busy") finish(offlineMessages.busy);
           if (data.type === "offline-guides-error") finish(offlineMessages.clearFailed);
         };

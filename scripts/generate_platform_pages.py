@@ -32,7 +32,7 @@ CATALOGS = {
             ("Экран телефона", "Phone display", [71,74,85]),
             ("Включение и перезапуски", "Startup and restarts", [87,63]),
             ("Батарея, память и обновления", "Battery, storage and updates", [2,4,22,25,23,67,68]),
-            ("Безопасность телефона и аккаунта", "Phone and account safety", [10,29,47,48,50])
+            ("Безопасность телефона и аккаунта", "Phone and account safety", [90,10,29,47,48,50])
         ]
     },
     "windows-guides": {
@@ -57,7 +57,7 @@ CATALOGS = {
         "groups": [
             ("Скорость, место и обновления", "Speed, storage and updates", [5,18,81,34,7,33]),
             ("Звук, печать и подключение", "Sound, printing and connectivity", [6,19,20,36,38,52,55,56,57,78,62,64,66,69]),
-            ("Экран и спящий режим", "Display and sleep", [72,75]),
+            ("Экран и спящий режим", "Display and sleep", [72,75,91]),
             ("Запуск и восстановление", "Startup and recovery", [88,89]),
             ("Файлы и накопители", "Files and drives", [31,37,39,54,60]),
             ("Платы и COM-порты", "Boards and COM ports", [83,84]),
