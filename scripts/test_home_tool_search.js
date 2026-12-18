@@ -70,7 +70,7 @@ for (const locale of ["", "en/"]) {
     assert.equal(window.location.search, "", "Queries are still outside the HTTP request");
     assert.equal(new URLSearchParams(window.location.hash.slice(1)).get("q"), query);
   }
-  for (const query of (en ? ["screen brightness", "notification sound", "keyboard layout", "Bluetooth headphones"] : ["запись экрана", "звук уведомлений", "раскладка клавиатуры", "подключение блютуз"])) {
+  for (const query of (en ? ["screen brightness", "display font size", "windows display scale", "screen contrast", "notification sound", "keyboard layout", "Bluetooth headphones"] : ["запись экрана", "шрифт на экране", "масштаб дисплея windows", "контраст монитора", "звук уведомлений", "раскладка клавиатуры", "подключение блютуз"])) {
     type(query);
     assert.deepEqual(matches(), [], query);
     assert.equal(panel.hidden, true);
