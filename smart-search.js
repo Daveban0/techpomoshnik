@@ -243,7 +243,7 @@ function rankToolSearch(query,language,native){
  if(!words.length)return [];
  const lang=language==="en"?"en":"ru";
  const inputTerms=toolDefs.find(tool=>tool.kind==="input")[lang].terms;
- return toolDefs.filter(tool=>{
+ const standard=toolDefs.filter(tool=>{
   if(native&&tool.native===false)return false;
   const {terms,skip,require,condition}=tool[lang];
   if(require&&!words.some(word=>require.test(word)))return false;
@@ -251,6 +251,16 @@ function rankToolSearch(query,language,native){
   if(tool.kind==="display"&&words.some(word=>inputTerms.test(word)))return false;
   return words.some(word=>terms.test(word))&&!words.some(word=>skip?.test(word));
  }).map(tool=>({url:tool.url,title:tool[lang].title,desc:tool[lang].desc}));
+ const explicit=String(query||"").slice(0,160).match(/(?:^|[^a-z0-9])0x([0-9a-f]{8})(?![a-z0-9])/i)?.[1]?.toLowerCase();
+ const updateTopic=words.some(word=>/^(?:windows|винд[а-я]*|обновлен[а-я]*|update)$/u.test(word))
+   &&words.some(word=>/^(?:код[а-я]*|ошибк[а-я]*|code|error)$/u.test(word));
+ if(!explicit&&!updateTopic)return standard;
+ const codes=new Set(["80070070","80070005","80070002","80070422","8024402c","c1900101"]);
+ const url="windows-errors.html"+(codes.has(explicit)?"#code-"+explicit:"");
+ const lookup=lang==="en"?
+   {url,title:"Windows Update error codes",desc:"Find common codes and what to check first."}:
+   {url,title:"Коды ошибок обновления Windows",desc:"Узнай, что означает код и что проверить прежде всего."};
+ return [lookup,...standard];
 }
 window.createToolSearch=function(language){
  const panel=document.getElementById("toolSearchResults");
