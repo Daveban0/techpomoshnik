@@ -917,7 +917,10 @@
     83:[84,51,54],
     84:[83,18,51],
     85:[71,74,58],
-    86:[79,45,43]
+    86:[79,45,43],
+    87:[11,4,63],
+    88:[89,33,81],
+    89:[88,31,50]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -1009,6 +1012,9 @@
       84: ["ESP32 вместо ESP32-S2: ошибка Wrong chip argument", "Узнай, почему esptool видит другой чип, и выбери точное семейство платы в Arduino IDE."],
       85: ["На Android не работает автоповорот экрана", "Проверь блокировку ориентации и отличи ограничение одного приложения от сбоя поворота во всей системе."],
       86: ["Часы Wear OS не подключаются к Wi-Fi без телефона", "Отличи связь с телефоном по Bluetooth от собственного подключения часов к Wi-Fi. Проверь сохранённую сеть без сброса."],
+      87: ["Android перезагружается сам или застрял на логотипе", "Отличи сбой приложения, зажатую кнопку и цикл на логотипе. Начни с действий, которые не стирают файлы."],
+      88: ["Windows 11 не загружается: «Автоматическое восстановление»", "Узнай, когда уместно «Восстановление при загрузке» и что делать, если Windows просит ключ BitLocker."],
+      89: ["Windows просит ключ восстановления BitLocker", "Отличи идентификатор от 48-значного ключа, найди свою копию и не рискуй зашифрованными файлами."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1097,6 +1103,9 @@
       84: ["ESP32 instead of ESP32-S2: Wrong chip argument", "Work out why esptool identifies a different chip and select the correct board family in Arduino IDE."],
       85: ["Android screen does not auto-rotate", "Check orientation lock and distinguish a single app’s orientation from a system-wide rotation problem."],
       86: ["Wear OS watch will not join Wi-Fi without its phone", "Separate the Bluetooth phone connection from the watch’s own Wi-Fi. Check a saved network without a reset."],
+      87: ["Android keeps restarting or stays on the boot logo", "Distinguish an app crash from a stuck button or a boot loop. Start without erasing any files."],
+      88: ["Windows 11 will not start: Automatic Repair", "Find Startup Repair and know when to stop for a BitLocker recovery key rather than resetting."],
+      89: ["Windows asks for a BitLocker recovery key", "Distinguish the key ID from the 48-digit recovery key, look for your copy, and protect encrypted files."],
     },
   };
   // END RELATED GUIDE PREVIEWS
