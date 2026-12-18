@@ -129,6 +129,24 @@ const toolDefs = [
       terms:/^монитор[а-я]*$/u,require:/^(?:внешн|втор|черн|показыв|изображ|подключ)[а-я]*$/u},
   en:{title:"External monitor troubleshooting",desc:"Check the input, cable and second-display settings.",
       terms:/^monitors?$/u,require:/^(?:external|second|black|picture|connect\w*)$/u}},
+ {url:"diagnostics.html?device=Android&issue=phone-startup",
+  ru:{title:"Телефон не включается",desc:"Проверь, есть ли питание, реакция телефона и изображение.",
+      terms:/^(?:включа[а-я]*|запуска[а-я]*|экран[а-я]*|логотип[а-я]*|перезагружа[а-я]*)$/u,
+      require:/^(?:телефон[а-я]*|смартфон[а-я]*|андроид[а-я]*|android)$/u,
+      condition:/^(?:не|нет|черн[а-я]*|темн[а-я]*|завис[а-я]*|бесконечно)$/u,
+      skip:/^(?:камера[а-я]*|блюту[зс][а-я]*|фонар[а-я]*|айфон[а-я]*|iphone)$/u},
+  en:{title:"Android phone won’t turn on",desc:"Check power, startup and the display without resetting the phone.",
+      terms:/^(?:turn|start\w*|boots?|screen|logo|power|reboots?)$/u,require:/^(?:phones?|android|smartphones?)$/u,
+      condition:/^(?:no|not|wont|doesnt|cant|black|blank|stuck|loop)$/u,skip:/^(?:camera|flashlight|iphone|ios|bluetooth)$/u}},
+ {url:"diagnostics.html?device=Windows&issue=pc-startup",
+  ru:{title:"Компьютер не включается или не запускает Windows",desc:"Отличи сбой питания, экрана и запуска, не рискуя файлами.",
+      terms:/^(?:включа[а-я]*|запуска[а-я]*|загружа[а-я]*|экран[а-я]*|логотип[а-я]*|питани[а-я]*)$/u,
+      require:/^(?:ноутбук[а-я]*|компьютер[а-я]*|комп[а-я]*|пк|windows|винд[а-я]*)$/u,
+      condition:/^(?:не|нет|черн[а-я]*|темн[а-я]*|завис[а-я]*)$/u,
+      skip:/^(?:камер[а-я]*|обновлен[а-я]*|второй|внешний|файл[а-я]*)$/u},
+  en:{title:"Computer won’t turn on or boot",desc:"Distinguish power, display and startup failures without losing files.",
+      terms:/^(?:turn|start\w*|boots?|screen|logo|power)$/u,require:/^(?:computers?|laptops?|pcs?|windows)$/u,
+      condition:/^(?:no|not|wont|doesnt|cant|black|blank|stuck)$/u,skip:/^(?:camera|updates?|second|external|files?)$/u}},
  {url:"diagnostics.html?device=Android&issue=charging",
   ru:{title:"Телефон не заряжается",desc:"Пройди безопасные проверки кабеля, адаптера и разъёма.",
       terms:/^заряжа[а-я]*$/u,require:/^(?:не|медленно)$/u,
@@ -191,8 +209,9 @@ function rankToolSearch(query,language,native){
  const inputTerms=toolDefs.find(tool=>tool.kind==="input")[lang].terms;
  return toolDefs.filter(tool=>{
   if(native&&tool.native===false)return false;
-  const {terms,skip,require}=tool[lang];
+  const {terms,skip,require,condition}=tool[lang];
   if(require&&!words.some(word=>require.test(word)))return false;
+  if(condition&&!words.some(word=>condition.test(word)))return false;
   if(tool.kind==="display"&&words.some(word=>inputTerms.test(word)))return false;
   return words.some(word=>terms.test(word))&&!words.some(word=>skip?.test(word));
  }).map(tool=>({url:tool.url,title:tool[lang].title,desc:tool[lang].desc}));

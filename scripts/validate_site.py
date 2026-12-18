@@ -9,7 +9,7 @@ import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://daveban0.github.io/techpomoshnik/"
@@ -673,7 +673,7 @@ def check_diagnostics() -> None:
     if not ru or not en:
         return
     mapping = {"Android": "Android", "Windows": "Windows", "Умные часы": "Smartwatches"}
-    expected_counts = {"Android": 9, "Windows": 11, "Умные часы": 9}
+    expected_counts = {"Android": 10, "Windows": 12, "Умные часы": 9}
     if set(mapping) != set(ru) or set(mapping.values()) != set(en):
         fail("Diagnostics device groups differ between Russian and English")
         return
@@ -704,6 +704,13 @@ def check_diagnostics() -> None:
                         fail(f"{label} ({language}): missing or too-short {field}")
                 if not issue.get("articles"):
                     fail(f"{label} ({language}): no related guide links")
+                source = issue.get("source")
+                if source is not None and (
+                    not isinstance(source, list) or len(source) != 2 or
+                    not all(isinstance(part, str) and part.strip() for part in source) or
+                    urlsplit(source[1]).scheme != "https" or not urlsplit(source[1]).hostname
+                ):
+                    fail(f"{label} ({language}): official support source must be a labelled HTTPS link")
             ru_articles = ru_issue.get("articles", [])
             en_articles = en_issue.get("articles", [])
             ru_guides = [item[1] for item in ru_articles if isinstance(item, list) and len(item) == 2]
@@ -719,9 +726,17 @@ def check_diagnostics() -> None:
                 for article in articles:
                     if not isinstance(article, list) or len(article) != 2:
                         continue
-                    target = (ROOT / posixpath.join(posixpath.dirname(relative_path), article[1])).resolve()
-                    if not target.is_file() or ROOT.resolve() not in target.parents:
+                    link = urlsplit(article[1])
+                    target = (ROOT / posixpath.join(posixpath.dirname(relative_path), link.path)).resolve()
+                    if link.scheme or link.netloc or not target.is_file() or ROOT.resolve() not in target.parents:
                         fail(f"Diagnostics guide link is missing: {relative_path} -> {article[1]}")
+                    if link.path == "diagnostics.html" and link.query:
+                        params = parse_qs(link.query)
+                        issue_set = ru if language == "ru" else en
+                        target_device = params.get("device", [""])[0]
+                        target_issue = params.get("issue", [""])[0]
+                        if not any(item.get("id") == target_issue for item in issue_set.get(target_device, [])):
+                            fail(f"Diagnostics scenario link is missing: {relative_path} -> {article[1]}")
                     if language == "en" and re.search(r"[А-Яа-яЁё]", article[0]):
                         fail(f"English diagnostics contains an untranslated guide label: {article[0]}")
             if re.search(r"мин", en_issue.get("time", ""), re.I):
@@ -776,7 +791,7 @@ def check_diagnostics() -> None:
             fail(f"{privacy_path}: local diagnostics progress storage is not transparently explained")
     if ".diagnostics-search-help" not in read_text("site.css"):
         fail("site.css is missing diagnostics search helper styling")
-    passed("Diagnostics has 29 aligned scenarios, synonym-aware search, reload-safe checklists, shareable issue links and safety guidance")
+    passed("Diagnostics has 31 aligned scenarios, synonym-aware search, reload-safe checklists, shareable issue links and safety guidance")
 
 
 def check_homepages() -> None:

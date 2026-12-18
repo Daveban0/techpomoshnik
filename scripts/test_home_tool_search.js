@@ -80,6 +80,19 @@ for (const locale of ["", "en/"]) {
   assert.deepEqual(matches(), ["diagnostics.html?device=Android&issue=charging"]);
   type(en ? "laptop won’t charge" : "ноутбук не заряжается");
   assert.ok(!matches().includes("diagnostics.html?device=Android&issue=charging"));
+  for (const [query, expected] of [
+    [en ? "my Android phone won’t turn on" : "телефон не включается", "Android&issue=phone-startup"],
+    [en ? "phone screen stays black" : "чёрный экран на телефоне", "Android&issue=phone-startup"],
+    [en ? "my laptop won’t boot" : "ноутбук не загружается", "Windows&issue=pc-startup"],
+    [en ? "PC has no power" : "нет питания у компьютера", "Windows&issue=pc-startup"]
+  ]) {
+    type(query);
+    assert.ok(matches().includes("diagnostics.html?device=" + expected), query);
+  }
+  for (const query of (en ? ["turn on laptop flashlight","phone camera screen is black", "Windows update won't start"] : ["как включается телефон","не включается камера ноутбука", "не загружается обновление Windows"])) {
+    type(query);
+    assert.ok(!matches().some(link=>link.includes("startup")), query);
+  }
   type("zznotfoundzz");
   assert.equal(doc.getElementById("empty").style.display, "block");
   const [query, href] = checks[0];
