@@ -1078,5 +1078,95 @@
       ],
       "safe": "Do not disable Windows protection, install an unverified driver or open the camera enclosure for these first checks."
     }
+  },
+  {
+    "id": 63,
+    "platform": "android",
+    "icon": "🔌",
+    "source": "https://support.google.com/android/answer/7662405",
+    "diagnostic": "diagnostics.html?device=Android&issue=charging",
+    "related": [
+      2,
+      51,
+      25
+    ],
+    "ru": {
+      "title": "Телефон Android не заряжается или зарядка прерывается",
+      "description": "Сравни розетку, кабель и адаптер по одному. Различи отсутствие зарядки, перегрев и ограничение до 80%.",
+      "intro": "Значок зарядки не всегда означает, что процент батареи растёт. Сначала проверь источник питания и то, появляется ли значок при подключении.",
+      "version": "Проверяй проводную зарядку отдельно от беспроводной. Значки, ограничения заряда и поддерживаемые адаптеры зависят от модели.",
+      "steps": [
+        [
+          "Осмотри устройство и принадлежности",
+          "Отсоедини кабель. Если разъём мокрый, корпус вздулся, пахнет гарью или устройство необычно горячее, не подключай его снова. Для обычной проверки возьми исправный совместимый адаптер и кабель без повреждений."
+        ],
+        [
+          "Меняй по одному элементу",
+          "Подключи адаптер к заведомо рабочей розетке и проверь значок зарядки. Если значка нет, попробуй другой совместимый кабель с тем же адаптером. Затем отдельно сравни адаптеры. Так станет понятно, после чего изменился результат."
+        ],
+        [
+          "Сравни процент в покое",
+          "Запиши процент, выключи экран и оставь устройство заряжаться без игр и тяжёлых приложений. Если батарея совсем разрядилась, дай исправному комплекту до 30 минут. При повторном перегреве отключи питание."
+        ],
+        [
+          "Отличи физический сбой от ограничения",
+          "Если зарядка останавливается около 80% без других симптомов, проверь раздел «Батарея»: возможно, включено ограничение заряда. Если значок исчезает даже когда кабель неподвижен, сравни другой совместимый комплект и не расшатывай штекер."
+        ]
+      ],
+      "checks": [
+        [
+          "Заряд идёт через розетку, но не через ноутбук",
+          "USB-порт ноутбука может давать меньше мощности. Для сравнения используй подходящий сетевой адаптер, а не случайный переходник."
+        ],
+        [
+          "При отключённом кабеле телефон звонит, но экран чёрный",
+          "Это может быть проблема экрана, а не батареи. Не повторяй принудительные перезапуски подряд; проверь справку для своей модели."
+        ],
+        [
+          "Разъём неплотный или видна грязь",
+          "Не вставляй туда металл, зубочистку или жидкость. Для чистки следуй инструкции производителя либо обратись в сервис."
+        ]
+      ],
+      "safe": "Не вскрывай устройство и не заряжай его с признаками вздутия, повреждения или влаги."
+    },
+    "en": {
+      "title": "An Android phone won’t charge or charging keeps stopping",
+      "description": "Compare the outlet, cable and adapter one at a time. Tell a power problem from heat or a charge limit.",
+      "intro": "The charging icon does not always mean the battery percentage is rising. Start with the power source and check whether the icon appears when you connect it.",
+      "version": "Settings can vary by phone. Test a wired charger separately from wireless charging, and check which adapters your model supports.",
+      "steps": [
+        [
+          "Inspect the phone and accessories",
+          "Unplug the cable. If the port is wet, the case is swollen, there is a burning smell or the phone is unusually hot, do not reconnect it. For a normal check, use a compatible, undamaged adapter and cable."
+        ],
+        [
+          "Change only one part at a time",
+          "Use a known working wall outlet and look for the charging icon. If it is absent, try another compatible cable with the same adapter. Then compare adapters separately so you can tell what changed."
+        ],
+        [
+          "Compare the percentage while idle",
+          "Note the charge, turn the screen off and pause games or demanding apps. If the battery is completely flat, give the tested charger up to 30 minutes. Disconnect power if the phone overheats again."
+        ],
+        [
+          "Tell a charge limit from a loose connection",
+          "If charging stops around 80% with no other symptoms, check Battery settings for a charge limit. If the icon disappears even when the cable is still, compare a known-good set and do not wiggle the plug."
+        ]
+      ],
+      "checks": [
+        [
+          "A wall charger works but a laptop does not",
+          "A laptop port may supply less power. Compare with a suitable wall adapter rather than an unknown adapter."
+        ],
+        [
+          "The phone rings while unplugged but the display is black",
+          "The display may be the issue rather than the battery. Avoid repeatedly forcing a restart; check the maker’s guidance for your model."
+        ],
+        [
+          "The port feels loose or has visible dirt",
+          "Do not insert metal, a toothpick or liquids. Follow the maker’s cleaning guidance or seek service."
+        ]
+      ],
+      "safe": "Do not open the phone or charge it if there are signs of swelling, damage or moisture."
+    }
   }
 ]
