@@ -56,6 +56,33 @@ async function main(){
       return (await cache.keys()).length===8&&!document.getElementById("downloadOfflineGuides").disabled;
     },{timeout:30000,polling:120});
     await page.setOfflineMode(true);
+    await page.setOfflineMode(false);
+    await page.goto(base+"index.html",{waitUntil:"load"});
+    const windowsPack="techpomoshnik-shell-device-v1-windows-en";
+    await page.select("#offlineLibraryLanguage","windows-en");
+    await page.click("#downloadOfflineGuides");
+    await page.waitForFunction(async key=>{
+      const cache=await caches.open(key);
+      return (await cache.keys()).length===8&&!document.querySelector("#downloadOfflineGuides").disabled;
+    },{timeout:30000,polling:120},windowsPack);
+    disconnected=true;
+    const onlineReads=cameOnline;
+    await page.setOfflineMode(true);
+    const windowsGuide=await page.goto(base+"en/guide-89.html",{waitUntil:"load"});
+    assert.equal(windowsGuide.fromServiceWorker(),true);
+    await page.waitForSelector('[data-guide-favorite][data-guide-id="89"]');
+    await page.goto(base+"index.html",{waitUntil:"load"});
+    await page.select("#offlineLibraryLanguage","windows-en");
+    await page.waitForSelector("#removeOfflineGuides",{visible:true});
+    await page.click("#removeOfflineGuides");
+    await page.waitForFunction(async key=>!(await caches.keys()).includes(key),
+      {timeout:10000},windowsPack);
+    const removed=await page.goto(base+"en/guide-89.html",{waitUntil:"load"});
+    assert.equal(removed.fromServiceWorker(),true);
+    assert.ok(removed.status()===503||await page.$("[data-offline-recovery]"),
+      "After clearing the pack the uncached guide cannot be opened");
+    assert.equal(cameOnline,onlineReads,"The topic pack, its removal and the fallback did not read the origin");
+    disconnected=false;
     const basic=await page.goto(base+"en/guide-78.html",{waitUntil:"load"});
     assert.equal(basic.fromServiceWorker(),true);
     await page.waitForSelector('[data-guide-favorite][data-guide-id="78"]');
@@ -152,7 +179,7 @@ async function main(){
       await page.waitForSelector("[data-site-build]",{visible:true});
     }
     assert.equal(cameOnline,served,"No origin content was served during offline verification");
-    console.log("Both connection flows, browser Back/Forward, new saved guides and version page work with Chromium's real service worker offline ("+disconnectedCalls+" intercepted fallback attempts).");
+    console.log("Device-pack download/removal, USB/Wi-Fi flows, Back/Forward and saved guides work with Chromium's real service worker offline ("+disconnectedCalls+" intercepted fallback attempts).");
   }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));await fs.rm(tls,{recursive:true,force:true});}
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
