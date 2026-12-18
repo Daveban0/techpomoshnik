@@ -258,6 +258,9 @@ html[data-theme="dark"] .notice,html[data-theme="dark"] .note,html[data-theme="d
   background:#2a261b!important;color:#f3e8c8!important;border-color:#68552b!important;
 }
 html[data-theme="dark"] .notice strong,html[data-theme="dark"] .safety strong{color:#fde68a!important}
+:is(.notice,.safety,.note) a{color:#173c8e;text-decoration:underline;text-underline-offset:.16em}
+html[data-theme="dark"] :is(.notice,.safety,.note) a{color:#c4dbff!important}
+html[data-theme="dark"] .notice.stop strong{color:#ffe0da!important}
 html[data-theme="dark"] .guide-feedback-choice:last-child,html[data-theme="dark"] .guide-share-button.secondary{
   background:#1b2a3e!important;color:#dbeafe!important;border-color:#475569!important;
 }
