@@ -33,7 +33,13 @@ AVD
 media_args=(-no-audio)
 emulator=""
 cleanup() {
-  if [ -n "$emulator" ]; then kill "$emulator" 2>/dev/null || true; fi
+  if [ -n "$emulator" ]; then
+    if [ "${CHECK_LOCAL_MEDIA:-0}" = "1" ]; then
+      timeout 8 adb logcat -d -t 2000 2>/dev/null |
+        grep -Ei 'audio(record|flinger|track|stream|input|permission|routing)|audioserver|cr_Audio|cr_media|MediaStream|permission denied'         >"$proof/audio-logcat.txt" || true
+    fi
+    kill "$emulator" 2>/dev/null || true
+  fi
   if declare -F tp_stop_virtual_audio >/dev/null; then tp_stop_virtual_audio; fi
 }
 trap cleanup EXIT

@@ -44,8 +44,8 @@ def main() -> None:
     android = "{http://schemas.android.com/apk/res/android}"
     manifest = ET.parse(MANIFEST).getroot()
     permissions = {item.attrib.get(android+"name") for item in manifest.findall("uses-permission")}
-    require(permissions == {"android.permission.CAMERA", "android.permission.RECORD_AUDIO"},
-            "Only the explicit camera and microphone tests can ask for Android permissions; no internet or storage access")
+    require(permissions == {"android.permission.CAMERA", "android.permission.RECORD_AUDIO", "android.permission.MODIFY_AUDIO_SETTINGS"},
+            "Only explicit camera/microphone permissions plus WebView audio routing are present; no internet or storage access")
     features = {item.attrib.get(android+"name"): item.attrib.get(android+"required") for item in manifest.findall("uses-feature")}
     require(len(features) == 4 and all(value == "false" for value in features.values()),
             "Microphone and camera features must not be required for installation")

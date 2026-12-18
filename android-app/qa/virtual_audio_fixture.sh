@@ -7,14 +7,15 @@ tp_start_virtual_audio() {
     sudo apt-get -qq install -y --no-install-recommends pulseaudio pulseaudio-utils ffmpeg
   fi
   tp_audio_dir="$(mktemp -d "${RUNNER_TEMP:-/tmp}/tp-audio.XXXXXX")"
-  mkdir -m 700 "$tp_audio_dir/runtime" "$tp_audio_dir/state"
-  export PULSE_RUNTIME_PATH="$tp_audio_dir/runtime" PULSE_STATE_PATH="$tp_audio_dir/state"
-  export PULSE_SERVER="unix:$tp_audio_dir/native"
+  mkdir -m 700 "$tp_audio_dir/pulse" "$tp_audio_dir/state"
+  export XDG_RUNTIME_DIR="$tp_audio_dir"
+  export PULSE_RUNTIME_PATH="$tp_audio_dir/pulse" PULSE_STATE_PATH="$tp_audio_dir/state"
+  export PULSE_SERVER="unix:$PULSE_RUNTIME_PATH/native"
   export PULSE_SINK=tp_silent_output
   export PULSE_SOURCE=tp_fixture_input.monitor
   # The private socket is inside the runner's 0700 directory. Load no hardware devices.
   pulseaudio -n --daemonize=no --exit-idle-time=-1 --use-pid-file=no --log-target=stderr \
-    -L "module-native-protocol-unix socket=$tp_audio_dir/native auth-anonymous=1" \
+    -L "module-native-protocol-unix socket=$PULSE_RUNTIME_PATH/native auth-anonymous=1" \
     -L "module-null-sink sink_name=tp_fixture_input rate=48000 channels=1" \
     -L "module-null-sink sink_name=tp_silent_output rate=48000 channels=2" \
     >"$where/pulse-fixture.log" 2>&1 &
@@ -38,7 +39,7 @@ tp_start_virtual_audio() {
   tp_audio_tone=$!
   sleep 1
   kill -0 "$tp_audio_tone"
-  export QEMU_AUDIO_DRV=pa QEMU_PA_SOURCE="$PULSE_SOURCE" QEMU_PA_SINK="$PULSE_SINK"
+  export QEMU_AUDIO_DRV=pa QEMU_PA_SERVER="$PULSE_SERVER" QEMU_PA_SOURCE="$PULSE_SOURCE" QEMU_PA_SINK="$PULSE_SINK"
 }
 
 tp_stop_virtual_audio() {
