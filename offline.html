@@ -1,18 +1,19 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10234c">
-  <meta name="robots" content="noindex,follow">
-  <title>Нет подключения — TechПомощник</title>
-  <link rel="stylesheet" href="site.css">
-  <style>
-    body{min-height:100vh;display:grid;place-items:center;margin:0;padding:24px;background:#080e1c;color:#f4f7ff;font:16px/1.6 system-ui,sans-serif}
-    main{width:min(600px,100%);padding:clamp(24px,6vw,44px);border:1px solid #283651;border-radius:24px;background:#121c30;text-align:center}
-    .icon{font-size:48px}.brand{font-weight:800;color:#ffd34d}h1{margin:12px 0;font-size:clamp(27px,6vw,38px)}p{color:#a7b2c7}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}a{display:inline-block;padding:11px 15px;border-radius:11px;background:#1d4ed8;color:white;text-decoration:none;font-weight:700}
-    @media(prefers-color-scheme:light){body{background:#f3f6fb;color:#172033}main{background:white;border-color:#dbe3ee}p{color:#64748b}}
-  </style>
-</head>
-<body><main><div class="icon" aria-hidden="true">📡</div><div class="brand">⚡ TechПомощник</div><h1>Сейчас нет подключения</h1><p>Эта страница ещё не сохранена на устройстве. Подключись к интернету и открой её один раз — после этого она будет доступна офлайн.</p><div class="actions"><a href="index.html">Открыть главную</a> <a href="index.html#downloaded-guides">К скачанным инструкциям</a><a href="tools.html">Проверки, доступные офлайн</a><a href="en/index.html">English</a></div></main></body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Страница пока недоступна офлайн · Техпомощник</title><meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="offline-recovery.css">
+<script src="site-theme.js"></script><script src="offline-recovery.js" defer></script></head>
+<body class="recovery-page">
+<main class="recovery-panel" aria-labelledby="recovery-title" data-offline-recovery>
+<div class="recovery-brand"><span aria-hidden="true">⚡</span> Техпомощник</div>
+<h1 id="recovery-title">Страница пока недоступна офлайн</h1>
+<p>Не обязательно начинать заново. Если библиотека или инструкция были скачаны на этом устройстве, открой их ниже.</p>
+<p data-recovery-status role="status" hidden></p>
+<div class="recovery-actions">
+<a class="recovery-primary" href="tools.html">Инструменты без подключения</a>
+<a href="index.html#downloaded-guides">Скачанные инструкции</a>
+<button type="button" class="recovery-retry" data-recovery-retry hidden>Повторить попытку</button>
+</div>
+<nav class="recovery-more" aria-label="Другие страницы"><a href="index.html">На главную</a> <a href="en/offline.html" lang="en">English</a></nav>
+</main></body></html>
