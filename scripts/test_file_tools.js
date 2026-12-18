@@ -40,3 +40,50 @@ for(const locale of ["","en/"]){
  assert.equal(w.localStorage.length,0);assert.deepEqual(traffic,[]);w.close();
 }
 console.log("Bilingual file-tool tests: bounded signatures, extensions, SHA formatting, binary/decimal rates, no network or storage, and Android fallback.");
+
+(async()=>{
+ for(const locale of ["","en/"]){
+  const {window:w}=new JSDOM(fs.readFileSync(path.join(root,locale,"file-tools.html"),"utf8"),{url:"https://appassets.androidplatform.net/assets/site/"+locale+"file-tools.html",runScripts:"outside-only"});
+  const doc=w.document, marker=doc.createElement("meta"), calls=[];
+  marker.name="techpomoshnik-native-app";doc.head.append(marker);
+  const bridge=w.TechPomoshnikLocalFile={postMessage(request){calls.push(request);}};
+  w.eval(code);
+  const q=(name)=>doc.querySelector("[data-file-"+name+"]");
+  const send=async(reply)=>{
+   bridge.onmessage({data:JSON.stringify(reply)});
+   await new Promise(setImmediate);
+  };
+  assert.equal(q("controls").hidden,false);
+  assert.equal(q("input").hidden,true);
+  assert.equal(q("native-pick").hidden,false);
+  q("native-pick").click();
+  assert.deepEqual(calls,["pick:1"]);
+  await send({id:"3",result:"picked",name:"wrong.pdf",size:8,prefix:""});
+  assert.equal(q("report").hidden,true);
+  await send({id:"1",result:"picked",name:"example.pdf",size:8,prefix:"JVBERi0xLjQ="});
+  assert.equal(q("report").hidden,false);
+  assert.equal(q("kind").textContent,"PDF");
+  assert.equal(q("name").textContent,"example.pdf");
+  q("hash-start").click();
+  assert.deepEqual(calls,["pick:1","hash:2"]);
+  assert.equal(q("native-pick").disabled,true);
+  const hash="a0".repeat(32);
+  q("hash-expected").value=hash;
+  await send({id:"2",result:"hashed",hash});
+  assert.equal(q("hash-match").dataset.result,"match");
+  assert.equal(q("hash-value").value,hash);
+  q("native-pick").click();
+  assert.equal(q("hash-start").disabled,true);
+  await send({id:"3",result:"cancel"});
+  assert.equal(q("hash-start").disabled,false);
+  assert.equal(q("hash-value").value,hash);
+  q("clear").click();
+  await send({id:"4",result:"cleared"});
+  assert.deepEqual(calls,["pick:1","hash:2","pick:3","clear:4"]);
+  assert.equal(q("report").hidden,true);
+  assert.equal(q("hash-value").value,"");
+  assert.equal(w.localStorage.length,0);
+  w.close();
+ }
+ console.log("Android bridge selection, stale responses, cancellation, comparison and clear verified in both locales.");
+})().catch(error=>{console.error(error);process.exitCode=1});

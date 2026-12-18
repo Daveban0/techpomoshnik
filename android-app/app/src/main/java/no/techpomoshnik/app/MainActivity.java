@@ -3,6 +3,10 @@ package no.techpomoshnik.app;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ContentResolver;
+import android.content.pm.PackageManager;
+import android.content.pm.ProviderInfo;
+import android.database.Cursor;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
@@ -15,6 +19,10 @@ import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Process;
+import android.provider.DocumentsContract;
+import android.provider.OpenableColumns;
+import android.util.Base64;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -73,6 +81,37 @@ public final class MainActivity extends Activity {
     private final ExecutorService documentIo = Executors.newSingleThreadExecutor();
     private BackupRequest backupRequest;
     private boolean backupFileBusy;
+    private static final int INSPECT_FILE_PICKER = 4082;
+    private final ExecutorService fileInspector = Executors.newSingleThreadExecutor();
+    private InspectRequest inspectPicker;
+    private Uri inspectedDocument;
+    private Long inspectedLength;
+    private boolean inspectBusy;
+    private long inspectRevision;
+
+    private static final class InspectRequest {
+        final String id;
+        final int generation;
+        final long revision;
+        final JavaScriptReplyProxy channel;
+        InspectRequest(String id, int generation, long revision, JavaScriptReplyProxy channel) {
+            this.id = id;
+            this.generation = generation;
+            this.revision = revision;
+            this.channel = channel;
+        }
+    }
+
+    private static final class FileMetadata {
+        final String name;
+        final Long length;
+        final byte[] prefix;
+        FileMetadata(String name, Long length, byte[] prefix) {
+            this.name = name;
+            this.length = length;
+            this.prefix = prefix;
+        }
+    }
 
     private static final class BackupRequest {
         final String id;
@@ -127,6 +166,7 @@ public final class MainActivity extends Activity {
         }
         webView.addJavascriptInterface(new NativeBridge(), "TechPomoshnikAndroid");
         connectBackupDocuments();
+        connectLocalFiles();
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -143,6 +183,9 @@ public final class MainActivity extends Activity {
             @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 pageGeneration++;
+                // A previously selected grant may never be reused across pages.
+                inspectPicker = null;
+                discardInspectedDocument();
                 updateBottomNavigation(url);
                 super.onPageStarted(view, url, favicon);
             }
@@ -468,6 +511,183 @@ public final class MainActivity extends Activity {
         updateBottomNavigation(webView == null ? START_URL : webView.getUrl());
     }
 
+    private boolean isTrustedFileToolsPage() {
+        if (webView == null || webView.getUrl() == null) return false;
+        Uri page = Uri.parse(webView.getUrl());
+        return LocalFileReport.isFileToolsPage(page.getScheme(), page.getHost(), page.getPort(), page.getEncodedPath());
+    }
+
+    private void discardInspectedDocument() {
+        inspectRevision++;
+        inspectedDocument = null;
+        inspectedLength = null;
+    }
+
+    private boolean isPermittedUserDocument(Uri uri) {
+        if (uri == null || !ContentResolver.SCHEME_CONTENT.equals(uri.getScheme())
+                || uri.getAuthority() == null) return false;
+        try {
+            ProviderInfo provider = getPackageManager().resolveContentProvider(uri.getAuthority(), 0);
+            if (provider == null || provider.applicationInfo == null
+                    || provider.applicationInfo.uid == Process.myUid()) return false;
+            return DocumentsContract.isDocumentUri(this, uri)
+                    && checkUriPermission(uri, Process.myPid(), Process.myUid(),
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED;
+        } catch (RuntimeException invalid) {
+            return false;
+        }
+    }
+
+    private void connectLocalFiles() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return;
+        WebViewCompat.addWebMessageListener(webView, "TechPomoshnikLocalFile",
+                Collections.singleton("https://" + ASSET_HOST),
+                (view, message, origin, mainFrame, reply) -> {
+                    if (view != webView || !mainFrame || !activityVisible || !isTrustedFileToolsPage()
+                            || !"https".equals(origin.getScheme()) || !ASSET_HOST.equals(origin.getHost())
+                            || (origin.getPort() != -1 && origin.getPort() != 443)) return;
+                    String raw;
+                    try { raw = message.getData(); }
+                    catch (IllegalStateException wrongType) { return; }
+                    if (raw == null || raw.length() > 20 || !raw.matches("(?:pick|hash|clear):[0-9]{1,10}")) return;
+                    int cut = raw.indexOf(':');
+                    String operation = raw.substring(0, cut), id = raw.substring(cut + 1);
+                    if ("clear".equals(operation)) {
+                        discardInspectedDocument();
+                        replyInspection(new InspectRequest(id, pageGeneration, inspectRevision, reply),
+                                "cleared", null, null);
+                        return;
+                    }
+                    InspectRequest request = new InspectRequest(id, pageGeneration, inspectRevision, reply);
+                    if (inspectPicker != null || inspectBusy || backupRequest != null) {
+                        replyInspection(request, "busy", null, null);
+                        return;
+                    }
+                    if ("pick".equals(operation)) showInspectPicker(request);
+                    else if (inspectedDocument == null) replyInspection(request, "error", null, null);
+                    else if (inspectedLength != null && inspectedLength > LocalFileReport.MAX_HASH_BYTES)
+                        replyInspection(request, "large", null, null);
+                    else hashInspectedDocument(request, inspectedDocument);
+                });
+    }
+
+    @SuppressWarnings("deprecation")
+    private void showInspectPicker(InspectRequest request) {
+        Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        picker.addCategory(Intent.CATEGORY_OPENABLE);
+        picker.setType("*/*");
+        picker.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+        inspectPicker = request;
+        try {
+            startActivityForResult(picker, INSPECT_FILE_PICKER);
+        } catch (ActivityNotFoundException | SecurityException unavailable) {
+            inspectPicker = null;
+            replyInspection(request, "error", null, null);
+        }
+    }
+
+    private boolean currentInspection(InspectRequest request) {
+        return request != null && request.generation == pageGeneration
+                && request.revision == inspectRevision && isTrustedFileToolsPage();
+    }
+
+    private void selectedInspectFile(int resultCode, Intent result) {
+        InspectRequest request = inspectPicker;
+        inspectPicker = null;
+        if (!currentInspection(request)) return;
+        if (resultCode != RESULT_OK) {
+            replyInspection(request, "cancel", null, null);
+            return;
+        }
+        Uri uri = result == null ? null : result.getData();
+        if (!isPermittedUserDocument(uri)) {
+            replyInspection(request, "error", null, null);
+            return;
+        }
+        inspectBusy = true;
+        fileInspector.execute(() -> {
+            try {
+                FileMetadata meta = inspectMetadata(uri);
+                runOnUiThread(() -> {
+                    inspectBusy = false;
+                    if (!currentInspection(request)) return;
+                    inspectedDocument = uri;
+                    inspectedLength = meta.length;
+                    replyInspection(request, "picked", meta, null);
+                });
+            } catch (IOException | RuntimeException refused) {
+                runOnUiThread(() -> {
+                    inspectBusy = false;
+                    replyInspection(request, "error", null, null);
+                });
+            }
+        });
+    }
+
+    private FileMetadata inspectMetadata(Uri uri) throws IOException {
+        String name = "";
+        Long length = null;
+        String[] projection = {OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE};
+        try (Cursor row = getContentResolver().query(uri, projection, null, null, null)) {
+            if (row != null && row.moveToFirst()) {
+                int nameIndex = row.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (nameIndex >= 0 && !row.isNull(nameIndex)) {
+                    String display = row.getString(nameIndex);
+                    if (display != null) name = display.substring(0, Math.min(display.length(), 180))
+                            .replaceAll("[\\p{Cntrl}]", " ");
+                }
+                int sizeIndex = row.getColumnIndex(OpenableColumns.SIZE);
+                if (sizeIndex >= 0 && !row.isNull(sizeIndex) && row.getLong(sizeIndex) >= 0)
+                    length = row.getLong(sizeIndex);
+            }
+        }
+        try (InputStream stream = getContentResolver().openInputStream(uri)) {
+            if (stream == null) throw new IOException("document unavailable");
+            byte[] prefix = LocalFileReport.readPrefix(stream);
+            return new FileMetadata(name, length, prefix);
+        }
+    }
+
+    private void hashInspectedDocument(InspectRequest request, Uri uri) {
+        inspectBusy = true;
+        fileInspector.execute(() -> {
+            try {
+                // The SHA operation reopens only the last document picked on this page.
+                if (!isPermittedUserDocument(uri)) throw new IOException("document not permitted");
+                String checksum;
+                try (InputStream stream = getContentResolver().openInputStream(uri)) {
+                    if (stream == null) throw new IOException("document unavailable");
+                    checksum = LocalFileReport.sha256(stream, LocalFileReport.MAX_HASH_BYTES);
+                }
+                runOnUiThread(() -> {
+                    inspectBusy = false;
+                    replyInspection(request, "hashed", null, checksum);
+                });
+            } catch (IOException | RuntimeException refused) {
+                runOnUiThread(() -> {
+                    inspectBusy = false;
+                    replyInspection(request, "error", null, null);
+                });
+            }
+        });
+    }
+
+    private void replyInspection(InspectRequest request, String state, FileMetadata meta, String hash) {
+        if (!currentInspection(request)) return;
+        try {
+            JSONObject response = new JSONObject().put("id", request.id).put("result", state);
+            if (meta != null) {
+                response.put("name", meta.name);
+                response.put("size", meta.length == null ? JSONObject.NULL : meta.length);
+                response.put("prefix", Base64.encodeToString(meta.prefix, Base64.NO_WRAP));
+            }
+            if (hash != null) response.put("hash", hash);
+            request.channel.postMessage(response.toString());
+        } catch (JSONException | IllegalStateException ignored) {
+            // Never send an Android URI or file contents to the WebView.
+        }
+    }
+
     private boolean isBackupPage() {
         if (webView == null || webView.getUrl() == null) return false;
         Uri page = Uri.parse(webView.getUrl());
@@ -533,6 +753,10 @@ public final class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     protected void onActivityResult(int requestCode, int resultCode, Intent result) {
         super.onActivityResult(requestCode, resultCode, result);
+        if (requestCode == INSPECT_FILE_PICKER) {
+            selectedInspectFile(resultCode, result);
+            return;
+        }
         if (requestCode != BACKUP_PICKER) return;
         BackupRequest request = backupRequest;
         backupRequest = null;
@@ -712,6 +936,9 @@ public final class MainActivity extends Activity {
     protected void onDestroy() {
         backupRequest = null;
         documentIo.shutdownNow();
+        inspectPicker = null;
+        discardInspectedDocument();
+        fileInspector.shutdownNow();
         if (webView != null) {
             webView.stopLoading();
             webView.setWebChromeClient(null);

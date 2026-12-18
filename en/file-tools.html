@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>File tools · Tech Helper</title>
 <meta name="description" content="Check the size and first bytes of a file, then compare the detected type with its extension. Nothing is uploaded.">
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/file-tools.html">
@@ -31,6 +31,7 @@
 <div data-file-controls hidden>
 <label for="file-choice">Choose a file to check</label>
 <div class="file-actions"><input id="file-choice" type="file" data-file-input>
+<button type="button" class="file-primary" data-file-native-pick hidden>Choose one file on this device</button>
 <button type="button" data-file-clear hidden>Clear the file</button></div>
 <p data-file-status role="status" aria-live="polite"></p>
 <dl class="file-details" data-file-report aria-label="File details" hidden>

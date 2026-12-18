@@ -46,6 +46,32 @@
   const q=name=>host.querySelector("[data-file-"+name+"]");
   const controls=q("controls"), file=q("input"), clear=q("clear"), output=q("report"), status=q("status");
   const native=Boolean(document.querySelector('meta[name="techpomoshnik-native-app"]'));
+  const bridge = native && typeof window.TechPomoshnikLocalFile?.postMessage==="function"
+    ? window.TechPomoshnikLocalFile : null;
+  let pendingNative=null, sequence=0;
+  if(bridge) {
+    bridge.onmessage=event=>{
+      let reply;
+      try{reply=JSON.parse(event.data);}catch(_){return;}
+      if(!pendingNative||reply?.id!==pendingNative.id)return;
+      const job=pendingNative;pendingNative=null;
+      window.clearTimeout(job.timeout);
+      job.done(reply);
+    };
+  }
+  function nativeRequest(operation) {
+    return new Promise(resolve=>{
+      if(!bridge||pendingNative){resolve({result:"busy"});return;}
+      const id=String(++sequence);
+      const timeout=window.setTimeout(()=>{
+        if(pendingNative?.id!==id)return;
+        pendingNative=null;resolve({result:"error"});
+      },operation==="pick"?180000:35000);
+      pendingNative={id,timeout,done:resolve};
+      try{bridge.postMessage(operation+":"+id);}
+      catch(_) {window.clearTimeout(timeout);pendingNative=null;resolve({result:"error"});}
+    });
+  }
   const en=document.documentElement.lang==="en";
   const copy=en?{
     read:"Reading the first bytes on this device…", empty:"Empty file: there are no bytes to identify.",
@@ -53,19 +79,24 @@
     unknown:"Unknown or unsupported signature",zip:"ZIP-family container (including some APKs and documents)",
     mz:"MZ signature, often a Windows executable",bmff:"ISO media container, not an exact file type",
     mismatch:"The recognized family differs from the extension. This alone does not mean the file is dangerous.",
-    bytes:"bytes", selected:"File cleared."
+    bytes:"bytes", selected:"File cleared.", unnamed:"Selected document", unknownSize:"Size not reported by the file provider",
+    cancelled:"No file was selected.", picking:"Choose a local file in Android’s picker.",
+    refused:"Could not open the file here. Choose another file or open the web version.", large:"The file may be too large for this check."
   }:{
     read:"Читаем первые байты на этом устройстве…", empty:"Файл пуст: нет байтов для определения типа.",
     done:"Сведения готовы. Ничего не отправлено.", error:"Не удалось прочитать байты. Файл не изменён.",
     unknown:"Сигнатура не найдена или не поддерживается",zip:"Семейство ZIP (включая некоторые APK и документы)",
     mz:"Сигнатура MZ, часто у исполняемого файла Windows",bmff:"Семейство ISO Media, не точный тип файла",
     mismatch:"Семейство формата не совпадает с расширением. Это само по себе не означает, что файл опасен.",
-    bytes:"байт", selected:"Файл убран."
+    bytes:"байт", selected:"Файл убран.", unnamed:"Выбранный документ", unknownSize:"Приложение для файлов не сообщило размер",
+    cancelled:"Файл не выбран.", picking:"Выбери локальный файл в окне Android.",
+    refused:"Не удалось открыть файл здесь. Выбери другой или открой веб-версию.", large:"Файл может быть слишком большим для проверки."
   };
   const fmt=new Intl.NumberFormat(en?"en":"ru",{maximumFractionDigits:2});
   const typeNames={png:"PNG",jpeg:"JPEG",gif:"GIF",webp:"WebP",wave:"WAV / WAVE",pdf:"PDF",zip:copy.zip,
     seven:"7-Zip",rar:"RAR",gzip:"GZIP",mz:copy.mz,bmff:copy.bmff};
   function humanSize(value) {
+    if(value===null)return copy.unknownSize;
     const full=fmt.format(value)+" "+copy.bytes;
     if(value<1024)return full;
     const units=["KiB","MiB","GiB","TiB"];
@@ -103,18 +134,39 @@
     calc.addEventListener("input",()=>{result.textContent="";delete result.dataset.result;});
     calc.addEventListener("reset",()=>{result.textContent="";delete result.dataset.result;});
     use.addEventListener("click",()=>{
-      if(!selected||selected.size<=0)return;
+      if(!selected||!Number.isFinite(selected.size)||selected.size<=0)return;
       size.value=String(selected.size);sizeUnit.value="B";result.textContent="";delete result.dataset.result;rate.focus();
     });
-    afterSelection.push(()=>{use.hidden=!selected||selected.size===0;});
+    afterSelection.push(()=>{use.hidden=!selected||!Number.isFinite(selected.size)||selected.size<=0;});
     calc.hidden=false;
   }
-  if(native||typeof window.Blob?.prototype?.arrayBuffer!=="function") {
-    q("native").hidden=false;
-    return;
-  }
-
+  if(native) q("native").hidden=false;
+  if(!bridge&&(native||typeof window.Blob?.prototype?.arrayBuffer!=="function"))return;
   controls.hidden=false;
+  const nativePick=q("native-pick");
+  if(bridge) {
+    file.hidden=true;
+    const label=host.querySelector('label[for="file-choice"]');
+    if(label)label.hidden=true;
+    nativePick.hidden=false;
+    nativePick.addEventListener("click",async()=>{
+      if(pendingNative)return;
+      nativePick.disabled=true;clear.disabled=true;
+      const action=q("hash-start"), wasDisabled=action.disabled;
+      action.disabled=true;status.textContent=copy.picking;
+      const answer=await nativeRequest("pick");
+      nativePick.disabled=false;clear.disabled=false;action.disabled=wasDisabled;
+      if(answer.result==="cancel"){status.textContent=copy.cancelled;return;}
+      if(answer.result!=="picked"||typeof answer.name!=="string"|| typeof answer.prefix!=="string"
+        ||answer.prefix.length>44){status.textContent=copy.refused;return;}
+      try{
+        const prefix=Uint8Array.from(atob(answer.prefix),char=>char.charCodeAt(0));
+        if(prefix.length>32)throw Error("metadata response");
+        const size=Number.isSafeInteger(answer.size)&&answer.size>=0?answer.size:null;
+        await load({name:answer.name.slice(0,180)||copy.unnamed,size,prefix,localNative:true});
+      }catch(_){status.textContent=copy.refused;}
+    });
+  }
   async function load(next) {
     const target=++revision;
     selected=next;
@@ -128,7 +180,7 @@
     q("ext").textContent=ext?"."+ext:"—";q("kind").textContent="…";
     if(next.size===0){q("kind").textContent=copy.unknown;status.textContent=copy.empty;return;}
     try {
-      const bytes=new Uint8Array(await next.slice(0,32).arrayBuffer());
+      const bytes=next.localNative?next.prefix:new Uint8Array(await next.slice(0,32).arrayBuffer());
       if(target!==revision)return;
       const kind=classify(bytes);
       q("kind").textContent=typeNames[kind]??copy.unknown;
@@ -136,10 +188,15 @@
     }catch(_){if(target===revision){q("kind").textContent=copy.unknown;status.textContent=copy.error;}}
   }
   file.addEventListener("change",()=>load(file.files?.[0]??null));
-  clear.addEventListener("click",()=>{file.value="";load(null);status.textContent=copy.selected;file.focus();});
+  clear.addEventListener("click",()=>{
+    if(pendingNative)return;
+    if(bridge)nativeRequest("clear");
+    file.value="";load(null);status.textContent=copy.selected;
+    (bridge?nativePick:file).focus();
+  });
   const hashButton=q("hash-start"), hashControl=q("hash-controls"), hashStatus=q("hash-status");
   const hashValue=q("hash-value"), hashOutput=q("hash-output"), hashExpected=q("hash-expected"), match=q("hash-match");
-  if(window.isSecureContext && typeof window.crypto?.subtle?.digest==="function" && hashButton){
+  if((bridge||(window.isSecureContext && typeof window.crypto?.subtle?.digest==="function")) && hashButton){
     const maxBytes=64*1024*1024;
     const H=en?{
       choose:"Choose a file first.",limit:"This file exceeds the 64 MiB browser limit. Its checksum was not calculated.",
@@ -168,6 +225,7 @@
     }
     function ready(){
       hashButton.disabled=running||!selected||selected.size>maxBytes;
+      if(bridge){nativePick.disabled=running;clear.disabled=running;}
       if(!selected)hashStatus.textContent=H.choose;
       else if(selected.size>maxBytes)hashStatus.textContent=H.limit;
     }
@@ -182,11 +240,19 @@
       running=true;ready();hashValue.value="";hashOutput.hidden=true;verdict();
       hashStatus.textContent=H.working;
       try{
-        const bytes=await source.arrayBuffer();
+        let digest;
+        if(source.localNative) {
+          const reply=await nativeRequest("hash");
+          if(reply.result==="large"){if(target===revision)hashStatus.textContent=H.limit;return;}
+          if(reply.result!=="hashed"||typeof reply.hash!=="string"||!/^[0-9a-f]{64}$/.test(reply.hash))throw Error("native digest unavailable");
+          digest=reply.hash;
+        } else {
+          const bytes=await source.arrayBuffer();
+          if(target!==revision)return;
+          digest=toHex(await window.crypto.subtle.digest("SHA-256",bytes));
+        }
         if(target!==revision)return;
-        const result=await window.crypto.subtle.digest("SHA-256",bytes);
-        if(target!==revision)return;
-        hashValue.value=toHex(result);hashOutput.hidden=false;
+        hashValue.value=digest;hashOutput.hidden=false;
         hashStatus.textContent=H.ready;verdict();
       }catch(_){if(target===revision)hashStatus.textContent=H.error;}
       finally{running=false;ready();}

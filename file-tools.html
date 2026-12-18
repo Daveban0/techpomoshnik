@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Инструменты для файлов · ТехПомощник</title>
 <meta name="description" content="Узнай размер, проверь первые байты и сравни тип файла с расширением. Ничего не загружается на сервер.">
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/file-tools.html">
@@ -31,6 +31,7 @@
 <div data-file-controls hidden>
 <label for="file-choice">Выбрать файл для проверки</label>
 <div class="file-actions"><input id="file-choice" type="file" data-file-input>
+<button type="button" class="file-primary" data-file-native-pick hidden>Выбрать один файл на устройстве</button>
 <button type="button" data-file-clear hidden>Убрать файл</button></div>
 <p data-file-status role="status" aria-live="polite"></p>
 <dl class="file-details" data-file-report aria-label="Прочитанные сведения" hidden>
