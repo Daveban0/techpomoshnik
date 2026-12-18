@@ -38,7 +38,7 @@
     const size=decimal(rawSize),rate=decimal(rawRate);
     if(size===null||rate===null||size<=0||rate<=0||!Object.hasOwn(sizeUnits,sizeUnit)||!Object.hasOwn(rateUnits,rateUnit))return null;
     const seconds=size*sizeUnits[sizeUnit]/(rate*rateUnits[rateUnit]);
-    return Number.isFinite(seconds)?seconds:null;
+    return Number.isFinite(seconds)&&seconds>0&&seconds<=Number.MAX_SAFE_INTEGER?seconds:null;
   }
   window.TechPomoshnikFileTools=Object.freeze({classify,getExtension,expectedHex,toHex,transferEstimate});
   const host=document.querySelector("[data-file-tools]");
@@ -110,14 +110,8 @@
   if(calc){
     const size=q("transfer-size"),sizeUnit=q("transfer-size-unit"),rate=q("transfer-rate"),rateUnit=q("transfer-rate-unit");
     const use=q("transfer-use"),result=q("transfer-result");
-    const paint=()=>{
-      const seconds=transferEstimate(size.value,sizeUnit.value,rate.value,rateUnit.value);
-      delete result.dataset.result;
-      if(seconds===null){
-        result.textContent=en?"Enter a positive size and rate. For decimals use a dot or comma.":"Введи положительный размер и скорость. Для дробного числа подойдут точка или запятая.";
-        result.dataset.result="different";
-        return;
-      }
+    const other=q("transfer-other"),otherUnit=q("transfer-other-unit"),compare=q("transfer-compare");
+    function duration(seconds) {
       let total=Math.ceil(seconds);
       const day=Math.floor(total/86400);total%=86400;
       const hr=Math.floor(total/3600);total%=3600;
@@ -127,12 +121,38 @@
       if(hr)parts.push(fmt.format(hr)+(en?" h":" ч"));
       if(min)parts.push(fmt.format(min)+(en?" min":" мин"));
       if(sec&&!day&&!hr)parts.push(fmt.format(sec)+(en?" s":" с"));
-      result.textContent=(en?"About ":"Примерно ")+parts.join(" ")+(en?" at a steady rate.":" при постоянной скорости.");
+      return parts.join(" ");
+    }
+    function clearEstimate() { result.textContent="";delete result.dataset.result; }
+    const paint=()=>{
+      const seconds=transferEstimate(size.value,sizeUnit.value,rate.value,rateUnit.value);
+      clearEstimate();
+      if(seconds===null){
+        result.textContent=en?"Enter a positive size and rate within a realistic range.":"Введи положительный размер и скорость в разумных пределах.";
+        result.dataset.result="different";
+        return;
+      }
+      const first=(en?"About ":"Примерно ")+duration(seconds);
+      if(compare.open&&other.value.trim()){
+        const second=transferEstimate(size.value,sizeUnit.value,other.value,otherUnit.value);
+        if(second===null){
+          result.textContent=en?"Enter a valid second rate or clear that field.":"Укажи допустимую вторую скорость или очисти это поле.";
+          result.dataset.result="different";
+          return;
+        }
+        const roundedDifference=Math.abs(Math.ceil(second)-Math.ceil(seconds));
+        const summary=roundedDifference===0
+          ?(en?"Same time when rounded.":"После округления время совпадает.")
+          :(en?(second<seconds?"The second is faster by about ":"The first is faster by about "):
+             (second<seconds?"Вторая быстрее примерно на ":"Первая быстрее примерно на "))+duration(roundedDifference)+".";
+        result.textContent=(en?"First: ":"Первая: ")+duration(seconds)+(en?". Second: ":". Вторая: ")+duration(second)+". "+summary;
+      }else result.textContent=first+(en?" at a steady rate.":" при постоянной скорости.");
       result.dataset.result="match";
     };
     calc.addEventListener("submit",event=>{event.preventDefault();paint();});
-    calc.addEventListener("input",()=>{result.textContent="";delete result.dataset.result;});
-    calc.addEventListener("reset",()=>{result.textContent="";delete result.dataset.result;});
+    calc.addEventListener("input",clearEstimate);
+    calc.addEventListener("reset",clearEstimate);
+    compare.addEventListener("toggle",clearEstimate);
     use.addEventListener("click",()=>{
       if(!selected||!Number.isFinite(selected.size)||selected.size<=0)return;
       size.value=String(selected.size);sizeUnit.value="B";result.textContent="";delete result.dataset.result;rate.focus();

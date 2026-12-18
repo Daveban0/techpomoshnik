@@ -46,6 +46,7 @@
 
 <section class="file-panel" id="file-checksum" aria-labelledby="checksum-title">
 <h2 id="checksum-title">Check a SHA-256 checksum</h2><p>Compare a downloaded file with the SHA-256 published by a trusted source. Select it above, then compute a checksum.</p><p>Up to 64 MiB. This checks the file against a known copy; a match does not prove the file is safe.</p>
+<p><a href="guide-60.html">How to verify a file with SHA-256</a>.</p>
 <p data-file-hash-unavailable>This check needs JavaScript, a secure connection and a browser that supports choosing local files.</p>
 <div data-file-hash-controls hidden>
 <button type="button" class="file-primary" data-file-hash-start disabled>Calculate SHA-256</button>
@@ -73,6 +74,13 @@
 <input id="transfer-rate" data-file-transfer-rate type="text" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="50"></div><div>
 <label for="transfer-rate-unit">Rate unit</label>
 <select id="transfer-rate-unit" data-file-transfer-rate-unit><option value="Mbit/s">Mbit/s</option><option value="MB/s">MB/s</option><option value="MiB/s">MiB/s</option></select></div></div>
+<details class="file-hint" data-file-transfer-compare><summary>Compare a second rate</summary>
+<div class="file-transfer-grid"><div><label for="transfer-other">Second transfer rate</label>
+<input id="transfer-other" type="text" inputmode="decimal" maxlength="20" autocomplete="off" data-file-transfer-other placeholder="100"></div>
+<div><label for="transfer-other-unit">Second rate unit</label>
+<select id="transfer-other-unit" data-file-transfer-other-unit>
+<option value="Mbit/s">Mbit/s</option><option value="MB/s">MB/s</option><option value="MiB/s">MiB/s</option></select></div></div>
+</details>
 <div class="file-actions">
 <button type="button" data-file-transfer-use hidden>Use the selected file</button><button type="submit" class="file-primary">Estimate time</button><button type="reset">Reset</button>
 </div>

@@ -46,6 +46,7 @@
 
 <section class="file-panel" id="file-checksum" aria-labelledby="checksum-title">
 <h2 id="checksum-title">Сверка контрольной суммы SHA-256</h2><p>Сверь скачанный файл с SHA-256, опубликованной в доверенном источнике. Выбери файл выше, затем вычисли контрольную сумму.</p><p>До 64 МиБ. Тест сверяет файл с известной копией; совпадение само по себе не доказывает безопасность.</p>
+<p><a href="guide-60.html">Как сверить файл по SHA-256</a>.</p>
 <p data-file-hash-unavailable>Для проверки нужен JavaScript, защищённое соединение и браузер с выбором локальных файлов.</p>
 <div data-file-hash-controls hidden>
 <button type="button" class="file-primary" data-file-hash-start disabled>Вычислить SHA-256</button>
@@ -73,6 +74,13 @@
 <input id="transfer-rate" data-file-transfer-rate type="text" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="50"></div><div>
 <label for="transfer-rate-unit">Единица скорости</label>
 <select id="transfer-rate-unit" data-file-transfer-rate-unit><option value="Mbit/s">Мбит/с</option><option value="MB/s">МБ/с</option><option value="MiB/s">МиБ/с</option></select></div></div>
+<details class="file-hint" data-file-transfer-compare><summary>Сравнить со второй скоростью</summary>
+<div class="file-transfer-grid"><div><label for="transfer-other">Вторая скорость</label>
+<input id="transfer-other" type="text" inputmode="decimal" maxlength="20" autocomplete="off" data-file-transfer-other placeholder="100"></div>
+<div><label for="transfer-other-unit">Единица второй скорости</label>
+<select id="transfer-other-unit" data-file-transfer-other-unit>
+<option value="Mbit/s">Мбит/с</option><option value="MB/s">МБ/с</option><option value="MiB/s">МиБ/с</option></select></div></div>
+</details>
 <div class="file-actions">
 <button type="button" data-file-transfer-use hidden>Взять размер выбранного файла</button><button type="submit" class="file-primary">Посчитать время</button><button type="reset">Сбросить</button>
 </div>

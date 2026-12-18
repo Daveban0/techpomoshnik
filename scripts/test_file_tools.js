@@ -37,6 +37,20 @@ for(const locale of ["","en/"]){
  calc.dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
  assert.equal(input("result").dataset.result,"match");
  assert.match(input("result").textContent,locale?/1 min/:/1 мин/);
+ const details=input("compare");
+ details.open=true;
+ input("other").value="2,5";input("other-unit").value="MB/s";
+ calc.dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
+ assert.match(input("result").textContent,locale?/First: 1 min. Second: 30 s.*faster by about 30 s/:/Первая: 1 мин. Вторая: 30 с.*Вторая быстрее примерно на 30 с/);
+ input("other").value="1.25";
+ calc.dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
+ assert.match(input("result").textContent,locale?/Same time when rounded/:/время совпадает/);
+ input("other").value="-20";
+ calc.dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
+ assert.equal(input("result").dataset.result,"different");
+ details.open=false;
+ calc.dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));
+ assert.match(input("result").textContent,locale?/About 1 min/:/Примерно 1 мин/);
  assert.equal(w.localStorage.length,0);assert.deepEqual(traffic,[]);w.close();
 }
 console.log("Bilingual file-tool tests: bounded signatures, extensions, SHA formatting, binary/decimal rates, no network or storage, and Android fallback.");
