@@ -1438,5 +1438,95 @@
       ],
       "safe": "Do not open the mouse or spray liquid into its switches for this check. Browser events cannot identify a damaged component."
     }
+  },
+  {
+    "id": 67,
+    "platform": "android",
+    "icon": "🔋",
+    "source": "https://support.google.com/android/answer/7664692",
+    "diagnostic": "battery-tools.html",
+    "related": [
+      2,
+      63,
+      26
+    ],
+    "ru": {
+      "title": "Как сравнить расход батареи Android до и после изменения",
+      "description": "Сделай два сравнимых замера процента и времени. Отличи заметное изменение от округления.",
+      "intro": "Чтобы понять, помогла ли настройка, не нужно полностью разряжать телефон. Сравни два обычных периода работы в похожих условиях.",
+      "version": "В процентах батареи есть округление. Меню расхода и возможность показать проценты зависят от модели.",
+      "steps": [
+        [
+          "Выбери один вопрос для измерения",
+          "Например, сравни одинаковое чтение с обычной и меньшей яркостью. Не меняй одновременно яркость, сеть и энергосбережение: тогда не узнаешь, что именно повлияло."
+        ],
+        [
+          "Запиши начало и конец без зарядки",
+          "Сними телефон с зарядки, отметь процент и время начала. Через похожий промежуток снова запиши процент. Если отошёл далеко от роутера или включил навигацию, запиши это: такой замер нельзя считать копией первого."
+        ],
+        [
+          "Повтори при похожем сценарии",
+          "На том же устройстве измени только выбранную настройку. По возможности держи похожую яркость (если сравниваешь не её), сеть, длительность и активность. Запиши ещё одну пару значений."
+        ],
+        [
+          "Сравни расход, а не здоровье батареи",
+          "Внеси оба замера в калькулятор. Он показывает, сколько процентных пунктов уходило за час в каждом периоде. Если разница мала или ушёл только один пункт, повтори замер подольше, вместо того чтобы делать вывод о поломке."
+        ]
+      ],
+      "checks": [
+        [
+          "Процент мало изменился за короткое время",
+          "Округление может скрывать разницу. Выбери более длинный обычный сценарий, не нагружая телефон специально."
+        ],
+        [
+          "Расход вырос после обновления или переноса",
+          "Фоновые обновления и синхронизация могут временно отличать этот период от обычного. Сравни снова, когда они закончатся."
+        ],
+        [
+          "Хочешь понять, какое приложение выделяется",
+          "Посмотри «Батарея → Использование батареи», если такой раздел есть. Сравни одинаковые периоды, не отключая нужные уведомления ради проверки."
+        ]
+      ],
+      "safe": "Не проводи замер при вздутии, запахе, необычном нагреве или повреждении. Калькулятор не измеряет износ аккумулятора и не предсказывает время работы."
+    },
+    "en": {
+      "title": "Compare Android battery drain before and after a change",
+      "description": "Take two comparable readings and tell a useful difference from charge-percentage rounding.",
+      "intro": "You do not need to drain the phone completely to see whether a setting helps. Compare normal use in two similar periods.",
+      "version": "Settings can vary. Battery percentages are rounded and the battery-usage menu depends on the device.",
+      "steps": [
+        [
+          "Pick one question to test",
+          "For example, compare the same reading activity at two brightness levels. Do not change brightness, network and battery saver together or you will not know which setting made a difference."
+        ],
+        [
+          "Record a start and end while unplugged",
+          "Disconnect the charger and note the starting charge and time. Record them again after a normal period of use. If you changed networks or started navigation, note that the runs are not directly comparable."
+        ],
+        [
+          "Repeat in similar conditions",
+          "Change only the setting you chose. Keep the network, duration and activity similar, and hold brightness steady unless that is what you are testing. Record the second pair of values."
+        ],
+        [
+          "Compare observed drain, not battery health",
+          "Enter both measurements in the calculator. It shows percentage points used per hour in each period. If the difference is small or the charge moved only one point, repeat with a longer session rather than concluding the battery is faulty."
+        ]
+      ],
+      "checks": [
+        [
+          "Charge barely moved in a short session",
+          "Rounding can hide the difference. Use a longer period of ordinary activity rather than stressing the phone."
+        ],
+        [
+          "Drain increased after an update or transfer",
+          "Background updates and syncing can make that period unlike ordinary use. Compare again after those tasks have finished."
+        ],
+        [
+          "You want to see which app stands out",
+          "Check Battery → Battery usage if the device offers it. Compare similar periods and do not disable notifications you depend on just for the test."
+        ]
+      ],
+      "safe": "Do not run a test if the phone is swollen, unusually hot, damaged or smells wrong. The calculator does not measure battery wear or predict runtime."
+    }
   }
 ]

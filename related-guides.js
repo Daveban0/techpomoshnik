@@ -863,7 +863,8 @@
     63:[2,51,25],
     64:[13,55,57],
     65:[27,44,42],
-    66:[38,54,18]
+    66:[38,54,18],
+    67:[2,63,26]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -935,6 +936,7 @@
       64: ["В Windows не слышно микрофон или звук слишком тихий", "Проверь системный индикатор входа, выбранный микрофон и доступ для конкретной программы."],
       65: ["На Wear OS не получается добавить циферблат", "Проверь, установлен ли циферблат на часах, есть ли он в списке и совместим ли он с моделью."],
       66: ["Мышь делает двойной клик вместо одного", "Сравни одиночные нажатия, настройку Проводника и поведение другой мыши. Не меняй скорость наугад."],
+      67: ["Как сравнить расход батареи Android до и после изменения", "Сделай два сравнимых замера процента и времени. Отличи заметное изменение от округления."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1003,6 +1005,7 @@
       64: ["Your Windows microphone is silent or too quiet", "Check the system input meter, selected microphone and permission for the affected app."],
       65: ["A new watch face will not appear on Wear OS", "Check which device installed the face, whether it appears on the watch, and whether it is compatible."],
       66: ["Your mouse double-clicks when you press once", "Compare separate presses, File Explorer settings and another mouse before changing double-click speed."],
+      67: ["Compare Android battery drain before and after a change", "Take two comparable readings and tell a useful difference from charge-percentage rounding."],
     },
   };
   // END RELATED GUIDE PREVIEWS

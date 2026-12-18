@@ -147,6 +147,13 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"battery-tools.html",
+  ru:{title:"Сравнение расхода батареи",desc:"Сравни два ручных замера или засеки время одного замера.",
+      terms:/^(?:батаре|аккумулятор|заряд)[а-я]*$/u,
+      require:/^(?:замер|сравн|расход)[а-я]*$/u},
+  en:{title:"Battery drain comparison",desc:"Compare two manual measurements or time a session.",
+      terms:/^(?:battery|charge)$/u,
+      require:/^(?:drain|compare|measurement)$/u}},
  {url:"prep.html",
   ru:{title:"Чек-листы подготовки",desc:"Проверь данные перед обновлением, переносом на телефон или ремонтом.",
       terms:/^(?:обновлен|перенос|ремонт|сервис)[а-я]*$/u,
