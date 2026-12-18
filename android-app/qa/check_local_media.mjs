@@ -86,7 +86,7 @@ async function choosePermission(resource,allow){
     return page.includes(button)&&page;
   },"No visible system permission dialog for "+resource,6);
   const description=xml.match(/text="([^"]*)" resource-id="[^"]+\/permission_message"/)?.[1]||"";
-  const intended=resource==="camera"?/camera|take pictures(?: and record video)?/i:/microphone|record audio/i;
+  const intended=resource==="camera"?/camera|take (?:pictures|photos)(?: and record video)?/i:/microphone|record audio/i;
   const other=resource==="camera"?/record audio|microphone/i:/record video|take pictures|camera/i;
   assert.match(description,intended,"Android asked for the intended resource");
   assert.doesNotMatch(description,other,"The other sensor was not requested");

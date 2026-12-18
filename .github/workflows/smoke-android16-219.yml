@@ -1,0 +1,43 @@
+name: Check exact Android 1.1.219 on Android 16
+on:
+  push:
+    branches:
+      - qa/android16-219
+    paths:
+      - .github/workflows/smoke-android16-219.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fetch and verify exact candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/Daveban0/techpomoshnik/actions/artifacts/17227076124 --jq .workflow_run.head_sha | grep -Fx 2a62534b74d5b87d48606325976fb11332a2d5a8
+          gh api repos/Daveban0/techpomoshnik/actions/artifacts/17227076124/zip > artifact.zip
+          printf '%s  artifact.zip\n' f556ca31dac76db83acb36bdc713ecd2e571e7142d44e32549de672d2a58c084 | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' a004b1687dd56c20ebf0cbcfd8a9292384d16859158cf9a52ba8aeaaf165c19f | sha256sum --check
+          python android-app/sync_site.py --check-apk TechPomoshnik.apk
+      - name: Check reading, both locales, offline connection and Android permission handling
+        env:
+          CHECK_GUIDE_BROWSING: "1"
+          CHECK_LOCAL_MEDIA: "1"
+          CHECK_SHELL_VERSION: "97"
+        run: bash android-app/qa/run_native_readability.sh TechPomoshnik.apk 1.1.219
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-16-219-proof
+          path: visual-proof/
+          retention-days: 7
+          if-no-files-found: warn

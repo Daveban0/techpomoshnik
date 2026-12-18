@@ -4,18 +4,18 @@ apk=$1
 version=$2
 root="$(cd "$(dirname "$0")" && pwd)"
 sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-export ANDROID_AVD_HOME="${RUNNER_TEMP:-/tmp}/techpomoshnik-readability-avd"
+export ANDROID_AVD_HOME="${RUNNER_TEMP:-/tmp}/techpomoshnik-readability36-avd"
 export PATH="$sdk/platform-tools:$PATH"
-name=readability34
+name=readability36
 proof="$PWD/visual-proof"
 dir="$ANDROID_AVD_HOME/$name.avd"
 mkdir -p "$dir" "$proof"
 test -c /dev/kvm
 if [ ! -w /dev/kvm ]; then sudo chmod 666 /dev/kvm; fi
-"$sdk/cmdline-tools/latest/bin/sdkmanager" "system-images;android-34;default;x86_64" "platform-tools" "emulator"
-printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-34\n' "$dir" >"$ANDROID_AVD_HOME/$name.ini"
+"$sdk/cmdline-tools/latest/bin/sdkmanager" "system-images;android-36;google_apis;x86_64" "platform-tools" "emulator"
+printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-36\n' "$dir" >"$ANDROID_AVD_HOME/$name.ini"
 cat >"$dir/config.ini" <<'AVD'
-AvdId=readability34
+AvdId=readability36
 abi.type=x86_64
 hw.cpu.arch=x86_64
 hw.cpu.ncore=2
@@ -25,9 +25,9 @@ hw.lcd.density=240
 hw.ramSize=2048
 hw.gpu.enabled=yes
 hw.keyboard=yes
-image.sysdir.1=system-images/android-34/default/x86_64/
+image.sysdir.1=system-images/android-36/google_apis/x86_64/
 disk.dataPartition.size=1536M
-tag.id=default
+tag.id=google_apis
 AVD
 "$sdk/emulator/emulator" -list-avds | grep -Fx "$name"
 media_args=(-no-audio)
