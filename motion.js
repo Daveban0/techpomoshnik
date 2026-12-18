@@ -31,12 +31,35 @@
     if (!hubs || !wrap) return;
     const english = doc.documentElement.lang === "en";
     const words = english ? {
-      title: "Troubleshooting demo", button: "Replay", next: "Next step", steps: "Demo steps",
-      label: ["Find", "Check", "Fix"], stages: ["Wi-Fi not responding", "Checking the connection", "Connection restored"]
+      title: "Example: from symptom to checks",button:"Replay",next:"Next stage",
+      steps:"Example steps",examples:"Choose a diagnostic example",open:"Open this checklist",
+      label:["Find","Check","Next"]
     } : {
-      title: "Демо диагностики", button: "Повторить", next: "Дальше", steps: "Шаги демонстрации",
-      label: ["Найти", "Проверить", "Решить"], stages: ["Wi-Fi не отвечает", "Проверяем соединение", "Связь восстановлена"]
+      title:"Пример: от симптома к проверке",button:"Повторить",next:"Дальше",
+      steps:"Шаги примера",examples:"Выбрать пример диагностики",open:"Открыть эту проверку",
+      label:["Найти","Проверить","Дальше"]
     };
+    const examples = [
+      {
+        name:english?"Wi-Fi":"Wi-Fi",device:"Android",issue:"network",
+        text:english?["Wi-Fi not responding","Check the connection and try another site","Choose the next step based on what worked"]
+          :["Wi-Fi не отвечает","Сравниваем подключение и другой сайт","Выбираем следующий шаг по результату"],
+        path:"M12 78h28l14-25 16 25h23l15-46 17 46h24l20-62 24 79 21-48 18 31h30l16-17 13 17h42",
+        points:[[54,53],[169,16],[278,61]]
+      },{
+        name:english?"Headphones":"Наушники",device:"Windows",issue:"pc-bluetooth-audio",
+        text:english?["Headphones connect but stay silent","Select the Windows output and test playback","Compare a quiet recording and a call"]
+          :["Наушники подключены, но молчат","Выбираем выход Windows и проверяем звук","Сравниваем тихую запись и звонок"],
+        path:"M12 74h25l12-18 13 26 13-26 13 18h20l13-36 12 52 15-67 14 67 15-30 13 14h20l16-21 15 33 16-26h38",
+        points:[[49,56],[147,23],[241,53]]
+      },{
+        name:english?"Watch GPS":"GPS часов",device:english?"Smartwatches":"Умные часы",issue:"watch-workout-map",
+        text:english?["A workout has no route map","Check location access and wait for GPS","Compare the watch and phone after a short test"]
+          :["У тренировки нет карты маршрута","Проверяем геопозицию и ждём GPS","После пробы сравниваем часы и телефон"],
+        path:"M12 90h31l24-40h37l21 21 22-20h32l28-24h21l16 31h26l24-22h39",
+        points:[[67,50],[207,27],[294,36]]
+      }
+    ];
     const meter = doc.createElement("section");
     meter.className = "motion-scope";
     meter.setAttribute("aria-label", words.title);
@@ -45,6 +68,7 @@
         <span class="motion-scope-title"><i></i>${words.title}</span>
         <button type="button" class="motion-replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 1 1 2 7.5M4 5v5h5"/></svg><span>${words.button}</span></button>
       </div>
+      <div class="motion-example-choices" role="group" aria-label="${words.examples}">${examples.map((example,index)=>`<button type="button" data-motion-example="${index}" aria-pressed="${index===0}">${example.name}</button>`).join("")}</div>
       <div class="motion-scope-graph" aria-hidden="true">
         <svg viewBox="0 0 350 112" fill="none" aria-hidden="true" focusable="false">
           <defs>
@@ -68,7 +92,8 @@
         </svg>
       </div>
       <div class="motion-scope-status"><strong></strong><span>01 / 03</span></div>
-      <div class="motion-scope-stages" role="group" aria-label="${words.steps}">${words.label.map((label, index) => `<button type="button"><b>0${index + 1}</b> ${label}</button>`).join("")}</div>`;
+      <div class="motion-scope-stages" role="group" aria-label="${words.steps}">${words.label.map((label, index) => `<button type="button"><b>0${index + 1}</b> ${label}</button>`).join("")}</div>
+      <a class="motion-example-open" href="diagnostics.html#guided-check">${words.open} <span aria-hidden="true">→</span></a>`;
     wrap.classList.add("motion-home-wrap");
     // On narrow screens real shortcuts appear before the optional illustration.
     wrap.append(meter);
@@ -78,6 +103,11 @@
     const count = meter.querySelector(".motion-scope-status span");
     const stages = [...meter.querySelectorAll(".motion-scope-stages button")];
     const dial = meter.querySelector(".motion-scope-dial");
+    const exampleButtons=[...meter.querySelectorAll("[data-motion-example]")];
+    const exampleLink=meter.querySelector(".motion-example-open");
+    const trace=[...meter.querySelectorAll(".motion-scope-track, .motion-scope-line")];
+    const points=[...meter.querySelectorAll(".motion-scope-node")];
+    let selectedExample=0;
     let userControlled = false;
     let current = 0;
     let playing = false;
@@ -86,7 +116,7 @@
       current = index;
       meter.dataset.stage = String(index + 1);
       status.setAttribute("aria-live", keyboard ? "polite" : "off");
-      status.textContent = words.stages[index];
+      status.textContent = examples[selectedExample].text[index];
       count.textContent = `0${index + 1} / 03`;
       stages.forEach((stage, i) => {
         if (i === index) stage.setAttribute("aria-current", "step");
@@ -120,7 +150,26 @@
       button.querySelector("span").textContent = setting?.matches ? words.next : words.button;
       if (setting?.matches) stopScene();
     }
-    setStage(0);
+    function chooseExample(index, user=false) {
+      const example=examples[index];
+      if(!example)return;
+      if(user){userControlled=true;stopScene();}
+      selectedExample=index;
+      const query=new URLSearchParams({device:example.device,issue:example.issue});
+      exampleLink.href="diagnostics.html?"+query.toString()+"#guided-check";
+      trace.forEach(path=>path.setAttribute("d",example.path));
+      points.forEach((point,i)=>{
+        point.setAttribute("cx",String(example.points[i][0]));
+        point.setAttribute("cy",String(example.points[i][1]));
+      });
+      exampleButtons.forEach((choice,i)=>choice.setAttribute("aria-pressed",String(i===index)));
+      setStage(0,user);
+      if(user)play(meter.querySelector(".motion-scope-graph"),[
+        {opacity:.38,transform:"translateY(8px) scale(.988)"},{opacity:1,transform:"translateY(0) scale(1)"}
+      ],{id:"tp-example-change",duration:390});
+    }
+    exampleButtons.forEach((choice,index)=>choice.addEventListener("click",()=>chooseExample(index,true)));
+    chooseExample(0);
     syncPreference();
     setting?.addEventListener?.("change", syncPreference);
     button.addEventListener("click", () => {

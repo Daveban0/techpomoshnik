@@ -94,6 +94,12 @@ function boot(file, reduced = false) {
     quietMeter.querySelector(".motion-scope-stages button:last-child").click();
     assert.equal(quietMeter.dataset.stage, "3", "Reduced-motion visitors may jump directly to a stage");
     assert.ok(!quietMeter.classList.contains("motion-scene-playing"));
+    quietMeter.querySelector('[data-motion-example="1"]').click();
+    assert.equal(quietMeter.dataset.stage, "1");
+    assert.match(quietMeter.querySelector(".motion-example-open").getAttribute("href"), /device=Windows&issue=pc-bluetooth-audio/);
+    quietMeter.querySelector('[data-motion-example="2"]').click();
+    assert.match(quietMeter.querySelector(".motion-example-open").getAttribute("href"), /issue=watch-workout-map/);
+    assert.equal(quietMeter.querySelectorAll('.motion-example-choices [aria-pressed="true"]').length,1);
     assert.equal(quiet.seen.length, 0);
     quiet.window.close();
 
