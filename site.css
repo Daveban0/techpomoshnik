@@ -398,6 +398,9 @@ html[data-theme="dark"] .keyboard-check textarea:focus-visible,html[data-theme="
 html[data-theme="dark"] .diagnostic-resume{background:#1b3050;color:#e3efff;border-color:#7896c6}
 html[data-theme="dark"] .diagnostic-resume small{color:#c3d6f1}
 #detail-title{scroll-margin-top:6rem}
+.diagnostic-empty p{margin:0 0 10px}
+.diagnostic-empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.diagnostic-empty-actions .action{min-height:44px;display:inline-flex;align-items:center;text-align:center;justify-content:center;overflow-wrap:anywhere}
 .start-hubs{margin:0 0 28px;color:#172033}
 .start-hubs h2{margin:0 0 3px;font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.2}
 .start-hubs-intro{margin:0 0 15px;color:#46566d}

@@ -317,7 +317,30 @@ function renderIssues(){
  const searchItems=all.map(issue=>({title:issue.name,desc:issue.desc,cat:issue.category,issue}));
  const found=window.rankGuideSearch(searchItems,state.query,state.filter,"en").map(result=>result.issue);
  document.getElementById("issue-count").textContent=localizedCount(found.length,["подходящий вариант","подходящих варианта","подходящих вариантов"],["matching issue","matching issues"]);
- if(!found.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=ui.emptySearch;grid.append(empty);return;}
+ if(!found.length){
+  const empty=document.createElement("div");
+  empty.className="empty diagnostic-empty";
+  const message=document.createElement("p");
+  message.textContent=ui.emptySearch;empty.append(message);
+  const actions=document.createElement("div");actions.className="diagnostic-empty-actions";
+  if(state.filter&&window.rankGuideSearch(searchItems,state.query,"","en").length){
+   actions.append(makeButton("action","Search all topics",()=>{
+    state.filter="";renderIssues();
+    window.TechPomoshnikDiagnosticsProgress.save(state,"issues",document.documentElement.lang);
+    document.getElementById("issue-search").focus({preventScroll:true});
+   }));
+  }
+  if(state.query.trim()&&window.localGuideSearch){
+   const link=document.createElement("a");
+   const url=new URL("index.html",window.location.href);
+   window.localGuideSearch.write(url,state.query.trim());
+   link.href=url.href;
+   link.className="action";
+   link.textContent="Search the guides";actions.append(link);
+  }
+  if(actions.children.length)empty.append(actions);
+  grid.append(empty);return;
+ }
  found.forEach(issue=>{const b=makeButton("issue-card","",()=>openIssue(issue));const title=document.createElement("strong");title.textContent=issue.name;const desc=document.createElement("span");desc.textContent=issue.desc;const meta=document.createElement("div");meta.className="issue-meta";const category=document.createElement("span");category.className="pill";category.textContent=issue.category;const time=document.createElement("span");time.className="pill";time.textContent=ui.levelTime+": "+issue.time;meta.append(category,time);b.append(title,desc,meta);grid.append(b);});
 }
 function openIssue(issue){if(state.issue?.id!==issue.id)state.checked.clear();state.issue=issue;renderDetail();transitionScreen("detail",true);}
