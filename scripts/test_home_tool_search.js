@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
+const { readFileSync, readdirSync } = require("node:fs");
 const path = require("node:path");
 const { JSDOM } = require("jsdom");
 const root = path.join(__dirname, "..");
@@ -149,9 +149,10 @@ for(const locale of ["","en/"]){
  const grid=doc.getElementById("grid"),pager=doc.querySelector("[data-guide-pager]");
  const more=pager.querySelector("button"),status=pager.querySelector("[role=status]");
  const visible=()=>[...grid.querySelectorAll("a")].map(link=>link.getAttribute("href"));
+ const inventory=readdirSync(path.join(root,locale)).filter(file=>/^guide-\d{2}\.html$/.test(file)).length;
  assert.equal(visible().length,12,"The first batch stays compact");
  assert.equal(pager.hidden,false);
- assert.match(status.textContent,/12.*73/);
+ assert.match(status.textContent,new RegExp(`12.*${inventory}`));
  const first=visible();
  more.click();
  assert.deepEqual(visible().slice(0,12),first,"More does not replace existing cards");
@@ -163,11 +164,20 @@ for(const locale of ["","en/"]){
  assert.equal(window.history.state.guideBatch,undefined,"Changing the search resets its batch");
  type("");
  assert.equal(visible().length,12);
+ const queries=locale?["Android screen times out too soon","laptop screen turns off too quickly","watch will not wake with a gesture"]:["экран не тухнет на андроиде","ноутбук быстро уходит в сон","экран часов не просыпается от поднятия руки"];
+ for(const [index,query] of queries.entries()){
+  type(query);
+  const target="guide-"+(74+index)+".html";
+  assert.equal(visible()[0],target,query);
+  assert.equal(doc.querySelector("#guideAssistList a").getAttribute("href"),target);
+  assert.ok(!doc.querySelector('#toolSearchList a[href$="#screen-test"]'),"A timeout is not a request for the pixel test");
+ }
+ type("");
  let loops=0;
  while(!more.hidden&&loops++<10)more.click();
- assert.equal(visible().length,73);
- assert.equal(new Set(visible()).size,73,"Every guide remains reachable without duplicates");
- assert.match(status.textContent,/73.*73/);
+ assert.equal(visible().length,inventory);
+ assert.equal(new Set(visible()).size,inventory,"Every guide remains reachable without duplicates");
+ assert.match(status.textContent,new RegExp(`${inventory}.*${inventory}`));
  assert.equal(more.hidden,true);
  type("zznotfoundzz");
  assert.equal(pager.hidden,true,"The paginator stays hidden for an empty result");

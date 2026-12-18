@@ -114,6 +114,12 @@ function distanceOne(a,b){
 // Promote a precise guide only when the query includes both sides of a
 // common symptom (for example: a Windows device AND missing audio).
 const guideIntents=[
+ ["76", [/(?:^| )(?:час(?:ы|ах|ов|ам)|wear os)(?: |$)/u,/экран|запясть|циферблат|подняти[а-я]*/u,/гас[а-я]*|пробужд[а-я]*|просыпа[а-я]*|не включа[а-я]*|тайм ?аут|always on/u],
+        [/\b(?:watch|smartwatch|wear os)\b/u,/\b(?:screen|display|wrist|face|gesture|tilt)\b/u,/\b(?:timeout|time out|always on|wake\w*|goes dark|turns off)\b/u]],
+ ["74", [/(?:^| )(?:android|андроид[а-я]*|телефон[а-я]*|смартфон[а-я]*)(?: |$)/u,/экран[а-я]*|диспле[йяе]/u,/гас[а-я]*|тух[а-я]*|выключа[а-я]*|тайм ?аут|always on/u],
+        [/\b(?:android|phone|smartphone)\b/u,/\b(?:screen|display)\b/u,/\b(?:timeout|times? out|stays on|always on|goes dark|turns off|wont turn off)\b/u]],
+ ["75", [/(?:^| )(?:windows|винд[а-я]*|пк|ноут[а-я]*|комп(?:ьютер)?[а-я]*)(?: |$)/u,/экран[а-я]*|диспле[йяе]|монитор[а-я]*|в сон|спящ[а-я]* режим/u,/гас[а-я]*|тух[а-я]*|выключа[а-я]*|тайм ?аут|в сон|спящ[а-я]* режим/u],
+        [/\b(?:windows|pc|laptop|computer)\b/u,/\b(?:sleep|screen|display|monitor)\b/u,/\b(?:timeout|times? out|goes dark|goes to sleep|turns off|wont turn off|sleep too soon)\b/u]],
  ["57", [/(?:^| )(?:наушник|гарнитур)[а-я]*(?: |$)/u, /\b(?:windows|bluetooth)\b|(?:винд|блюту)[а-я]*/u, /звук[а-я]*|тишин[а-я]*/u, /подключ[а-я]*|сопряж[а-я]*/u],
         [/\b(?:headphones|headset|earbuds)\b/u,/\b(?:windows|bluetooth)\b/u,/\b(?:sound|audio|silent)\b/u,/\b(?:connect\w*|pair\w*|sees)\b/u]],
  ["51", [/телефон[а-я]*|\bandroid\b/u, /(?:\busb\b|кабел[а-я]*|компьютер[а-я]*|(?:^| )пк(?: |$))/u, /только заряжа[а-я]*|передач[а-я]* файлов|не видит/u],
@@ -294,13 +300,15 @@ function rankToolSearch(query,language,native){
  const words=normalize(query).split(" ").filter(Boolean);
  if(!words.length)return [];
  const lang=language==="en"?"en":"ru";
+ const context=contextualGuideWeights(normalize(query),language);
+ const timeoutIssue=["guide-74.html","guide-75.html","guide-76.html"].some(id=>context.has(id));
  const inputTerms=toolDefs.find(tool=>tool.kind==="input")[lang].terms;
  const standard=toolDefs.filter(tool=>{
   if(native&&tool.native===false)return false;
   const {terms,skip,require,condition}=tool[lang];
   if(require&&!words.some(word=>require.test(word)))return false;
   if(condition&&!words.some(word=>condition.test(word)))return false;
-  if(tool.kind==="display"&&words.some(word=>inputTerms.test(word)))return false;
+  if(tool.kind==="display"&&(timeoutIssue||words.some(word=>inputTerms.test(word))))return false;
   return words.some(word=>terms.test(word))&&!words.some(word=>skip?.test(word));
  }).map(tool=>({url:tool.url,title:tool[lang].title,desc:tool[lang].desc}));
  const explicit=String(query||"").slice(0,160).match(/(?:^|[^a-z0-9])0x([0-9a-f]{8})(?![a-z0-9])/i)?.[1]?.toLowerCase();

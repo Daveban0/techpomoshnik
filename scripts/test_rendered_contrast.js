@@ -11,7 +11,7 @@ const puppeteer = require("puppeteer-core");
 const root = path.resolve(__dirname, "..");
 const bundled = path.join(root, "android-app/app/src/main/assets/site");
 const mime = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
-const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "guide-06.html", "guide-16.html", "guide-33.html"];
+const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "guide-06.html", "guide-16.html", "guide-33.html", "guide-74.html", "guide-75.html", "guide-76.html"];
 const minimum = 4.5;
 
 function serve() {
@@ -82,6 +82,21 @@ async function auditPage(page, url, name, platform, mobile) {
   const result = await page.goto(url + name, { waitUntil: "load" });
   assert.equal(result.status(), 200, name);
   await auditVisible(page, name);
+  if (name === "index.html") {
+    const more = "[data-guide-pager] button";
+    const countCards = () => page.$$eval("#grid .card", cards=>cards.length);
+    assert.equal(await countCards(), 12);
+    const target = await page.$eval(more, el => {
+      const r=el.getBoundingClientRect();
+      return { w:r.width,h:r.height };
+    });
+    assert.ok(target.w>=44&&target.h>=44, "Show more needs a touch target of at least 44 px");
+    await page.focus(more);
+    await page.keyboard.press("Enter");
+    assert.equal(await countCards(), 24);
+    assert.equal(await page.evaluate(()=>document.activeElement===document.querySelectorAll("#grid .card")[12]?.querySelector("a")), true);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), true, "No horizontal page overflow");
+  }
   if (mobile && name === "index.html") {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), await page.evaluate(() => innerWidth));
     if (platform === "apk") {

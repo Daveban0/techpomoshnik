@@ -2068,5 +2068,275 @@
       ],
       "safe": "Adjust brightness or fonts when stopped and safe, not while navigating traffic or in the middle of a workout."
     }
+  },
+  {
+    "id": 74,
+    "platform": "android",
+    "icon": "📱",
+    "source": "https://support.google.com/pixelphone/answer/6111557",
+    "diagnostic": "diagnostics.html#screen-test",
+    "related": [
+      71,
+      2,
+      58
+    ],
+    "ru": {
+      "title": "Экран Android гаснет слишком быстро или не гаснет: настройка тайм-аута",
+      "description": "Найди время отключения экрана. Отличи настройку телефона от поведения видео, заставки и экрана блокировки.",
+      "intro": "Сначала проверь, что происходит в обычных настройках телефона без зарядки. Если экран вовремя гаснет там, а в навигаторе или видео нет, не меняй настройки для всего телефона наугад.",
+      "version": "На Google Pixel настройка находится в «Экран и касания → Тайм-аут экрана». На других моделях воспользуйся поиском по настройкам: «тайм-аут», «время отключения экрана» или «спящий режим».",
+      "steps": [
+        [
+          "Проверь, где именно это происходит",
+          "Отключи зарядку, открой любое системное меню и не трогай экран. Сравни время с тем же замером в приложении, где заметил проблему."
+        ],
+        [
+          "Подбери время отключения экрана",
+          "Запомни исходное значение. Если экран слишком быстро гаснет при чтении, увеличь задержку на один шаг. Если остаётся включённым без дела, попробуй более короткое время и повтори замер."
+        ],
+        [
+          "Проверь адаптивный тайм-аут и внимание к экрану",
+          "На некоторых моделях экран может погаснуть раньше, если телефон не используют, или оставаться включённым, пока на него смотрят. Если такие параметры есть, для сравнения меняй по одному и затем верни нужный."
+        ],
+        [
+          "Отличи выключение экрана от блокировки",
+          "После погасания нажми кнопку питания и проверь, требует ли телефон разблокировки. Если нет, проверь отдельно настройки блокировки: увеличение тайм-аута не должно отключать PIN или пароль."
+        ]
+      ],
+      "checks": [
+        [
+          "Не гаснет только на зарядке",
+          "Временно отсоедини зарядку. Если изменилось поведение, проверь заставку на зарядке и настройки приложения, открытого в этот момент."
+        ],
+        [
+          "В темноте видны только часы",
+          "Это может быть постоянно включённый экран блокировки, а не работающий яркий экран. Найди Always-on display или похожую настройку и сравни с выключенным режимом."
+        ],
+        [
+          "Проблема только в видео или навигаторе",
+          "Закрой воспроизведение или навигацию и проверь ещё раз. Некоторые приложения намеренно не дают экрану погаснуть во время работы."
+        ]
+      ],
+      "safe": "Для теста не отключай блокировку и не ставь постоянное включение. Если экран гаснет даже во время касаний во всех приложениях, тайм-аут может быть не причиной."
+    },
+    "en": {
+      "title": "Android screen times out too soon or stays on",
+      "description": "Find Android’s screen timeout and distinguish it from app behavior, the screen saver and the lock screen.",
+      "intro": "Start with an idle test in your phone’s Settings while it is unplugged. If Settings behaves normally and a video or navigation app does not, don’t change a phone-wide setting at random.",
+      "version": "Settings can vary. On a Google Pixel, look under Display & touch → Screen timeout. On other Android devices, use Settings search for screen timeout, screen off or sleep.",
+      "steps": [
+        [
+          "Find where it happens",
+          "Unplug the phone, open a system settings page, and take your hands off the screen. Time it and repeat in the app where you noticed the problem."
+        ],
+        [
+          "Adjust the screen timeout",
+          "Note the original value. Go one step longer if the screen switches off too soon while reading, or one step shorter if it stays on when idle. Repeat your test."
+        ],
+        [
+          "Check for adaptive timeout and screen attention",
+          "Some phones can turn the screen off early when it’s not in use or leave it on while you are looking at it. If offered, change one setting at a time for the test, then restore the behavior you want."
+        ],
+        [
+          "Separate screen-off from locking",
+          "Once the display goes dark, press the power button and check whether unlocking is required. If it is not, check the separate lock settings. You do not need to turn off your PIN or password."
+        ]
+      ],
+      "checks": [
+        [
+          "It stays on only while charging",
+          "Unplug it to compare. If the behavior changes, check the charging screen saver and the settings of the app currently open."
+        ],
+        [
+          "Only a dim clock remains",
+          "This may be the always-on lock screen, not an active bright display. Look for an always-on display setting and compare with it off."
+        ],
+        [
+          "It happens in a video or navigation app",
+          "Stop the video or route and try again. Some apps intentionally keep the display on while they are working."
+        ]
+      ],
+      "safe": "Keep screen locking enabled and avoid choosing an unlimited timeout for this test. If the screen goes dark during active touches in every app, timeout may not be the cause."
+    }
+  },
+  {
+    "id": 75,
+    "platform": "windows",
+    "icon": "🖥️",
+    "source": "https://support.microsoft.com/en-us/windows/experience/power-battery/power-settings-in-windows-11",
+    "diagnostic": "diagnostics.html?device=Windows&issue=external-display",
+    "related": [
+      52,
+      72,
+      5
+    ],
+    "ru": {
+      "title": "Экран Windows 11 гаснет слишком быстро: отключение дисплея и сон",
+      "description": "Настрой отдельно время выключения экрана и перехода компьютера в сон. Проверь питание от батареи и розетки.",
+      "intro": "Погасший экран не всегда означает сон. Если компьютер всё ещё выполняет задачи, начни с тайм-аута дисплея. Если отключается только внешний монитор, сравни его с экраном ноутбука.",
+      "version": "Путь в Windows 11: «Параметры → Система → Питание и батарея». В зависимости от версии раздел с тайм-аутами может называться «Экран и спящий режим».",
+      "steps": [
+        [
+          "Сравни экран и состояние компьютера",
+          "Сохрани работу. Оставь ноутбук с открытой крышкой без действий и засеки время с телефона. Отметь, оживает ли сразу экран от движения мыши или компьютеру требуется пробуждение."
+        ],
+        [
+          "Найди два независимых тайм-аута",
+          "Открой параметры питания. «Отключать экран через» управляет дисплеем. «Переводить устройство в спящий режим через» управляет сном компьютера. Не меняй оба сразу."
+        ],
+        [
+          "Настрой нужный режим питания",
+          "На ноутбуке параметры для батареи и розетки могут различаться. Запиши прежнее значение, измени только нужную строку и повтори проверку с тем же источником питания."
+        ],
+        [
+          "Проверь блокировку отдельно",
+          "Если вопрос в том, что Windows запрашивает вход, не убирай пароль. Win + L сразу блокирует компьютер; параметры входа и тайм-ауты питания относятся к разным задачам."
+        ]
+      ],
+      "checks": [
+        [
+          "Гаснет только внешний монитор",
+          "Проверь, остаётся ли включён встроенный экран. Посмотри, показывает ли монитор «Нет сигнала». Если да, проверь вход и кабель по инструкции для второго дисплея."
+        ],
+        [
+          "Гаснет, когда отходишь от компьютера",
+          "Если устройство поддерживает датчик присутствия, проверь параметры распознавания присутствия. На рабочем компьютере настройки могут управляться администратором."
+        ],
+        [
+          "Проблема появляется после закрытия крышки",
+          "Это отдельное действие питания, а не тайм-аут бездействия. Для сравнения повтори тест, оставив крышку открытой."
+        ]
+      ],
+      "safe": "Не выключай блокировку и не держи ноутбук активным с закрытой крышкой внутри сумки. Если экран пропадает во время работы, не своди проблему к таймеру сна."
+    },
+    "en": {
+      "title": "Windows 11 screen turns off too soon: display and sleep timeouts",
+      "description": "Set separate display and sleep timeouts. Test the applicable setting on battery power or while plugged in.",
+      "intro": "A dark screen does not always mean the PC is asleep. Start with the display timeout if the computer is still working. If only an external display loses its picture, compare it with the laptop’s built-in screen.",
+      "version": "Settings can vary. In Windows 11, go to Settings → System → Power & battery. Depending on the version, the timeout section may be called Screen and sleep or Screen, sleep & hibernate timeouts.",
+      "steps": [
+        [
+          "Compare the display and the PC",
+          "Save your work. Leave the laptop idle with the lid open and time it with another device. Note whether moving the mouse brings the picture back immediately or the computer needs to wake."
+        ],
+        [
+          "Find two separate timeouts",
+          "Open power settings. One setting turns off the display; another puts the PC to sleep. Avoid changing both at once."
+        ],
+        [
+          "Adjust the relevant power setting",
+          "On a laptop, plugged-in and battery values may be separate. Note the original value, change only the relevant row, then test on the same power source."
+        ],
+        [
+          "Check locking separately",
+          "If Windows is prompting you to sign in, you don’t need to disable your password. Windows key + L locks the PC immediately; sign-in options and power timeouts serve different purposes."
+        ]
+      ],
+      "checks": [
+        [
+          "Only the external screen goes dark",
+          "Check whether the built-in panel remains on and whether the monitor reports No signal. If it does, follow the external display guide to check the input and cable."
+        ],
+        [
+          "The screen goes dark when you walk away",
+          "On a compatible device, check presence sensing. A work or school PC may have organization-managed settings."
+        ],
+        [
+          "It starts after closing the lid",
+          "That is a separate power action, not an idle timeout. Repeat the test with the lid open."
+        ]
+      ],
+      "safe": "Leave screen locking enabled and do not keep an active laptop closed inside a bag. If the display goes blank during active use, do not assume the sleep timer caused it."
+    }
+  },
+  {
+    "id": 76,
+    "platform": "smartwatch",
+    "icon": "⌚",
+    "source": "https://support.google.com/googlepixelwatch/answer/12742648",
+    "diagnostic": "diagnostics.html#screen-test",
+    "related": [
+      26,
+      42,
+      73
+    ],
+    "ru": {
+      "title": "Экран Wear OS быстро гаснет или не просыпается от движения",
+      "description": "Различи тайм-аут яркого экрана, тусклый циферблат и пробуждение при поднятии запястья.",
+      "intro": "Тусклый циферблат может означать, что часы уже перешли в режим постоянно включённого экрана. Если жест не работает, сначала сравни его с физической кнопкой.",
+      "version": "На Pixel Watch время подсветки ищи в «Настройки → Экран → Тайм-аут экрана». На других часах меню и доступные значения зависят от модели.",
+      "steps": [
+        [
+          "Сравни кнопку, касание и поворот запястья",
+          "Разбуди часы кнопкой, дождись погасания и отдельно попробуй касание и жест. Если кнопка работает, а жест нет, это не обязательно неисправность дисплея."
+        ],
+        [
+          "Измени только время яркого экрана",
+          "Найди тайм-аут экрана, если часы позволяют его менять. Запиши исходное время, выбери ближайшее подходящее значение и повтори тест без касаний."
+        ],
+        [
+          "Проверь постоянно включённый экран",
+          "В разделе экрана найди Always-on display, если он предусмотрен. При включении часы могут показывать упрощённый тусклый циферблат. Если важнее заряд, сравни поведение с выключенной функцией."
+        ],
+        [
+          "Проверь жесты и режимы",
+          "Включи пробуждение при поднятии руки, если хочешь использовать этот жест. Проверь, не включены ли на время теста ночной режим, режим театра или экономия энергии: на некоторых моделях они отключают жесты или постоянный экран."
+        ]
+      ],
+      "checks": [
+        [
+          "Тусклый циферблат появляется слишком рано",
+          "Открой обычное меню, повтори замер и сравни с циферблатом. Вид тусклого циферблата зависит от оформления часов."
+        ],
+        [
+          "Проблема только ночью",
+          "Посмотри, не включается ли по расписанию режим сна. После теста верни его, если он нужен."
+        ],
+        [
+          "Не просыпается даже кнопкой",
+          "Проверь заряд. Если нет ни изображения, ни отметки зарядки, переходи к проверке питания часов, а не к изменению жестов."
+        ]
+      ],
+      "safe": "Не сбрасывай часы ради этой проверки. Меняй по одной настройке, чтобы понять её эффект на жесты и расход батареи."
+    },
+    "en": {
+      "title": "Wear OS screen goes dark too soon or will not wake with a gesture",
+      "description": "Distinguish the bright-screen timeout, the dim watch face and raise-to-wake behavior.",
+      "intro": "A dim watch face may be the normal always-on display. If a gesture does not wake the watch, compare it with the physical button first.",
+      "version": "Settings can vary. On a Pixel Watch, look for Settings → Display → Screen timeout. Menus and available intervals vary on other Wear OS watches.",
+      "steps": [
+        [
+          "Compare a button, tap and wrist gesture",
+          "Wake the watch with its button, wait for the display to go dark, then try a tap and a wrist gesture separately. A gesture failing on its own does not prove the display is broken."
+        ],
+        [
+          "Change only the active-screen timeout",
+          "Find Screen timeout if your model offers it. Note the previous setting, try the next suitable interval, and repeat the same test without touching the screen."
+        ],
+        [
+          "Check the always-on setting",
+          "In Display, look for Always-on display if it is available. The watch may show a simpler dim face when idle. If battery life matters more, compare with this setting off."
+        ],
+        [
+          "Check gestures and temporary modes",
+          "Enable tilt-to-wake if you want to use it. Look for bedtime, theater or battery-saving modes; some watches turn off certain wake gestures or the always-on display in these modes."
+        ]
+      ],
+      "checks": [
+        [
+          "The dim watch face shows up early",
+          "Time a normal settings menu and compare it with the face. The dim appearance varies by watch face."
+        ],
+        [
+          "It only happens at night",
+          "Check whether a bedtime schedule is active. Restore it after the test if you still need it."
+        ],
+        [
+          "The button also fails to wake the display",
+          "Check the battery. If there is no image or charging indicator, follow the watch charging guide before changing gestures."
+        ]
+      ],
+      "safe": "Do not reset your watch for this test. Change one setting at a time so you can tell what affects gestures and battery use."
+    }
   }
 ]

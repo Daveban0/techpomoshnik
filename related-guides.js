@@ -873,7 +873,10 @@
     70:[9,41,65],
     71:[25,58,67],
     72:[52,18,38],
-    73:[65,26,40]
+    73:[65,26,40],
+    74:[71,2,58],
+    75:[52,72,5],
+    76:[26,42,73]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -952,6 +955,9 @@
       71: ["Мелкий текст на Android: как увеличить шрифт и кнопки", "Настрой размер шрифта, масштаб интерфейса или только одно приложение. Проверь результат и узнай, как вернуть прежний вид."],
       72: ["Мелкий текст в Windows 11: размер шрифта, масштаб и контраст", "Сделай текст или весь интерфейс крупнее без снижения разрешения. Сравни результат на нужном мониторе."],
       73: ["Мелкий текст на Wear OS: как сделать уведомления читаемыми", "Сравни шрифт уведомлений, циферблат и яркость. Измени параметр, который мешает читать."],
+      74: ["Экран Android гаснет слишком быстро или не гаснет: настройка тайм-аута", "Найди время отключения экрана. Отличи настройку телефона от поведения видео, заставки и экрана блокировки."],
+      75: ["Экран Windows 11 гаснет слишком быстро: отключение дисплея и сон", "Настрой отдельно время выключения экрана и перехода компьютера в сон. Проверь питание от батареи и розетки."],
+      76: ["Экран Wear OS быстро гаснет или не просыпается от движения", "Различи тайм-аут яркого экрана, тусклый циферблат и пробуждение при поднятии запястья."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1027,6 +1033,9 @@
       71: ["Small Android text: make font and buttons easier to see", "Adjust text size, display size or a single app, then compare and undo the change if needed."],
       72: ["Small Windows 11 text: text size, display scale and contrast", "Make text or the whole interface larger without lowering resolution. Compare the result on the affected monitor."],
       73: ["Small Wear OS text: make watch notifications readable", "Compare notification text, your watch face and display brightness. Change the setting that actually helps."],
+      74: ["Android screen times out too soon or stays on", "Find Android’s screen timeout and distinguish it from app behavior, the screen saver and the lock screen."],
+      75: ["Windows 11 screen turns off too soon: display and sleep timeouts", "Set separate display and sleep timeouts. Test the applicable setting on battery power or while plugged in."],
+      76: ["Wear OS screen goes dark too soon or will not wake with a gesture", "Distinguish the bright-screen timeout, the dim watch face and raise-to-wake behavior."],
     },
   };
   // END RELATED GUIDE PREVIEWS
