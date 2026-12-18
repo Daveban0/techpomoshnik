@@ -728,3 +728,23 @@ html[data-theme="dark"] .diagnostic-quick-search li button:hover{background:#253
 .frame-metrics dd{margin:0;color:#174b8f;font-size:1.55rem;font-weight:800;font-variant-numeric:tabular-nums}
 html[data-theme="dark"] .frame-metrics dd{color:#bbdaff}
 @media(prefers-reduced-motion:reduce){.frame-track{display:none!important}}
+
+.android-download{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:12px;padding:clamp(12px,3vw,20px);margin:0 0 24px;border:1px solid #a9c5e1;border-radius:16px;background:#edf6ff;color:#203a59;scroll-margin-block-start:5rem}
+.android-download h2{margin:0 0 4px;font-size:1.24rem;line-height:1.22;color:inherit}
+.android-download p{margin:0 0 6px}
+.android-download details{font-size:.89rem}
+.android-download details p{margin-block:4px}
+.android-download summary{cursor:pointer;min-block-size:32px;padding-block:5px}
+.android-download-icon{display:grid;place-items:center;inline-size:42px;block-size:42px;background:#d6e8fe;color:#1b4d7f;border-radius:12px}
+.android-download-actions{display:grid;gap:4px;justify-items:start}
+.android-download-actions a{display:inline-flex;align-items:center;min-block-size:42px}
+a.android-download-primary{min-block-size:44px;padding:6px 12px;border-radius:9px;background:#1a477f;color:#fff;text-decoration:none;font-weight:720}
+html[data-theme="dark"] .android-download{background:#1b2f48;color:#e3efff;border-color:#7896c6}
+html[data-theme="dark"] .android-download-icon{background:#284970;color:#d7eaff}
+html[data-theme="dark"] a.android-download-primary{background:#b4d3ff;color:#102342!important}
+html.app-shell .android-download{display:none!important}
+#install-options{scroll-margin-block-start:5rem}
+@media(max-width:620px){
+ .android-download{grid-template-columns:auto minmax(0,1fr)}
+ .android-download-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;column-gap:12px}
+}
