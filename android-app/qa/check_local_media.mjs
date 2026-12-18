@@ -146,7 +146,28 @@ try {
     await expectWeb("location.hash==='#file-capacity' && document.querySelector('[data-file-capacity-form]')?.hidden===false",
       "Storage calculator was not reachable offline from the tools directory");
     await touch("[data-capacity-example]");
-    await expectWeb("document.querySelector('[data-capacity-summary]')?.dataset.result==='match'",
+    const matched="document.querySelector('[data-capacity-summary]')?.dataset.result==='match'";
+    // Some old emulator WebViews do not dispatch a click for a DevTools tap
+    // after a programmatic scroll. Also exercise the actual Android input.
+    if(!await until(()=>evalWeb(matched),"DevTools tap did not settle",6).catch(()=>false)){
+      const label=lang==="ru"?"Подставить пример":"Use an example";
+      adb("shell","uiautomator","dump","/sdcard/techpomoshnik-storage-ui.xml");
+      const xml=adb("shell","cat","/sdcard/techpomoshnik-storage-ui.xml");
+      const node=[...xml.matchAll(/<node\b[^>]+>/g)].map(m=>m[0])
+        .find(node=>node.includes('text="'+label+'"')||node.includes('content-desc="'+label+'"'));
+      const bounds=node?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+      if(bounds){
+        const [left,top,right,bottom]=bounds.slice(1).map(Number);
+        assert.ok(right>left&&bottom>top,"Android reported a visible calculator button");
+        adb("shell","input","tap",String(Math.round((left+right)/2)),String(Math.round((top+bottom)/2)));
+      }else{
+        const rect=await evalWeb(`(()=>{const e=document.querySelector('[data-capacity-example]'),r=e.getBoundingClientRect();
+          return {x:r.x+r.width/2,y:r.y+r.height/2,ratio:devicePixelRatio,host:[innerWidth,innerHeight],
+            focused:document.hasFocus(),visual:[visualViewport.offsetLeft,visualViewport.offsetTop,visualViewport.scale]};})()`);
+        throw Error("Android could not identify the calculator button: "+JSON.stringify(rect));
+      }
+    }
+    await expectWeb(matched,
       "The calculator did not produce its result after the Android sample button was tapped");
     const storage=await evalWeb(`(()=>{
       const val=k=>document.querySelector('[data-capacity-'+k+']');
