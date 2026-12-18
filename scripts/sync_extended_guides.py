@@ -112,7 +112,29 @@ def catalog_changes(entries):
                       "icon":item["icon"],"url":f"guide-{item['id']:02d}.html"})
     en=en[:a]+json.dumps(items,ensure_ascii=False,separators=(",",":"))+en[a+end:]
     en=re.sub(r'\b\d+ practical troubleshooting guides\b',f'{len(items)} practical troubleshooting guides',en)
-    return {"index.html":ru,"en/index.html":en}
+    return {"index.html": latest_guides(ru, entries, "ru"), "en/index.html": latest_guides(en, entries, "en")}
+
+def latest_guides(content, entries, lang):
+    start, end = " <!-- BEGIN LATEST GUIDE LINKS -->", " <!-- END LATEST GUIDE LINKS -->"
+    content = re.sub(re.escape(start) + r".*?" + re.escape(end) + r"\n", "", content, flags=re.S)
+    recent = entries[-3:][::-1]
+    label = "Recently added guides" if lang == "en" else "Новые инструкции"
+    summary = "New in the library" if lang == "en" else "Новое в библиотеке"
+    lines = []
+    for item in recent:
+        file = f"guide-{item['id']:02d}.html"
+        d = item[lang]
+        lines.append(f'  <li><a href="{file}">{escape(d["title"])}</a><p>{escape(d["description"])}</p></li>')
+    section = (start + "\n"
+        + f'<details id="new-guides" class="latest-guide-links"><summary>{summary}</summary>'
+        + f'<ul aria-label="{label}">\n' + "\n".join(lines)
+        + "\n</ul></details>\n" + end + "\n")
+    target = re.search(r'^ *<div class="guide-query-bar" id="guideQueryControls"', content, re.M)
+    if not target:
+        raise ValueError("Missing query-controls marker on home")
+    position = target.start()
+    return content[:position] + section + content[position:]
+
 
 def sitemap_changes(entries):
     s=text("sitemap.xml")
