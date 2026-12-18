@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Журнал проблем с техникой · ТехПомощник</title>
+<meta name="description" content="Сохраняй, что случилось и какие проверки уже прошёл. Записи остаются на этом устройстве."><meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/cases.html">
+<link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/cases.html">
+<link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/cases.html">
+<link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#10234c">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="cases.css">
+<script src="site-theme.js"></script>
+<script src="pwa.js" defer></script><script src="cases.js" defer></script>
+</head>
+<body class="case-page">
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+<header class="case-hero"><div class="case-wrap">
+<div class="library-brand"><a class="logo" href="index.html">⚡ ТехПомощник</a><a href="en/cases.html" lang="en" hreflang="en">English</a></div>
+<h1>Журнал проблем с техникой</h1><p>Запиши, что случилось, и возвращайся к проверкам, не начиная заново.</p>
+</div></header>
+<nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
+<main class="case-wrap" id="main-content" tabindex="-1">
+<p class="case-privacy">Только на этом устройстве. Не сохраняй пароли, коды, адреса и другие личные сведения. Не отправляется на сайт. <a href="privacy.html#local-data">Управление локальными данными</a>.</p>
+<noscript><p>Для журнала нужен включённый JavaScript. Без него по-прежнему можно пользоваться инструкциями.</p></noscript>
+<div data-case-workspace hidden>
+<p data-case-status role="status" aria-live="polite" aria-atomic="true"></p>
+<section data-case-editor class="case-surface" id="case-editor" aria-labelledby="case-editor-title" hidden>
+<h2 id="case-editor-title">Запись о проблеме</h2>
+<form action="#case-editor" method="get" data-case-form>
+<label for="case-title">Короткое название</label>
+<input id="case-title" data-case-field="title" type="text" maxlength="72" required spellcheck="false" autocomplete="off" placeholder="Например: пропадает звук в наушниках">
+<div class="case-fields"><div><label for="case-device">Устройство</label>
+<select id="case-device" data-case-field="device"><option value="android">Android</option><option value="windows">Windows</option><option value="watch">Умные часы</option><option value="other">Другое</option></select></div>
+<div><label for="case-state">Статус</label><select id="case-state" data-case-field="state"><option value="todo">Не начато</option><option value="doing">Проверяю</option><option value="done">Решено</option></select></div></div>
+<label for="case-observation">Что происходит</label>
+<textarea id="case-observation" data-case-field="observation" rows="3" maxlength="400" autocomplete="off" spellcheck="false"></textarea>
+<label for="case-attempts">Что уже пробовал и что получилось</label>
+<textarea id="case-attempts" data-case-field="attempts" rows="4" maxlength="650" autocomplete="off" spellcheck="false"></textarea>
+<div class="case-actions"><button type="submit" class="case-primary">Сохранить</button><button type="button" data-case-cancel>Отмена</button></div>
+</form>
+</section>
+<section class="case-surface" aria-labelledby="case-list-title">
+<div class="case-toolbar"><h2 id="case-list-title" tabindex="-1">Твои случаи</h2><button type="button" data-case-new class="case-primary">Добавить случай</button></div>
+<div class="case-filter" data-case-filters hidden>
+<label for="case-filter">Показать</label>
+<select id="case-filter" data-case-filter><option value="all">Все</option><option value="todo">Не начато</option><option value="doing">Проверяю</option><option value="done">Решено</option></select>
+</div>
+<p data-case-empty>Пока нет записей. Добавь первый случай, чтобы запомнить результаты.</p>
+<ul class="case-list" data-case-list aria-labelledby="case-list-title"></ul>
+</section>
+</div>
+<p><a href="diagnostics.html#guided-check">Открыть диагностику</a></p>
+</main>
+<footer class="case-wrap case-footer"><a href="index.html">Главная</a> · <a href="privacy.html">Управление локальными данными</a></footer>
+</body></html>

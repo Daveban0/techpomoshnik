@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device troubleshooting journal · Tech Helper</title>
+<meta name="description" content="Keep each problem and the checks you tried. Your entries stay on this device."><meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/cases.html">
+<link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/cases.html">
+<link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/cases.html">
+<link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon">
+<link rel="manifest" href="../site-en.webmanifest">
+<meta name="theme-color" content="#10234c">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../cases.css">
+<script src="../site-theme.js"></script>
+<script src="../pwa.js" defer></script><script src="../cases.js" defer></script>
+</head>
+<body class="case-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="case-hero"><div class="case-wrap">
+<div class="library-brand"><a class="logo" href="index.html">⚡ Tech Helper</a><a href="../cases.html" lang="ru" hreflang="ru">Русский</a></div>
+<h1>Device troubleshooting journal</h1><p>Record what went wrong, then pick up the checks without starting again.</p>
+</div></header>
+<nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
+<main class="case-wrap" id="main-content" tabindex="-1">
+<p class="case-privacy">Stays on this device. Leave out passwords, codes, addresses and other personal details. Nothing is sent to this site. <a href="privacy.html#local-data">Manage local data</a>.</p>
+<noscript><p>The journal needs JavaScript. You can still use the instructions without it.</p></noscript>
+<div data-case-workspace hidden>
+<p data-case-status role="status" aria-live="polite" aria-atomic="true"></p>
+<section data-case-editor class="case-surface" id="case-editor" aria-labelledby="case-editor-title" hidden>
+<h2 id="case-editor-title">Case details</h2>
+<form action="#case-editor" method="get" data-case-form>
+<label for="case-title">Short title</label>
+<input id="case-title" data-case-field="title" type="text" maxlength="72" required spellcheck="false" autocomplete="off" placeholder="For example: headphones lose sound">
+<div class="case-fields"><div><label for="case-device">Device</label>
+<select id="case-device" data-case-field="device"><option value="android">Android</option><option value="windows">Windows</option><option value="watch">Smartwatch</option><option value="other">Other</option></select></div>
+<div><label for="case-state">Status</label><select id="case-state" data-case-field="state"><option value="todo">Not started</option><option value="doing">Checking</option><option value="done">Solved</option></select></div></div>
+<label for="case-observation">What is happening?</label>
+<textarea id="case-observation" data-case-field="observation" rows="3" maxlength="400" autocomplete="off" spellcheck="false"></textarea>
+<label for="case-attempts">What did you try, and what happened?</label>
+<textarea id="case-attempts" data-case-field="attempts" rows="4" maxlength="650" autocomplete="off" spellcheck="false"></textarea>
+<div class="case-actions"><button type="submit" class="case-primary">Save</button><button type="button" data-case-cancel>Cancel</button></div>
+</form>
+</section>
+<section class="case-surface" aria-labelledby="case-list-title">
+<div class="case-toolbar"><h2 id="case-list-title" tabindex="-1">Your cases</h2><button type="button" data-case-new class="case-primary">Add a case</button></div>
+<div class="case-filter" data-case-filters hidden>
+<label for="case-filter">Show</label>
+<select id="case-filter" data-case-filter><option value="all">All cases</option><option value="todo">Not started</option><option value="doing">Checking</option><option value="done">Solved</option></select>
+</div>
+<p data-case-empty>No cases yet. Add your first one to remember what you tried.</p>
+<ul class="case-list" data-case-list aria-labelledby="case-list-title"></ul>
+</section>
+</div>
+<p><a href="diagnostics.html#guided-check">Open diagnostics</a></p>
+</main>
+<footer class="case-wrap case-footer"><a href="index.html">Home</a> · <a href="privacy.html">Manage local data</a></footer>
+</body></html>
