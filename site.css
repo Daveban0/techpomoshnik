@@ -626,7 +626,7 @@ html[data-theme="dark"] .guide-contents :is(a,summary):focus-visible{outline-col
 @media print{.guide-contents{display:none!important}}
 
 /* Web-only compact navigation: the unenhanced version wraps all controls. */
-@media(max-width:640px){
+@media(max-width:992px){
  html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav{position:relative}
  html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav-inner{flex-wrap:wrap;overflow:visible;padding:6px 12px;gap:6px}
  html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav-search{flex:1 1 11rem;min-width:0;margin:0}
@@ -640,6 +640,13 @@ html[data-theme="dark"] .guide-contents :is(a,summary):focus-visible{outline-col
  .mobile-nav-content[hidden]{display:none}
  .mobile-nav-content a{white-space:normal;min-height:44px;text-align:center}
  html[data-theme="dark"] .mobile-nav-toggle{background:#1b2a3e;border-color:#7893bd;color:#e3efff}
+}
+
+@media(min-width:993px){
+ html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav-inner{max-width:1230px;align-items:center;flex-wrap:wrap;overflow:visible;gap:.22rem}
+ html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav a{padding-inline:.57rem}
+ html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav-search{margin-right:.2rem}
+ html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav-search input{width:clamp(130px,15vw,200px)}
 }
 
 /* Resume unfinished work on this device without moving notes or creating a new history. */

@@ -13,7 +13,7 @@ async function scenario(file, native) {
   const doc = window.document;
   const mq = new window.EventTarget();
   mq.matches = true;
-  window.matchMedia = query => query.includes("640px") ? mq : new window.EventTarget();
+  window.matchMedia = query => query.includes("992px") ? mq : new window.EventTarget();
   if (doc.readyState === "loading") await new Promise(resolve => doc.addEventListener("DOMContentLoaded", resolve, { once: true }));
   const nav = doc.querySelector(".site-nav-inner");
   const links = [...nav.querySelectorAll("a")];

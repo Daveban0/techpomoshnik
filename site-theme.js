@@ -146,7 +146,7 @@ for (const type of ["pageswap", "pagereveal"]) {
     const panel = document.createElement("div");
     panel.id = "mobile-nav-content";
     panel.className = "mobile-nav-content";
-    const narrow = window.matchMedia("(max-width: 640px)");
+    const narrow = window.matchMedia("(max-width: 992px)");
 
     function setOpen(open, returnFocus = false) {
       // Move focus before hiding a focused link or control.
