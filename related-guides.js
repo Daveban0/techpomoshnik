@@ -751,7 +751,8 @@
     53:[42,28,46],
     54:[37,31,51],
     55:[15,17,6],
-    56:[20,36,3]
+    56:[20,36,3],
+    57:[20,6,13]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -813,6 +814,7 @@
       54: ["Windows не видит флешку или просит её отформатировать", "Проверь, где виден USB-накопитель и что означает RAW, не форматируя носитель с важными файлами."],
       55: ["Браузер не видит камеру или микрофон", "Отличи запрет конкретного сайта от системных разрешений и проверь, какое устройство выбрано для звонка."],
       56: ["На ноутбуке нет Wi-Fi, хотя телефон подключается", "Проверь один и тот же Wi-Fi на телефоне и ноутбуке, чтобы отличить сбой Windows от проблемы домашней сети."],
+      57: ["Bluetooth-наушники подключены, но Windows не выводит звук", "Проверь, куда Windows отправляет звук, почему молчит только одно приложение и отчего звук ухудшается в звонке."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -871,6 +873,7 @@
       54: ["Windows cannot see a USB drive or asks to format it", "Check where Windows can see the drive and what RAW means without formatting important files."],
       55: ["Your browser cannot access the camera or microphone", "Separate a site permission from a system setting and check which camera or microphone the call is using."],
       56: ["Your laptop has no Wi-Fi even though your phone connects", "Compare the same Wi-Fi network on both devices to tell a Windows issue from a home network problem."],
+      57: ["Bluetooth headphones connect but Windows plays no sound", "Check the selected output, single-app audio and why headphones can sound different in a call."],
     },
   };
   // END RELATED GUIDE PREVIEWS

@@ -538,5 +538,95 @@
       ],
       "safe": "Do not disable security or run random Wi-Fi repair tools. Change one thing at a time and note what happened."
     }
+  },
+  {
+    "id": 57,
+    "platform": "windows",
+    "icon": "🎧",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/bluetooth/fix-bluetooth-connected-but-no-sound-issue-on-windows",
+    "diagnostic": "diagnostics.html?device=Windows&issue=pc-audio",
+    "related": [
+      20,
+      6,
+      13
+    ],
+    "ru": {
+      "title": "Bluetooth-наушники подключены, но Windows не выводит звук",
+      "description": "Проверь, куда Windows отправляет звук, почему молчит только одно приложение и отчего звук ухудшается в звонке.",
+      "intro": "Статус «Подключено» не означает, что Windows выбрала наушники для звука. Сначала проверь обычное воспроизведение без звонка, затем настройки нужного приложения.",
+      "version": "В Windows 11 названия устройств зависят от модели наушников и версии системы.",
+      "steps": [
+        [
+          "Убавь громкость и выбери наушники для вывода",
+          "Открой «Параметры → Система → Звук» и выбери Bluetooth-наушники в разделе «Вывод». Запусти тихий системный тест или знакомую запись. Если звук остался в колонках, останови воспроизведение и ещё раз проверь выбранный выход."
+        ],
+        [
+          "Уточни, молчит ли только одна программа",
+          "Если системный тест слышен, открой микшер громкости и настройки звука самой программы. Сними выключение звука и выбери «По умолчанию» либо нужные наушники. Затем перезапусти только эту программу."
+        ],
+        [
+          "Отдельно проверь разговор и музыку",
+          "Если музыка звучит нормально, а в звонке портится, временно выбери встроенный микрофон ноутбука в приложении звонка, оставив наушники на вывод. Некоторые гарнитуры меняют режим при включении их микрофона. Если микрофон гарнитуры нужен, верни его после сравнения."
+        ],
+        [
+          "Проверь другое подключённое устройство",
+          "Если гарнитура одновременно подключена к телефону, останови звук на телефоне или на минуту отключи гарнитуру именно от него, не удаляя сопряжение. Повтори тест на ПК, потом верни подключение телефона."
+        ]
+      ],
+      "checks": [
+        [
+          "Наушники не появились в разделе «Вывод»",
+          "Проверь уровень заряда и статус Bluetooth. Если гарнитура не работает и после обычного отключения и подключения, переходи к отдельной инструкции по сопряжению."
+        ],
+        [
+          "Прерывания слышны и на другом устройстве",
+          "Проверь рядом с устройством, без стены между ним и наушниками. Если обычная запись прерывается на разных устройствах, вероятнее проблема в гарнитуре, но этот тест не определяет поломку."
+        ],
+        [
+          "Не слышит собеседник, а звук в наушниках есть",
+          "Вход и выход нужно проверять отдельно. Убедись, что не включён аппаратный Mute, в приложении выбран нужный микрофон и разрешён доступ именно этой программе."
+        ]
+      ],
+      "safe": "Не начинай с удаления драйвера, выключения защиты или перенастройки всех программ. Не используй случайные установщики драйверов и не проверяй в наушниках на полной громкости."
+    },
+    "en": {
+      "title": "Bluetooth headphones connect but Windows plays no sound",
+      "description": "Check the selected output, single-app audio and why headphones can sound different in a call.",
+      "intro": "A Connected label does not mean Windows is sending sound to your headphones. First test ordinary playback outside a call, then check the affected app.",
+      "version": "Settings can vary by Windows 11 version and headphone model.",
+      "steps": [
+        [
+          "Lower the volume and choose the headphones as output",
+          "Open Settings → System → Sound and select your Bluetooth headphones under Output. Play a quiet system test or a familiar recording. If sound still comes from speakers, pause and confirm the selected output."
+        ],
+        [
+          "Check whether only one app is silent",
+          "If the system test plays, check Volume mixer and the app’s audio settings. Unmute the app and select Default or your headphones. Restart that app rather than the whole PC."
+        ],
+        [
+          "Test music and calls separately",
+          "If music is fine but changes in a call, temporarily select the laptop’s built-in microphone in the calling app and leave the headphones as output. Some headsets change modes when using their own microphone. Restore your preferred mic afterward."
+        ],
+        [
+          "Check a second connected device",
+          "If your headset also connects to a phone, stop playback on the phone or disconnect only the headset from it without forgetting the pairing. Retest the PC and reconnect the phone afterward."
+        ]
+      ],
+      "checks": [
+        [
+          "The headphones never appear under Output",
+          "Check their battery level and Bluetooth status. If disconnecting and reconnecting does not help, see the separate pairing guide."
+        ],
+        [
+          "Audio drops on another device too",
+          "Test with the headset nearby and no wall in between. The headset may be the issue if ordinary playback drops on different devices, but this is not a hardware diagnosis."
+        ],
+        [
+          "You can hear the caller, but they cannot hear you",
+          "Input and output are separate. Check the physical mute button, the selected microphone and the permission for that specific app."
+        ]
+      ],
+      "safe": "Do not begin by uninstalling drivers, disabling protection or reconfiguring every app. Avoid unofficial driver installers and high test volumes."
+    }
   }
 ]
