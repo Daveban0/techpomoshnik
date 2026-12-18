@@ -22,6 +22,8 @@ jobs:
           curl -fsSL --retry 2 --max-time 40 https://github.com/Daveban0/techpomoshnik/releases/latest/download/TechPomoshnik.apk > current.apk
           printf '%s  current.apk\n' cad72c898e05d2a5203c964233c130b02f908b8ccce021f1646ef818212a34d4 | sha256sum --check
           python android-app/sync_site.py --check-apk current.apk
+      - name: Compare every public website asset with the packaged Android source
+        run: python android-app/verify_live_assets.py current.apk --release 222
       - name: Run real Chrome against the actual public website
         run: |
           npm ci
