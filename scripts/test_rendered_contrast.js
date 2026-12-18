@@ -66,16 +66,22 @@ async function assertAndroidHomePairs(page) {
   }
 }
 
-async function auditPage(page, url, name, platform, mobile) {
-  const result = await page.goto(url + name, { waitUntil: "load" });
-  assert.equal(result.status(), 200, name);
+async function auditVisible(page, label) {
   // CSS is exercised normally; bypass CSP only in this local test to attach axe.
-  await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  if (!(await page.evaluate(() => !!window.axe))) {
+    await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  }
   const failures = await page.evaluate(async () => {
     const audit = await axe.run(document, { runOnly: ["color-contrast"] });
     return audit.violations.flatMap(v => v.nodes.map(n => `${n.target.join(" ")}: ${n.any[0]?.data?.contrastRatio || "?"}:1`));
   });
-  assert.deepEqual(failures, [], name);
+  assert.deepEqual(failures, [], label);
+}
+
+async function auditPage(page, url, name, platform, mobile) {
+  const result = await page.goto(url + name, { waitUntil: "load" });
+  assert.equal(result.status(), 200, name);
+  await auditVisible(page, name);
   if (mobile && name === "index.html") {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), await page.evaluate(() => innerWidth));
     if (platform === "apk") {
@@ -94,12 +100,16 @@ async function checkReadingSettings(browser, origin) {
     const context = await browser.createBrowserContext();
     try {
       const p = await context.newPage();
+      await p.setBypassCSP(true);
       await p.setViewport({ width:393, height:850, isMobile:true, hasTouch:true });
       const media = theme => p.emulateMediaFeatures([{ name:"prefers-color-scheme",value:theme },{ name:"prefers-reduced-motion",value:"reduce" }]);
       await media("light");
       const home = `${origin}/${platform}/${locale}index.html`;
       await p.goto(home,{ waitUntil:"load" });
       if (platform === "apk") {
+        await p.click(".app-search-open");
+        await auditVisible(p, "open Android search");
+        await p.keyboard.press("Escape");
         await p.click(".app-tab[href='#app-more']");
         assert.equal(await p.$eval("#app-theme-mode",e=>e.value),"system");
         await p.select("#app-theme-mode","dark");
@@ -130,6 +140,10 @@ async function checkReadingSettings(browser, origin) {
       await p.click(stronger);
       assert.equal(await p.$eval("html",e=>e.dataset.strongerOutlines),"false");
       assert.equal(await p.evaluate(()=>localStorage.getItem("techpomoshnik-stronger-outlines")),null);
+      await p.goto(`${origin}/${platform}/${locale}diagnostics.html#guided-check`,{waitUntil:"load"});
+      await p.click("#device-grid button");
+      await p.waitForSelector("#diagnosticsSearchHelp",{visible:true});
+      await auditVisible(p,"dark guided diagnosis after choosing a device");
     } finally { await context.close(); }
   }
 }
@@ -140,9 +154,13 @@ async function main() {
   const origin = `http://127.0.0.1:${server.address().port}`;
   let browser;
   try {
+    const externalChrome = process.env.CHROME_BIN;
     browser = await puppeteer.launch({
-      executablePath: process.env.CHROME_BIN || await chromium.executablePath(),
-      args: [...chromium.args.filter(arg => arg !== "--single-process"), "--disable-dev-shm-usage"],
+      executablePath: externalChrome || await chromium.executablePath(),
+      args: externalChrome
+        ? ["--no-sandbox", "--disable-dev-shm-usage", "--disable-background-networking"]
+        : [...chromium.args.filter(arg => arg !== "--single-process"), "--disable-dev-shm-usage"],
+      dumpio: process.env.CHROME_DEBUG === "1",
       headless: true
     });
     const jobs = [];

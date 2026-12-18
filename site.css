@@ -1017,7 +1017,8 @@ html[data-theme="dark"] .progress-head{color:#c1d9fb}
 html[data-theme="dark"] .device-grid .device-card small,
 html[data-theme="dark"] .issue-grid .issue-card>span:not(.issue-meta){color:#c2d1e9}
 html[data-theme="dark"] .device-grid .device-count{color:#8de0bd}
-html[data-theme="dark"] .search-wrap label{color:#cad9ef}
+html[data-theme="dark"] .search-wrap label,
+html[data-theme="dark"] .diagnostics-search-help{color:#cad9ef}
 html[data-theme="dark"] #deviceGrid .card li,
 html[data-theme="dark"] .project-about>p{color:#c3d1e7}
 
