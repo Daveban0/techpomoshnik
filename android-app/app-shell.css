@@ -1,5 +1,5 @@
 /* Native-feeling Android shell inspired by the supplied screenshot. */
-:root{--app-bg:#080e1c;--app-surface:#121c30;--app-surface-2:#18243a;--app-ink:#f4f7ff;--app-muted:#a7b2c7;--app-blue:#4d7fff;--app-line:#283651}
+:root{--app-bg:#080e1c;--app-surface:#121c30;--app-surface-2:#18243a;--app-ink:#f4f7ff;--app-muted:#a7b2c7;--app-blue:#4d7fff;--app-line:#283651;--app-link:#a8c9ff}
 html.app-shell{width:100%;max-width:100%;overflow-x:hidden!important;background:var(--app-bg)!important;color-scheme:dark!important;scroll-padding-top:90px;scroll-padding-bottom:110px}
 html.app-shell body{width:100%;max-width:100%;overflow-x:hidden!important;min-height:100vh;background:var(--app-bg)!important;color:var(--app-ink)!important;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 html.app-shell body>header{position:relative;background:linear-gradient(145deg,#0a142c 0%,#102148 100%)!important;color:var(--app-ink)!important;border-radius:0 0 24px 24px;padding:18px 0!important;margin:0!important;overflow:hidden}
@@ -81,14 +81,15 @@ html.app-shell .app-more-backdrop.is-open{display:block}
 html.app-shell .app-more-panel,html.app-shell .app-more-backdrop{visibility:hidden}
 html.app-shell .app-more-panel.is-open,html.app-shell .app-more-backdrop.is-open{visibility:visible}
 html.app-shell .related-guides,html.app-shell .guide-feedback,html.app-shell .guide-share,html.app-shell .guide-favorite,html.app-shell .back,html.app-shell .back-link{border-radius:16px!important}
-html.app-shell a{color:#78a2ff!important}
+/* A fallback for plain text links. Components, such as filled buttons, own both colors. */
+:where(html.app-shell) a{color:var(--app-link)}
 html.app-shell .safety,html.app-shell .notice,html.app-shell .note{background:#2a261b!important;color:#f3e8c8!important;border-color:#68552b!important}
 @media(max-width:420px){html.app-shell body.app-home>header{padding-top:132px!important}html.app-shell .app-topbar{min-height:98px}.app-search-open{width:52px!important;height:52px!important;border-radius:17px!important}html.app-shell .app-promo-strip>.diagnostic-promo,html.app-shell .app-promo-strip>.devices-promo,html.app-shell .app-promo-strip>.apps-promo{flex-basis:78vw;min-height:315px;padding:21px 19px}html.app-shell .app-tab svg{width:28px;height:28px}}
 @media(min-width:760px){html.app-shell .app-promo-strip{padding-left:max(5vw,calc((100vw - 1100px)/2));padding-right:max(5vw,calc((100vw - 1100px)/2))}html.app-shell main.wrap{max-width:1200px!important;margin:0 auto!important}}
 @media(prefers-reduced-motion:reduce){html.app-shell *,html.app-shell *::before,html.app-shell *::after{scroll-behavior:auto!important;transition:none!important}}
 
 /* Light mode stays a first-class app theme, synchronized with the website preference. */
-html.app-shell[data-theme="light"]{--app-bg:#f3f6fb;--app-surface:#fff;--app-surface-2:#edf2f8;--app-ink:#172033;--app-muted:#64748b;--app-blue:#2563eb;--app-line:#dbe3ee;color-scheme:light!important}
+html.app-shell[data-theme="light"]{--app-bg:#f3f6fb;--app-surface:#fff;--app-surface-2:#edf2f8;--app-ink:#172033;--app-muted:#64748b;--app-blue:#2563eb;--app-line:#dbe3ee;--app-link:#1e4298;color-scheme:light!important}
 html.app-shell[data-theme="light"] body{background:#f3f6fb!important;color:#172033!important}
 html.app-shell[data-theme="light"] .app-topbar{color:#172033}
 html.app-shell[data-theme="light"] .app-search-open{background:#e7edf6;color:#172033;border-color:#d5deeb}
@@ -120,7 +121,6 @@ html.app-shell[data-theme="light"] .app-reading-size{background:#f1f5fa;color:#1
 html.app-shell[data-theme="light"] .app-reading-size-step{background:#e4ecf7;color:#1d4ed8;border-color:#c8d5e6}
 html.app-shell[data-theme="light"] .app-more-item svg{stroke:#2563eb}
 html.app-shell[data-theme="light"] .app-more-backdrop{background:#17203355}
-html.app-shell[data-theme="light"] a{color:#1d4ed8!important}
 html.app-shell[data-theme="light"] .app-brand{color:#172033!important}
 html.app-shell[data-theme="light"] .app-brand-mark{color:#d69e00}
 html.app-shell[data-theme="light"] body.app-home>header h1{color:#f7f8fc!important}
