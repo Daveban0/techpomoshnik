@@ -267,7 +267,8 @@ html[data-theme="dark"] .theme-toggle{cursor:pointer}
 .text-size-controls{display:inline-flex;align-items:center;gap:4px;min-height:42px;padding:2px 5px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155}
 .text-size-step{min-width:38px;min-height:36px;padding:5px 7px;border:0;border-radius:7px;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .text-size-step:disabled{opacity:.45;cursor:not-allowed}
-.text-size-value{min-width:42px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.text-size-value{min-width:44px;min-height:44px;padding:3px;border:0;border-radius:7px;background:transparent;color:inherit;text-align:center;font:inherit;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;text-decoration:underline;text-underline-offset:.15em;cursor:pointer}
+.text-size-value:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#334155;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
 .theme-toggle::before{content:"☀";margin-right:6px;font-size:16px;line-height:1}
 .theme-toggle[aria-pressed="true"]::before{content:"☾"}

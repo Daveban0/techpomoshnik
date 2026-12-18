@@ -164,8 +164,10 @@ for (const type of ["pageswap", "pagereveal"]) {
     decrease.type = "button";
     decrease.textContent = "A−";
     decrease.setAttribute("aria-label", english ? "A−: Decrease text size" : "A−: Уменьшить размер текста");
-    const value = document.createElement("span");
+    const value = document.createElement("button");
     value.className = "text-size-value";
+    value.type = "button";
+    value.title = english ? "Reset to 100%" : "Вернуть 100%";
     value.setAttribute("aria-live", "polite");
     value.setAttribute("aria-atomic", "true");
     const increase = document.createElement("button");
@@ -174,7 +176,7 @@ for (const type of ["pageswap", "pagereveal"]) {
     increase.textContent = "A+";
     increase.setAttribute("aria-label", english ? "A+: Increase text size" : "A+: Увеличить размер текста");
     const render = () => {
-      value.textContent = `${textSize}%`;
+      renderTextSizeValue(value);
       decrease.disabled = textSize === textSizes[0];
       increase.disabled = textSize === textSizes[textSizes.length - 1];
     };
@@ -187,9 +189,20 @@ for (const type of ["pageswap", "pagereveal"]) {
     };
     decrease.addEventListener("click", () => change(-1));
     increase.addEventListener("click", () => change(1));
+    value.addEventListener("click", () => {
+      textSize = 100;
+      applyTextSize(textSize);
+      try { window.localStorage.removeItem(textSizeKey); } catch (_) {}
+      render();
+    });
     controls.append(decrease, value, increase);
     themeButton.insertAdjacentElement("afterend", controls);
     render();
+  }
+  function renderTextSizeValue(value) {
+    value.textContent = `${textSize}%`;
+    const reset = english ? "Reset reading size to 100%" : "Вернуть размер текста к 100%";
+    value.setAttribute("aria-label", `${textSize}%: ${reset}`);
   }
 
   function setupMobileNavigation() {
@@ -290,7 +303,7 @@ for (const type of ["pageswap", "pagereveal"]) {
       const value = document.querySelector(".text-size-value");
       const decrease = document.querySelector(".text-size-controls .text-size-step:first-child");
       const increase = document.querySelector(".text-size-controls .text-size-step:last-child");
-      if (value) value.textContent = `${textSize}%`;
+      if (value) renderTextSizeValue(value);
       if (decrease) decrease.disabled = textSize === textSizes[0];
       if (increase) increase.disabled = textSize === textSizes[textSizes.length - 1];
     }

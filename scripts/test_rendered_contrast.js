@@ -119,6 +119,14 @@ async function checkReadingSettings(browser, origin) {
       }
       assert.equal(await p.$eval("html", e=>e.dataset.theme),"dark");
       const stronger = platform === "apk" ? ".app-outline-choice" : "#readingOutlines";
+      const largerText = platform === "apk" ? ".app-reading-size-step:last-child" : ".text-size-step:last-child";
+      const resetText = platform === "apk" ? ".app-reading-size-value" : ".text-size-value";
+      await p.click(largerText);
+      assert.equal(await p.$eval(resetText,e=>e.textContent),"110%");
+      await p.click(resetText);
+      assert.equal(await p.$eval(resetText,e=>e.textContent),"100%");
+      assert.equal(await p.evaluate(()=>localStorage.getItem("techpomoshnik-text-size")),null);
+      assert.equal(await p.$eval("html",e=>e.dataset.theme),"dark");
       await p.click(stronger);
       assert.equal(await p.$eval("html",e=>e.dataset.strongerOutlines),"true");
       const claim = ".hero-platforms a:not(.hero-web-offline)";

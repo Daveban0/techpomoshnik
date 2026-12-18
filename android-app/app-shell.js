@@ -262,8 +262,10 @@
     decreaseText.className = "app-reading-size-step";
     decreaseText.textContent = "A−";
     decreaseText.setAttribute("aria-label", "A−: " + labels.decreaseText);
-    const textSizeValue = doc.createElement("span");
+    const textSizeValue = doc.createElement("button");
+    textSizeValue.type = "button";
     textSizeValue.className = "app-reading-size-value";
+    textSizeValue.title = en ? "Reset to 100%" : "Вернуть 100%";
     textSizeValue.setAttribute("aria-live", "polite");
     textSizeValue.setAttribute("aria-atomic", "true");
     const increaseText = doc.createElement("button");
@@ -273,6 +275,7 @@
     increaseText.setAttribute("aria-label", "A+: " + labels.increaseText);
     const renderTextSize = () => {
       textSizeValue.textContent = `${textSize}%`;
+      textSizeValue.setAttribute("aria-label", `${textSize}%: ${en ? "Reset reading size to 100%" : "Вернуть размер текста к 100%"}`);
       decreaseText.disabled = textSize === textSizes[0];
       increaseText.disabled = textSize === textSizes[textSizes.length - 1];
     };
@@ -285,6 +288,12 @@
     };
     decreaseText.addEventListener("click", () => changeTextSize(-1));
     increaseText.addEventListener("click", () => changeTextSize(1));
+    textSizeValue.addEventListener("click", () => {
+      textSize = 100;
+      applyTextSize(textSize);
+      try { window.localStorage.removeItem("techpomoshnik-text-size"); } catch (_) {}
+      renderTextSize();
+    });
     textControls.append(textLabel, decreaseText, textSizeValue, increaseText);
     menu.append(textControls);
     renderTextSize();
