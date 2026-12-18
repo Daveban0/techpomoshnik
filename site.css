@@ -788,3 +788,6 @@ html[data-theme="dark"] .library-shortcuts a[aria-current="page"]{background:#2c
 .device-compare-manual{padding:9px 10px;margin-block:0 10px;border:1px solid var(--line,#b6cae6);border-radius:8px;background:var(--card,#fff)}
 .device-compare-manual label{font-weight:700}
 .device-compare-manual input{display:block;box-sizing:border-box;inline-size:100%;min-block-size:44px;margin-block-start:5px;border:1px solid #6d85a7;border-radius:8px;padding:5px 8px;background:#fff;color:#15233d}
+
+/* Older guide templates set these text colors inline; retain contrast in dark mode. */
+html[data-theme="dark"] article :is(.lead,.step p,.guide-share p){color:#c3d2e7!important}

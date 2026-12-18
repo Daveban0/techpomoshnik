@@ -178,5 +178,95 @@
       ],
       "safe": "Do not change firmware settings or install an unofficial driver bundle to test a display. Do not use damaged cables or connectors."
     }
+  },
+  {
+    "id": 53,
+    "platform": "smartwatch",
+    "icon": "⌚",
+    "source": "https://support.google.com/wearos/answer/6100834",
+    "diagnostic": "diagnostics.html?device=%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5+%D1%87%D0%B0%D1%81%D1%8B&issue=watch-charging",
+    "related": [
+      42,
+      28,
+      46
+    ],
+    "ru": {
+      "title": "Умные часы не заряжаются или не включаются",
+      "description": "Различи плохой контакт с док-станцией, разряженные часы и чёрный экран без сброса устройства.",
+      "intro": "Если часы не реагируют, начни с их зарядки и док-станции. Внешне похожие магнитные зарядки не всегда совместимы даже с соседними моделями.",
+      "version": "Названия пунктов и время зарядки перед первым включением зависят от модели. Для Wear OS ориентируйся на справку изготовителя своих часов.",
+      "steps": [
+        [
+          "Проверь зарядку для своей модели",
+          "Возьми оригинальную или прямо рекомендованную производителем зарядку для этой модели. Проверь, что кабель цел, а адаптер подключён к исправной розетке."
+        ],
+        [
+          "Проверь посадку на зарядке",
+          "Если часы не прилегают к док-станции, сними чехол, если он мешает, и приложи часы согласно инструкции к модели. Если есть видимая грязь, очищай контакты только способом, разрешённым производителем, и дай им высохнуть."
+        ],
+        [
+          "Дай разряженным часам время",
+          "Если корпус не нагревается необычно и нет повреждений, оставь часы на зарядке на время из руководства. Справка Wear OS предлагает попробовать 15 минут до попытки включения, но у отдельных моделей рекомендации отличаются."
+        ],
+        [
+          "Отметь, на что часы реагируют",
+          "Посмотри, возникает ли значок зарядки, появляется ли логотип и есть ли вибрация. Если часы вибрируют, но экран ничего не показывает, сообщи это поддержке вместо того, чтобы сразу сбрасывать устройство."
+        ]
+      ],
+      "checks": [
+        [
+          "Индикатор появляется только при нажатии на часы",
+          "Похоже на проблему с посадкой или контактами. Проверь положение, накладки и правильность модели зарядки. Не подгибай контакты и не фиксируй часы силой."
+        ],
+        [
+          "Часы заряжаются, но быстро разряжаются",
+          "Это другая проблема. Начни с проверки экрана, недавних обновлений и приложений, а не с замены аксессуаров вслепую."
+        ],
+        [
+          "Нет ни одной реакции",
+          "Попробуй другую исправную розетку и совместимый адаптер, если изготовитель это допускает. Если признаков питания всё равно нет, укажи сервису модель часов, зарядки и что уже проверено."
+        ]
+      ],
+      "safe": "При вздутии, следах жидкости или сильном нагреве прекрати зарядку. Не вскрывай часы и не используй неизвестные магнитные зарядки."
+    },
+    "en": {
+      "title": "Smartwatch won’t charge or turn on",
+      "description": "Tell apart a poor charging-dock connection, a flat watch and a blank display without resetting the device.",
+      "intro": "Start with charging and how the watch sits on its dock. Similar-looking magnetic chargers may not be interchangeable, even between closely related models.",
+      "version": "Settings can vary, and the recommended time before powering on depends on your model. Use your watch maker’s instructions.",
+      "steps": [
+        [
+          "Identify the charger for your exact watch",
+          "Use its original charger or one the manufacturer explicitly recommends for that model. Inspect the cable and try a working outlet."
+        ],
+        [
+          "Check how the watch sits on its dock",
+          "Remove a case if it prevents contact, then place the watch as shown in the model guide. For visible dirt, use only a manufacturer-approved cleaning method and let the contacts dry."
+        ],
+        [
+          "Give a flat battery time",
+          "If the case is not unusually hot or damaged, leave it connected for the recommended time. Wear OS Help suggests charging for 15 minutes before trying to turn it on; exact model guidance can differ."
+        ],
+        [
+          "Write down which signs appear",
+          "Look for a charge symbol, a logo or vibration. If the watch vibrates but the screen stays dark, tell support rather than immediately resetting it."
+        ]
+      ],
+      "checks": [
+        [
+          "The symbol only appears when you press the watch",
+          "Check alignment, removable covers and charger compatibility. Do not bend contacts or hold the watch in place with force."
+        ],
+        [
+          "It charges, then drains quickly",
+          "That points to a different problem. Review display, recent updates and apps instead of immediately replacing the charger."
+        ],
+        [
+          "Nothing happens at all",
+          "Try a known-working outlet and a compatible power adapter if the maker allows it. Tell repair support the watch and charger models and what you already tested."
+        ]
+      ],
+      "safe": "Stop charging if you see swelling, liquid damage or excessive heat. Do not open the watch or use an unidentified magnetic charger."
+    }
   }
 ]

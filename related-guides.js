@@ -571,7 +571,8 @@
     49:[10,35,32], 50:[47,29,30],
     // BEGIN EXTENDED GUIDE LINKS
     51:[22,4,37],
-    52:[18,38,6]
+    52:[18,38,6],
+    53:[42,28,46]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -629,6 +630,7 @@
       50: ["Как включить двухэтапную проверку аккаунта", "Добавь второй способ подтверждения входа, чтобы защитить учётную запись."],
       51: ["Компьютер не видит телефон по USB", "Проверь кабель с передачей данных, разблокировку Android и режим USB, а затем безопасно скопируй файлы."],
       52: ["Windows не видит второй монитор", "Проверь питание монитора, выбранный вход, кабель и настройки нескольких экранов в Windows."],
+      53: ["Умные часы не заряжаются или не включаются", "Различи плохой контакт с док-станцией, разряженные часы и чёрный экран без сброса устройства."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -683,6 +685,7 @@
       50: ["Secure an account with two-step verification", "Add a second sign-in check to make your account harder to access without permission."],
       51: ["Computer does not see your Android phone over USB", "Check the data cable, unlock Android, switch the USB mode and copy a test file safely."],
       52: ["Windows does not detect a second monitor", "Check monitor power, the selected input and cable, then verify the multiple-display settings in Windows."],
+      53: ["Smartwatch won’t charge or turn on", "Tell apart a poor charging-dock connection, a flat watch and a blank display without resetting the device."],
     },
   };
   // END RELATED GUIDE PREVIEWS
