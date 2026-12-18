@@ -1,0 +1,38 @@
+name: Publish Android 1.1.184
+on:
+  push:
+    branches:
+      - release/android-v1.1.184
+    paths:
+      - .github/workflows/publish-android-1-1-184.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-v1.1.184
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Daveban0/techpomoshnik
+    steps:
+      - name: Verify the exact APK, then publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17206354057" --jq .workflow_run.head_sha | grep -Fx 'd8e61d6a4443fcbd41751bed61b2cdac4f1940fb'
+          gh api "repos/$GH_REPO/actions/artifacts/17206354057/zip" > artifact.zip
+          printf '%s  artifact.zip\n' '37f3336cbef30f5b902a429cb0a8a2f06a956dd8ffc98e0dee9ceb4c0736c2ea' | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' 'ea4c5203db230880ce8563a76d003288487f639999f71083ea370d29c8b9b9b0' | sha256sum --check
+          cat > notes.md <<'END'
+          Три новых двуязычных инструкции: перенос данных на новый Android, тачпад ноутбука Windows и время на часах Wear OS. Упор на проверку до удаления данных или смены настроек.
+          
+          **Это APK для новой установки, не обновление поверх 1.1.183.** Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если экспорт доступен, сохрани его файл отдельно.
+          END
+          printf '\nSHA-256 файла: %s\n' 'ea4c5203db230880ce8563a76d003288487f639999f71083ea370d29c8b9b9b0' >> notes.md
+          gh release create 'android-v1.1.184' TechPomoshnik.apk --repo "$GH_REPO" --target 'd8e61d6a4443fcbd41751bed61b2cdac4f1940fb' --title 'Техпомощник 1.1.184 для Android' --notes-file notes.md --latest
+          gh release view 'android-v1.1.184' --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
