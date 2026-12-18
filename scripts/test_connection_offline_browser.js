@@ -175,11 +175,23 @@ async function main(){
       const usb=await page.goto(base+locale+"connection-help.html#usb",{waitUntil:"load"});
       assert.equal(usb.fromServiceWorker(),true,"USB wizard is present offline");
       assert.equal(await page.$$eval('[data-connection-question=usb] [data-connection-result]',x=>x.length),4);
+      await page.emulateMediaFeatures([{name:"prefers-color-scheme",value:"dark"},{name:"prefers-reduced-motion",value:"no-preference"}]);
       const flash="[data-connection-result=usb-drive]";
       await page.$eval(flash,el=>el.scrollIntoView({block:"center",behavior:"instant"}));
       await page.tap(flash);
       const usbResult="[data-connection-card=usb-drive]";
       await page.waitForSelector(usbResult,{visible:true});
+      const trace=usbResult+" .usb-trace";
+      const effect=await page.$eval(trace,e=>({
+        name:getComputedStyle(e).animationName,duration:getComputedStyle(e).animationDuration,
+        count:e.getAnimations().length,caption:e.closest("figure").querySelector("figcaption").textContent
+      }));
+      assert.equal(effect.name,"usb-route-draw");assert.equal(effect.duration,"0.9s");
+      assert.ok(effect.count===1);assert.match(effect.caption,language==="en"?/not a measured/:/не результат/);
+      await page.emulateMediaFeatures([{name:"prefers-color-scheme",value:"dark"},{name:"prefers-reduced-motion",value:"reduce"}]);
+      assert.equal(await page.$eval(trace,e=>getComputedStyle(e).animationName),"none");
+      assert.equal(await page.$eval(trace,e=>e.getAnimations().length),0);
+
       const result=await page.$eval(usbResult,e=>({
         focus:e.querySelector("h3")===document.activeElement,
         guide:e.querySelector("a[href^='guide']").getAttribute("href"),

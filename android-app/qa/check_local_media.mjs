@@ -130,6 +130,14 @@ try {
     await evalWeb("document.querySelector('[data-connection-result=usb-drive]').click();null");
     await expectWeb("location.hash==='#usb-drive' && document.querySelector('[data-connection-card=usb-drive] h3')===document.activeElement","Offline USB drive result must receive focus");
     assert.equal(await evalWeb("document.querySelector('[data-connection-card=usb-drive] a[href^=guide]').getAttribute('href')"),"guide-54.html");
+    const usbDiagram=await evalWeb(`(()=>{
+      const view=document.querySelector('[data-connection-card=usb-drive] [data-usb-route]');
+      const rect=view.getBoundingClientRect();
+      return {labels:view.querySelectorAll('.usb-labels span').length,active:view.classList.contains('usb-route-active'),
+        accessible:view.querySelector('figcaption').textContent.length>12,right:rect.right,screen:document.documentElement.clientWidth};
+    })()`);
+    assert.equal(usbDiagram.labels,3);assert.equal(usbDiagram.active,true);assert.equal(usbDiagram.accessible,true);
+    assert.ok(usbDiagram.right<=usbDiagram.screen,"USB connection diagram fits the screen");
     proof.local.push(lang+"-usb-drive-plan-offline");
     const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц"]
       : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz"];

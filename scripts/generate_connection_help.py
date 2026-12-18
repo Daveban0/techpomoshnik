@@ -67,6 +67,29 @@ TEXT = {
     },
 }
 
+USB_ROUTE = {
+    "usb-android": (264, ("Компьютер", "USB-кабель", "Телефон"), ("Computer", "USB cable", "Phone")),
+    "usb-drive": (264, ("Компьютер", "USB-порт", "Накопитель"), ("Computer", "USB port", "Drive")),
+    "usb-monitor": (150, ("Видеовыход", "Кабель / док", "Монитор"), ("Video port", "Cable / dock", "Monitor")),
+    "usb-drops": (150, ("Компьютер", "Кабель / хаб", "Устройство"), ("Computer", "Cable / hub", "Device")),
+}
+
+
+def usb_figure(key, en):
+    if key not in USB_ROUTE:
+        return ""
+    stop, ru, english = USB_ROUTE[key]
+    labels = "".join(f"<span>{h(name)}</span>" for name in (english if en else ru))
+    caption = ("Connection diagram, not a measured test result." if en
+               else "Схема подключения, а не результат измерения.")
+    dots = "".join(f'<circle cx="{x}" cy="23" r="6"/>' for x in (36, 150, 264))
+    return (f'<figure class="usb-route" data-usb-route>'
+            f'<svg viewBox="0 0 300 48" aria-hidden="true" focusable="false">'
+            f'<path class="usb-track" d="M36 23H264"/><path class="usb-trace" pathLength="100" d="M36 23H{stop}"/>'
+            f'<g class="usb-dots">{dots}</g><circle class="usb-target" cx="{stop}" cy="23" r="11"/></svg>'
+            f'<div class="usb-labels" aria-hidden="true">{labels}</div><figcaption>{h(caption)}</figcaption></figure>')
+
+
 def render(lang, data):
     en = lang == "en"
     label = TEXT[lang]
@@ -99,6 +122,7 @@ def render(lang, data):
         cards.append(f'''<article class="prep-card connection-card" id="{h(id_)}" data-connection-card="{h(id_)}" data-device="{h(item["device"])}">
 <h3 tabindex="-1" data-connection-title>{h(item_text["title"])}</h3>
 <p data-connection-reason>{h(item_text["reason"])}</p>
+{usb_figure(id_, en)}
 <p data-connection-check-label hidden>{h(label["check"])}</p>
 <ol>{checks}</ol>
 <p class="connection-avoid"><strong>{h(label["avoid"])}:</strong> {h(item_text["avoid"])}</p>

@@ -45,6 +45,15 @@ const until=async (check,message)=>{
      assert.equal(d.activeElement,card.querySelector("h3"));
      assert.equal(card.querySelector("h3").textContent,catalogue.items.find(item=>item.id===id)[language].title);
      assert.equal(card.querySelectorAll('input[type="checkbox"]:not([hidden])').length,3);
+     const diagram=card.querySelector("[data-usb-route]");
+     assert.equal(Boolean(diagram),id.startsWith("usb-"));
+     if(diagram){
+       assert.ok(diagram.classList.contains("usb-route-active"));
+       assert.equal(diagram.querySelectorAll(".usb-labels span").length,3);
+       assert.equal(diagram.querySelector("svg").getAttribute("aria-hidden"),"true");
+       assert.match(diagram.querySelector("figcaption").textContent,en?/not a measured test result/:/не результат измерения/);
+     }
+
      if(id===group.ids[0])w.history.back();
      else if(id===group.ids[1])card.querySelector("[data-connection-answer-back]").click();
      else get("back").click();
