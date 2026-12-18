@@ -120,7 +120,13 @@
     details.append(title,form);
     const contents=article.querySelector(".guide-contents");
     if (contents) contents.after(details);
-    else parts[0].before(details);
+    else {
+      let insertBefore = parts[0];
+      // The first searchable passage may be an ordered-list item. Keep the
+      // search beside the top-level list or section, never inside list markup.
+      while (insertBefore.parentElement && insertBefore.parentElement !== article) insertBefore = insertBefore.parentElement;
+      insertBefore.before(details);
+    }
     const norm=value=>value.toLocaleLowerCase().replace(/ё/g,"е");
     function renderFind() {
       const phrase=field.value.trim();

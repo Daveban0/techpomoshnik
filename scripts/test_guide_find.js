@@ -29,3 +29,16 @@ for(const prefix of ["","en/"]){
  window.close();
 }
 console.log("Guide find searches authored bilingual content only, leaves private notes and URLs untouched, and supports keyboard focus.");
+for (const prefix of ["","en/"]) {
+  const {window}=new JSDOM(fs.readFileSync(prefix+"guide-03.html","utf8"),{
+    url:"https://example.test/techpomoshnik/"+prefix+"guide-03.html",runScripts:"outside-only"
+  });
+  const doc=window.document;
+  window.matchMedia=()=>({matches:true,addEventListener(){}});
+  window.eval(source);
+  const search=doc.querySelector(".guide-find");
+  assert.ok(search, "older list-based guides still have a search");
+  assert.equal(search.closest("ol, ul"),null,"search must not interrupt ordered step lists");
+  assert.ok([...doc.querySelectorAll("article > ol > *")].every(el=>el.tagName==="LI"));
+  window.close();
+}
