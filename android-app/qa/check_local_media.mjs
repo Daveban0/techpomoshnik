@@ -128,7 +128,7 @@ try {
     await move(prefix+"connection-help.html#usb","document.querySelector('[data-connection-question=usb]')?.hidden===false");
     assert.equal(await evalWeb("document.querySelectorAll('[data-connection-question=usb] [data-connection-result]').length"),4);
     await evalWeb("document.querySelector('[data-connection-result=usb-drive]').click();null");
-    await expectWeb("location.hash==='#usb-drive' && document.querySelector('[data-connection-card=usb-drive] h3')===document.activeElement","Offline USB drive result must receive focus");
+    await expectWeb("history.state?.techpomoshnikConnection?.result==='usb-drive' && document.querySelector('[data-connection-card=usb-drive]')?.hidden===false && document.querySelector('[data-connection-card=usb-drive] h3')===document.activeElement","Offline USB drive result must receive focus");
     assert.equal(await evalWeb("document.querySelector('[data-connection-card=usb-drive] a[href^=guide]').getAttribute('href')"),"guide-54.html");
     const usbDiagram=await evalWeb(`(()=>{
       const view=document.querySelector('[data-connection-card=usb-drive] [data-usb-route]');
