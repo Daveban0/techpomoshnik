@@ -1888,5 +1888,95 @@
       ],
       "safe": "Use the built-in features before installing a display utility or granting an app accessibility control."
     }
+  },
+  {
+    "id": 72,
+    "platform": "windows",
+    "icon": "🔠",
+    "source": "https://support.microsoft.com/en-us/accessibility/windows/make-windows-easier-to-see",
+    "diagnostic": "diagnostics.html#screen-test",
+    "related": [
+      52,
+      18,
+      38
+    ],
+    "ru": {
+      "title": "Мелкий текст в Windows 11: размер шрифта, масштаб и контраст",
+      "description": "Сделай текст или весь интерфейс крупнее без снижения разрешения. Сравни результат на нужном мониторе.",
+      "intro": "Мелкий шрифт, крошечные кнопки и бледные подписи требуют разных настроек. Не обязательно менять разрешение экрана: сначала проверь размер текста, масштаб или контраст.",
+      "version": "Названия ниже относятся к Windows 11. Если пункта не видно, открой «Параметры» и найди его по имени.",
+      "steps": [
+        [
+          "Уточни: одно окно или вся система",
+          "Сравни «Параметры Windows» и окно, где плохо читается. Если проблема только на одном сайте, попробуй масштаб браузера. Его можно вернуть к 100% через меню браузера, не меняя настройки Windows."
+        ],
+        [
+          "Для мелкого текста увеличь только текст",
+          "Открой «Параметры → Специальные возможности → Размер текста». Запомни положение ползунка, подними его немного и нажми «Применить». Проверь обычное окно и рабочую задачу, а не только предварительный просмотр."
+        ],
+        [
+          "Для мелких кнопок выбери масштаб экрана",
+          "Открой «Параметры → Система → Дисплей». Если мониторов несколько, сначала выбери нужный. Попробуй ближайшее значение «Масштаб» выше текущего. Рекомендуемое разрешение оставь как было, чтобы не ухудшать резкость."
+        ],
+        [
+          "Для бледного текста попробуй контраст",
+          "Открой «Параметры → Специальные возможности → Контрастные темы» и нажми «Применить». Проверь меню и приложение, где была проблема. Чтобы вернуться к прежним цветам, выбери «Нет» и снова примени."
+        ]
+      ],
+      "checks": [
+        [
+          "Проблема вернулась на внешнем мониторе",
+          "Выбери его в параметрах дисплея: масштаб одного монитора не обязательно подходит другому."
+        ],
+        [
+          "Обрезалась кнопка в старой программе",
+          "Сохрани работу и заново открой программу. Если не помогло, верни последний параметр и попробуй настройку масштаба самого приложения."
+        ],
+        [
+          "Нужно увидеть только небольшую область",
+          "Временно попробуй экранную лупу: Win + «+» включает, Win + Esc закрывает."
+        ]
+      ],
+      "safe": "Меняй один параметр за раз и запиши исходные значения. Не ставь «исправление шрифтов» и не меняй параметры драйвера, пока не проверил встроенные настройки."
+    },
+    "en": {
+      "title": "Small Windows 11 text: text size, display scale and contrast",
+      "description": "Make text or the whole interface larger without lowering resolution. Compare the result on the affected monitor.",
+      "intro": "Small letters, tiny controls and low contrast call for different settings. Leave the screen resolution alone at first and try text size, scale or a contrast theme.",
+      "version": "Settings can vary. The menu names below are for Windows 11. Use Settings search if a section is in a different place on your device.",
+      "steps": [
+        [
+          "Check one app versus the whole PC",
+          "Compare Windows Settings with the affected window. If just a website is small, try the browser’s per-site zoom and use the browser menu to reset it if necessary."
+        ],
+        [
+          "Increase text size if letters are too small",
+          "Open Settings → Accessibility → Text size. Note the old slider value, increase it slightly and select Apply. Test the affected app, not just the preview."
+        ],
+        [
+          "Increase scale if controls are too small",
+          "Open Settings → System → Display and select the affected monitor if there is more than one. Try the next larger Scale option. Keep the recommended resolution for sharp text."
+        ],
+        [
+          "Try a contrast theme if text is faint",
+          "Use Settings → Accessibility → Contrast themes, select a theme and choose Apply. Test the menus and apps you actually use. Set the theme to None and apply to undo it."
+        ]
+      ],
+      "checks": [
+        [
+          "Only an external monitor is affected",
+          "Select that display first. An appropriate scale for one monitor may not work for another."
+        ],
+        [
+          "An older app clips its buttons",
+          "Save your work, reopen the app and check again. If controls still clip, undo the last system change and try the app’s own zoom."
+        ],
+        [
+          "Only one small area needs enlarging",
+          "Try Magnifier temporarily: Windows key + Plus opens it; Windows key + Esc closes it."
+        ]
+      ],
+      "safe": "Change one setting at a time and record its earlier value. Try built-in controls before installing a font utility or adjusting graphics drivers."
+    }
   }
 ]
