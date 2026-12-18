@@ -6,6 +6,7 @@ const stopWords={
 };
 const synonymGroups={
  ru:[
+  {"aliases":["часы показывают неправильное время","неверный часовой пояс на часах","часы отстают на час","wear os сбилось время"],"terms":["время","часовой пояс","wear os"],"preferred":["wear os показывают не то время","wear os показывают неправильное время"]},
   {"aliases":["не реагирует тачпад ноутбука","тачпад не работает","не работает сенсорная панель","курсор не двигается тачпад"],"terms":["тачпад","курсор","windows"],"preferred":["тачпад windows не двигает","тачпад ноутбука windows не двигает"]},
   {"aliases":["не переносятся данные на новый телефон","не переносятся приложения","новый телефон не копирует данные","перенести данные андроид"],"terms":["перенос","данные","android"],"preferred":["перенести данные на новый android","перенести приложения и данные на новый android"]},
   {"aliases":["циферблат не появился","циферблат не ставится","wear os не вижу циферблат","как добавить циферблат на часы"],"terms":["циферблат","wear os","часы"],"preferred":["циферблат не появился","не получается добавить циферблат"]},
@@ -45,6 +46,7 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
+  {"aliases":["watch wrong time","wear os time zone wrong","wear os watch wrong time","watch off by one hour"],"terms":["watch","time zone","wear os"],"preferred":["wear os watch shows the wrong time"]},
   {"aliases":["windows touchpad does not move","trackpad not clicking","laptop touchpad not working","touchpad pointer frozen"],"terms":["touchpad","pointer","windows"],"preferred":["windows touchpad does not move","windows laptop touchpad does not move"]},
   {"aliases":["apps missing after android transfer","copy android apps and data","data not transferring to new android","apps not copied to new phone"],"terms":["transfer","apps","data"],"preferred":["apps or data are missing after a move","move apps and data to a new android phone"]},
   {"aliases":["wear os face missing","watch face not installed","watch face not showing","add watch face wear os"],"terms":["watch face","wear os"],"preferred":["watch face will not appear"]},
