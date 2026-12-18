@@ -150,15 +150,21 @@ try {
       // Validate real geometry and focus in Chromium 83, then use WebView
       // activation. CDP Input.dispatchTouchEvent can hang on locale navigation
       // in this emulator. Current Android API jobs still exercise touch.
-      const actionable=await evalWeb(`(()=>{
+      await evalWeb(`(()=>{
         const e=document.querySelector('[data-capacity-example]');
-        e.scrollIntoView({block:'center',behavior:'instant'});
-        e.focus();
-        const r=e.getBoundingClientRect();
-        return {focus:document.activeElement===e,height:r.height,width:r.width,visible:r.bottom>0&&r.top<innerHeight};
+        e.focus({preventScroll:true});
+        e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+        return true;
       })()`);
-      assert.ok(actionable.focus&&actionable.visible&&actionable.height>=44&&actionable.width>=44,
-        "Legacy Android calculator button must be visible, large and focusable: "+JSON.stringify(actionable));
+      await expectWeb(`(()=>{
+        const e=document.querySelector('[data-capacity-example]'),r=e.getBoundingClientRect();
+        const x=r.x+r.width/2,y=r.y+r.height/2;
+        if(y<0||y>innerHeight-76){
+          window.scrollBy({top:y-innerHeight/2,behavior:'instant'});
+          return false;
+        }
+        return document.activeElement===e&&r.height>=44&&r.width>=44&&e.contains(document.elementFromPoint(x,y));
+      })()`,"Legacy Android calculator button must be visible, large and focusable after scrolling settles");
       await evalWeb("document.querySelector('[data-capacity-example]').click();null");
     }else{
       await touch("[data-capacity-example]");
