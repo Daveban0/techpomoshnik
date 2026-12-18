@@ -4,8 +4,8 @@
   const path = location.pathname;
   const en = /\/en(?:\/|$)/.test(path);
   const labels = en
-    ? { home: "Home", diagnose: "Diagnostics", apps: "Apps", devices: "Devices", more: "More", search: "Search", placeholder: "Search all guides…", saved: "Saved guides", cases: "Troubleshooting journal", fileTools: "File tools", toolDirectory: "Tool directory", prepare: "Preparation checklists", guides: "All guides", about: "About", feedback: "Feedback", privacy: "Privacy", backup: "Backup", language: "Русский", light: "Light theme", dark: "Dark theme", textSize: "Reading text size", decreaseText: "Decrease text size", increaseText: "Increase text size" }
-    : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", cases: "Журнал проблем", fileTools: "Инструменты для файлов", toolDirectory: "Каталог инструментов", prepare: "Чек-листы подготовки", guides: "Все инструкции", about: "О проекте", feedback: "Обратная связь", privacy: "Конфиденциальность", backup: "Резервная копия", language: "English", light: "Светлая тема", dark: "Тёмная тема", textSize: "Размер текста для чтения", decreaseText: "Уменьшить размер текста", increaseText: "Увеличить размер текста" };
+    ? { home: "Home", diagnose: "Diagnostics", apps: "Apps", devices: "Devices", more: "More", search: "Search", placeholder: "Search all guides…", saved: "Saved guides", cases: "Troubleshooting journal", fileTools: "File tools", toolDirectory: "Tool directory", prepare: "Preparation checklists", guides: "All guides", about: "About and version", feedback: "Feedback", privacy: "Privacy", backup: "Backup", language: "Русский", light: "Light theme", dark: "Dark theme", textSize: "Reading text size", decreaseText: "Decrease text size", increaseText: "Increase text size" }
+    : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", cases: "Журнал проблем", fileTools: "Инструменты для файлов", toolDirectory: "Каталог инструментов", prepare: "Чек-листы подготовки", guides: "Все инструкции", about: "О проекте и версии", feedback: "Обратная связь", privacy: "Конфиденциальность", backup: "Резервная копия", language: "English", light: "Светлая тема", dark: "Тёмная тема", textSize: "Размер текста для чтения", decreaseText: "Уменьшить размер текста", increaseText: "Увеличить размер текста" };
   const root = doc.documentElement;
   root.classList.add("app-shell");
   const nativeBridge = window.TechPomoshnikAndroid;
@@ -211,7 +211,7 @@
       [labels.fileTools, href("file-tools.html", "file-tools.html"), ""],
       [labels.prepare, href("prep.html", "prep.html"), ""],
       [labels.guides, `${home}#topics`, ""],
-      [labels.about, href("about.html", "about.html"), ""],
+      [labels.about, href("about.html#site-status", "about.html#site-status"), ""],
       [labels.feedback, href("contact.html", "contact.html"), ""],
       [labels.privacy, href("privacy.html", "privacy.html"), ""],
       [labels.backup, href("privacy.html#guide-backup", "privacy.html#guide-backup"), ""],

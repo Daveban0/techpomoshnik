@@ -4,7 +4,22 @@
   const panel=document.querySelector("[data-site-build]");
   if(!panel)return;
   const en=document.documentElement.lang==="en",native=Boolean(document.querySelector('meta[name="techpomoshnik-native-app"]'));
-  if(native||!navigator.serviceWorker||typeof MessageChannel!=="function")return;
+  if(native){
+    panel.querySelector("h2").textContent=en?"Installed Android app":"Установленное приложение Android";
+    panel.querySelector("[data-site-build-help]").textContent=en
+      ?"The installed APK and the website update separately. Check the release notes before installing a newer APK."
+      :"Установленный APK и сайт обновляются отдельно. Перед установкой новой сборки проверь описание версии.";
+    let label="";
+    try { label=window.TechPomoshnikAndroid?.installedVersion?.()??""; }catch(_){}
+    panel.querySelector("[data-site-build-version]").textContent=typeof label==="string"&&/^\d+(?:\.\d+){1,3}(?:[-+][a-z0-9._-]{1,24})?$/i.test(label)
+      ?(en?"Installed version: ":"Установленная версия: ")+label
+      :(en?"The version is available in Android app settings.":"Версию можно посмотреть в сведениях о приложении в Android.");
+    const link=document.createElement("a");
+    link.href="https://github.com/Daveban0/techpomoshnik/releases/latest";
+    link.textContent=en?"See the current APK release":"Посмотреть актуальный выпуск APK";
+    panel.append(link);panel.hidden=false;return;
+  }
+  if(!navigator.serviceWorker||typeof MessageChannel!=="function")return;
   const sw=navigator.serviceWorker,version=panel.querySelector("[data-site-build-version]");
   const button=panel.querySelector("[data-site-build-check]"),result=panel.querySelector("[data-site-build-result]");
   const words=en?{

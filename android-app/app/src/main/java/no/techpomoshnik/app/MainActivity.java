@@ -812,6 +812,17 @@ public final class MainActivity extends Activity {
     }
 
     private final class NativeBridge {
+        /** Expose only this app's public version label, not device or account details. */
+        @JavascriptInterface
+        public String installedVersion() {
+            try {
+                String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                return version == null ? "" : version;
+            } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) {
+                return "";
+            }
+        }
+
         @JavascriptInterface
         public boolean usesNativeBottomNavigation() {
             return true;

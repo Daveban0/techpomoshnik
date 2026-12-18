@@ -34,5 +34,16 @@ const step=()=>new Promise(setImmediate);
   assert.match(q("[data-site-build-version]").textContent,locale?/not controlled/:/не управляется/);
   w.close();
  }
+ for(const locale of ["","en/"]){
+  const {window:w}=new JSDOM(read(locale+"about.html"),{url:"https://example.test/techpomoshnik/"+locale+"about.html",runScripts:"outside-only"});
+  const d=w.document,meta=d.createElement("meta");
+  meta.name="techpomoshnik-native-app";d.head.append(meta);
+  w.TechPomoshnikAndroid={installedVersion:()=>"1.1.190"};
+  w.eval(read("site-status.js"));
+  assert.match(d.querySelector("[data-site-build-version]").textContent,/1\.1\.190/);
+  assert.equal(d.querySelector("[data-site-build-check]").hidden,true);
+  assert.equal(d.querySelector("[data-site-build] a").href,"https://github.com/Daveban0/techpomoshnik/releases/latest");
+  w.close();
+ }
  console.log("Site status reads bounded build metadata, never checks automatically and does not reload or touch local storage.");
 })().catch(err=>{console.error(err);process.exitCode=1;});
