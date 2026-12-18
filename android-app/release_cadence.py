@@ -7,7 +7,7 @@ import re
 import subprocess
 from pathlib import Path
 
-START = "02ccdaddb6523dd5b190a04628746fb18192803e"  # Source of verified public APK 1.1.155.
+START = "577f447e02a2275cad21d19b60e062a97f503a2e"  # Source of verified public APK 1.1.157.
 BATCH = 3
 WEB_PAGE = re.compile(r"(?:en/)?[^/]+\.html\Z")
 WEB_ASSET = re.compile(r"[^/]+\.(?:css|js|webmanifest|ico)\Z|icons/[^/]+\.(?:png|svg|webp)\Z")
