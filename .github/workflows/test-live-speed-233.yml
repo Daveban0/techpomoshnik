@@ -1,0 +1,35 @@
+name: Verify the public performance release v101 and APK 1.1.233
+on:
+  push:
+    branches:
+      - qa/live-speed-233
+    paths:
+      - .github/workflows/test-live-speed-233.yml
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm ordinary public APK download and website assets match the same source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          expected="$(gh api repos/Daveban0/techpomoshnik/releases/latest --jq 'select(.tag_name=="android-v1.1.233").assets[] | select(.name=="TechPomoshnik.apk") | .digest')"
+          digest="${expected#sha256:}"
+          [[ "$digest" =~ ^[a-f0-9]{64}$ ]]
+          curl -fsSL --retry 2 --max-time 40 https://github.com/Daveban0/techpomoshnik/releases/latest/download/TechPomoshnik.apk > current.apk
+          printf '%s  current.apk\n' "$digest" | sha256sum --check
+          python android-app/verify_live_assets.py current.apk --release 233
+      - name: Check search, real network probe and offline navigation in the live UI
+        run: |
+          npm ci
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROME_BIN"
+          CHROME_BIN="$CHROME_BIN" node scripts/check_public_perf.cjs
