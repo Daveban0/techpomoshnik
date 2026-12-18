@@ -1,0 +1,49 @@
+name: Check older public backups in the exact Android 1.1.219
+on:
+  push:
+    branches:
+      - qa/legacy-backups-219
+    paths:
+      - .github/workflows/test-legacy-backups-219.yml
+permissions:
+  contents: read
+jobs:
+  migrate:
+    name: Verify the Android document picker and backup round-trip
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - old: '194'
+            sha: b4acd8228c70eab2640add9f8ae16bf0fbe67d747eacc316d03a0fb656b845f2
+          - old: '201'
+            sha: 120fcf81cfb6c5c82d5889b4d29fd62471746e829a519b5c59aee4cf01a830be
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and verify the exact public APKs
+        env:
+          OLD_VERSION: ${{ matrix.old }}
+          OLD_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --max-time 60 "https://github.com/Daveban0/techpomoshnik/releases/download/android-v1.1.${OLD_VERSION}/TechPomoshnik.apk" > previous.apk
+          curl -fsSL --retry 2 --max-time 60 "https://github.com/Daveban0/techpomoshnik/releases/download/android-v1.1.219/TechPomoshnik.apk" > current.apk
+          printf '%s  previous.apk\na004b1687dd56c20ebf0cbcfd8a9292384d16859158cf9a52ba8aeaaf165c19f  current.apk\n' "$OLD_SHA" | sha256sum --check
+          python android-app/sync_site.py --check-apk current.apk
+      - name: Verify safe export, clean install and merge-only import without a network
+        env:
+          OLD_VERSION: ${{ matrix.old }}
+          CHECK_READING_BACKUP: '1'
+        run: bash android-app/qa/run_fresh_install_migration.sh previous.apk current.apk "1.1.$OLD_VERSION" 1.1.219
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Proof-from-v1-1-${{ matrix.old }}
+          path: migration-proof/
+          retention-days: 3
+          if-no-files-found: warn
