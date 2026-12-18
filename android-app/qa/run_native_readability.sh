@@ -30,7 +30,12 @@ disk.dataPartition.size=1536M
 tag.id=default
 AVD
 "$sdk/emulator/emulator" -list-avds | grep -Fx "$name"
-"$sdk/emulator/emulator" -avd "$name" -accel on -gpu swiftshader -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics >"$proof/emulator.log" 2>&1 &
+media_args=(-no-audio)
+if [ "${CHECK_LOCAL_MEDIA:-0}" = "1" ]; then
+  # The virtual microphone uses no host input; the two cameras are emulated.
+  media_args=(-camera-back emulated -camera-front emulated)
+fi
+"$sdk/emulator/emulator" -avd "$name" -accel on -gpu swiftshader -no-window "${media_args[@]}" -no-boot-anim -no-snapshot -no-metrics >"$proof/emulator.log" 2>&1 &
 emulator=$!
 trap 'kill "$emulator" 2>/dev/null || true' EXIT
 if ! timeout 160 adb wait-for-device; then cat "$proof/emulator.log"; exit 1; fi
@@ -65,3 +70,7 @@ adb shell cmd uimode night yes
 node "$root/check_native_readability.mjs" dark "$proof"
 sleep 1
 adb exec-out screencap -p >"$proof/dark-top.png"
+
+if [ "${CHECK_LOCAL_MEDIA:-0}" = "1" ]; then
+  node "$root/check_local_media.mjs" "$proof" "${CHECK_SHELL_VERSION:?Expected packaged website number}"
+fi

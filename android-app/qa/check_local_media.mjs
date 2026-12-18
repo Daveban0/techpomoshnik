@@ -1,0 +1,157 @@
+import fs from "node:fs/promises";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+
+const [outDir, shellVersion] = process.argv.slice(2);
+assert.ok(outDir && /^\d+$/.test(shellVersion));
+const base = "https://appassets.androidplatform.net/assets/site/";
+const adb = (...args) => execFileSync("adb", args, { encoding:"utf8", timeout:18000 }).trim();
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+const until = async (probe, label, max=36) => {
+  let last;
+  for(let i=0;i<max;i++){
+    try { const result=await probe(); if(result)return result; }
+    catch(error) { last=error; }
+    await delay(350);
+  }
+  throw Error(label + (last ? ": "+last.message : ""));
+};
+const endpoint="http://127.0.0.1:9225";
+const target=await until(async()=>{
+  const list=await (await fetch(endpoint+"/json/list",{signal:AbortSignal.timeout(1500)})).json();
+  return list.find(item=>item.url?.startsWith(base) && item.webSocketDebuggerUrl?.startsWith("ws://127.0.0.1:9225/"));
+},"No bundled Android WebView");
+const socket=new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((resolve,reject)=>{
+  const timeout=setTimeout(()=>reject(Error("DevTools socket did not open")),5000);
+  socket.addEventListener("open",()=>{clearTimeout(timeout);resolve();},{once:true});
+  socket.addEventListener("error",event=>{clearTimeout(timeout);reject(event.error||Error("DevTools connection error"));},{once:true});
+});
+let sequence=0;
+function send(method,params){
+  return new Promise((resolve,reject)=>{
+    const id=++sequence;
+    const complete=(error,result)=>{
+      clearTimeout(timer);
+      socket.removeEventListener("message",read);
+      error ? reject(error) : resolve(result);
+    };
+    const read=event=>{
+      const message=JSON.parse(event.data);
+      if(message.id!==id)return;
+      if(message.error||message.result?.exceptionDetails)complete(Error(JSON.stringify(message.error||message.result.exceptionDetails)));
+      else complete(null,message.result);
+    };
+    const timer=setTimeout(()=>complete(Error(method+" timed out")),5000);
+    socket.addEventListener("message",read);
+    socket.send(JSON.stringify({id,method,params}));
+  });
+}
+const evalWeb=async expression=>(await send("Runtime.evaluate",{expression,returnByValue:true})).result.value;
+const expectWeb=(expression,label)=>until(()=>evalWeb(expression),label);
+async function move(path,expression){
+  await evalWeb("location.assign("+JSON.stringify(base+path)+");null");
+  await expectWeb("location.href==="+JSON.stringify(base+path)+" && ("+expression+")","Offline page did not open: "+path);
+}
+async function touch(selector){
+  await evalWeb("document.querySelector("+JSON.stringify(selector)+").scrollIntoView({block:'center',behavior:'instant'});null");
+  await delay(200);
+  const point=await evalWeb(`(()=>{
+    const el=document.querySelector(${JSON.stringify(selector)}),r=el.getBoundingClientRect();
+    const x=r.left+r.width/2,y=r.top+r.height/2;
+    return {x,y,target:el.contains(document.elementFromPoint(x,y)),width:r.width,height:r.height,viewport:innerHeight};
+  })()`);
+  assert.ok(point.target&&point.width>=44&&point.height>=36 && point.y<point.viewport-64,selector+" is not a reachable foreground button: "+JSON.stringify(point));
+  await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:point.x,y:point.y}]});
+  await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+}
+async function choosePermission(resource,allow){
+  const button = allow ? "permission_allow_foreground_only_button" : "permission_deny_button";
+  const xml = await until(()=>{
+    adb("shell","uiautomator","dump","/sdcard/techpomoshnik-permission.xml");
+    const page=adb("shell","cat","/sdcard/techpomoshnik-permission.xml");
+    return page.includes(button)&&page;
+  },"No visible system permission dialog for "+resource,6);
+  assert.match(xml,new RegExp(resource,"i"),"Android asked for the intended resource");
+  const node=xml.match(new RegExp('<node [^>]+resource-id="[^"]+/'+button+'"[^>]+>'))?.[0]||
+    xml.match(new RegExp('<node [^>]+resource-id="[^"]+/'+button+'"[^>]+/>'))?.[0];
+  const bounds=node?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  assert.ok(bounds,"A real Android permission choice should be available");
+  const [left,top,right,bottom]=bounds.slice(1).map(Number);
+  adb("shell","input","tap",String(Math.round((left+right)/2)),String(Math.round((top+bottom)/2)));
+}
+const proof={local:[],media:{}};
+try {
+  assert.doesNotMatch(adb("shell","dumpsys","package","no.techpomoshnik.app"),/android\.permission\.INTERNET/,"The installation still cannot send media or make network requests");
+  for (const [prefix, lang] of [["","ru"],["en/","en"]]){
+    await move(prefix+"connection-help.html#wifi","!document.querySelector('[data-connection-question=wifi]')?.hidden");
+    const checklist=await evalWeb(`(()=>{
+      const question=document.querySelector('[data-connection-question=wifi]');
+      question.querySelector('[data-connection-result=wifi-android]').click();
+      const p=document.querySelector('[data-connection-card=wifi-android]');
+      const checks=[...p.querySelectorAll('input')], save=p.querySelector('[data-connection-journal]');
+      const hiddenBefore=save.hidden;
+      let sent;
+      window.TechPomoshnikCaseDraft={open(...args){sent=args}};
+      checks[0].click(); save.click();
+      return {lang:document.documentElement.lang, steps:checks.length, visible:!p.hidden, hiddenBefore,
+        checkedOnly:sent[3].includes(checks[0].nextElementSibling.textContent)&&!sent[3].includes(checks[1].nextElementSibling.textContent),
+        link:p.querySelector('a[href="guide-77.html"]')?.getAttribute("href")};
+    })()`);
+    assert.deepEqual(checklist,{lang,steps:3,visible:true,hiddenBefore:true,checkedOnly:true,link:"guide-77.html"});
+    proof.local.push(checklist);
+    await move(prefix+"guide-77.html","document.querySelector('h1')?.textContent.length>10");
+    await move(prefix+"about.html","document.querySelector('[data-app-site-bundle]')?.textContent.includes("+JSON.stringify(shellVersion)+")");
+  }
+  await move("diagnostics.html#camera-test","!document.querySelector('[data-camera-controls]')?.hidden");
+  const before=await evalWeb(`(()=>{
+    document.querySelector('[data-camera-start]').click();
+    document.querySelector('[data-mic-start]').click();
+    return [...document.querySelectorAll('[data-camera-stop],[data-mic-stop]')].every(e=>e.hidden);
+  })()`);
+  assert.equal(before,true,"Synthetic DOM clicks did not initiate permissions");
+  const cameraButton="[data-camera-start]";
+  await touch(cameraButton);
+  await choosePermission("camera",false);
+  await expectWeb("/Нет доступа к камере/.test(document.querySelector('[data-camera-status]').textContent)","Camera denial did not return to its start state");
+  assert.doesNotMatch(adb("shell","dumpsys","package","no.techpomoshnik.app"),/android\.permission\.RECORD_AUDIO: granted=true/);
+  await touch(cameraButton);
+  await choosePermission("camera",true);
+  const liveCamera="document.querySelector('[data-camera-video]')?.srcObject?.getVideoTracks().some(t=>t.readyState==='live')&&!!document.querySelector('[data-camera-size]')?.textContent.trim()";
+  await expectWeb(liveCamera,"The emulated camera did not produce a live picture on Android");
+  proof.media.camera={resolution:await evalWeb("document.querySelector('[data-camera-size]').textContent"),
+    withAudio:await evalWeb("document.querySelector('[data-camera-video]').srcObject.getAudioTracks().length")};
+  assert.equal(proof.media.camera.withAudio,0,"Camera did not open the microphone");
+  await touch("[data-camera-stop]");
+  const cameraClosed="document.querySelector('[data-camera-video]').srcObject===null&&document.querySelector('[data-camera-timer]').hidden";
+  await expectWeb(cameraClosed,"Stop did not release the camera");
+  await touch(cameraButton);
+  await expectWeb(liveCamera,"Camera did not reopen on a second manual start");
+  adb("shell","input","keyevent","KEYCODE_HOME");
+  await delay(2300);
+  adb("shell","am","start","-W","-n","no.techpomoshnik.app/.MainActivity");
+  await expectWeb(cameraClosed,"Leaving the app did not release the camera or the live preview");
+  await move("en/diagnostics.html#mic-test","!document.querySelector('[data-mic-controls]')?.hidden");
+  const micButton="[data-mic-start]";
+  await touch(micButton);
+  await choosePermission("microphone",false);
+  await expectWeb("/Microphone access was not allowed/.test(document.querySelector('[data-mic-status]').textContent)","Microphone denial did not restore the controls");
+  await touch(micButton);
+  await choosePermission("microphone",true);
+  await expectWeb("!document.querySelector('[data-mic-timer]')?.hidden","The emulated microphone did not start its local meter");
+  proof.media.microphone={timer:await evalWeb("document.querySelector('[data-mic-timer]').textContent")};
+  assert.match(proof.media.microphone.timer,/^(?:1[0-9]|20) s$/);
+  await touch("[data-mic-stop]");
+  await expectWeb("document.querySelector('[data-mic-timer]').hidden&&!document.querySelector('[data-mic-start]').hidden","Stop did not close the microphone meter");
+  await fs.writeFile(outDir+"/native-connection-media.json",JSON.stringify(proof,null,2));
+  console.log("Exact bundled APK: offline RU/EN connection guidance, native opt-in media, no camera audio, Stop and background cleanup verified.");
+} catch(error) {
+  try {
+    proof.failure=error.message;
+    proof.current=await evalWeb("({url:location.href,camera:document.querySelector('[data-camera-status]')?.textContent,mic:document.querySelector('[data-mic-status]')?.textContent})");
+    await fs.writeFile(outDir+"/native-connection-media.json",JSON.stringify(proof,null,2));
+  } catch { /* retain the initial failure */ }
+  throw error;
+} finally {
+  socket.close();
+}

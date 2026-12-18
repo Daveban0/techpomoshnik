@@ -51,7 +51,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Test native document backup bounds
+      - name: Test native backups, file inspection and permission boundaries
         run: bash android-app/test_backup_document.sh
 
       - name: Install Android SDK components
@@ -94,7 +94,7 @@ jobs:
 
 
   native-readability:
-    name: Install and test contrast on Android 14
+    name: Test reading, diagnostics and permission handling on Android 14
     needs: build
     if: github.ref_name == 'qa/preflight-release'
     runs-on: ubuntu-latest
@@ -109,7 +109,14 @@ jobs:
           name: TechPomoshnik-APK
           path: android-candidate
       - name: Exercise the exact offline APK in both themes
-        run: bash android-app/qa/run_native_readability.sh android-candidate/TechPomoshnik.apk "1.1.$GITHUB_RUN_NUMBER"
+        env:
+          CHECK_GUIDE_BROWSING: "1"
+          CHECK_LOCAL_MEDIA: "1"
+        run: |
+          CHECK_SHELL_VERSION="$(sed -n 's/^const CACHE_NAME =.*v\([0-9][0-9]*\)`;.*/\1/p' service-worker.js)"
+          test -n "$CHECK_SHELL_VERSION"
+          export CHECK_SHELL_VERSION
+          bash android-app/qa/run_native_readability.sh android-candidate/TechPomoshnik.apk "1.1.$GITHUB_RUN_NUMBER"
       - name: Retain synthetic Android screenshots and contrast results
         if: always()
         uses: actions/upload-artifact@v4
