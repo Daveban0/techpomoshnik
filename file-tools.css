@@ -52,3 +52,10 @@ html[data-theme="dark"] .file-verdict[data-result="different"]{color:#ffe2d7;bac
 
 .file-transfer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.55rem;margin:.75rem 0}
 .file-transfer-grid :is(input,select){width:100%}
+
+.file-capacity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.9rem;margin:.9rem 0 1rem}
+.file-capacity-grid>div{min-width:0}
+.file-capacity-grid :is(input,select){width:100%}
+.file-capacity-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(5.2rem,30%);gap:.45rem}
+.file-capacity :is([aria-invalid="true"],[aria-invalid="true"]:focus-visible){border-color:#9c4435;outline-color:#9c4435}
+html[data-theme="dark"] .file-capacity :is([aria-invalid="true"],[aria-invalid="true"]:focus-visible){border-color:#ffc1ab;outline-color:#ffc1ab}

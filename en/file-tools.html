@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>File tools · Tech Helper</title>
-<meta name="description" content="Check the size and first bytes of a file, then compare the detected type with its extension. Nothing is uploaded.">
+<meta name="description" content="Check a file’s type and SHA-256, estimate transfer time and see whether the files will fit. Nothing is uploaded.">
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/file-tools.html">
 <link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/file-tools.html">
 <link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/file-tools.html">
@@ -18,12 +18,12 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="file-hero"><div class="file-wrap">
 <div class="library-brand"><a class="logo" href="index.html">⚡ Tech Helper</a><a href="../file-tools.html" lang="ru" hreflang="ru">Русский</a></div>
-<div class="file-hero-content"><div><p class="file-pill">Only on this device</p><h1>File tools</h1><p>Check the size and first bytes of a file, then compare the detected type with its extension. Nothing is uploaded.</p></div>
+<div class="file-hero-content"><div><p class="file-pill">Only on this device</p><h1>File tools</h1><p>Check a file’s type and SHA-256, estimate transfer time and see whether the files will fit. Nothing is uploaded.</p></div>
 <svg class="file-hero-glyph" width="90" height="90" viewBox="0 0 90 90" fill="none" aria-hidden="true"><rect x="18" y="9" width="50" height="66" rx="10" stroke="currentColor" stroke-width="3"/><path d="M28 30h29M28 41h20M28 52h13m10 8 8 8 15-16" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div></div></header>
 <nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
 <main class="file-wrap" id="main-content" tabindex="-1" data-file-tools>
-<nav class="file-jump" aria-label="What you can check"><a href="#file-details">Size and type</a><a href="#file-checksum">SHA-256</a><a href="#file-transfer">Transfer time</a></nav>
+<nav class="file-jump" aria-label="What you can check"><a href="#file-details">Size and type</a><a href="#file-checksum">SHA-256</a><a href="#file-transfer">Transfer time</a><a href="#file-capacity">Will it fit?</a></nav>
 <section class="file-panel" id="file-details" aria-labelledby="file-title">
 <h2 id="file-title">Size and type</h2><p>Choose a file you already have. The page reads its size and up to 32 starting bytes. It does not run the file or display its content.</p>
 <noscript><p>File checks require a modern browser with JavaScript.</p></noscript>
@@ -86,6 +86,24 @@
 </div>
 <p class="file-verdict" data-file-transfer-result role="status" aria-live="polite"></p>
 </form>
+</section>
+<section class="file-panel file-capacity" id="file-capacity" aria-labelledby="file-capacity-title">
+<h2 id="file-capacity-title">Will the files fit?</h2><p>Enter the free space and the size of one file. Check one archive or a group of similar-sized files, and allow for extra space.</p>
+<p data-file-capacity-unavailable>A browser with JavaScript is needed for the estimate.</p>
+<form action="#file-capacity" method="get" data-file-capacity-form autocomplete="off" hidden>
+<div class="file-capacity-grid">
+<div><label for="capacity-free">Free space</label><div class="file-capacity-pair"><input id="capacity-free" data-capacity-free type="text" inputmode="decimal" maxlength="24" autocomplete="off" placeholder="16"><select id="capacity-free-unit" data-capacity-free-unit aria-label="Unit: free space"><option value="B">B</option><option value="KB">KB</option><option value="KiB">KiB</option><option value="MB">MB</option><option value="MiB">MiB</option><option value="GB" selected>GB</option><option value="GiB">GiB</option><option value="TB">TB</option><option value="TiB">TiB</option></select></div></div>
+<div><label for="capacity-file">Size of one file</label><div class="file-capacity-pair"><input id="capacity-file" data-capacity-file type="text" inputmode="decimal" maxlength="24" autocomplete="off" placeholder="750"><select id="capacity-file-unit" data-capacity-file-unit aria-label="Unit: size of one file"><option value="B">B</option><option value="KB">KB</option><option value="KiB">KiB</option><option value="MB" selected>MB</option><option value="MiB">MiB</option><option value="GB">GB</option><option value="GiB">GiB</option><option value="TB">TB</option><option value="TiB">TiB</option></select></div></div>
+<div><label for="capacity-number">Number of files</label><input id="capacity-number" data-capacity-number type="text" inputmode="numeric" maxlength="7" value="1" autocomplete="off"></div>
+<div><label for="capacity-reserve">Space to leave free (optional)</label><div class="file-capacity-pair"><input id="capacity-reserve" data-capacity-reserve type="text" inputmode="decimal" maxlength="24" autocomplete="off" placeholder="2"><select id="capacity-reserve-unit" data-capacity-reserve-unit aria-label="Unit: space to leave free (optional)"><option value="B">B</option><option value="KB">KB</option><option value="KiB">KiB</option><option value="MB">MB</option><option value="MiB">MiB</option><option value="GB" selected>GB</option><option value="GiB">GiB</option><option value="TB">TB</option><option value="TiB">TiB</option></select></div></div>
+<div><label for="capacity-disk">Destination file system</label><select id="capacity-disk" data-capacity-disk><option value="">Unknown / don’t check</option><option value="fat32">FAT32</option></select></div>
+</div>
+<div class="file-actions"><button type="submit" class="file-primary">Check space</button><button type="button" data-capacity-example>Use an example</button><button type="button" data-capacity-use hidden>Use selected file size</button><button type="reset">Reset</button></div>
+<p class="file-verdict" id="capacity-summary" data-capacity-summary role="status" aria-atomic="true"></p>
+<dl class="file-details" data-capacity-output hidden><div><dt>Total for files</dt><dd data-capacity-metric></dd></div><div><dt>Total with space to leave free</dt><dd data-capacity-metric></dd></div><div><dt>Whole files that fit by size</dt><dd data-capacity-metric></dd></div></dl>
+</form>
+<p>This calculation needs no files. The site does not read your drive’s free space or store these numbers.</p>
+<details class="file-hint"><summary>Where to find the numbers and how to read the result</summary><p>On Windows, open This PC, right-click the destination drive, and choose Properties. Use free space, not total capacity, and check the file system. On Android, look for Settings → Storage (the label varies by device).</p><p>For a folder, enter its total size and set the count to 1, but the result cannot tell which file exceeds the FAT32 limit. Check the largest file on its own for FAT32.</p><p>1 GB is 1,000,000,000 bytes; 1 GiB is 1,073,741,824 bytes. If your system shows the exact number of bytes, use it. The estimate excludes file system overhead, extraction and installation.</p><p>If you are short on space, verify any existing copies first and consider a different drive. Do not format a drive just to copy one file: formatting erases its data.</p><p><a href="https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device">Windows storage</a> · <a href="https://support.google.com/android/answer/7431795/">Android storage</a> · <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/4e3695bd-7574-4f24-a223-b4679c065b63">FAT32 limit</a></p></details>
 </section>
 </main>
 <footer class="file-wrap file-footer"><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></footer>

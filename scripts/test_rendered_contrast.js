@@ -82,6 +82,23 @@ async function auditPage(page, url, name, platform, mobile) {
   const result = await page.goto(url + name, { waitUntil: "load" });
   assert.equal(result.status(), 200, name);
   await auditVisible(page, name);
+  if (name === "file-tools.html") {
+    const form="[data-file-capacity-form]";
+    await page.waitForSelector(form,{visible:true});
+    await page.$eval("[data-capacity-example]",e=>e.click());
+    await auditVisible(page,"successful storage estimate");
+    assert.equal(await page.$eval("[data-capacity-summary]",e=>e.dataset.result),"match");
+    await page.$eval(form,(f)=>{
+      f.querySelector("[data-capacity-file]").value="4";
+      f.querySelector("[data-capacity-file-unit]").value="GiB";
+      f.querySelector("[data-capacity-disk]").value="fat32";
+      f.querySelector("button[type=submit]").click();
+    });
+    await auditVisible(page,"FAT32 blocked storage estimate");
+    assert.equal(await page.$eval("[data-capacity-summary]",e=>e.dataset.result),"different");
+    assert.ok(await page.$$eval(form+" button",es=>es.filter(e=>!e.hidden).every(e=>e.getBoundingClientRect().height>=44)));
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Storage form fits the viewport");
+  }
   if (name === "connection-help.html") {
     assert.match(await page.$eval("body",el=>getComputedStyle(el).fontFamily),/system-ui/,"Tools use the same readable type as the guides");
     const group='[data-connection-group="wifi"]';

@@ -40,7 +40,35 @@
     const seconds=size*sizeUnits[sizeUnit]/(rate*rateUnits[rateUnit]);
     return Number.isFinite(seconds)&&seconds>0&&seconds<=Number.MAX_SAFE_INTEGER?seconds:null;
   }
-  window.TechPomoshnikFileTools=Object.freeze({classify,getExtension,expectedHex,toHex,transferEstimate});
+  // Integer arithmetic so exactly 4 GiB, and exactly one byte under it,
+  // always produce different FAT32 answers. Round available space down.
+  function capacityBytes(raw, unit, roundUp) {
+    const units={...sizeUnits,TB:1e12,TiB:2**40};
+    const m=/^([0-9]{0,18})(?:[.,]([0-9]{1,5}))?$/.exec(String(raw).trim());
+    if(!m||!(m[1]||m[2])||!Object.prototype.hasOwnProperty.call(units,unit))return null;
+    const den=BigInt(10**(m[2]||"").length);
+    const top=BigInt((m[1]||"0")+(m[2]||""))*BigInt(units[unit]);
+    const rounded=(top+(roundUp?den-BigInt(1):BigInt(0)))/den;
+    return rounded<=BigInt("1000000000000000000")?rounded:null;
+  }
+  function capacityPlan(values) {
+    if(typeof BigInt!=="function")return {invalid:"unsupported"};
+    const zero=BigInt(0), fatLimit=BigInt("4294967295");
+    const free=capacityBytes(values.free,values.freeUnit,false);
+    const file=capacityBytes(values.file,values.fileUnit,true);
+    const reserve=capacityBytes(String(values.reserve).trim()||"0",values.reserveUnit,true);
+    const n=String(values.number).trim();
+    if(free===null)return {invalid:"free"};
+    if(file===null||file===zero)return {invalid:"file"};
+    if(!/^[0-9]{1,7}$/.test(n)||Number(n)<1||Number(n)>1e6)return {invalid:"number"};
+    if(reserve===null)return {invalid:"reserve"};
+    const total=file*BigInt(n),needed=total+reserve;
+    const remaining=free-needed, fileSpace=free>reserve?free-reserve:zero;
+    const exact=remaining===zero;
+    const fat=values.disk==="fat32"&&file>fatLimit;
+    return {total,needed,remaining,maxFiles:fileSpace/file,exact,fat};
+  }
+  window.TechPomoshnikFileTools=Object.freeze({classify,getExtension,expectedHex,toHex,transferEstimate,capacityPlan});
   const host=document.querySelector("[data-file-tools]");
   if(!host)return;
   const q=name=>host.querySelector("[data-file-"+name+"]");
@@ -159,6 +187,91 @@
     });
     afterSelection.push(()=>{use.hidden=!selected||!Number.isFinite(selected.size)||selected.size<=0;});
     calc.hidden=false;
+  }
+  const capacity=q("capacity-form");
+  if(capacity&&typeof BigInt==="function"){
+    const get=key=>capacity.querySelector("[data-capacity-"+key+"]");
+    const controls=["free","free-unit","file","file-unit","number","reserve","reserve-unit","disk"];
+    const fields=Object.fromEntries(controls.map(key=>[key,get(key)]));
+    const summary=get("summary"), metrics=get("output"), stats=[...metrics.querySelectorAll("[data-capacity-metric]")];
+    const sample=get("example"), use=get("use");
+    const intFmt=new Intl.NumberFormat(en?"en":"ru");
+    const local=en?{
+      free:"Enter the free space, from zero to one exabyte.",
+      file:"Enter a positive file size of up to one exabyte.",
+      number:"Enter a whole number from 1 to 1,000,000.",
+      reserve:"Enter the space to leave free, or leave this blank.",
+      fat:"FAT32 cannot store a file of 4 GiB or more, even with enough space. Try a compatible drive. Do not format over files you need.",
+      fail:bytes=>"Short by "+bytes+" with that reserve.",
+      fit:bytes=>"Fits by size. Beyond your reserve, "+bytes+" will still be free.",
+      exact:"Fits exactly by the numbers, with nothing beyond your reserve. Leave extra room for a real copy.",
+      bytes:" bytes"
+    }:{
+      free:"Укажи свободное место: от нуля до одного эксабайта.",
+      file:"Укажи положительный размер файла до одного эксабайта.",
+      number:"Введи целое число от 1 до 1 000 000.",
+      reserve:"Укажи размер запаса или оставь поле пустым.",
+      fat:"FAT32 не принимает файл от 4 ГиБ, даже если свободного места достаточно. Выбери совместимый диск и не форматируй накопитель с нужными файлами.",
+      fail:bytes=>"С учётом запаса не хватает "+bytes+".",
+      fit:bytes=>"По объёму помещается. Сверх запаса останется "+bytes+".",
+      exact:"По расчёту помещается впритык, без места сверх запаса. Для реального копирования лучше оставить больше.",
+      bytes:" байт"
+    };
+    const exactBytes=value=>intFmt.format(value)+local.bytes;
+    function displayBytes(value){
+      const size=Number(value);
+      if(size<1e6)return exactBytes(value);
+      const idx=Math.min(5,Math.floor(Math.log10(size)/3));
+      const units=["","KB","MB","GB","TB","PB"];
+      return "≈ "+fmt.format(size/Math.pow(1000,idx))+" "+units[idx]+" ("+exactBytes(value)+")";
+    }
+    function clearPlan(){
+      for(const field of Object.values(fields)){
+        field.removeAttribute("aria-invalid");field.removeAttribute("aria-describedby");
+      }
+      summary.textContent="";delete summary.dataset.result;
+      metrics.hidden=true;
+      for(const item of stats)item.textContent="";
+    }
+    function renderPlan(){
+      clearPlan();
+      const p=capacityPlan({
+        free:fields.free.value,freeUnit:fields["free-unit"].value,
+        file:fields.file.value,fileUnit:fields["file-unit"].value,
+        number:fields.number.value,
+        reserve:fields.reserve.value,reserveUnit:fields["reserve-unit"].value,
+        disk:fields.disk.value
+      });
+      if(p.invalid){
+        summary.dataset.result="different";summary.textContent=local[p.invalid];
+        fields[p.invalid].setAttribute("aria-invalid","true");
+        fields[p.invalid].setAttribute("aria-describedby",summary.id);
+        fields[p.invalid].focus();return;
+      }
+      const zero=BigInt(0);
+      summary.dataset.result=p.fat||p.remaining<zero?"different":"match";
+      summary.textContent=p.fat?(p.remaining<zero?local.fail(exactBytes(-p.remaining))+" ":"")+local.fat
+        :p.remaining<zero?local.fail(displayBytes(-p.remaining))
+        :p.exact?local.exact:local.fit(displayBytes(p.remaining));
+      [stats[0].textContent,stats[1].textContent,stats[2].textContent]=[displayBytes(p.total),displayBytes(p.needed),intFmt.format(p.maxFiles)];
+      metrics.hidden=false;
+    }
+    capacity.addEventListener("submit",event=>{event.preventDefault();renderPlan();});
+    capacity.addEventListener("input",clearPlan);capacity.addEventListener("change",clearPlan);
+    capacity.addEventListener("reset",clearPlan);
+    sample.addEventListener("click",()=>{
+      for(const [key,value] of Object.entries({free:"16","free-unit":"GB",file:"750","file-unit":"MB",number:"12",reserve:"2","reserve-unit":"GB",disk:""})){
+        fields[key].value=value;
+      }
+      renderPlan();
+    });
+    use.addEventListener("click",()=>{
+      if(!selected||!Number.isSafeInteger(selected.size)||selected.size<=0)return;
+      fields.file.value=String(selected.size);fields["file-unit"].value="B";
+      clearPlan();fields.free.focus();
+    });
+    afterSelection.push(()=>{use.hidden=!selected||!Number.isSafeInteger(selected.size)||selected.size<=0;});
+    q("capacity-unavailable").hidden=true;capacity.hidden=false;
   }
   if(native) q("native").hidden=false;
   if(!bridge&&(native||typeof window.Blob?.prototype?.arrayBuffer!=="function"))return;

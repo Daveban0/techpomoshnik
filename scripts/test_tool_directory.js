@@ -10,7 +10,7 @@ for(const locale of ["","en/"]){
   const query=q("[data-tools-query]"),category=q("[data-tools-category]"),access=q("[data-tools-access]");
   const act=(target,value,event)=>{target.value=value;target.dispatchEvent(new w.Event(event));};
   assert.equal(q("[data-tools-filter]").hidden,true);
-  assert.equal(count(),16);
+  assert.equal(count(),17);
   w.eval(read("tools-directory.js"));
   assert.equal(q("[data-tools-filter]").hidden,false);
   const camera=q('a[href$="diagnostics.html#camera-test"]');
@@ -22,9 +22,9 @@ for(const locale of ["","en/"]){
   act(access,"local","change");assert.equal(count(),0);assert.equal(q("[data-tools-empty]").hidden,false);
   act(access,"permission","change");assert.equal(count(),1);
   act(category,"display","change");assert.equal(count(),0);
-  q("[data-tools-clear]").click();assert.equal(count(),16);assert.equal(d.activeElement,query);
+  q("[data-tools-clear]").click();assert.equal(count(),17);assert.equal(d.activeElement,query);
   act(access,"live","change");assert.equal(count(),1);
-  assert.equal(q("[data-tools-count]").textContent.includes("16"),true);
+  assert.equal(q("[data-tools-count]").textContent.includes("17"),true);
   assert.deepEqual(requests,[]);assert.equal(w.location.search,"");assert.equal(w.localStorage.length,0);
   w.close();
  }

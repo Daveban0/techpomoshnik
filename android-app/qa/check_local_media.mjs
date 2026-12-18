@@ -141,6 +141,28 @@ try {
       await expectWeb("location.pathname.endsWith('/"+dest+"') && document.querySelectorAll('article .step').length===4",
         "New guide was not searchable and accessible offline: "+dest);
     }
+    await move(prefix+"tools.html#tools-utility","document.querySelector('[data-tools-filter]')?.hidden===false");
+    await evalWeb("document.querySelector('a[href=\"file-tools.html#file-capacity\"]').click();null");
+    await expectWeb("location.hash==='#file-capacity' && document.querySelector('[data-file-capacity-form]')?.hidden===false",
+      "Storage calculator was not reachable offline from the tools directory");
+    await touch("[data-capacity-example]");
+    const storage=await evalWeb(`(()=>{
+      const val=k=>document.querySelector('[data-capacity-'+k+']');
+      const run=()=>document.querySelector('[data-file-capacity-form] button[type=submit]').click();
+      const spare=val('summary').textContent, fit=val('summary').dataset.result;
+      val('disk').value='fat32';val('file-unit').value='GiB';
+      val('file').value='4';val('number').value='1';run();
+      const limit=val('summary').textContent,blocked=val('summary').dataset.result;
+      document.querySelector('[data-file-capacity-form] button[type=reset]').click();
+      return {fit,spare,limit,blocked,reset:val('output').hidden&&!val('free').value,local:location.hostname==='appassets.androidplatform.net'};
+    })()`);
+    assert.equal(storage.fit,"match");
+    assert.match(storage.spare,/5.*GB/);
+    assert.equal(storage.blocked,"different");
+    assert.match(storage.limit,/FAT32/);
+    assert.equal(storage.reset,true);
+    assert.equal(storage.local,true);
+    proof.local.push({lang,storage});
     await move(prefix+"connection-help.html#wifi","document.querySelector('[data-connection-question=wifi]')?.hidden===false");
     const checklist=await evalWeb(`(()=>{
       const question=document.querySelector('[data-connection-question=wifi]');
