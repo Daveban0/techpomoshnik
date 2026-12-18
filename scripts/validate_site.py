@@ -425,8 +425,23 @@ def check_sitemap() -> None:
     if not text_sitemap.is_file() or text_sitemap.read_text(encoding="utf-8").splitlines() != locs:
         fail("sitemap.txt must list the same URLs as sitemap.xml, one per line")
 
-    if len(locs) != 32 + 2 * GUIDE_TOTAL:
-        fail(f"sitemap.xml should contain {32 + 2 * GUIDE_TOTAL} URLs, found {len(locs)}")
+    # Verify actual canonical routes rather than only a total that can hide
+    # a missing tool in one locale and an unrelated extra URL in the other.
+    standalone_pages = (
+        "", "apps.html", "diagnostics.html", "about.html", "contact.html",
+        "privacy.html", "devices.html", "android-guides.html",
+        "windows-guides.html", "smartwatch-guides.html", "file-tools.html",
+        "prep.html", "windows-errors.html", "battery-tools.html", "tools.html",
+        "connection-help.html", "board-help.html",
+    )
+    expected_standalone = {
+        BASE_URL + prefix + page for prefix in ("", "en/") for page in standalone_pages
+    }
+    actual_standalone = {url for url in locs if not re.search(r"/guide-\d+\.html$", url)}
+    for url in sorted(expected_standalone - actual_standalone):
+        fail(f"sitemap.xml is missing the canonical page {url}")
+    for url in sorted(actual_standalone - expected_standalone):
+        fail(f"sitemap.xml contains an unlisted non-guide page {url}")
     if len(locs) != len(set(locs)):
         fail("sitemap.xml contains duplicate URLs")
 
