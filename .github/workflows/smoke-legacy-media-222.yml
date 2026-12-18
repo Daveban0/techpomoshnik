@@ -5,6 +5,7 @@ on:
       - qa/legacy-media-222
     paths:
       - .github/workflows/smoke-legacy-media-222.yml
+      - android-app/qa/check_local_media.mjs
 permissions:
   contents: read
   actions: read
@@ -31,7 +32,7 @@ jobs:
           unzip -p artifact.zip TechPomoshnik.apk > current.apk
           printf '%s  current.apk\n' cad72c898e05d2a5203c964233c130b02f908b8ccce021f1646ef818212a34d4 | sha256sum --check
           python android-app/sync_site.py --check-apk current.apk
-      - name: Test stock older media with real Android key dispatch
+      - name: Test stock older media with physical Android input
         env:
           CHECK_GUIDE_BROWSING: '1'
           CHECK_LOCAL_MEDIA: '1'

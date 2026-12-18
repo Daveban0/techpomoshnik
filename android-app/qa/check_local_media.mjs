@@ -75,11 +75,23 @@ async function touch(selector){
     if(point.target&&point.y>=0&&point.y<point.viewport-64) break;
   }
   assert.ok(point.target&&point.width>=44&&point.height>=36 && point.y<point.viewport-64,selector+" is not a reachable foreground button: "+JSON.stringify(point));
-  // Older emulator UI images can drop Chrome DevTools touch injection after leaving an activity.
-  // Use the focused visible button and Android's own real key dispatch on these images.
-  const focus=await evalWeb(`(()=>{const node=document.querySelector(${JSON.stringify(selector)}); node.focus({preventScroll:true}); return document.activeElement===node;})()`);
-  assert.equal(focus,true,selector+" is keyboard reachable");
-  adb("shell","input","keyevent","KEYCODE_ENTER");
+  // Deliver an actual Android touch using the native WebView bounds.
+  const xmlPath="/sdcard/tp-view-bounds.xml";
+  const rect=await until(()=>{
+    adb("shell","uiautomator","dump",xmlPath);
+    const xml=adb("shell","cat",xmlPath);
+    const container=[...xml.matchAll(/<node [^>]+class="android\.webkit\.WebView"[^>]+>/g)]
+      .map(x=>x[0].match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/))
+      .filter(Boolean).map(x=>x.slice(1).map(Number)).find(([l,t,r,b])=>r-l>300&&b-t>500);
+    return container||false;
+  },"No visible Android WebView rectangle",5);
+  const vw=await evalWeb("innerWidth");
+  const [left,top,right]=rect,scale=(right-left)/vw;
+  await evalWeb("document.addEventListener('click',e=>{window.qaOldClick={target:e.target.outerHTML.slice(0,200),trusted:e.isTrusted}}, {once:true});null");
+  adb("shell","input","tap",String(Math.round(left+scale*point.x)),String(Math.round(top+scale*point.y)));
+  await delay(350);
+  console.log("Physical tap "+selector+" -> "+JSON.stringify(await evalWeb("window.qaOldClick")));
+
 }
 async function choosePermission(resource,allow){
   const button = allow ? "permission_allow_foreground_only_button" : "permission_deny_button";

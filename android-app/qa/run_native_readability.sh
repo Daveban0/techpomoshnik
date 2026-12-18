@@ -75,6 +75,9 @@ adb shell svc wifi disable
 adb shell svc data disable
 if [ "${CHECK_HOST_AUDIO_FIXTURE:-0}" = "1" ]; then adb emu avd hostmicon; fi
 adb shell cmd uimode night no
+adb shell settings put global animator_duration_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global window_animation_scale 0
 adb install "$apk"
 adb shell dumpsys package no.techpomoshnik.app >"$proof/app-version.txt"
 grep -F "versionName=$version" "$proof/app-version.txt"
