@@ -57,6 +57,13 @@ def guide(item, language):
     diagnostic=item["diagnostic"]
     if en:
         diagnostic=diagnostic.replace("%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5+%D1%87%D0%B0%D1%81%D1%8B","Smartwatches")
+    capacity_note=""
+    if d.get("capacity_note"):
+        title_capacity="Check whether the files will fit" if en else "Проверить, хватит ли места"
+        link_capacity="Free-space calculator" if en else "Расчёт свободного места"
+        capacity_note=(f'<section class="file-capacity-guide" aria-labelledby="file-capacity-guide-title">'
+            f'<h2 id="file-capacity-guide-title">{title_capacity}</h2><p>{escape(d["capacity_note"])}</p>'
+            f'<p><a href="file-tools.html#file-capacity">{link_capacity}</a></p></section>\n')
     return f'''<!doctype html>
 <html lang="{language}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -82,7 +89,7 @@ def guide(item, language):
 <ul>{checks}</ul><p class="guide-details-source"><a href="{source}">{'Official support' if en else 'Официальная справка'}</a> · <a href="{escape(diagnostic,quote=True)}">{'Related checks on Tech Helper' if en else 'Подходящие проверки в Техпомощнике'}</a></p></section>
 <button class="guide-favorite" type="button" data-guide-favorite data-guide-id="{item['id']}" data-ru-title="{escape(ru,quote=True)}" data-en-title="{escape(en_title,quote=True)}" aria-pressed="false">{'☆ Save guide' if en else '☆ Сохранить инструкцию'}</button>
 <a class="back" href="{platform_link}">← {'Back to platform guides' if en else 'К инструкциям по устройству'}</a>
-</article></main>
+{capacity_note}</article></main>
 <script src="{prefix}related-guides.js" defer></script><script src="{prefix}site-favorites.js" defer></script>
 </body></html>
 '''

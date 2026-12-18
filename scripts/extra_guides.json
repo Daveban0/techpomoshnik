@@ -317,7 +317,8 @@
           "Если исправные накопители работают в том же порту, проблема вероятнее в носителе, кабеле или корпусе. Для ценного содержимого не разбирай корпус и не соглашайся на удалённое «исправление» от случайной программы."
         ]
       ],
-      "safe": "Никакое форматирование не является диагностикой для диска с единственной копией нужных файлов. Сначала сохрани читаемое на другом устройстве."
+      "safe": "Никакое форматирование не является диагностикой для диска с единственной копией нужных файлов. Сначала сохрани читаемое на другом устройстве.",
+      "capacity_note": "Если флешка читается, но большой файл не копируется, это не обязательно признак повреждения. Проверь её свободное место и формат; для FAT32 лимит одного файла меньше 4 ГиБ."
     },
     "en": {
       "title": "Windows cannot see a USB drive or asks to format it",
@@ -356,7 +357,8 @@
           "If another drive works on the same connection, suspect the drive, cable or enclosure. Do not disassemble an important drive or run an unknown repair utility."
         ]
       ],
-      "safe": "Formatting is not a diagnostic step when the drive contains your only copy. Save any readable files elsewhere first."
+      "safe": "Formatting is not a diagnostic step when the drive contains your only copy. Save any readable files elsewhere first.",
+      "capacity_note": "If you can read the drive but cannot copy a large file to it, it might not be damaged. Check free space and the file system; FAT32 limits each file to less than 4 GiB."
     }
   },
   {
