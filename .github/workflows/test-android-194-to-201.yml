@@ -5,6 +5,8 @@ on:
       - qa/android-migrate-194-201
     paths:
       - .github/workflows/test-android-194-to-201.yml
+      - android-app/qa/verify_fresh_install_migration.mjs
+      - android-app/qa/run_fresh_install_migration.sh
 permissions:
   contents: read
 jobs:

@@ -60,8 +60,8 @@ try{
   })()`);
   await go("index.html",'document.querySelector(".app-tab[href=\'#app-more\']")');
   await evaluate(`document.querySelector(".app-tab[href='#app-more']").click();null`);
-  await waitFor('document.querySelector(".app-more-backdrop a[href$=\'privacy.html#guide-backup\']")?.offsetHeight>0');
-  await evaluate(`document.querySelector(".app-more-backdrop a[href$='privacy.html#guide-backup']").click();null`);
+  await waitFor('document.querySelector(".app-more-panel a[href$=\'privacy.html#guide-backup\']")?.offsetHeight>0');
+  await evaluate(`document.querySelector(".app-more-panel a[href$='privacy.html#guide-backup']").click();null`);
   await waitFor('location.pathname.endsWith("/privacy.html") && document.querySelector("[data-guide-backup]:not([hidden])")');
   const result=await evaluate(`(()=>{
     TechPomoshnikCaseStore.write([{id:"a".repeat(32),title:"Synthetic journal record",device:"android",state:"doing",observation:"Synthetic intermittent screen",attempts:"Synthetic cable check",created:10,updated:20}]);
