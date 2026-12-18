@@ -62,6 +62,11 @@
     ];
     const meter = doc.createElement("section");
     meter.className = "motion-scope";
+    meter.id = "diagnostic-example";
+    meter.tabIndex = -1;
+    meter.setAttribute("aria-label", words.title);
+    const shortcut = wrap.querySelector("[data-open-home-example]");
+    if (shortcut) shortcut.setAttribute("href", "#diagnostic-example");
     meter.setAttribute("aria-label", words.title);
     meter.innerHTML = `
       <div class="motion-scope-top">

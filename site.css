@@ -947,3 +947,6 @@ html.app-shell .home-offline,html.app-shell .hero-web-offline{display:none!impor
 html[data-theme="dark"] .hero-platforms a:not(.hero-web-offline){background:#254b79;border-color:#8fb6ed;color:#e5f1ff!important}
 html[data-theme="dark"] .hero-platforms a:not(.hero-web-offline):hover{background:#326198}
 html[data-theme="dark"] .hero-platforms a.hero-web-offline{color:#f1f6ff!important}
+
+#diagnostic-example{scroll-margin-top:5rem}
+#diagnostic-example:focus-visible{outline:3px solid #4074e8;outline-offset:3px}
