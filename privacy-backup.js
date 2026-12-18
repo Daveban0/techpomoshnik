@@ -5,6 +5,9 @@
   const en = document.documentElement.lang === "en";
   const copy = en ? {
     exported: "Backup text is selected. Copy it and store it privately.",
+    fileSelected: "File loaded. Check the preview and confirm before adding anything.",
+    fileRequested: "Your browser was asked to download the backup. Store the file privately.",
+    fileError: "Could not read the backup file. You can paste its text instead.",
     invalid: "This backup is not valid or is too large. No data was changed.",
     unavailable: "Could not read local storage. No data was changed.",
     count: (notes, guides, checks, kept) => `To add: notes — ${notes}; saved guides — ${guides}; checklists — ${checks}. Already on this device and kept: ${kept}.`,
@@ -13,6 +16,9 @@
     partial: (notes, guides, checks) => `Storage would not accept all items. Added: notes — ${notes}; saved guides — ${guides}; checklists — ${checks}. Check the backup again to retry.`
   } : {
     exported: "Текст копии выделен. Скопируйте его и храните в закрытом месте.",
+    fileSelected: "Файл прочитан. Проверьте числа и подтвердите добавление.",
+    fileRequested: "Браузер получил запрос на скачивание. Храните файл в закрытом месте.",
+    fileError: "Не удалось прочитать файл. Можно вставить текст копии вручную.",
     invalid: "Копия повреждена, не поддерживается или слишком велика. Данные не изменены.",
     unavailable: "Не удалось прочитать локальное хранилище. Данные не изменены.",
     count: (notes, guides, checks, kept) => `Будет добавлено: заметок — ${notes}; сохранённых инструкций — ${guides}; списков отметок — ${checks}. Уже есть и останется без изменений: ${kept}.`,
@@ -45,11 +51,11 @@
   const preview = panel.querySelector("[data-backup-preview]");
   const status = panel.querySelector("[data-backup-status]");
   const confirm = panel.querySelector("[data-backup-restore]");
-  let pending;
+  let pending, inputRevision = 0;
   const clear = () => { pending = undefined; preview.textContent = ""; confirm.disabled = true; };
   const decode = raw => {
     if (raw.length < 1 || raw.length > maxLength) throw Error("length");
-    const data = JSON.parse(raw);
+    const data = JSON.parse(raw.replace(/^\uFEFF/, ""));
     const keys = ["format", "version", "notes", "savedGuides"];
     const v2 = data?.version === 2;
     if (v2) keys.push("checklists");
@@ -77,9 +83,7 @@
     preview.textContent = copy.count(current.notes.length, current.guides.length, current.checks.length, current.kept);
     confirm.disabled = current.notes.length + current.guides.length + current.checks.length === 0;
   };
-  panel.querySelector("[data-backup-create]").addEventListener("click", () => {
-    output.value = "";
-    try {
+  function exportText() {
       const notes = [], checklists = [];
       for (let id = 1; id <= 50; id++) {
         const raw = localStorage.getItem(noteKey(id));
@@ -95,22 +99,72 @@
       }
       const text = JSON.stringify({ format: "techpomoshnik-guide-backup", version: 2, notes, savedGuides: saved(), checklists });
       decode(text);
-      output.value = text;
+      return text;
+  }
+  panel.querySelector("[data-backup-create]").addEventListener("click", () => {
+    output.value = "";
+    try {
+      output.value = exportText();
       output.focus();
       output.select();
       status.textContent = copy.exported;
     } catch { status.textContent = copy.unavailable; }
   });
-  input.addEventListener("input", () => { clear(); status.textContent = ""; });
-  panel.querySelector("[data-backup-check]").addEventListener("click", () => {
+  input.addEventListener("input", () => { inputRevision++; clear(); status.textContent = ""; });
+  function checkText() {
     clear();
     status.textContent = "";
     let data;
     try { data = decode(input.value); }
-    catch { status.textContent = copy.invalid; return; }
-    try { show(data, plan(data)); }
-    catch { status.textContent = copy.unavailable; }
-  });
+    catch { status.textContent = copy.invalid; return false; }
+    try { show(data, plan(data)); return true; }
+    catch { status.textContent = copy.unavailable; return false; }
+  }
+  panel.querySelector("[data-backup-check]").addEventListener("click", checkText);
+  // A browser file is just a local convenience; native WebView keeps copy/paste.
+  if (!document.querySelector('meta[name="techpomoshnik-native-app"]')) {
+    const download = panel.querySelector("[data-backup-download]");
+    const file = panel.querySelector("[data-backup-file]");
+    if (download && typeof URL.createObjectURL === "function" && typeof URL.revokeObjectURL === "function" && "download" in document.createElement("a")) {
+      download.hidden = false;
+      download.addEventListener("click", () => {
+        let href;
+        try {
+          href = URL.createObjectURL(new Blob([exportText()], {type:"application/json;charset=utf-8"}));
+          const link = document.createElement("a");
+          link.href = href;
+          link.download = "techpomoshnik-backup.json";
+          link.hidden = true;
+          panel.append(link);
+          try { link.click(); } finally { link.remove(); }
+          status.textContent = copy.fileRequested;
+        } catch { status.textContent = copy.fileError; }
+        finally { if (href) window.setTimeout(() => URL.revokeObjectURL(href), 1000); }
+      });
+    }
+    if (file && typeof File === "function" && typeof File.prototype.text === "function") {
+      panel.querySelector("[data-backup-file-controls]").hidden = false;
+      file.addEventListener("change", async () => {
+        const picked = file.files?.[0];
+        file.value = "";
+        if (!picked) return;
+        const revision = ++inputRevision;
+        clear();
+        status.textContent = "";
+        if (picked.size < 1 || picked.size > maxLength * 4) {
+          status.textContent = copy.invalid;
+          return;
+        }
+        try {
+          const content = await picked.text();
+          if (revision !== inputRevision) return;
+          if (content.length > maxLength) { status.textContent = copy.invalid; return; }
+          input.value = content;
+          if (checkText()) status.textContent = copy.fileSelected;
+        } catch { if (revision === inputRevision) status.textContent = copy.fileError; }
+      });
+    }
+  }
   confirm.addEventListener("click", () => {
     if (!pending) return;
     let current;

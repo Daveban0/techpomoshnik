@@ -71,10 +71,16 @@
   <p id="guide-backup-warning">This is unencrypted plain text. Anyone with a copy can read your notes and see which steps you checked if included. Keep it somewhere private and do not send it in messages. The website does not transmit this text.</p>
   <p><label><input type="checkbox" data-backup-include-checklists> Include checked steps</label></p>
   <button type="button" data-backup-create>Create backup text</button>
+  <button type="button" data-backup-download hidden>Download JSON file</button>
   <label for="guide-backup-output">Text to copy</label>
   <textarea id="guide-backup-output" data-backup-output readonly spellcheck="false" aria-describedby="guide-backup-warning"></textarea>
   <label for="guide-backup-input">Paste your backup text</label>
   <textarea id="guide-backup-input" data-backup-input maxlength="400000" spellcheck="false" autocomplete="off" aria-describedby="guide-backup-warning guide-backup-explanation"></textarea>
+  <div data-backup-file-controls hidden>
+    <label for="guide-backup-file">Choose a backup file</label>
+    <input id="guide-backup-file" data-backup-file type="file" accept=".json,application/json,text/plain" aria-describedby="guide-backup-file-info">
+    <p id="guide-backup-file-info">The file is read in this browser only and is not sent.</p>
+  </div>
   <p id="guide-backup-explanation">After checking, you will see the number of new and existing items. Existing notes, saved guides and checklists will not be replaced. Older backups still work, but contain no checklists.</p>
   <p id="guide-backup-preview" class="guide-backup-preview" data-backup-preview aria-live="polite"></p>
   <div class="guide-backup-actions">

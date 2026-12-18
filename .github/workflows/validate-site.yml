@@ -44,6 +44,9 @@ jobs:
       - name: Check that public pages do not embed trackers or submit external forms
         run: python scripts/audit_privacy_surface.py
 
+      - name: Test local backup JSON files
+        run: node scripts/test_privacy_backup_file.js
+
       - name: Test local backup round trips and safe restore
         run: node scripts/test_privacy_backup.js
 

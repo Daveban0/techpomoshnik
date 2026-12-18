@@ -71,10 +71,16 @@
   <p id="guide-backup-warning">Это обычный незашифрованный текст. Любой, у кого есть копия, сможет прочитать заметки и увидеть отметки шагов, если они включены в копию. Храните её в закрытом месте и не отправляйте в переписку. Сайт никуда не передаёт этот текст.</p>
   <p><label><input type="checkbox" data-backup-include-checklists> Включить отметки шагов</label></p>
   <button type="button" data-backup-create>Создать текст копии</button>
+  <button type="button" data-backup-download hidden>Скачать файл JSON</button>
   <label for="guide-backup-output">Текст для копирования</label>
   <textarea id="guide-backup-output" data-backup-output readonly spellcheck="false" aria-describedby="guide-backup-warning"></textarea>
   <label for="guide-backup-input">Вставьте текст копии</label>
   <textarea id="guide-backup-input" data-backup-input maxlength="400000" spellcheck="false" autocomplete="off" aria-describedby="guide-backup-warning guide-backup-explanation"></textarea>
+  <div data-backup-file-controls hidden>
+    <label for="guide-backup-file">Выбрать файл копии</label>
+    <input id="guide-backup-file" data-backup-file type="file" accept=".json,application/json,text/plain" aria-describedby="guide-backup-file-info">
+    <p id="guide-backup-file-info">Загрузится только в этот браузер; ничего не отправляется.</p>
+  </div>
   <p id="guide-backup-explanation">После проверки появится число новых и уже имеющихся записей. Существующие заметки, сохранённые инструкции и отметки не заменяются. Старые копии по-прежнему можно восстановить, но в них нет отметок.</p>
   <p id="guide-backup-preview" class="guide-backup-preview" data-backup-preview aria-live="polite"></p>
   <div class="guide-backup-actions">

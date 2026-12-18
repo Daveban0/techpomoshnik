@@ -12,3 +12,6 @@ html[data-theme="dark"] .guide-backup textarea{background:#0d192c;color:#e5edfc;
 html[data-theme="dark"] .guide-backup button{background:#afcbff;color:#112348;border-color:#afcbff}
 html[data-theme="dark"] .guide-backup button:focus-visible,html[data-theme="dark"] .guide-backup textarea:focus-visible{outline-color:#a6c8ff}
 @media print{.guide-backup{display:none!important}}
+.guide-backup [data-backup-file]{box-sizing:border-box;max-width:100%;margin-block:4px 8px;display:block;font:inherit}
+.guide-backup [data-backup-file]::file-selector-button{min-height:44px;font:inherit}
+.guide-backup [data-backup-download]{margin-block-start:5px}
