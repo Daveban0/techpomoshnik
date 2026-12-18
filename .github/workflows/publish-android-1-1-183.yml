@@ -1,0 +1,38 @@
+name: Publish Android 1.1.183
+on:
+  push:
+    branches:
+      - release/android-v1.1.183
+    paths:
+      - .github/workflows/publish-android-1-1-183.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-v1.1.183
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Daveban0/techpomoshnik
+    steps:
+      - name: Verify the exact APK, then publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17206621169" --jq .workflow_run.head_sha | grep -Fx '527c7efe4a95393efa1d38f19ec8a278330582a0'
+          gh api "repos/$GH_REPO/actions/artifacts/17206621169/zip" > artifact.zip
+          printf '%s  artifact.zip\n' '8ce22296b8dde56e0a0b47b98f83a68f0b2ba707ac7445531aac1308d1c528df' | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' '636a38b8ffab2c0238a1b89c3716be366f9b572734447365bffffb5f433c69a3' | sha256sum --check
+          cat > notes.md <<'END'
+          Ручное сравнение расхода батареи в двух замерах, таймер по запросу и инструкция о том, как менять только один параметр. Приложение не читает датчики батареи, не хранит замеры и не отправляет их.
+          
+          **Это APK для новой установки, не обновление поверх 1.1.182.** Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если экспорт доступен, сохрани его файл отдельно.
+          END
+          printf '\nSHA-256 файла: %s\n' '636a38b8ffab2c0238a1b89c3716be366f9b572734447365bffffb5f433c69a3' >> notes.md
+          gh release create 'android-v1.1.183' TechPomoshnik.apk --repo "$GH_REPO" --target '527c7efe4a95393efa1d38f19ec8a278330582a0' --title 'Техпомощник 1.1.183 для Android' --notes-file notes.md --latest
+          gh release view 'android-v1.1.183' --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
