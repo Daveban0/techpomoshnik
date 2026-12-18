@@ -19,4 +19,10 @@ The installable, debug-signed APK is created at:
 android-app/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The GitHub Actions workflow builds the same APK and uploads it as the `TechPomoshnik-APK` artifact. Successful builds on `main` also publish a versioned GitHub Release with the APK attached.
+The GitHub Actions workflow builds the same APK and uploads it as the `TechPomoshnik-APK` **test artifact**. A debug artifact is not a public update.
+
+## Release cadence
+
+Prepare one public Android version after every three website updates published from `main`. Count one production website change per first-parent commit, even if it changes both languages or includes several files. Docs, CI, Android-only changes and cache-version-only edits do not count. The current cycle starts after the camera test commit; Actions shows the progress in the build summary.
+
+Public release is paused until a stable signing key is under the owner's control and the new APK can be installed **over** the previous compatible version without deleting it. Verify this in an emulator with a saved note and a favorite. Do not send signing keys or passwords through chat, upload them as artifacts, or commit them. If the previous key cannot be recovered, agree on a one-time migration and backup before publishing with a new key. Move the `START` checkpoint in `release_cadence.py` only after a public release passes these checks.
