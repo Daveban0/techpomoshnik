@@ -88,5 +88,95 @@
       ],
       "safe": "Allow access only on a computer you trust. Do not factory-reset the phone or format storage to test the connection."
     }
+  },
+  {
+    "id": 52,
+    "platform": "windows",
+    "icon": "🖥️",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/how-to-use-multiple-monitors-in-windows",
+    "diagnostic": "diagnostics.html?device=Windows&issue=external-display",
+    "related": [
+      18,
+      38,
+      6
+    ],
+    "ru": {
+      "title": "Windows не видит второй монитор",
+      "description": "Проверь питание монитора, выбранный вход, кабель и настройки нескольких экранов в Windows.",
+      "intro": "Надпись «Нет сигнала» на мониторе и отсутствие второго экрана в параметрах Windows — разные подсказки. Иди от кабеля и входа к настройкам, не устанавливая сторонние драйверы.",
+      "version": "Названия пунктов могут отличаться в зависимости от версии Windows 11 и меню конкретного монитора.",
+      "steps": [
+        [
+          "Проверь питание и вход монитора",
+          "Открой меню монитора и выбери вход, к которому физически подключён кабель: например, HDMI 1, HDMI 2 или DisplayPort. Если меню монитора вообще не появляется, сначала проверь питание самого монитора."
+        ],
+        [
+          "Проверь прямое подключение",
+          "Временно убери док-станцию или разветвитель и проверь заведомо исправный кабель. Если подключаешь через USB‑C, сверь в характеристиках ПК поддержку видеовыхода именно у этого порта."
+        ],
+        [
+          "Выбери режим двух экранов",
+          "Нажми Win + P. Для отдельных рабочих областей выбери «Расширить», для одинаковой картинки — «Повторяющийся». Если экран по-прежнему не найден, открой «Параметры → Система → Дисплей → Несколько дисплеев» и выбери «Обнаружить», если доступно."
+        ],
+        [
+          "Проверь, видит ли Windows оба экрана",
+          "Если второй экран появился, выбери его в параметрах дисплея и начни с рекомендованного разрешения. Если после изменения частоты изображение исчезло, не подтверждай новый режим и подожди автоматический возврат, если он предусмотрен."
+        ]
+      ],
+      "checks": [
+        [
+          "Изображение видно до запуска Windows, потом пропадает",
+          "Это отличается от полного отсутствия сигнала. Отметь, на каком экране виден логотип. Проверь режим проекции; обновления драйверов ищи через Windows Update или у производителя устройства."
+        ],
+        [
+          "Два монитора показывают одинаковое через разветвитель",
+          "Обычный HDMI-разветвитель дублирует один сигнал. Для независимых рабочих областей нужны отдельные поддерживаемые видеовыходы или подходящая док-станция."
+        ],
+        [
+          "Проблема только с одной парой устройств",
+          "По возможности проверь этот монитор на другом источнике, а этот компьютер — с другим монитором. Запиши вход, кабель и адаптер, с которыми проблема повторяется."
+        ]
+      ],
+      "safe": "Не меняй настройки BIOS и не устанавливай сторонние сборники драйверов ради проверки экрана. На корпусе и кабелях не должно быть повреждений."
+    },
+    "en": {
+      "title": "Windows does not detect a second monitor",
+      "description": "Check monitor power, the selected input and cable, then verify the multiple-display settings in Windows.",
+      "intro": "A no-signal message at the monitor and a missing display in Windows Settings are different clues. Start with the monitor and cable before changing software.",
+      "version": "Settings can vary with your Windows 11 version and monitor’s own menu.",
+      "steps": [
+        [
+          "Check monitor power and its selected input",
+          "Open the monitor’s on-screen menu and choose the input where the cable is physically plugged in, such as HDMI 1 or DisplayPort. If the monitor’s menu never appears, check its own power first."
+        ],
+        [
+          "Try a direct connection",
+          "Temporarily remove docks or splitters and try a known-good cable. For USB-C, look up whether that exact computer port supports video output."
+        ],
+        [
+          "Choose a two-screen mode",
+          "Press Win + P. Select Extend for separate desktops or Duplicate for the same picture. If Windows still cannot see the display, open Settings → System → Display → Multiple displays and choose Detect if available."
+        ],
+        [
+          "See whether both displays are listed",
+          "If the second display appears, select it and begin with the recommended resolution. If changing refresh rate makes the screen go blank, do not confirm the new mode and wait for automatic reversion if offered."
+        ]
+      ],
+      "checks": [
+        [
+          "The picture shows before Windows loads",
+          "That is different from always getting no signal. Note which display shows the manufacturer logo. Check the projection mode and obtain any needed drivers from Windows Update or the device maker."
+        ],
+        [
+          "A splitter shows the same picture on two monitors",
+          "A typical HDMI splitter duplicates one signal. Separate desktops need supported independent outputs or a compatible dock."
+        ],
+        [
+          "Only one combination fails",
+          "Try the monitor with another source and the computer with another display if possible. Note the port, cable and adapter that reproduce the problem."
+        ]
+      ],
+      "safe": "Do not change firmware settings or install an unofficial driver bundle to test a display. Do not use damaged cables or connectors."
+    }
   }
 ]

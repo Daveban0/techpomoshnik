@@ -570,7 +570,8 @@
     45:[9,41,28], 46:[42,28,26], 47:[29,50,48], 48:[30,47,50],
     49:[10,35,32], 50:[47,29,30],
     // BEGIN EXTENDED GUIDE LINKS
-    51:[22,4,37]
+    51:[22,4,37],
+    52:[18,38,6]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -627,6 +628,7 @@
       49: ["Как безопасно скачивать программы", "Скачивай приложения из официальных магазинов и с проверенных сайтов разработчиков."],
       50: ["Как включить двухэтапную проверку аккаунта", "Добавь второй способ подтверждения входа, чтобы защитить учётную запись."],
       51: ["Компьютер не видит телефон по USB", "Проверь кабель с передачей данных, разблокировку Android и режим USB, а затем безопасно скопируй файлы."],
+      52: ["Windows не видит второй монитор", "Проверь питание монитора, выбранный вход, кабель и настройки нескольких экранов в Windows."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -680,6 +682,7 @@
       49: ["Download software safely", "Get apps from official stores and verified software publishers."],
       50: ["Secure an account with two-step verification", "Add a second sign-in check to make your account harder to access without permission."],
       51: ["Computer does not see your Android phone over USB", "Check the data cable, unlock Android, switch the USB mode and copy a test file safely."],
+      52: ["Windows does not detect a second monitor", "Check monitor power, the selected input and cable, then verify the multiple-display settings in Windows."],
     },
   };
   // END RELATED GUIDE PREVIEWS
