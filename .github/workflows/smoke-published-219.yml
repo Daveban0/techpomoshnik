@@ -5,6 +5,7 @@ on:
       - qa/live-pages-219
     paths:
       - .github/workflows/smoke-published-219.yml
+      - scripts/check_published_sprint_219.cjs
 permissions:
   contents: read
 jobs:
