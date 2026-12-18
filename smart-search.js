@@ -6,6 +6,7 @@ const stopWords={
 };
 const synonymGroups={
  ru:[
+  {aliases:["фантомные касания","тачскрин не реагирует","не работает сенсор","мертвая зона экрана"],terms:["тачскрин","касания"],preferred:["тачскрин пропускает","android пропускает касания"]},
   {aliases:["флешку просит отформатировать","флешка не видна","флешка raw"],terms:["usb","накопитель","форматировать"],preferred:["просит ее отформатировать"]},
   {aliases:["браузер не видит камеру","камера не работает в браузере","браузер не видит микрофон"],terms:["браузер","камера","микрофон"],preferred:["браузер не видит камеру или микрофон"]},
   {aliases:["на телефоне wifi работает","на телефоне wi fi работает","на ноутбуке нет wifi","на ноутбуке нет wi fi"],terms:["ноутбук","wi fi","сеть"],preferred:["ноутбуке нет wi fi"]},
@@ -37,6 +38,7 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
+  {aliases:["ghost touches","touchscreen dead zone","touchscreen not responding"],terms:["touchscreen","touches","taps"],preferred:["touchscreen misses","android misses touches"]},
   {aliases:["usb drive not showing","windows asks to format usb","usb drive is raw"],terms:["usb drive","format","windows"],preferred:["cannot see a usb drive"]},
   {aliases:["camera not working in browser","microphone blocked in browser","browser microphone permission"],terms:["browser","camera","microphone"],preferred:["browser cannot access the camera or microphone"]},
   {aliases:["wifi works on my phone","wi fi works on my phone","laptop has no wifi","laptop has no wi fi"],terms:["laptop","wifi","windows"],preferred:["laptop has no wi fi"]},
