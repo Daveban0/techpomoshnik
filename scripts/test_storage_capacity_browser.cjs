@@ -63,6 +63,8 @@ const type=async (page,selector,value)=>{
       }));
       assert.equal(dims.width,dims.viewport,JSON.stringify(dims));
       assert.equal(dims.theme,theme);
+      assert.match(await p.$eval("body",e=>getComputedStyle(e).fontFamily),/system-ui/);
+
       assert.ok(dims.heights.every(h=>h>=44),JSON.stringify(dims));
       assert.equal(await p.$eval("main",el=>Number(getComputedStyle(el).zoom)),textSize/100);
       const dataRequests=[];
@@ -74,12 +76,22 @@ const type=async (page,selector,value)=>{
       assert.equal(await p.$eval(sel("free"),e=>document.activeElement===e&&e.getAttribute("aria-invalid")==="true"),true);
       await click(sel("example"));
       assert.match(await p.$eval(sel("summary"),e=>e.textContent),/5.*GB/);
+      assert.deepEqual(await p.$$eval("[data-capacity-size]",es=>es.map(e=>e.style.inlineSize)),["100%","56.25%","12.5%"]);
+      assert.equal(await p.$eval(".file-capacity-track",e=>getComputedStyle(e).animationName),"none");
+      assert.equal(await p.$eval(sel("scale"),e=>e.hidden),false);
+
       await type(p,sel("file"),"4");
       await p.select(sel("file-unit"),"GiB");
       await type(p,sel("number"),"1");
       await p.select(sel("disk"),"fat32");
       await click(form+" button[type=submit]");
       assert.match(await p.$eval(sel("summary"),e=>e.textContent),/FAT32/);
+      assert.equal(await p.$eval(sel("fat"),e=>!e.hidden),true);
+      await type(p,sel("free"),"1");
+      await click(form+" button[type=submit]");
+      assert.ok(await p.$eval(sel("short"),e=>!e.hidden&&e.querySelectorAll("a").length===2));
+      await type(p,sel("free"),"16");
+
       await p.select(sel("file-unit"),"GB");
       await click(form+" button[type=submit]");
       assert.equal(await p.$eval(sel("summary"),e=>e.dataset.result),"match");

@@ -66,7 +66,7 @@
     const remaining=free-needed, fileSpace=free>reserve?free-reserve:zero;
     const exact=remaining===zero;
     const fat=values.disk==="fat32"&&file>fatLimit;
-    return {total,needed,remaining,maxFiles:fileSpace/file,exact,fat};
+    return {free,reserve,total,needed,remaining,maxFiles:fileSpace/file,exact,fat};
   }
   window.TechPomoshnikFileTools=Object.freeze({classify,getExtension,expectedHex,toHex,transferEstimate,capacityPlan});
   const host=document.querySelector("[data-file-tools]");
@@ -195,6 +195,10 @@
     const fields=Object.fromEntries(controls.map(key=>[key,get(key)]));
     const summary=get("summary"), metrics=get("output"), stats=[...metrics.querySelectorAll("[data-capacity-metric]")];
     const sample=get("example"), use=get("use");
+    const scale=get("scale"),short=get("short"),fat=get("fat");
+    const scales=[...scale.querySelectorAll("[data-capacity-size]")];
+    const values=[...scale.querySelectorAll("[data-capacity-value]")];
+
     const intFmt=new Intl.NumberFormat(en?"en":"ru");
     const local=en?{
       free:"Enter the free space, from zero to one exabyte.",
@@ -231,6 +235,9 @@
       }
       summary.textContent="";delete summary.dataset.result;
       metrics.hidden=true;
+      scale.hidden=true;short.hidden=true;fat.hidden=true;
+      for(const field of values)field.textContent="";
+
       for(const item of stats)item.textContent="";
     }
     function renderPlan(){
@@ -255,6 +262,15 @@
         :p.exact?local.exact:local.fit(displayBytes(p.remaining));
       [stats[0].textContent,stats[1].textContent,stats[2].textContent]=[displayBytes(p.total),displayBytes(p.needed),intFmt.format(p.maxFiles)];
       metrics.hidden=false;
+      const axis=p.free>p.needed?p.free:p.needed;
+      const amounts=[p.free,p.total,p.reserve];
+      for(const [index,element] of scales.entries()){
+        const width=Number(amounts[index]*BigInt(10000)/axis)/100;
+        element.style.inlineSize=width+"%";
+      }
+      amounts.forEach((value,i)=>values[i].textContent=displayBytes(value));
+      scale.hidden=false;short.hidden=p.remaining>=zero;fat.hidden=!p.fat;
+
     }
     capacity.addEventListener("submit",event=>{event.preventDefault();renderPlan();});
     capacity.addEventListener("input",clearPlan);capacity.addEventListener("change",clearPlan);

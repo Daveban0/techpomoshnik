@@ -100,7 +100,18 @@
 </div>
 <div class="file-actions"><button type="submit" class="file-primary">Check space</button><button type="button" data-capacity-example>Use an example</button><button type="button" data-capacity-use hidden>Use selected file size</button><button type="reset">Reset</button></div>
 <p class="file-verdict" id="capacity-summary" data-capacity-summary role="status" aria-atomic="true"></p>
+<section class="file-capacity-scale" aria-labelledby="capacity-scale-title" data-capacity-scale hidden>
+<h3 id="capacity-scale-title">Space needed for the copy</h3>
+<div class="file-capacity-measures" aria-hidden="true">
+<div class="file-capacity-row"><span>Free right now</span><div class="file-capacity-track"><span class="space-current" data-capacity-size="free"></span></div></div>
+<div class="file-capacity-row"><span>Files and reserve</span><div class="file-capacity-track"><span class="space-files" data-capacity-size="file"></span><span class="space-reserve" data-capacity-size="reserve"></span></div></div>
+</div>
+<p class="file-capacity-key"><span class="key-current"><i aria-hidden="true"></i>Free right now: <b data-capacity-value="free"></b></span><span class="key-files"><i aria-hidden="true"></i>Files: <b data-capacity-value="file"></b></span><span class="key-reserve"><i aria-hidden="true"></i>Reserve: <b data-capacity-value="reserve"></b></span></p>
+</section>
 <dl class="file-details" data-capacity-output hidden><div><dt>Total for files</dt><dd data-capacity-metric></dd></div><div><dt>Total with space to leave free</dt><dd data-capacity-metric></dd></div><div><dt>Whole files that fit by size</dt><dd data-capacity-metric></dd></div></dl>
+<div class="file-capacity-follow" data-capacity-short hidden>
+<p><strong>Short on space?</strong></p><ul><li><a href="guide-04.html">Free space on Android</a></li><li><a href="guide-34.html">Check free space in Windows</a></li></ul></div>
+<p class="file-capacity-follow" data-capacity-fat hidden><a href="guide-54.html">If the file won’t copy to a USB drive</a></p>
 </form>
 <p>This calculation needs no files. The site does not read your drive’s free space or store these numbers.</p>
 <details class="file-hint"><summary>Where to find the numbers and how to read the result</summary><p>On Windows, open This PC, right-click the destination drive, and choose Properties. Use free space, not total capacity, and check the file system. On Android, look for Settings → Storage (the label varies by device).</p><p>For a folder, enter its total size and set the count to 1, but the result cannot tell which file exceeds the FAT32 limit. Check the largest file on its own for FAT32.</p><p>1 GB is 1,000,000,000 bytes; 1 GiB is 1,073,741,824 bytes. If your system shows the exact number of bytes, use it. The estimate excludes file system overhead, extraction and installation.</p><p>If you are short on space, verify any existing copies first and consider a different drive. Do not format a drive just to copy one file: formatting erases its data.</p><p><a href="https://support.microsoft.com/en-us/windows/experience/find-information-about-your-windows-device">Windows storage</a> · <a href="https://support.google.com/android/answer/7431795/">Android storage</a> · <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/4e3695bd-7574-4f24-a223-b4679c065b63">FAT32 limit</a></p></details>

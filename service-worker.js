@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 82; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v105`;
+const CACHE_NAME = `${CACHE_PREFIX}v106`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
@@ -52,13 +52,13 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "en/apps.html": [24917, "169d60d4d735d6cad07c3ad40bc92bc65d74dfcfa6fd3d7d7e210d9c63a03d31"],
   "en/battery-tools.html": [5947, "278a79726cee7e590f7913e64ccf1c199f275d6aabd50979f31d611c84e8e53f"],
   "en/devices.html": [29382, "448df044123351cbd2c6cf25a9140c7999faa0b0f70662c3d797fe55da8b9b1e"],
-  "en/file-tools.html": [13677, "10309c36207fb8c9f4bea88ff0befc9c0315442ef5233b0a537f1892b5a49bfd"],
+  "en/file-tools.html": [15025, "0f636aa918b2a54376cbb033e4782bb98a93cfc68886be23651790f354bef429"],
   "en/prep.html": [10556, "1e029a70929dac4e90d33b5a088ab5bf1830ca5e15be4cf47646a7642b03c797"],
   "en/smartwatch-guides.html": [8834, "54eeca0564c9b1958322b24f9cdd9deba743ddab9da9334abc7174562a416184"],
   "en/windows-guides.html": [11209, "3e157bff46e467f478dde1bf19a458be5b1781e5d57d81c836c0f9595eaafeb5"],
-  "file-tools.css": [5511, "0b05e31175df18083bd52786a5bcc270b945cdb7a04d4a30ac929c4207644424"],
-  "file-tools.html": [16743, "b369a9a14f3c93e5a8c1e8e958d6b0a3ac39a33cb8ec5777fb633799fbcccb6e"],
-  "file-tools.js": [24056, "1e105828795d0fff4c188ccb86866268eb62134fa918b1d43e2e12b3a937da32"],
+  "file-tools.css": [8313, "8d413484e331c552b7b3aa7954685f75bae270a3ce86e27ea46b91e056f9d435"],
+  "file-tools.html": [18246, "eb86b2b1cd0604bcf455841c5b934ccbd2014529716d72667bba2e2feef18188"],
+  "file-tools.js": [24813, "23ee9e7f83eca28c5679697c0616a156522a0769883f606950b561b369f7beb9"],
   "platform-search.js": [2789, "1e9386c8d0f4ee75c1238ddaf7535520ab077bc59691d9217e6c01292d951217"],
   "port-chooser.js": [1739, "8d70a5f8eaddc7df02b39980bcd49638b433c4e28e654bc8f733ad72cffe37c1"],
   "prep.html": [13416, "efea7dd0180648db811d3b073c0d59ff2c7d1778771fbc783f458e69d95432f5"],

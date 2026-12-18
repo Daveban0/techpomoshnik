@@ -60,15 +60,32 @@ for(const en of [false,true])for(const native of [false,true]){
   assert.equal(field("summary").dataset.result,"match");
   assert.match(field("summary").textContent,/5.*GB/);
   assert.equal(field("output").hidden,false);
+  assert.equal(field("scale").hidden,false);
+  assert.equal(field("short").hidden,true);
+  assert.equal(field("fat").hidden,true);
+  assert.deepEqual([...field("scale").querySelectorAll("[data-capacity-size]")].map(e=>e.style.inlineSize),
+    ["100%","56.25%","12.5%"]);
+
   assert.equal(field("output").children[2].textContent.endsWith("18"),true);
   field("disk").value="fat32";
   field("file").value="4";field("file-unit").value="GiB";
   field("number").value="1";
   submit();assert.match(field("summary").textContent,/FAT32/);
   assert.equal(field("summary").dataset.result,"different");
+  assert.equal(field("fat").hidden,false);
+  assert.equal(field("short").hidden,true);
+  field("free").value="1";
+  submit();
+  assert.equal(field("fat").hidden,false);
+  assert.equal(field("short").hidden,false);
+  field("free").value="16";
+
   field("disk").value="";
   field("disk").dispatchEvent(new w.Event("change",{bubbles:true}));
   assert.equal(field("output").hidden,true);
+  assert.equal(field("scale").hidden,true);
+  assert.equal(field("fat").hidden,true);
+  assert.equal(field("short").hidden,true);
   assert.equal(field("summary").textContent,"");
   submit();assert.equal(field("summary").dataset.result,"match");
   form.reset();
