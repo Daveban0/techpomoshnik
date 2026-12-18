@@ -13,15 +13,35 @@
 body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .page{min-height:100vh;display:grid;place-items:center;padding:28px 18px}
 .panel{width:min(100%,620px);padding:clamp(26px,6vw,48px);background:#fff;border:1px solid #e4eaf2;border-radius:22px;box-shadow:0 12px 40px #1c315014;text-align:center}
+*{box-sizing:border-box}
 .brand{font-weight:800;color:#1d4ed8;letter-spacing:.2px}
 .code{margin:24px 0 0;color:#2563eb;font-size:clamp(64px,14vw,100px);font-weight:850;line-height:1}
 h1{margin:14px 0 10px;font-size:clamp(25px,5vw,34px);line-height:1.2}
-p{margin:0 auto 24px;max-width:440px;color:#64748b}
+p{margin:0 auto 24px;max-width:440px;color:#526179}
 .skip-link{position:absolute;left:12px;top:12px;padding:9px 12px;background:#fff;border-radius:8px;transform:translateY(-160%);z-index:2}.skip-link:focus-visible{transform:translateY(0)}
 .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 .action{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:10px 17px;border:1px solid #cbdcff;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;text-decoration:none}
 .action.secondary{background:#fff;color:#1d4ed8}
 .action:focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+.recovery{margin:0 auto 20px;max-width:440px;padding:12px;border:1px solid #becde1;border-radius:12px;background:#f6f9ff}
+.recovery a{display:inline-flex;min-height:44px;align-items:center;color:#1949a3;font-weight:700}
+.missing-search{max-width:440px;margin:0 auto 20px;text-align:start}
+.missing-search label{display:block;font-weight:700;margin-bottom:6px}
+.search-row{display:flex;flex-wrap:wrap;gap:8px}
+.search-row input{min-width:min(100%,13rem);flex:1;min-height:46px;padding:8px 10px;border:1px solid #71829f;border-radius:10px;font:inherit;color:#172033;background:#fff}
+.search-row button{font:inherit;font-weight:700;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1d4ed8;outline-offset:3px}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark}
+  body{background:#0d162a;color:#ecf3ff}
+  .panel,.skip-link{background:#16233a;border-color:#485c77}
+  .brand,.code,.recovery a,.skip-link{color:#bed8ff}
+  p{color:#c3d2e8}
+  .recovery,.search-row input{background:#0e1a2e;border-color:#7690b5;color:#ecf3ff}
+  .action{background:#a9c7ff;color:#112348;border-color:#a9c7ff}
+  .action.secondary{background:#203452;color:#e3efff;border-color:#7999c8}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#a6c8ff}
+}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -34,29 +54,87 @@ p{margin:0 auto 24px;max-width:440px;color:#64748b}
 <div id="ru-content">
 <h1 id="page-title">Страница не найдена</h1>
 <p>Возможно, адрес указан с ошибкой или страница была перемещена. Вернись на главную — там собраны инструкции, диагностика и каталог приложений.</p>
+<div class="recovery" data-missing-recovery hidden>
+<strong>Возможно, нужна эта инструкция</strong><br>
+<a data-missing-guide href="/techpomoshnik/#topics">Открыть инструкцию</a>
+</div>
+<form class="missing-search" action="/techpomoshnik/" data-missing-search role="search" aria-label="Поиск по инструкциям" hidden>
+<label for="missing-query-ru">Поиск по инструкциям</label>
+<div class="search-row"><input id="missing-query-ru" type="search" maxlength="180" required placeholder="Например: не работает Wi-Fi">
+<button class="action" type="submit">Найти</button></div>
+</form>
 <div class="actions">
 <a class="action" href="/techpomoshnik/">На главную</a>
+<a class="action secondary" href="/techpomoshnik/#topics">Все инструкции</a>
+<a class="action secondary" href="/techpomoshnik/diagnostics.html">Диагностика</a>
 <a class="action secondary" href="/techpomoshnik/en/">English version</a>
 </div>
 </div>
 <div id="en-content" lang="en" hidden>
 <h1 id="page-title-en">Page not found</h1>
 <p>The address may be incorrect, or the page may have moved. Visit the homepage to find troubleshooting guides, diagnostics and the app directory.</p>
+<div class="recovery" data-missing-recovery hidden>
+<strong>Did you mean this guide?</strong><br>
+<a data-missing-guide href="/techpomoshnik/en/#topics">Open guide</a>
+</div>
+<form class="missing-search" action="/techpomoshnik/en/" data-missing-search role="search" aria-label="Search guides" hidden>
+<label for="missing-query-en">Search guides</label>
+<div class="search-row"><input id="missing-query-en" type="search" maxlength="180" required placeholder="For example: Wi-Fi not working">
+<button class="action" type="submit">Search</button></div>
+</form>
 <div class="actions">
 <a class="action" href="/techpomoshnik/en/">Go to homepage</a>
+<a class="action secondary" href="/techpomoshnik/en/#topics">All guides</a>
+<a class="action secondary" href="/techpomoshnik/en/diagnostics.html">Diagnostics</a>
 <a class="action secondary" href="/techpomoshnik/">Русская версия</a>
 </div>
 </div>
 </section>
+<noscript><p lang="en"><a href="/techpomoshnik/en/">English homepage</a> · <a href="/techpomoshnik/en/#topics">All guides</a> · <a href="/techpomoshnik/en/diagnostics.html">Diagnostics</a></p></noscript>
 </main>
 <script>
-if (/\/en(?:\/|$)/i.test(location.pathname)) {
-  document.documentElement.lang = "en";
-  document.title = "Page not found — Tech made easy";
-  document.getElementById("ru-content").hidden = true;
-  document.getElementById("en-content").hidden = false;
-  document.querySelector("body > a").textContent = "Skip to content";
-}
+(() => {
+  "use strict";
+  const base = "/techpomoshnik/";
+  const path = location.pathname;
+  const scopedPath = path.startsWith(base) ? path.slice(base.length) : "";
+  const english = /^en(?:\/|$)/i.test(scopedPath);
+  const root = base + (english ? "en/" : "");
+  const content = document.getElementById(english ? "en-content" : "ru-content");
+  if (english) {
+    document.documentElement.lang = "en";
+    document.title = "Page not found — Tech made easy";
+    document.getElementById("ru-content").hidden = true;
+    content.hidden = false;
+    document.querySelector("body > a").textContent = "Skip to content";
+  }
+
+  // Read only a guide-shaped basename. Never copy user path characters into a link.
+  const basename = scopedPath.split("/").filter(Boolean).pop() || "";
+  const match = /^guide[-_]?(\d{1,2})(?:\.html?)?$/i.exec(basename);
+  const number = match ? Number(match[1]) : 0;
+  if (Number.isInteger(number) && number >= 1 && number <= 50) {
+    const id = String(number).padStart(2, "0");
+    const target = root + "guide-" + id + ".html";
+    if (path !== target) {
+      const recovery = content.querySelector("[data-missing-recovery]");
+      const link = recovery.querySelector("[data-missing-guide]");
+      link.href = target;
+      link.textContent = (english ? "Open guide " : "Открыть инструкцию № ") + id;
+      recovery.hidden = false;
+    }
+  }
+
+  const form = content.querySelector("[data-missing-search]");
+  const input = form.querySelector("input");
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const query = input.value.trim().slice(0, 180);
+    if (!query) { input.focus(); return; }
+    location.assign(root + "#" + new URLSearchParams({ q: query }).toString());
+  });
+  form.hidden = false;
+})();
 </script>
 </body>
 </html>

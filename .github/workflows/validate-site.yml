@@ -74,6 +74,9 @@ jobs:
       - name: Test bilingual guide search
         run: node scripts/test_smart_search.js
 
+      - name: Test localized 404 recovery
+        run: node scripts/test_404_recovery.js
+
       - name: Test homepage tool search in both languages
         run: node scripts/test_home_tool_search.js
 
