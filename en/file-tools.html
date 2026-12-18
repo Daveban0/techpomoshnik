@@ -23,7 +23,7 @@
 </div></div></header>
 <nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
 <main class="file-wrap" id="main-content" tabindex="-1" data-file-tools>
-<nav class="file-jump" aria-label="What you can check"><a href="#file-details">Size and type</a><a href="#file-checksum">SHA-256</a></nav>
+<nav class="file-jump" aria-label="What you can check"><a href="#file-details">Size and type</a><a href="#file-checksum">SHA-256</a><a href="#file-transfer">Transfer time</a></nav>
 <section class="file-panel" id="file-details" aria-labelledby="file-title">
 <h2 id="file-title">Size and type</h2><p>Choose a file you already have. The page reads its size and up to 32 starting bytes. It does not run the file or display its content.</p>
 <noscript><p>File checks require a modern browser with JavaScript.</p></noscript>
@@ -40,7 +40,7 @@
 <div><dt>Signature in the first bytes</dt><dd data-file-kind>—</dd></div>
 </dl>
 </div>
-<details class="file-hint"><summary>How to read the result</summary><p>A matching extension does not make a file safe. Do not run unexpected attachments. Some formats share the same first bytes, so this can identify only the family. <a href="guide-48.html">How to download software safely</a>.</p></details>
+<details class="file-hint"><summary>How to read the result</summary><p>A matching extension does not make a file safe. Do not run unexpected attachments. Some formats share the same first bytes, so this can identify only the family. <a href="guide-49.html">How to download software safely</a>.</p></details>
 </section>
 
 <section class="file-panel" id="file-checksum" aria-labelledby="checksum-title">
@@ -59,6 +59,25 @@
 <p id="checksum-format">Paste only the 64 hexadecimal characters, without the file name.</p>
 <p class="file-verdict" data-file-hash-match role="status" aria-live="polite"></p>
 </div></section>
+
+<section class="file-panel" id="file-transfer" aria-labelledby="file-transfer-title">
+<h2 id="file-transfer-title">Estimate transfer time</h2><p>This is the theoretical time at a steady rate. Wi-Fi, disk speed and connection overhead can make the real copy slower.</p>
+<form action="#file-transfer" method="get" data-file-transfer-form hidden>
+<div class="file-transfer-grid"><div>
+<label for="transfer-size">File size</label>
+<input id="transfer-size" data-file-transfer-size type="text" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="7.5"></div><div>
+<label for="transfer-size-unit">Size unit</label>
+<select id="transfer-size-unit" data-file-transfer-size-unit><option value="B">B</option><option value="KB">KB</option><option value="KiB">KiB</option><option value="MB" selected>MB</option><option value="MiB">MiB</option><option value="GB">GB</option><option value="GiB">GiB</option></select></div><div>
+<label for="transfer-rate">Transfer rate</label>
+<input id="transfer-rate" data-file-transfer-rate type="text" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="50"></div><div>
+<label for="transfer-rate-unit">Rate unit</label>
+<select id="transfer-rate-unit" data-file-transfer-rate-unit><option value="Mbit/s">Mbit/s</option><option value="MB/s">MB/s</option><option value="MiB/s">MiB/s</option></select></div></div>
+<div class="file-actions">
+<button type="button" data-file-transfer-use hidden>Use the selected file</button><button type="submit" class="file-primary">Estimate time</button><button type="reset">Reset</button>
+</div>
+<p class="file-verdict" data-file-transfer-result role="status" aria-live="polite"></p>
+</form>
+</section>
 </main>
 <footer class="file-wrap file-footer"><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></footer>
 </body></html>

@@ -27,7 +27,20 @@
     const normalized=String(value).replace(/\s/g,"").toLowerCase();
     return /^[a-f0-9]{64}$/.test(normalized)?normalized:"";
   };
-  window.TechPomoshnikFileTools=Object.freeze({classify,getExtension,expectedHex,toHex});
+  const sizeUnits={B:1,KB:1000,KiB:1024,MB:1e6,MiB:2**20,GB:1e9,GiB:2**30};
+  const rateUnits={"Mbit/s":1e6/8,"MB/s":1e6,"MiB/s":2**20};
+  const decimal=raw=>{
+    const text=String(raw).trim();
+    if(!/^(?:[0-9]{1,13}(?:[.,][0-9]{1,5})?|[.,][0-9]{1,5})$/.test(text))return null;
+    return Number(text.replace(",","."));
+  };
+  function transferEstimate(rawSize,sizeUnit,rawRate,rateUnit){
+    const size=decimal(rawSize),rate=decimal(rawRate);
+    if(size===null||rate===null||size<=0||rate<=0||!Object.hasOwn(sizeUnits,sizeUnit)||!Object.hasOwn(rateUnits,rateUnit))return null;
+    const seconds=size*sizeUnits[sizeUnit]/(rate*rateUnits[rateUnit]);
+    return Number.isFinite(seconds)?seconds:null;
+  }
+  window.TechPomoshnikFileTools=Object.freeze({classify,getExtension,expectedHex,toHex,transferEstimate});
   const host=document.querySelector("[data-file-tools]");
   if(!host)return;
   const q=name=>host.querySelector("[data-file-"+name+"]");
@@ -49,11 +62,6 @@
     mismatch:"Семейство формата не совпадает с расширением. Это само по себе не означает, что файл опасен.",
     bytes:"байт", selected:"Файл убран."
   };
-  if(native||typeof window.Blob?.prototype?.arrayBuffer!=="function") {
-    q("native").hidden=false;
-    return;
-  }
-  controls.hidden=false;
   const fmt=new Intl.NumberFormat(en?"en":"ru",{maximumFractionDigits:2});
   const typeNames={png:"PNG",jpeg:"JPEG",gif:"GIF",webp:"WebP",wave:"WAV / WAVE",pdf:"PDF",zip:copy.zip,
     seven:"7-Zip",rar:"RAR",gzip:"GZIP",mz:copy.mz,bmff:copy.bmff};
@@ -67,6 +75,46 @@
   }
   let selected=null, revision=0;
   const afterSelection=[];
+  const calc=q("transfer-form");
+  if(calc){
+    const size=q("transfer-size"),sizeUnit=q("transfer-size-unit"),rate=q("transfer-rate"),rateUnit=q("transfer-rate-unit");
+    const use=q("transfer-use"),result=q("transfer-result");
+    const paint=()=>{
+      const seconds=transferEstimate(size.value,sizeUnit.value,rate.value,rateUnit.value);
+      delete result.dataset.result;
+      if(seconds===null){
+        result.textContent=en?"Enter a positive size and rate. For decimals use a dot or comma.":"Введи положительный размер и скорость. Для дробного числа подойдут точка или запятая.";
+        result.dataset.result="different";
+        return;
+      }
+      let total=Math.ceil(seconds);
+      const day=Math.floor(total/86400);total%=86400;
+      const hr=Math.floor(total/3600);total%=3600;
+      const min=Math.floor(total/60),sec=total%60;
+      const parts=[];
+      if(day)parts.push(fmt.format(day)+(en?" d":" д"));
+      if(hr)parts.push(fmt.format(hr)+(en?" h":" ч"));
+      if(min)parts.push(fmt.format(min)+(en?" min":" мин"));
+      if(sec&&!day&&!hr)parts.push(fmt.format(sec)+(en?" s":" с"));
+      result.textContent=(en?"About ":"Примерно ")+parts.join(" ")+(en?" at a steady rate.":" при постоянной скорости.");
+      result.dataset.result="match";
+    };
+    calc.addEventListener("submit",event=>{event.preventDefault();paint();});
+    calc.addEventListener("input",()=>{result.textContent="";delete result.dataset.result;});
+    calc.addEventListener("reset",()=>{result.textContent="";delete result.dataset.result;});
+    use.addEventListener("click",()=>{
+      if(!selected||selected.size<=0)return;
+      size.value=String(selected.size);sizeUnit.value="B";result.textContent="";delete result.dataset.result;rate.focus();
+    });
+    afterSelection.push(()=>{use.hidden=!selected||selected.size===0;});
+    calc.hidden=false;
+  }
+  if(native||typeof window.Blob?.prototype?.arrayBuffer!=="function") {
+    q("native").hidden=false;
+    return;
+  }
+
+  controls.hidden=false;
   async function load(next) {
     const target=++revision;
     selected=next;

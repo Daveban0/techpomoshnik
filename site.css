@@ -891,3 +891,7 @@ html[data-theme="dark"] .guide-focus-controls .guide-focus-check,html[data-theme
 html[data-theme="dark"] .diagnostic-tool-filters button{background:#132844;border-color:#7894bb;color:#e3eeff}
 html[data-theme="dark"] .diagnostic-tool-filters button[aria-pressed="true"]{background:#a8c7ff;border-color:#a8c7ff;color:#172c50}
 html[data-theme="dark"] .diagnostic-tool-count{color:#c8d8ee}
+
+.file-home-link{margin:.6rem 0 1.1rem}
+.file-home-link a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .7rem;gap:.4rem;border:1px solid #a6bce0;border-radius:9px;background:#edf4ff;color:#234a86;font-weight:680}
+html[data-theme="dark"] .file-home-link a{background:#1b3153;color:#c3dcff;border-color:#647da7}

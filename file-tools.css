@@ -49,3 +49,6 @@ html[data-theme="dark"] .file-panel .file-primary{background:#aacaFF;color:#1328
 html[data-theme="dark"] .file-verdict:not(:empty){background:#29446b;color:#e7f1ff;border-color:#7290bb}
 html[data-theme="dark"] .file-verdict[data-result="match"]{color:#e1f7e9;background:#204735;border-color:#62987c}
 html[data-theme="dark"] .file-verdict[data-result="different"]{color:#ffe2d7;background:#522b20;border-color:#ad7969}
+
+.file-transfer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.55rem;margin:.75rem 0}
+.file-transfer-grid :is(input,select){width:100%}
