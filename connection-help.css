@@ -1,0 +1,29 @@
+.connection-wizard[hidden],.connection-page [data-connection-help] [hidden]{display:none!important}
+.connection-wizard{margin:1rem 0 1.25rem}
+.connection-wizard h2,.connection-card h3{margin:0 0 .65rem}
+.connection-type-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}
+.connection-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.55rem;list-style:none;padding:0;margin:0}
+.connection-page .connection-choice{display:flex;align-items:center;gap:.55rem;justify-content:space-between;width:100%;min-height:54px;padding:.65rem .8rem;box-sizing:border-box;border:1px solid #8da7cf;border-radius:12px;background:#eef4ff;color:#173c83;text-align:start;text-decoration:none;font:inherit;font-weight:720;cursor:pointer;overflow-wrap:anywhere}
+.connection-page .connection-choice:hover{background:#dcecff}
+.connection-choice span{font-size:.82rem;font-variant-numeric:tabular-nums}
+.connection-choice b{margin-inline-start:auto}
+.connection-page .connection-choice:focus-visible,.connection-card a:focus-visible,.connection-card textarea:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.connection-actions{margin-top:.8rem}
+.connection-wizard [role=status]:empty,.connection-card [role=status]:empty{display:none}
+.connection-wizard [role=status]{margin:.6rem 0 0}
+.connection-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,29rem),1fr));gap:.8rem}
+.connection-page [data-connection-cards].connection-single .connection-card-grid{display:block}
+.connection-card{padding:1rem;scroll-margin-top:6rem}
+.connection-card ol{margin:.65rem 0;padding-inline-start:1.55rem}
+.connection-card ol li{margin:.42rem 0}
+.connection-card ol label{display:flex;align-items:flex-start;gap:.55rem}
+.connection-card ol input{width:1.15rem;height:1.15rem;flex:none;margin:.2rem 0 0;accent-color:#1d4ed8}
+.connection-card ol:has(input:not([hidden])) label{min-height:44px;padding-block:.3rem;box-sizing:border-box;cursor:pointer}
+.connection-card-links{display:flex;flex-wrap:wrap;gap:.4rem .8rem}
+.connection-card-links a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.connection-avoid{padding:.6rem .75rem;border-radius:9px;border:1px solid #ae8f57;background:#fff6e3;color:#4f3511}
+.connection-card textarea{box-sizing:border-box;width:100%;resize:vertical;font:inherit}
+html[data-theme="dark"] .connection-page .connection-choice{background:#213657;border-color:#7896c4;color:#e5efff}
+html[data-theme="dark"] .connection-page .connection-choice:hover{background:#2b466e}
+html[data-theme="dark"] .connection-avoid{background:#342d1e;border-color:#927b50;color:#fce5b5}
+.connection-page .connection-actions button,.connection-page .connection-card-actions button{scroll-margin-block:4.25rem 6rem}

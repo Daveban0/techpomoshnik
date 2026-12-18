@@ -1,8 +1,8 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
-const GUIDE_TOTAL = 76; // synced with guide inventory
+const GUIDE_TOTAL = 79; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v90`;
+const CACHE_NAME = `${CACHE_PREFIX}v91`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
 function isGuideFile(path) {
@@ -12,6 +12,7 @@ function isGuideFile(path) {
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   "index.html", "en/index.html", "prep.html", "en/prep.html", "prep.css", "prep.js", "windows-errors.html", "en/windows-errors.html", "windows-errors.css", "windows-errors.js", "battery-tools.html", "en/battery-tools.html", "battery-tools.css", "battery-tools.js", "tools.html", "en/tools.html", "tools-directory.css", "tools-directory.js", "cases.html", "en/cases.html", "file-tools.html", "en/file-tools.html", "offline.html", "en/offline.html", "offline-recovery.css", "offline-recovery.js", "site-status.js",
+  "connection-help.html", "en/connection-help.html", "connection-help.css", "connection-help.js",
   "android-guides.html", "windows-guides.html", "smartwatch-guides.html",
   "en/android-guides.html", "en/windows-guides.html", "en/smartwatch-guides.html",
   "contact.html", "en/contact.html", "privacy.html", "en/privacy.html",

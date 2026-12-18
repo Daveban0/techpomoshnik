@@ -11,7 +11,7 @@ const puppeteer = require("puppeteer-core");
 const root = path.resolve(__dirname, "..");
 const bundled = path.join(root, "android-app/app/src/main/assets/site");
 const mime = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
-const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "guide-06.html", "guide-16.html", "guide-33.html", "guide-74.html", "guide-75.html", "guide-76.html"];
+const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "connection-help.html", "guide-06.html", "guide-16.html", "guide-33.html", "guide-74.html", "guide-75.html", "guide-76.html", "guide-77.html", "guide-78.html", "guide-79.html"];
 const minimum = 4.5;
 
 function serve() {
@@ -82,6 +82,41 @@ async function auditPage(page, url, name, platform, mobile) {
   const result = await page.goto(url + name, { waitUntil: "load" });
   assert.equal(result.status(), 200, name);
   await auditVisible(page, name);
+  if (name === "connection-help.html") {
+    const group='[data-connection-group="wifi"]';
+    const result='[data-connection-question="wifi"] [data-connection-result="wifi-android"]';
+    const current='[data-connection-card="wifi-android"]';
+    const touch = await page.$eval(group,el=>el.getBoundingClientRect().height);
+    assert.ok(touch>=44, "First choice meets minimum touch target");
+    await page.focus(group);
+    await page.keyboard.press("Enter");
+    await page.waitForSelector(result,{visible:true});
+    await page.focus(result);
+    await page.keyboard.press("Enter");
+    await page.waitForSelector(current,{visible:true});
+    assert.equal(await page.$eval(current+" h3",el=>document.activeElement===el),true,"Focus moves to the result");
+    await auditVisible(page,"visible result from the connection helper");
+    const width=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
+    assert.ok(width[0]<=width[1], "The connection helper fits: "+width.join(" / "));
+    await page.$eval("[data-connection-back]",el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+    const point=await page.$eval("[data-connection-back]",el=>{
+      const r=el.getBoundingClientRect();
+      const x=r.x+r.width/2,y=r.y+r.height/2;
+      return {x,y,reachable:el.contains(document.elementFromPoint(x,y))};
+    });
+    assert.equal(point.reachable,true,"The Back target is not covered by the Android navigation bar");
+    if (mobile) await page.touchscreen.tap(point.x,point.y);
+    else await page.mouse.click(point.x,point.y);
+    await page.waitForFunction(selector=>document.activeElement===document.querySelector(selector),{timeout:2000},result)
+      .catch(async()=>{
+        const state=await page.evaluate(selector=>({
+          active:document.activeElement.outerHTML.slice(0,200),
+          answerHidden:!!document.querySelector(selector).closest("[hidden]"),
+          viewport:visualViewport?.height
+        }),result);
+        assert.fail("Back must restore focus to the selected answer: "+JSON.stringify(state));
+      });
+  }
   if (name === "diagnostics.html") {
     const details = "#screen-help";
     const summary = details+" summary";

@@ -57,7 +57,7 @@ const homepageGuides = JSON.parse(homepageMatch[1]);
 const exactTitleResults = rank(homepageGuides, "Restore a file from the Windows Recycle Bin", "All", "en");
 assert.equal(exactTitleResults.length, 1, "an exact guide title returns only that guide, not loosely related Windows results");
 assert.equal(exactTitleResults[0].url, "guide-39.html");
-assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "All", "en"), item => item.url), ["guide-03.html", "guide-56.html"], "a single-word Wi-Fi alias returns only direct matches, including the newer laptop guide");
+assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "All", "en"), item => item.url), ["guide-03.html", "guide-56.html", "guide-77.html"], "a single-word Wi-Fi alias returns only direct matches, including the newer laptop guide");
 assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "Windows", "en"), item => item.url), ["guide-56.html"], "Windows can find its more specific Wi-Fi guide");
 console.log("Smart guide search tests passed: bilingual synonyms, typos, exact-match precision, relevance, categories and no-results behavior.");
 const recover = window.guideSearchRecovery;
@@ -68,7 +68,7 @@ assert.equal(recover(russianGuides, "ytn pderf", "Android", "ru")?.kind, "layout
 assert.equal(recover(englishGuides, "qzxvblorp", "All", "en"), null);
 assert.equal(recover(russianGuides, "xx", "Все", "ru"), null);
 assert.equal(recover([], "ntcn rfvths", "Все", "ru")?.query, "тест камеры");
-assert.equal(recover([], "ntcn rfvths", "Все", "ru", true), null, "Offline Android must not suggest unavailable browser tools");
+assert.equal(recover([], "ntcn rfvths", "Все", "ru", true)?.query, "тест камеры", "An explicitly requested test can lead to the labelled browser handoff");
 console.log("Search recovery tests passed: both keyboard layouts, category recovery and unrelated queries.");
 
 const ruCatalogSource = fs.readFileSync("index.html", "utf8").match(/const articles=\[[\s\S]*?\n\];/);
@@ -100,13 +100,15 @@ const contextualQueries = {
  ru: [
   ["windows не работает звук", "06"], ["на ноуте не работает вай фай", "56"],
   ["наушники виндовс подключились но звука нет", "57"], ["не хватает места на пк", "34"],
-  ["экран телефона не слушается", "58"], ["на часах пропали уведомления", "08"],
+  ["Android подключился к вай фай но нет интернета", "77"], ["на ноуте звук в наушниках хуже во время звонка", "78"],
+  ["часы Wear OS теряют связь с телефоном", "79"], ["экран телефона не слушается", "58"], ["на часах пропали уведомления", "08"],
   ["не грузится плеймаркет", "61"], ["по кабелю телефон только заряжается", "51"]
  ],
  en: [
   ["windows no audio output", "06"], ["laptop wifi vanished", "56"],
   ["windows sees my bluetooth headphones but no sound", "57"], ["windows low disk space", "34"],
-  ["phone touchscreen is unresponsive", "58"], ["my watch stopped getting notifications", "08"],
+  ["Android phone connected to Wi-Fi but no internet", "77"], ["muffled headphones when using mic on windows", "78"],
+  ["Wear OS watch keeps disconnecting from my phone", "79"], ["phone touchscreen is unresponsive", "58"], ["my watch stopped getting notifications", "08"],
   ["play store spinning forever", "61"], ["phone connects to PC only to charge", "51"]
  ]
 };
@@ -119,4 +121,4 @@ for (const [locale, catalog, other] of [["ru",ruCatalog,"Безопасност�
 }
 assert.equal(rank(homepageGuides,"watch notifications text is too small","All","en")[0]?.url,"guide-73.html");
 assert.equal(rank(ruCatalog,"на часах трудно читать уведомления","Все","ru")[0]?.url,"guide-73.html");
-console.log("Sixteen natural queries prioritize the right device and symptom in both languages.");
+console.log("Twenty-two natural queries prioritize the right device and symptom in both languages.");

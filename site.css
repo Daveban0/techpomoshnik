@@ -402,6 +402,9 @@ html[data-theme="dark"] .keyboard-check textarea:focus-visible,html[data-theme="
 .screen-check h2{margin:0 0 4px;font-size:1.15rem}
 .screen-check p{margin:4px 0 10px}
 .screen-check [hidden]{display:none!important}
+.diagnostic-connection-entry{padding:.65rem .8rem}
+.diagnostic-connection-entry p{margin:0 0 .25rem}
+.diagnostic-connection-entry a{width:fit-content;max-width:100%;overflow-wrap:anywhere}
 .screen-check .screen-help{margin:12px 0 0}
 .screen-help summary:focus-visible{outline-offset:3px}
 .screen-help a{overflow-wrap:anywhere}

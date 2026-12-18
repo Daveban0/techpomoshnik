@@ -1,0 +1,455 @@
+{
+  "groups": [
+    {
+      "id": "wifi",
+      "ru": "Wi‑Fi",
+      "en": "Wi‑Fi",
+      "prompt": {
+        "ru": "Что происходит на этой сети?",
+        "en": "What happens on this network?"
+      },
+      "ids": [
+        "wifi-everywhere",
+        "wifi-android",
+        "wifi-windows",
+        "one-app",
+        "wifi-unknown"
+      ]
+    },
+    {
+      "id": "mobile",
+      "ru": "Мобильный интернет",
+      "en": "Mobile data",
+      "prompt": {
+        "ru": "Что видно на Android?",
+        "en": "What do you see on Android?"
+      },
+      "ids": [
+        "mobile-no-signal",
+        "mobile-data-off",
+        "one-app"
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "ru": "Bluetooth",
+      "en": "Bluetooth",
+      "prompt": {
+        "ru": "Где именно обрывается проверка?",
+        "en": "Where does the connection fail?"
+      },
+      "ids": [
+        "bt-pair",
+        "bt-audio",
+        "bt-call",
+        "bt-watch",
+        "bt-watch-drops",
+        "bt-drops"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "wifi-everywhere",
+      "device": "other",
+      "links": [
+        "guide-03.html",
+        "guide-36.html"
+      ],
+      "source": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+      "ru": {
+        "label": "Не работает на нескольких устройствах",
+        "title": "Сравни роутер и интернет сразу на двух устройствах",
+        "reason": "Если обе проверки не проходят в одной сети, сбрасывать отдельный телефон или ноутбук рано. Сначала отдели общую сеть от одного приложения.",
+        "steps": [
+          "Убедись, что оба устройства подключены к одному Wi‑Fi. На телефоне на время сравнения отключи мобильные данные, затем верни их.",
+          "Открой два разных знакомых сайта. Если недоступен один сайт, перейди к проверке для одного сайта или приложения.",
+          "Если сайты не открываются на обоих устройствах, проверь питание и индикаторы своего роутера. Если ты управляешь сетью, сделай обычную перезагрузку и дождись подключения. Если не помогло, проверь статус у провайдера."
+        ],
+        "avoid": "Не удерживай кнопку Reset на роутере. В чужой сети спроси администратора."
+      },
+      "en": {
+        "label": "Multiple devices are affected",
+        "title": "Compare the router and internet on two devices",
+        "reason": "When both devices fail on one network, resetting an individual phone or laptop is premature. Rule out a single app or website first.",
+        "steps": [
+          "Make sure both devices use the same Wi‑Fi. Briefly turn mobile data off on the phone for a fair comparison, then turn it back on.",
+          "Open two different familiar websites. If only one fails, switch to the one-app or one-site checks.",
+          "If neither device can browse, check power and status lights on your router. If you manage the network, restart it normally and wait for reconnection. Then check with your internet provider if needed."
+        ],
+        "avoid": "Do not hold the router’s Reset button. Ask the administrator on someone else’s network."
+      }
+    },
+    {
+      "id": "wifi-android",
+      "device": "android",
+      "links": [
+        "guide-77.html",
+        "guide-14.html"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/6183600",
+      "ru": {
+        "label": "Только телефон Android",
+        "title": "Проверь, к чему подключён телефон",
+        "reason": "Другое устройство работает в той же сети. Полезно сравнить Wi‑Fi на телефоне с другой знакомой сетью, не меняя настройки роутера.",
+        "steps": [
+          "Проверь название сети и сигнал рядом с роутером. Убедись, что Wi‑Fi включён: значок мобильной связи этого не показывает.",
+          "Выключи и включи Wi‑Fi, выбери сеть снова. На гостевой сети проверь системное предложение входа, не игнорируя предупреждения браузера.",
+          "Если есть доступ к другой знакомой Wi‑Fi сети, сравни её. Проблема в одной сети и проблема во всех сетях требуют разных следующих шагов."
+        ],
+        "avoid": "Не отключай защиту и не забывай сеть, пока не знаешь её пароль."
+      },
+      "en": {
+        "label": "Only an Android phone is affected",
+        "title": "Check what the phone is connected to",
+        "reason": "Another device works on the same network. Compare the phone on another trusted network before changing the router.",
+        "steps": [
+          "Check the network name and signal near the router. A mobile signal icon is not proof that Wi‑Fi is on.",
+          "Turn Wi‑Fi off and back on, then choose the network. On guest Wi‑Fi, look for the system sign-in prompt without bypassing browser warnings.",
+          "Try a second trusted Wi‑Fi network if available. A problem on one network and a problem on every network call for different next steps."
+        ],
+        "avoid": "Do not disable protections or forget the network unless you know its password."
+      }
+    },
+    {
+      "id": "wifi-windows",
+      "device": "windows",
+      "links": [
+        "guide-56.html",
+        "guide-36.html"
+      ],
+      "source": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+      "ru": {
+        "label": "Только компьютер Windows",
+        "title": "Отличи отключённый Wi‑Fi от сбоя интернета",
+        "reason": "Сначала проверь статус подключения в Windows. Подключение к роутеру само по себе не означает, что интернет работает.",
+        "steps": [
+          "Открой список сетей на панели задач. Проверь, что Wi‑Fi включён, режим полёта выключен, а выбрана правильная сеть.",
+          "Если Windows пишет «Нет Интернета», попробуй два знакомых сайта и сравни с телефоном на том же Wi‑Fi без мобильных данных.",
+          "Если проблема только на ПК, проверь доступность другой знакомой сети или кабеля. Затем используй встроенную диагностику сети Windows."
+        ],
+        "avoid": "Не скачивай драйверы из случайных источников и не отключай брандмауэр ради проверки."
+      },
+      "en": {
+        "label": "Only a Windows PC is affected",
+        "title": "Distinguish Wi‑Fi being off from no internet",
+        "reason": "Start with the connection status in Windows. Being connected to a router does not guarantee internet access.",
+        "steps": [
+          "Open the network list from the taskbar. Check that Wi‑Fi is on, airplane mode is off, and you chose the correct network.",
+          "If Windows shows No internet, try two familiar websites and compare with a phone on that same Wi‑Fi with mobile data off.",
+          "If only the PC fails, compare a second trusted network or a wired connection. Then try the built-in Windows network troubleshooter."
+        ],
+        "avoid": "Do not download drivers from random sites or disable the firewall to test this."
+      }
+    },
+    {
+      "id": "one-app",
+      "device": "other",
+      "links": [
+        "guide-36.html",
+        "guide-11.html"
+      ],
+      "source": "https://support.google.com/android/answer/2651367",
+      "ru": {
+        "label": "Не работает один сайт или приложение",
+        "title": "Проверь конкретный сайт или приложение",
+        "reason": "Если другие сайты открываются по той же сети, сбой не обязательно связан с общим доступом в интернет.",
+        "steps": [
+          "Проверь адрес и точный текст ошибки. Если браузер предупреждает о сертификате, не обходи предупреждение.",
+          "Открой этот же знакомый сайт на другом устройстве или в другом браузере. Для приложения сравни его веб-версию, если она есть.",
+          "Если проблема только в одной программе, полностью закрой и открой её снова. Проверь обновление в официальном магазине и наличие сообщений об общем сбое сервиса."
+        ],
+        "avoid": "Не стирай данные приложения и не переустанавливай его, пока не уверен, что нужное сохранено."
+      },
+      "en": {
+        "label": "Only one website or app fails",
+        "title": "Check that specific website or app",
+        "reason": "If other websites work on the same network, the problem may not be a general loss of internet access.",
+        "steps": [
+          "Check the address and exact error. Do not bypass a browser certificate warning.",
+          "Try the same familiar site on another device or another browser. For an app, compare its web version if it has one.",
+          "If just one app fails, close it fully and reopen it. Check for an update in the official store and whether the service reports an outage."
+        ],
+        "avoid": "Do not clear app data or reinstall until you have saved what you need."
+      }
+    },
+    {
+      "id": "wifi-unknown",
+      "device": "other",
+      "links": [
+        "guide-03.html",
+        "guide-56.html"
+      ],
+      "source": "https://support.google.com/android/answer/2651367",
+      "ru": {
+        "label": "Пока не с чем сравнить",
+        "title": "Сделай одну проверку, которая сузит круг причин",
+        "reason": "Без сравнения нельзя уверенно сказать, где сбой. Одно наблюдение уже поможет выбрать нужную ветку.",
+        "steps": [
+          "Проверь, отображается ли верное имя Wi‑Fi сети и показывает ли устройство, что оно подключено.",
+          "Попробуй два знакомых сайта. Если не работает только один из них, выбери ветку одного сайта.",
+          "Если позже доступно другое устройство, подключи его к тому же Wi‑Fi без мобильных данных и сравни. Если доступа к второму устройству нет, сравни другую знакомую сеть."
+        ],
+        "avoid": "Пока ничего не сбрасывай. Запиши, что получилось, и что устройство пишет о подключении."
+      },
+      "en": {
+        "label": "I have nothing to compare with",
+        "title": "Make one check that narrows down the cause",
+        "reason": "Without a comparison, the cause is uncertain. One observation can help you choose the next branch.",
+        "steps": [
+          "Check whether the device shows the correct Wi‑Fi network name and reports a connection.",
+          "Try two familiar websites. If only one fails, choose the one-site branch.",
+          "When a second device is available, put it on the same Wi‑Fi without mobile data and compare. Otherwise, try another trusted network when you can."
+        ],
+        "avoid": "Do not reset anything yet. Note what worked and what the device says about the connection."
+      }
+    },
+    {
+      "id": "mobile-no-signal",
+      "device": "android",
+      "links": [
+        "guide-14.html",
+        "guide-25.html"
+      ],
+      "source": "https://support.google.com/pixelphone/answer/14116080",
+      "ru": {
+        "label": "Нет сигнала сети или телефон не видит SIM",
+        "title": "Проверь, видит ли Android мобильную сеть",
+        "reason": "Если телефон не зарегистрирован в сети, настройка браузера ничего не исправит. Начни с SIM и покрытия.",
+        "steps": [
+          "Убедись, что авиарежим выключен, а нужная SIM или eSIM включена в настройках.",
+          "Сравни сигнал в другом месте, например у окна. Если другие телефоны того же оператора тоже без сигнала, проверь статус оператора.",
+          "Перезапусти телефон обычным способом. Если SIM по-прежнему не определяется, запиши точное сообщение и обратись к оператору."
+        ],
+        "avoid": "Не удаляй eSIM для теста и не меняй незнакомые параметры APN."
+      },
+      "en": {
+        "label": "No cellular signal or SIM not detected",
+        "title": "Check whether Android can see the mobile network",
+        "reason": "If the phone is not registered on a mobile network, changing browser settings will not help. Start with the SIM and coverage.",
+        "steps": [
+          "Make sure airplane mode is off and the intended SIM or eSIM is enabled in Settings.",
+          "Compare signal in another spot, such as near a window. If other phones on the same carrier also have no signal, check that carrier’s status.",
+          "Restart the phone normally. If the SIM still is not detected, note the exact message and contact your carrier."
+        ],
+        "avoid": "Do not remove an eSIM for testing or change unfamiliar APN settings."
+      }
+    },
+    {
+      "id": "mobile-data-off",
+      "device": "android",
+      "links": [
+        "guide-14.html"
+      ],
+      "source": "https://support.google.com/android/answer/2651367",
+      "ru": {
+        "label": "Сигнал есть, но интернета через SIM нет",
+        "title": "Отдели мобильный интернет от Wi‑Fi",
+        "reason": "Телефон может показывать хороший сигнал для звонков, даже если мобильные данные выключены или ограничены тарифом.",
+        "steps": [
+          "На время проверки отключи Wi‑Fi. Убедись, что мобильные данные включены и для них выбрана нужная SIM.",
+          "Посмотри, появляется ли значок 4G, LTE или 5G. Если нет, проверь покрытие в другом месте и ограничения тарифа.",
+          "Попробуй два знакомых сайта. Если не грузится только приложение, перейди в ветку отдельного приложения. После проверки верни прежний Wi‑Fi."
+        ],
+        "avoid": "Не включай роуминг вслепую: по тарифу он может стоить денег."
+      },
+      "en": {
+        "label": "Signal is present but mobile data fails",
+        "title": "Isolate mobile data from Wi‑Fi",
+        "reason": "The phone can show a good calling signal while mobile data is turned off or limited by the plan.",
+        "steps": [
+          "Turn off Wi‑Fi briefly. Check that mobile data is on and uses the intended SIM.",
+          "Look for 4G, LTE or 5G. If none appears, check coverage in another place and any plan restrictions.",
+          "Try two familiar websites. If only one app fails, use the app-specific branch. Turn your Wi‑Fi back on afterward."
+        ],
+        "avoid": "Do not enable roaming without checking whether the plan charges for it."
+      }
+    },
+    {
+      "id": "bt-pair",
+      "device": "other",
+      "links": [
+        "guide-20.html",
+        "guide-24.html"
+      ],
+      "source": "https://support.microsoft.com/en-us/windows/hardware/bluetooth/fix-bluetooth-problems-in-windows",
+      "ru": {
+        "label": "Наушники не появляются или не подключаются",
+        "title": "Проверь доступность наушников для сопряжения",
+        "reason": "Включённые наушники не всегда находятся в режиме поиска. Они также могут автоматически подключиться к другому телефону.",
+        "steps": [
+          "Заряди наушники и поднеси их к устройству. Включи режим сопряжения именно по инструкции производителя.",
+          "Проверь, не забрал ли подключение другой телефон поблизости. Для теста отключи на нём Bluetooth, если это твой телефон, а после верни.",
+          "В Android или Windows открой список Bluetooth, дождись появления точной модели и выбери её. Не выбирай неизвестное устройство с похожим именем."
+        ],
+        "avoid": "Не сбрасывай наушники до заводских настроек до этой проверки."
+      },
+      "en": {
+        "label": "Headphones do not appear or pair",
+        "title": "Check whether the headphones are discoverable",
+        "reason": "Being switched on does not mean the headphones are in pairing mode. They might also reconnect to another phone automatically.",
+        "steps": [
+          "Charge the headphones and bring them close. Put them into pairing mode using the manufacturer’s instructions.",
+          "Check whether another nearby phone already connected. On your own phone, you can temporarily turn Bluetooth off and restore it afterward.",
+          "Open Bluetooth on Android or Windows, wait for the exact model and select it. Do not pick an unknown device with a similar name."
+        ],
+        "avoid": "Try these checks before factory resetting the headphones."
+      }
+    },
+    {
+      "id": "bt-audio",
+      "device": "windows",
+      "links": [
+        "guide-57.html",
+        "guide-06.html"
+      ],
+      "source": "https://support.microsoft.com/en-us/windows/hardware/bluetooth/fix-bluetooth-connected-but-no-sound-issue-on-windows",
+      "ru": {
+        "label": "Наушники подключены к Windows, но звука нет",
+        "title": "Выбери наушники как выход звука",
+        "reason": "Проверка сопряжения уже пройдена. Тишина может означать, что Windows или отдельное приложение выводит звук на другой динамик.",
+        "steps": [
+          "Открой выбор устройства вывода с панели задач и выбери нужные наушники. Начни на небольшой громкости.",
+          "Сравни системный звук и звук конкретного приложения. Если проблема только в одном приложении, проверь его громкость и выход в микшере.",
+          "Если звука нет нигде, попробуй штатную проверку звука Windows и сравни с другим известным источником звука."
+        ],
+        "avoid": "Не увеличивай громкость резко и не устанавливай неподписанные пакеты драйверов."
+      },
+      "en": {
+        "label": "Windows headphones connect but play no sound",
+        "title": "Choose the headphones as the audio output",
+        "reason": "Pairing already worked. Silence may mean Windows or an individual app is sending sound to another speaker.",
+        "steps": [
+          "Open the output picker from the taskbar and select the intended headphones. Start at a low volume.",
+          "Compare a system sound and the affected app. If only one app fails, check its volume and output in the mixer.",
+          "If nothing plays, try the built-in Windows audio check and compare another known sound source."
+        ],
+        "avoid": "Do not turn the volume all the way up or install unsigned driver packs."
+      }
+    },
+    {
+      "id": "bt-call",
+      "device": "windows",
+      "links": [
+        "guide-78.html",
+        "guide-57.html"
+      ],
+      "source": "https://support.microsoft.com/en-gb/windows/hardware/bluetooth/configuring-bluetooth-le-audio-quality-settings-on-windows-11",
+      "ru": {
+        "label": "Звук в наушниках портится только во время звонка",
+        "title": "Проверь, как микрофон влияет на звук",
+        "reason": "Если музыка звучит нормально до звонка, сравни поведение с другим микрофоном, не меняя устройство вывода.",
+        "steps": [
+          "Включи знакомую запись до звонка, затем повтори проверку во время тестового звонка на той же громкости.",
+          "В настройках приложения звонков оставь наушники для вывода и выбери встроенный микрофон компьютера как вход.",
+          "Если звук улучшился, открой инструкцию про режим гарнитуры и варианты LE Audio: они зависят от устройств, драйверов и версии Windows."
+        ],
+        "avoid": "Не повышай громкость, чтобы компенсировать глухой звук, и не устанавливай драйвер-паки."
+      },
+      "en": {
+        "label": "Headphone audio sounds worse only during calls",
+        "title": "Check how the microphone affects playback",
+        "reason": "If music sounds normal before the call, compare with a different microphone while keeping the same audio output.",
+        "steps": [
+          "Play familiar audio before a call, then repeat during a test call at the same volume.",
+          "In the calling app’s settings, keep the headphones as output and choose the computer’s built-in microphone as input.",
+          "If playback improves, open the headset mode and LE Audio guide. Options vary with hardware, drivers and Windows versions."
+        ],
+        "avoid": "Do not turn up the volume to compensate for muffled audio or install driver packs."
+      }
+    },
+    {
+      "id": "bt-watch",
+      "device": "watch",
+      "links": [
+        "guide-09.html",
+        "guide-41.html"
+      ],
+      "source": "https://support.google.com/wearos/answer/6057772",
+      "ru": {
+        "label": "Телефон не видит часы Wear OS",
+        "title": "Проверь подключение через приложение часов",
+        "reason": "Для первичного подключения часто нужно приложение производителя, а простого выбора часов в списке Bluetooth недостаточно.",
+        "steps": [
+          "Заряди часы и держи их рядом с телефоном. Проверь, включён ли Bluetooth и не включён ли авиарежим.",
+          "Открой приложение производителя на телефоне. Проверь совпадение кода на часах и телефоне, если мастер его показывает.",
+          "Если часы раньше подключались к другому телефону, сначала выясни метод переноса именно для модели и проверь резервную копию."
+        ],
+        "avoid": "Не удаляй старое сопряжение и не сбрасывай часы, пока не сохранил нужные данные."
+      },
+      "en": {
+        "label": "The phone cannot find a Wear OS watch",
+        "title": "Check the watch’s companion app",
+        "reason": "Initial setup often needs the manufacturer’s companion app. Selecting the watch from the phone’s Bluetooth list may not be enough.",
+        "steps": [
+          "Charge the watch and keep it near the phone. Check that Bluetooth is on and airplane mode is off.",
+          "Open the manufacturer’s companion app. If it shows a code, confirm that it matches on the watch and the phone.",
+          "If the watch used to connect to another phone, check the exact model’s transfer process and verify your backup first."
+        ],
+        "avoid": "Do not remove the old pairing or reset the watch before saving what you need."
+      }
+    },
+    {
+      "id": "bt-watch-drops",
+      "device": "watch",
+      "links": [
+        "guide-79.html",
+        "guide-41.html"
+      ],
+      "source": "https://support.google.com/wearos/answer/7179897?co=GENIE.Platform%3DAndroid&hl=en",
+      "ru": {
+        "label": "Часы находят телефон, но связь обрывается",
+        "title": "Отличи разрыв связи от задержки синхронизации",
+        "reason": "Если сопряжение уже работает, удалять его для первой проверки не нужно.",
+        "steps": [
+          "При сбое открой приложение-компаньон и проверь статус подключения. Если оно подключено, уточни, какие данные или уведомления не обновляются.",
+          "Повтори проверку рядом с телефоном и в месте, где теряется связь. Сравни заблокированный и разблокированный телефон.",
+          "Если статус не восстанавливается, обычным способом перезапусти оба устройства, не разрывая сопряжение."
+        ],
+        "avoid": "Не сбрасывай часы, не проверив, какие данные сохранены и как перенести настройки."
+      },
+      "en": {
+        "label": "A paired watch keeps disconnecting",
+        "title": "Tell a disconnection from delayed sync",
+        "reason": "If pairing already works, do not remove it for your first test.",
+        "steps": [
+          "When the problem occurs, open the companion app and check its connection status. If it is connected, note which notifications or data stopped updating.",
+          "Compare with the watch near the phone and where the connection usually drops. Compare with the phone locked and unlocked.",
+          "If it does not reconnect, restart both devices normally without unpairing."
+        ],
+        "avoid": "Do not reset the watch before verifying your backup and checking the manufacturer’s transfer instructions."
+      }
+    },
+    {
+      "id": "bt-drops",
+      "device": "other",
+      "links": [
+        "guide-24.html",
+        "guide-20.html"
+      ],
+      "source": "https://support.microsoft.com/en-us/windows/hardware/bluetooth/bluetooth-keeps-disconnecting-in-windows",
+      "ru": {
+        "label": "Bluetooth периодически отключается",
+        "title": "Сравни расстояние и источник сигнала",
+        "reason": "Краткие обрывы и невозможность создать пару требуют разных проверок. Во время сравнения меняй по одному условию.",
+        "steps": [
+          "Проверь заряд аксессуара. На одну минуту положи его рядом с устройством без стен и металлических предметов между ними.",
+          "Если аксессуар поддерживает несколько подключений сразу, проверь, не переключается ли звук на другой твой телефон или компьютер.",
+          "Сравни ту же пару в другом месте либо один аксессуар с другим знакомым устройством. Запомни, какое изменение повлияло на обрывы."
+        ],
+        "avoid": "Не сбрасывай все настройки Bluetooth до сравнения."
+      },
+      "en": {
+        "label": "Bluetooth keeps disconnecting",
+        "title": "Compare distance and signal source",
+        "reason": "Dropouts and failing to pair are different problems. Change one condition at a time.",
+        "steps": [
+          "Check the accessory’s battery. For one minute, keep it near the device with no walls or metal objects in between.",
+          "If the accessory supports simultaneous connections, check whether sound is switching to another phone or computer you own.",
+          "Try the same pair somewhere else or the same accessory on another known device. Note which change affected the dropouts."
+        ],
+        "avoid": "Try a comparison before resetting all Bluetooth settings."
+      }
+    }
+  ]
+}

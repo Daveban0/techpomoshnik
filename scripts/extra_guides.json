@@ -2338,5 +2338,275 @@
       ],
       "safe": "Do not reset your watch for this test. Change one setting at a time so you can tell what affects gestures and battery use."
     }
+  },
+  {
+    "id": 77,
+    "platform": "android",
+    "icon": "📶",
+    "source": "https://support.google.com/pixelphone/answer/6183600",
+    "diagnostic": "connection-help.html#wifi",
+    "related": [
+      3,
+      14,
+      16
+    ],
+    "ru": {
+      "title": "Android подключён к Wi-Fi, но интернета нет",
+      "description": "Проверь, проблема в телефоне, отдельном приложении или в самой сети. Не начинай со сброса настроек.",
+      "intro": "Значок Wi-Fi показывает связь с точкой доступа, но не гарантирует, что доступен интернет. Проверка на втором устройстве помогает выбрать следующий шаг.",
+      "version": "На Pixel ищи «Настройки → Сеть и интернет → Интернет». На Samsung и других моделях раздел может называться «Подключения → Wi-Fi».",
+      "steps": [
+        [
+          "Проверь сеть без подмены мобильными данными",
+          "Убедись, что телефон подключён к нужному Wi-Fi. Если он незаметно переключается на мобильные данные, кратко отключи их, затем открой два разных знакомых сайта. Верни мобильные данные после сравнения."
+        ],
+        [
+          "Сравни с другим устройством на том же Wi-Fi",
+          "Открой те же сайты на втором устройстве. Если не работает на обоих, проверь сообщения провайдера с другой сети. Свой роутер можно перезагрузить обычным отключением питания, когда никому не нужна связь. Кнопку Reset не нажимай."
+        ],
+        [
+          "Проверь личный Android на другой доверенной сети",
+          "Если исходная сеть работает на другом устройстве, сравни с домашней сетью или доверенной точкой доступа. Если Android работает там, запиши, какая именно сеть не работает, и сообщи её владельцу."
+        ],
+        [
+          "Раздели сбой приложения, VPN и сети",
+          "Если в браузере открываются сайты, а сбоит одно приложение, проверь его отдельно. Если сбой совпал с включением личного VPN, на доверенной сети можно на минуту выключить его для сравнения и затем вернуть. Рабочие профили не меняй."
+        ]
+      ],
+      "checks": [
+        [
+          "Общественный Wi-Fi просит войти",
+          "Уточни у сотрудников точное имя сети и способ входа. На Android может появиться уведомление «Войти в сеть». Прерви вход, если появилось предупреждение о сертификате или внезапно запрашиваются данные, не относящиеся к доступу."
+        ],
+        [
+          "Связь возвращается рядом с роутером",
+          "Повтори проверку там, где обычно теряется связь, и рядом с роутером. Разница указывает на покрытие или помехи, а не обязательно на проблему у провайдера."
+        ],
+        [
+          "Отключается только при заблокированном экране",
+          "Проверь, сохраняется ли значок Wi-Fi после разблокировки и открываются ли сайты. Если проблема только в уведомлениях одного приложения, сначала проверь ограничения этого приложения."
+        ]
+      ],
+      "safe": "Не сбрасывай сеть и не удаляй сохранённый Wi-Fi, пока не знаешь пароль и не сравнил устройства. Не отключай проверки безопасности браузера."
+    },
+    "en": {
+      "title": "Android is connected to Wi-Fi but has no internet",
+      "description": "Work out whether the problem is the phone, a single app or the network before resetting settings.",
+      "intro": "The Wi-Fi icon shows a connection to an access point, not necessarily a working internet connection. Testing a second device helps narrow it down.",
+      "version": "Settings can vary. On Pixel, look under Settings → Network & internet → Internet. Samsung and other phones may list it under Connections → Wi-Fi.",
+      "steps": [
+        [
+          "Test without falling back to mobile data",
+          "Confirm you are on the intended Wi-Fi. If your phone silently switches to mobile data, turn that off briefly and open two different familiar sites. Turn mobile data back on afterward."
+        ],
+        [
+          "Compare another device on the same Wi-Fi",
+          "Try the same sites there. If both devices fail, check your provider’s service status over another connection. If it is your own router and nobody needs it right now, restart it by briefly disconnecting its power. Do not press Reset."
+        ],
+        [
+          "Try your personal Android phone on a different trusted network",
+          "If the first network works on another device, compare with your home Wi-Fi or a hotspot you trust. If Android works there, note the name of the failing network and ask its owner about access."
+        ],
+        [
+          "Separate an app or VPN issue from a network issue",
+          "If sites load but one app fails, troubleshoot that app separately. If the symptom starts with a personal VPN, a brief comparison with it off on trusted Wi-Fi may help. Reenable it afterward and leave work profiles alone."
+        ]
+      ],
+      "checks": [
+        [
+          "Public Wi-Fi asks you to sign in",
+          "Confirm the exact network name and sign-in process with the venue. Android may show a sign-in notification. Stop if your browser reports a certificate problem or the page requests unexpected personal information."
+        ],
+        [
+          "It works closer to the router",
+          "Repeat the test where Wi-Fi usually fails, then near the router. A difference suggests signal coverage or interference, not necessarily a provider outage."
+        ],
+        [
+          "It happens only when the screen is locked",
+          "See whether the Wi-Fi indicator remains and whether websites open on unlock. If only one app’s notifications are affected, check that app’s settings before changing Wi-Fi."
+        ]
+      ],
+      "safe": "Do not reset network settings or forget the network until you have compared other devices and know its password. Do not bypass browser security warnings."
+    }
+  },
+  {
+    "id": 78,
+    "platform": "windows",
+    "icon": "🎧",
+    "source": "https://support.microsoft.com/en-gb/windows/hardware/bluetooth/configuring-bluetooth-le-audio-quality-settings-on-windows-11",
+    "diagnostic": "connection-help.html#bluetooth",
+    "related": [
+      57,
+      6,
+      56
+    ],
+    "ru": {
+      "title": "В Windows звук в Bluetooth-наушниках становится глухим во время звонка",
+      "description": "Сравни звук до и во время звонка, проверь выбранный микрофон и выясни, что меняется именно в режиме гарнитуры.",
+      "intro": "Если музыка звучит нормально до звонка, но качество резко падает, когда приложение включает микрофон наушников, Windows и гарнитура могут переключаться в режим связи. Это не то же самое, что отсутствие звука.",
+      "version": "В Windows 11 список устройств: «Параметры → Система → Звук». В приложении звонков также может быть отдельный выбор динамика и микрофона.",
+      "steps": [
+        [
+          "Сравни один и тот же звук",
+          "На обычной громкости воспроизведи знакомый трек до звонка. Используй тестовый звонок в приложении и сравни качество с выключенным тестовым звонком. Не увеличивай громкость, чтобы компенсировать глухой звук."
+        ],
+        [
+          "Поменяй только вход в приложении звонков",
+          "Оставь наушники устройством вывода, а как вход выбери встроенный микрофон ноутбука или отдельный микрофон. Повтори тот же тест. Микрофон Bluetooth мог оставаться активным даже после нажатия «Выключить микрофон»."
+        ],
+        [
+          "Сравни с другим приложением",
+          "Если звук меняется только в одном приложении, проверь выбранные им устройства и закрой остальные программы, которые могут использовать микрофон. Не меняй глобально разрешения для всех приложений."
+        ],
+        [
+          "Проверь параметры LE Audio, если они доступны",
+          "В некоторых конфигурациях с Windows 11 24H2 или новее совместимые ПК и наушники позволяют использовать стерео во время работы микрофона. Если такого параметра нет даже при поддержке LE Audio, не считай это поломкой: нужны поддержка оборудования и нужные драйверы."
+        ]
+      ],
+      "checks": [
+        [
+          "Музыка глухая и после звонка",
+          "Закрой программу звонков и проверь, какое устройство вывода выбрано в Windows. Если звук обрывается даже без микрофона, переходи к обычной проверке Bluetooth."
+        ],
+        [
+          "Звук нормальный, но тебя плохо слышат",
+          "Проверь индикатор входа выбранного микрофона и сделай короткий пробный звонок. Это другая проблема, чем глухой звук у тебя."
+        ],
+        [
+          "Смена микрофона не помогает",
+          "Проверь ту же гарнитуру с другим устройством либо подключи проводные наушники для сравнения. Если дело в драйвере, ищи его у производителя компьютера или в Центре обновления Windows."
+        ]
+      ],
+      "safe": "Не удаляй встроенные драйверы и не устанавливай драйвер-паки. Сохрани исходные устройства ввода и вывода, чтобы вернуть их после теста."
+    },
+    "en": {
+      "title": "Bluetooth headphones sound muffled during Windows calls",
+      "description": "Compare playback before and during a call, then test a different input without changing your headphones.",
+      "intro": "If music sounds normal until the app uses the headset microphone, Windows and the headset may be switching audio modes for two-way communication. This is different from not hearing any sound.",
+      "version": "Settings can vary. On Windows 11, check Settings → System → Sound. The calling app may also have its own speaker and microphone choices.",
+      "steps": [
+        [
+          "Compare the same audio",
+          "Play a familiar track at a comfortable volume before a call. Use your app’s test call and compare with the call closed. Do not compensate for muffled audio by turning the volume up."
+        ],
+        [
+          "Change only the calling app’s input",
+          "Keep the headphones as output and choose the laptop’s built-in microphone or a separate mic as input. Repeat the test. Using the app’s mute button alone may not release the Bluetooth microphone."
+        ],
+        [
+          "Compare another calling app",
+          "If this happens in just one app, check its audio device choices and close any other app that might be using the microphone. Do not broadly disable microphone access."
+        ],
+        [
+          "Check for LE Audio options if available",
+          "Some Windows 11 24H2 or later setups support stereo while the microphone is active, with compatible headphones, PC hardware and drivers. A missing option does not by itself mean anything is broken."
+        ]
+      ],
+      "checks": [
+        [
+          "Music stays muffled after hanging up",
+          "Fully close the calling app and check the Windows output device. If audio also stutters while the microphone is idle, use the general Bluetooth check."
+        ],
+        [
+          "Playback is fine but callers cannot hear you clearly",
+          "Check your selected microphone’s input level and try a short test call. That is a different symptom from playback sounding muffled."
+        ],
+        [
+          "Changing the microphone does not help",
+          "Try the same headphones with another device, or compare with wired headphones. If you need a driver, use the PC maker or Windows Update."
+        ]
+      ],
+      "safe": "Do not remove built-in drivers or install driver packs. Note the original input and output choices so you can restore them after the test."
+    }
+  },
+  {
+    "id": 79,
+    "platform": "smartwatch",
+    "icon": "⌚",
+    "source": "https://support.google.com/wearos/answer/7179897?co=GENIE.Platform%3DAndroid&hl=en",
+    "diagnostic": "connection-help.html#bluetooth",
+    "related": [
+      9,
+      41,
+      65
+    ],
+    "ru": {
+      "title": "Часы Wear OS постоянно теряют связь с телефоном",
+      "description": "Отличи разрыв Bluetooth от задержки уведомлений или синхронизации, не разрывая сопряжение.",
+      "intro": "Эта инструкция для часов, которые уже удалось привязать. Если в приложении-компаньоне статус «Подключено», а на часах пропали только уведомления или шаги, начинай с проверки конкретной функции.",
+      "version": "Названия зависят от модели. Открой приложение, которое использовал при настройке: например, Google Pixel Watch, Galaxy Wearable или Wear OS by Google для поддерживаемых часов.",
+      "steps": [
+        [
+          "Проверь статус подключения в приложении",
+          "В момент сбоя держи часы и телефон рядом. Проверь статус приложения-компаньона; на самих часах может быть значок отключения. Запиши, меняется ли этот статус или исчезла только одна функция."
+        ],
+        [
+          "Сравни на расстоянии и рядом",
+          "Проверь ещё раз примерно в метре от телефона без стены между устройствами, а затем в месте, где связь рвётся. Убедись, что Bluetooth включён на обоих устройствах и они не в авиарежиме."
+        ],
+        [
+          "Сравни разблокированный телефон и заблокированный",
+          "Если соединение пропадает, когда экран телефона гаснет, проверь, не ограничена ли работа в фоне только у приложения-компаньона. Сначала запиши текущую настройку и проверь изменение только для этого приложения."
+        ],
+        [
+          "Перезапусти оба устройства, не удаляя сопряжение",
+          "После перезапуска открой приложение-компаньон и подожди восстановления соединения. После новой проверки можно свериться с обновлениями от производителя на заряженных устройствах."
+        ]
+      ],
+      "checks": [
+        [
+          "Пропали только уведомления",
+          "Проверь разрешения, режим «Не беспокоить» и выбор приложений, которые имеют право отправлять уведомления на часы."
+        ],
+        [
+          "Шаги приходят с задержкой",
+          "Открой приложение здоровья на часах и телефоне. Убедись, что это один аккаунт и приложение видит часы. Задержка одного приложения сама по себе не доказывает разрыв Bluetooth."
+        ],
+        [
+          "У часов есть Wi-Fi или LTE",
+          "Интернет и отдельные приложения могут работать без Bluetooth-связи с телефоном. Для этой проверки ориентируйся на статус подключения к телефону в приложении-компаньоне."
+        ]
+      ],
+      "safe": "Не выбирай «Забыть устройство» и не сбрасывай часы ради сравнения. Перед переподключением по инструкции производителя проверь, какие данные сохранены и какие функции придётся настроить заново."
+    },
+    "en": {
+      "title": "Wear OS watch keeps disconnecting from its phone",
+      "description": "Tell a lost Bluetooth connection apart from delayed notifications or sync without unpairing the watch.",
+      "intro": "Use this guide if pairing has already worked. If the companion app still shows Connected and only alerts or step counts are missing, troubleshoot that feature first.",
+      "version": "Settings can vary. Open the app you used for setup, such as Google Pixel Watch, Galaxy Wearable or Wear OS by Google on supported watches.",
+      "steps": [
+        [
+          "Check the companion app’s connection status",
+          "When the issue occurs, keep the phone and watch close. Look at the status in the companion app and check the watch for a disconnected icon. Note whether the connection itself changed or just one feature failed."
+        ],
+        [
+          "Compare nearby and farther away",
+          "Repeat the test with the phone about a metre away and no wall between the devices, then where the problem usually occurs. Make sure Bluetooth is on and airplane mode is off on both devices."
+        ],
+        [
+          "Compare with the phone unlocked and locked",
+          "If the connection drops when the phone display turns off, check whether background activity is restricted for the companion app. Note its initial setting and change only that app for your test."
+        ],
+        [
+          "Restart both devices without unpairing",
+          "After restarting, open the companion app and give the connection time to recover. After another test, check for official manufacturer updates with sufficient battery."
+        ]
+      ],
+      "checks": [
+        [
+          "Only notifications are missing",
+          "Check notification access, Do Not Disturb, and which phone apps are allowed to send alerts to the watch."
+        ],
+        [
+          "Step counts arrive late",
+          "Open the health app on both devices. Make sure they use the same account and the app detects the watch. A delay in one app does not prove Bluetooth disconnected."
+        ],
+        [
+          "The watch has Wi-Fi or LTE",
+          "Apps can sometimes reach the internet even without a Bluetooth connection to your phone. For this test use the phone connection status in the companion app."
+        ]
+      ],
+      "safe": "Do not forget or reset the watch just for this comparison. Before following a manufacturer’s re-pairing process, verify what is backed up and what you will need to set up again."
+    }
   }
 ]

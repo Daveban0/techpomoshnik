@@ -876,7 +876,10 @@
     73:[65,26,40],
     74:[71,2,58],
     75:[52,72,5],
-    76:[26,42,73]
+    76:[26,42,73],
+    77:[3,14,16],
+    78:[57,6,56],
+    79:[9,41,65]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -958,6 +961,9 @@
       74: ["Экран Android гаснет слишком быстро или не гаснет: настройка тайм-аута", "Найди время отключения экрана. Отличи настройку телефона от поведения видео, заставки и экрана блокировки."],
       75: ["Экран Windows 11 гаснет слишком быстро: отключение дисплея и сон", "Настрой отдельно время выключения экрана и перехода компьютера в сон. Проверь питание от батареи и розетки."],
       76: ["Экран Wear OS быстро гаснет или не просыпается от движения", "Различи тайм-аут яркого экрана, тусклый циферблат и пробуждение при поднятии запястья."],
+      77: ["Android подключён к Wi-Fi, но интернета нет", "Проверь, проблема в телефоне, отдельном приложении или в самой сети. Не начинай со сброса настроек."],
+      78: ["В Windows звук в Bluetooth-наушниках становится глухим во время звонка", "Сравни звук до и во время звонка, проверь выбранный микрофон и выясни, что меняется именно в режиме гарнитуры."],
+      79: ["Часы Wear OS постоянно теряют связь с телефоном", "Отличи разрыв Bluetooth от задержки уведомлений или синхронизации, не разрывая сопряжение."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1036,6 +1042,9 @@
       74: ["Android screen times out too soon or stays on", "Find Android’s screen timeout and distinguish it from app behavior, the screen saver and the lock screen."],
       75: ["Windows 11 screen turns off too soon: display and sleep timeouts", "Set separate display and sleep timeouts. Test the applicable setting on battery power or while plugged in."],
       76: ["Wear OS screen goes dark too soon or will not wake with a gesture", "Distinguish the bright-screen timeout, the dim watch face and raise-to-wake behavior."],
+      77: ["Android is connected to Wi-Fi but has no internet", "Work out whether the problem is the phone, a single app or the network before resetting settings."],
+      78: ["Bluetooth headphones sound muffled during Windows calls", "Compare playback before and during a call, then test a different input without changing your headphones."],
+      79: ["Wear OS watch keeps disconnecting from its phone", "Tell a lost Bluetooth connection apart from delayed notifications or sync without unpairing the watch."],
     },
   };
   // END RELATED GUIDE PREVIEWS

@@ -65,6 +65,12 @@ jobs:
       - name: Test read-only website status and explicit update check
         run: node scripts/test_site_status.js
 
+      - name: Verify the bilingual offline connection helper
+        run: |
+          python scripts/generate_connection_help.py --check
+          node scripts/test_connection_help.js
+          python android-app/test_site_mirror.py
+
       - name: Test filtering of the bilingual tool directory
         run: node scripts/test_tool_directory.js
 

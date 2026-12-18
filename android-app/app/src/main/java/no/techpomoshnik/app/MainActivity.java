@@ -307,7 +307,8 @@ public final class MainActivity extends Activity {
         String normalizedUrl = url == null ? "" : Uri.parse(url).getPath();
         if (normalizedUrl == null) normalizedUrl = "";
         boolean english = normalizedUrl.contains("/assets/site/en/");
-        int selected = normalizedUrl.endsWith("/diagnostics.html") ? 1
+        int selected = (normalizedUrl.endsWith("/diagnostics.html")
+                || normalizedUrl.endsWith("/connection-help.html") || normalizedUrl.endsWith("/tools.html")) ? 1
                 : normalizedUrl.endsWith("/apps.html") ? 2
                 : normalizedUrl.endsWith("/devices.html") ? 3 : 0;
         String[][] labels = english

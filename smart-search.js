@@ -114,6 +114,12 @@ function distanceOne(a,b){
 // Promote a precise guide only when the query includes both sides of a
 // common symptom (for example: a Windows device AND missing audio).
 const guideIntents=[
+ ["77", [/(?:android|андроид|телефон|смартфон)/u,/\bwifi\b|вайфай/u,/(?:нет|без) интернет[а-я]*|интернет[а-я]* не работа[а-я]*/u],
+        [/\b(?:android|phone|smartphone)\b/u,/\b(?:wifi|wireless)\b/u,/\b(?:no internet|without internet|internet doesnt work)\b/u]],
+ ["78", [/(?:windows|винд|пк|ноут|компьютер)/u,/наушник|гарнитур/u,/звон[а-я]*|созвон[а-я]*|микрофон[а-я]*/u,/глух|плох|портит|качеств|хуже/u],
+        [/\b(?:windows|pc|laptop|computer)\b/u,/\b(?:headphones|headset|earbuds)\b/u,/\b(?:calls?|microphone|mic)\b/u,/\b(?:muffled|bad|worse|low quality)\b/u]],
+ ["79", [/(?:^| )(?:час(?:ы|ах|ов|ам)|wear os)(?: |$)/u,/телефон|bluetooth|блюту|wear os/u,/отключа[а-я]*|теря[а-я]* связь|отвалива[а-я]*|обрыва[а-я]*/u],
+        [/\b(?:watch|smartwatch|wear os)\b/u,/\b(?:phone|bluetooth|wear os)\b/u,/\b(?:disconnect\w*|drops? (?:the )?connection)\b/u]],
  ["76", [/(?:^| )(?:час(?:ы|ах|ов|ам)|wear os)(?: |$)/u,/экран|запясть|циферблат|подняти[а-я]*/u,/гас[а-я]*|пробужд[а-я]*|просыпа[а-я]*|не включа[а-я]*|тайм ?аут|always on/u],
         [/\b(?:watch|smartwatch|wear os)\b/u,/\b(?:screen|display|wrist|face|gesture|tilt)\b/u,/\b(?:timeout|time out|always on|wake\w*|goes dark|turns off)\b/u]],
  ["74", [/(?:^| )(?:android|андроид[а-я]*|телефон[а-я]*|смартфон[а-я]*)(?: |$)/u,/экран[а-я]*|диспле[йяе]/u,/гас[а-я]*|тух[а-я]*|выключа[а-я]*|тайм ?аут|always on/u],
@@ -255,14 +261,14 @@ const toolDefs = [
   en:{title:"Connection check",desc:"Check whether the site responds over the network, not from its offline copy.",
       terms:/^(?:internet|wifi|wi|network)$/u,
       skip:/^(?:bluetooth|speed|headphones?)$/u}},
- {url:"diagnostics.html#camera-test", native:false,
+ {url:"diagnostics.html#camera-test",
   ru:{title:"Тест камеры", desc:"Проверь, появляется ли изображение с камеры в браузере.",
       terms:/^(?:камер|вебкамер)[а-я]*$/u,
       skip:/^(?:наблюден|видеонаблюден|скрыт)[а-я]*$/u},
-  en:{title:"Camera test",desc:"Check that your browser can display a picture from your camera.",
+  en:{title:"Camera test",desc:"Check that a live picture appears from your camera.",
       terms:/^(?:cameras?|webcams?)$/u,
       skip:/^(?:security|surveillance|hidden)$/u}},
- {url:"diagnostics.html#mic-test", native:false,
+ {url:"diagnostics.html#mic-test",
   ru:{title:"Тест микрофона", desc:"Скажи несколько слов и посмотри на шкалу сигнала.",
       terms:/^микрофон[а-я]*$/u},
   en:{title:"Microphone test",desc:"Speak and see whether the signal meter responds.",
@@ -296,8 +302,23 @@ const toolDefs = [
       terms:/^(?:speakers?|headphones?|stereo|audio|sound)$/u,
       skip:/^(?:notifications?|ringtones?|record\w*|microphones?|mics?|bluetooth)$/u}}
 ];
+function connectionGuideMatch(text,lang,native){
+ const wifi=lang==="en"?/(?:^| )(?:wifi|network|internet)(?: |$)/u:/(?:^| )(?:wifi|вайфай|интернет[а-я]*|сеть|сети)(?: |$)/u;
+ const cellular=lang==="en"?/\b(?:mobile data|cellular data|mobile internet|no sim|no cell signal)\b/u:/(?:мобильн[а-я]* (?:интернет|данн[а-я]*)|не видит sim|нет связи с оператором)/u;
+ const bluetooth=lang==="en"?/\b(?:bluetooth|wireless headphones)\b/u:/(?:bluetooth|блюту[зс][а-я]*)/u;
+ const words=lang==="en"?/\b(?:troubleshoot|diagnose|connected but|no internet|keeps disconnecting|who is at fault|where it fails)\b/u:/(?:где сбой|помощник по связи|нет интернет[а-я]*|без интернет[а-я]*|сбой связи|пропадает связь|не держит связь|как найти причину)/u;
+ const excludes=lang==="en"?/\b(?:speed|benchmark|latency|error code|checksum)\b/u:/(?:^| )(?:скорост[а-я]*|пинг|хеш[а-я]*|контрольн[а-я]*)(?: |$)/u;
+ if(excludes.test(text))return null;
+ const route=cellular.test(text)?"mobile":bluetooth.test(text)&&words.test(text)?"bluetooth":
+   wifi.test(text)&&(words.test(text)||native)?"wifi":"";
+ if(!route)return null;
+ return lang==="en"?
+   {url:"connection-help.html#"+route,title:"Connection troubleshooter",desc:"Get a safe plan without a live network test."}:
+   {url:"connection-help.html#"+route,title:"Помощник по связи",desc:"Подбери безопасные проверки без сетевого теста."};
+}
 function rankToolSearch(query,language,native){
- const words=normalize(query).split(" ").filter(Boolean);
+ const normalized=normalize(query);
+ const words=normalized.split(" ").filter(Boolean);
  if(!words.length)return [];
  const lang=language==="en"?"en":"ru";
  const context=contextualGuideWeights(normalize(query),language);
@@ -311,6 +332,8 @@ function rankToolSearch(query,language,native){
   if(tool.kind==="display"&&(timeoutIssue||words.some(word=>inputTerms.test(word))))return false;
   return words.some(word=>terms.test(word))&&!words.some(word=>skip?.test(word));
  }).map(tool=>({url:tool.url,title:tool[lang].title,desc:tool[lang].desc}));
+ const connection=connectionGuideMatch(normalized,lang,native);
+ if(connection)standard.unshift(connection);
  const windows=words.some(word=>/^(?:windows|винд[а-я]*)$/u.test(word));
  const update=words.some(word=>/^(?:обновлен[а-я]*|update|updates|upgrade)$/u.test(word));
  const error=words.some(word=>/^(?:код[а-я]*|ошибк[а-я]*|code|error|failed)$/u.test(word));

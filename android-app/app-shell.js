@@ -191,7 +191,7 @@
     const diagnostics = href("diagnostics.html", "diagnostics.html");
     const apps = href("apps.html", "apps.html");
     const devices = href("devices.html", "devices.html");
-    const current = path.endsWith("/diagnostics.html") ? "diagnose" : path.endsWith("/apps.html") ? "apps" : path.endsWith("/devices.html") ? "devices" : (path.endsWith("/index.html") || path.endsWith("/")) ? "home" : "";
+    const current = /\/(?:diagnostics|connection-help|tools)\.html$/.test(path) ? "diagnose" : path.endsWith("/apps.html") ? "apps" : path.endsWith("/devices.html") ? "devices" : (path.endsWith("/index.html") || path.endsWith("/")) ? "home" : "";
     nav.append(
       makeTab("home", labels.home, home, "home", current === "home"),
       makeTab("diagnostics", labels.diagnose, diagnostics, "diagnose", current === "diagnose"),

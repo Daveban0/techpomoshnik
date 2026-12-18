@@ -14,13 +14,13 @@
 <nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
 <main class="prep-wrap" id="main-content" tabindex="-1" data-tools-directory>
 <nav class="prep-jump" aria-label="Группы проверок"><a href="#tools-display">Экран и видео</a><a href="#tools-input">Клавиши и касания</a><a href="#tools-audio">Звук</a><a href="#tools-network">Связь</a><a href="#tools-utility">Файлы и подготовка</a></nav>
-<p class="prep-privacy">Метка «Офлайн после загрузки» означает, что инструмент не требует сети, если сама страница уже сохранена. Камера и микрофон требуют разрешения в браузере. Проверке связи нужен интернет.</p>
+<p class="prep-privacy">Метка «Офлайн после загрузки» означает, что инструмент не требует сети, если сама страница уже сохранена. Камера и микрофон работают после разрешения в приложении или браузере. Проверке связи нужен интернет.</p>
 <section class="prep-card tools-filter" data-tools-filter hidden aria-labelledby="tools-filter-title">
 <h2 id="tools-filter-title">Найти инструмент</h2>
 <div class="tools-filter-grid">
 <div><label for="tools-query">Название или задача</label><input id="tools-query" data-tools-query type="search" maxlength="72" autocomplete="off" placeholder="Например: микрофон"></div>
 <div><label for="tools-category">Раздел</label><select id="tools-category" data-tools-category><option value="all">Все разделы</option><option value="display">Экран и видео</option><option value="input">Клавиши и касания</option><option value="audio">Звук</option><option value="network">Связь</option><option value="utility">Файлы и подготовка</option></select></div>
-<div><label for="tools-access">Доступность</label><select id="tools-access" data-tools-access><option value="all">Любая</option><option value="local">Офлайн после загрузки</option><option value="browser">Только в браузере</option><option value="live">Нужен интернет</option></select></div>
+<div><label for="tools-access">Доступность</label><select id="tools-access" data-tools-access><option value="all">Любая</option><option value="local">Офлайн после загрузки</option><option value="permission">Нужно разрешение</option><option value="live">Нужен интернет</option></select></div>
 </div>
 <div class="prep-actions"><button type="button" data-tools-clear hidden>Сбросить фильтры</button></div><p data-tools-count role="status" aria-atomic="true"></p></section>
 <p data-tools-empty hidden>Нет подходящих инструментов. Попробуй другое слово или сбрось фильтры.</p>
@@ -35,8 +35,8 @@
    <h3><a href="diagnostics.html#frame-test">Плавность в браузере</a></h3>
    <p>Сравни интервалы кадров браузера, не частоту самого дисплея.</p>
  </article>
-<article class="prep-card tool-entry" data-tool-entry data-group="display" data-access="browser">
-   <p class="tool-availability">Только в браузере</p>
+<article class="prep-card tool-entry" data-tool-entry data-group="display" data-access="permission">
+   <p class="tool-availability">Нужно разрешение</p>
    <h3><a href="diagnostics.html#camera-test">Проверка камеры</a></h3>
    <p>Показывает изображение после разрешения, ничего не записывает.</p>
  </article></div>
@@ -64,14 +64,19 @@
    <h3><a href="guide-06.html#sound-check">Тест стереозвука</a></h3>
    <p>Включи короткий сигнал отдельно слева и справа.</p>
  </article>
-<article class="prep-card tool-entry" data-tool-entry data-group="audio" data-access="browser">
-   <p class="tool-availability">Только в браузере</p>
+<article class="prep-card tool-entry" data-tool-entry data-group="audio" data-access="permission">
+   <p class="tool-availability">Нужно разрешение</p>
    <h3><a href="diagnostics.html#mic-test">Сигнал микрофона</a></h3>
    <p>Шкала показывает уровень после разрешения. Ввод не записывается.</p>
  </article></div>
 </section>
 <section class="tool-group" id="tools-network" data-tool-group="network" aria-labelledby="tools-network-title">
- <h2 id="tools-network-title">Связь</h2><div class="tools-grid"><article class="prep-card tool-entry" data-tool-entry data-group="network" data-access="live">
+ <h2 id="tools-network-title">Связь</h2><div class="tools-grid"><article class="prep-card tool-entry" data-tool-entry data-group="network" data-access="local">
+   <p class="tool-availability">Офлайн после загрузки</p>
+   <h3><a href="connection-help.html">Помощник по связи</a></h3>
+   <p>Отличи сбой Wi‑Fi, мобильных данных или Bluetooth и получи безопасные первые шаги.</p>
+ </article>
+<article class="prep-card tool-entry" data-tool-entry data-group="network" data-access="live">
    <p class="tool-availability">Нужен интернет</p>
    <h3><a href="diagnostics.html#network-test">Ответы сайта по сети</a></h3>
    <p>Сделай три попытки и сравни две серии. Это не тест скорости.</p>

@@ -7,10 +7,10 @@ import re
 import subprocess
 from pathlib import Path
 
-START = "69adb6335683e2d6ffec504a88036aa4ee749bc3"  # Exact Android 1.1.201 source. Promote only after the release is verified.
-BATCH = 3
+START = "1c3f118f16baf24806dfdb945f0dd9448571b7ce"  # Exact verified public Android 1.1.205 source.
+BATCH = 1
 WEB_PAGE = re.compile(r"(?:en/)?[^/]+\.html\Z")
-WEB_ASSET = re.compile(r"[^/]+\.(?:css|js|webmanifest|ico)\Z|icons/[^/]+\.(?:png|svg|webp)\Z")
+WEB_ASSET = re.compile(r"(?:en/)?[^/]+\.(?:css|js|webmanifest|ico|png|svg|webp|jpg|jpeg)\Z|icons/[^/]+\.(?:png|svg|webp|jpg|jpeg)\Z")
 EXCLUDED = {"service-worker.js"}  # Changing only a cache version is housekeeping.
 
 
@@ -38,13 +38,26 @@ def count_updates(repository: Path, start: str, head: str) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--head", default="HEAD")
+    parser.add_argument("--public-tag", help="Latest published Android release tag already verified with GitHub")
+    parser.add_argument("--strict", action="store_true", help="Fail if the latest website and Android release differ")
     args = parser.parse_args()
-    count = count_updates(Path(__file__).resolve().parents[1], START, args.head)
+    repository = Path(__file__).resolve().parents[1]
+    if args.strict and not args.public_tag:
+        parser.error("--strict requires --public-tag")
+    if args.public_tag and not re.fullmatch(r"android-v1\.1\.[0-9]+", args.public_tag):
+        parser.error("Unexpected Android release tag")
+    start = "refs/tags/"+args.public_tag if args.public_tag else START
+    count = count_updates(repository, start, args.head)
+    names = git(repository, "diff", "--name-only", "-z", start, args.head).split("\0")
+    native_paths = {"android-app/app-shell.css","android-app/app-shell.js","android-app/app/build.gradle.kts","android-app/sync_site.py"}
+    drift = [name for name in names if is_site_update(name) or name in native_paths or name.startswith("android-app/app/src/main/")]
     print("### Android release cadence")
     print()
     print(f"- Website updates this cycle: **{count}** (target: {BATCH}).")
     print(f"- Release review: **{'due' if count >= BATCH else 'not yet due'}**.")
-    print("- Publish separately after review. If the certificate differs, label the APK for a fresh installation and warn about local data loss.")
+    print("- Verify and publish the exact sibling APK before promoting the website. Never label a different certificate as an in-place update.")
+    if args.strict and drift:
+        raise SystemExit("FAIL: the latest public Android release differs: " + ", ".join(sorted(drift)))
     print("- A workflow artifact is not a public release.")
 
 

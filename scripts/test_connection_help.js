@@ -1,0 +1,69 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{JSDOM}=require("jsdom");
+const root=path.join(__dirname,".."),read=f=>fs.readFileSync(path.join(root,f),"utf8");
+const catalogue=JSON.parse(read("scripts/connection_help.json"));
+const tick=()=>new Promise(setImmediate);
+
+(async()=>{
+ for(const locale of ["","en/"]){
+  const en=!!locale,language=en?"en":"ru";
+  for(const native of [false,true]){
+   const {window:w}=new JSDOM(read(locale+"connection-help.html"),{url:"https://example.test/techpomoshnik/"+locale+"connection-help.html",runScripts:"outside-only"});
+   const d=w.document,q=s=>d.querySelector(s),get=k=>q("[data-connection-"+k+"]");
+   if(native){const meta=d.createElement("meta");meta.name="techpomoshnik-native-app";d.head.append(meta);}
+   const seen=[],copied=[],drafts=[];
+   w.fetch=(...args)=>{seen.push(args);throw Error("unexpected network");};
+   Object.defineProperty(w.navigator,"clipboard",{value:{writeText:async text=>{copied.push(text);}} ,configurable:true});
+   w.TechPomoshnikCaseDraft={open(...args){drafts.push(args);return true;}};
+   assert.equal(get("wizard").hidden,true);
+   assert.equal(d.querySelectorAll("[data-connection-card]:not([hidden])").length,catalogue.items.length);
+   for(const article of d.querySelectorAll("[data-connection-card]")){
+    for(const ref of article.querySelectorAll('a[href^="guide-"]'))assert.ok(read(locale+ref.getAttribute("href")).includes("<h1>"));
+   }
+   w.eval(read("connection-help.js"));
+   assert.equal(get("wizard").hidden,false);
+   assert.equal(get("cards").hidden,true);
+   for(const group of catalogue.groups){
+    q('[data-connection-group="'+group.id+'"]').click();
+    assert.equal(d.activeElement.id,"question-"+group.id);
+    for(const id of group.ids){
+     const choice=q('[data-connection-question="'+group.id+'"] [data-connection-result="'+id+'"]');
+     choice.click();
+     const card=q('[data-connection-card="'+id+'"]');
+     assert.equal(card.hidden,false);
+     assert.equal(d.querySelectorAll("[data-connection-card]:not([hidden])").length,1);
+     assert.equal(d.activeElement,card.querySelector("h3"));
+     assert.equal(card.querySelector("h3").textContent,catalogue.items.find(item=>item.id===id)[language].title);
+     assert.equal(card.querySelectorAll('input[type="checkbox"]:not([hidden])').length,3);
+     get("back").click();assert.equal(d.activeElement,choice);assert.equal(get("cards").hidden,true);
+    }
+    get("back").click();assert.equal(d.activeElement.id,"connection-choose");
+   }
+   q('[data-connection-group="wifi"]').click();
+   q('[data-connection-question="wifi"] [data-connection-result="wifi-android"]').click();
+   const panel=q('[data-connection-card="wifi-android"]');
+   const [first,second]=panel.querySelectorAll("[data-connection-step]");
+   const button=panel.querySelector("[data-connection-journal]");
+   assert.equal(button.hidden,true);
+   first.click();assert.equal(button.hidden,false);
+   button.click();assert.equal(drafts.length,1);
+   assert.equal(drafts[0][1],"android");assert.equal(drafts[0][2],"doing");
+   assert.ok(drafts[0][3].includes(first.nextElementSibling.textContent));
+   assert.ok(!drafts[0][3].includes(second.nextElementSibling.textContent));
+   panel.querySelector("[data-connection-copy]").click();await tick();
+   assert.equal(copied.length,1);assert.ok(copied[0].includes(first.nextElementSibling.textContent));
+   Object.defineProperty(w.navigator,"clipboard",{value:{writeText:async()=>{throw Error("blocked");}},configurable:true});
+   panel.querySelector("[data-connection-copy]").click();await tick();
+   const output=panel.querySelector("[data-connection-output]");
+   assert.equal(output.hidden,false);assert.equal(d.activeElement,output);assert.equal(output.selectionEnd,output.value.length);
+   get("all").click();assert.equal(d.querySelectorAll("[data-connection-card]:not([hidden])").length,catalogue.items.length);
+   get("all").click();assert.equal(d.querySelectorAll("[data-connection-card]:not([hidden])").length,1);
+   get("reset").click();assert.equal(first.checked,false);assert.equal(output.hidden,true);
+   w.location.hash="#bluetooth";await tick();await new Promise(r=>setTimeout(r,5));
+   assert.equal(q('[data-connection-question="bluetooth"]').hidden,false);
+   assert.deepEqual(seen,[]);assert.equal(w.location.search,"");assert.equal(w.localStorage.length,0);assert.equal(w.sessionStorage.length,0);
+   w.close();
+  }
+ }
+ console.log(catalogue.items.length+" bilingual connection outcomes passed, including diagnostic back/reset, copy fallback, opt-in journal and deep links without network/storage.");
+})().catch(err=>{console.error(err);process.exitCode=1;});

@@ -137,7 +137,14 @@ for (const locale of ["", "en/"]) {
   deep.window.close();
   const native = page(locale, { native: true });
   native.type(query);
-  assert.deepEqual(native.matches(), [], "Microphone test is not offered in the offline Android shell");
+  const browserPrefix="https://daveban0.github.io/techpomoshnik/"+locale;
+  assert.deepEqual(native.matches(), [browserPrefix+"diagnostics.html#mic-test"], "An explicit microphone request is labelled as a browser test in the app");
+  native.type(en?"microphone":"микрофон");
+  assert.deepEqual(native.matches(), [], "Do not recommend leaving the app for a vague symptom");
+  native.type(en?"connected but no internet":"вайфай есть но нет интернета");
+  assert.equal(native.matches()[0],"connection-help.html#wifi","A matching offline guide remains inside the APK");
+  native.type(en?"mobile data":"мобильный интернет");
+  assert.equal(native.matches()[0],"connection-help.html#mobile");
   native.type(checks[1][0]);
   assert.deepEqual(native.matches(), [checks[1][1]], "Other native-compatible browser tools remain available");
   native.window.close();
