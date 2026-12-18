@@ -24,7 +24,14 @@
     const link=document.createElement("a");
     link.href="https://github.com/Daveban0/techpomoshnik/releases/latest";
     link.textContent=en?"See the current APK release":"Посмотреть актуальный выпуск APK";
-    panel.append(link);panel.hidden=false;return;
+    panel.append(link);
+    if(document.getElementById("whats-new")){
+      const row=document.createElement("p"),summary=document.createElement("a");
+      summary.href="#whats-new";
+      summary.textContent=en?"See what’s new in this version":"Что нового в этой версии";
+      row.append(summary);panel.append(row);
+    }
+    panel.hidden=false;return;
   }
   if(!navigator.serviceWorker||typeof MessageChannel!=="function")return;
   const sw=navigator.serviceWorker,version=panel.querySelector("[data-site-build-version]");
