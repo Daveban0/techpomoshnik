@@ -179,6 +179,9 @@ jobs:
       - name: Test text-size controls
         run: npm run test:text-size
 
+      - name: Verify the older-Android rendering fallback in both languages
+        run: node scripts/test_legacy_webview.js
+
       - name: Test local related-guide recommendations
         run: node scripts/test_related_guides.js
 

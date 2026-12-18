@@ -122,6 +122,11 @@ try {
     await move(prefix+"guide-77.html","document.querySelector('h1')?.textContent.length>10");
     await move(prefix+"about.html","document.querySelector('[data-app-site-bundle]')?.textContent.includes("+JSON.stringify(shellVersion)+")");
   }
+  if (process.env.CHECK_CONNECTION_ONLY === "1") {
+    await fs.writeFile(outDir+"/native-connection-media.json", JSON.stringify(proof,null,2));
+    console.log("Bundled connection guidance and back navigation work offline in both languages.");
+    process.exitCode = 0;
+  } else {
   await move("diagnostics.html#camera-test","document.querySelector('[data-camera-controls]')?.hidden===false");
   const before=await evalWeb(`(()=>{
     document.querySelector('[data-camera-start]').click();
@@ -178,6 +183,7 @@ try {
   proof.media.microphone.trackReleased=true;
   await fs.writeFile(outDir+"/native-connection-media.json",JSON.stringify(proof,null,2));
   console.log("Exact bundled APK: offline RU/EN connection guidance, native opt-in media, no camera audio, Stop and background cleanup verified.");
+  }
 } catch(error) {
   try {
     proof.failure=error.message;

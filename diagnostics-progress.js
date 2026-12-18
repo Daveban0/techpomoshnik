@@ -19,7 +19,7 @@
   function restore(data, language) {
     try {
       const saved = readSaved(language);
-      if (!saved || typeof saved.device !== "string" || !Object.hasOwn(data,saved.device) || !Array.isArray(data[saved.device])) return null;
+      if (!saved || typeof saved.device !== "string" || !Object.prototype.hasOwnProperty.call(data,saved.device) || !Array.isArray(data[saved.device])) return null;
       const issue = typeof saved.issueId === "string"
         ? data[saved.device].find(item => item.id === saved.issueId)
         : null;

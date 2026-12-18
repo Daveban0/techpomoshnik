@@ -36,7 +36,7 @@
     buttons.forEach(control => control.setAttribute("aria-disabled", "true"));
     status.textContent = "";
     try {
-      context ??= new AudioContext();
+      if (!context) context = new AudioContext();
       await context.resume();
       if (current !== run) return;
       if (context.state !== "running" || document.hidden) {

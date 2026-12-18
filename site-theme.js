@@ -1,3 +1,17 @@
+// Android's stock WebView on older devices can lack replaceChildren.
+// This also protects shared website rendering before search or theme scripts run.
+if (typeof Element === "function" && !Element.prototype.replaceChildren) {
+  Object.defineProperty(Element.prototype, "replaceChildren", {
+    configurable: true, writable: true,
+    value: function (...nodes) {
+      const fragment = this.ownerDocument.createDocumentFragment();
+      fragment.append(...nodes);
+      this.textContent = "";
+      this.appendChild(fragment);
+    }
+  });
+}
+
 // Browser-driven page transitions can be skipped when a viewport resizes.
 for (const type of ["pageswap", "pagereveal"]) {
   window.addEventListener?.(type, event => {

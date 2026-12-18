@@ -36,7 +36,7 @@
   };
   function transferEstimate(rawSize,sizeUnit,rawRate,rateUnit){
     const size=decimal(rawSize),rate=decimal(rawRate);
-    if(size===null||rate===null||size<=0||rate<=0||!Object.hasOwn(sizeUnits,sizeUnit)||!Object.hasOwn(rateUnits,rateUnit))return null;
+    if(size===null||rate===null||size<=0||rate<=0||!Object.prototype.hasOwnProperty.call(sizeUnits,sizeUnit)||!Object.prototype.hasOwnProperty.call(rateUnits,rateUnit))return null;
     const seconds=size*sizeUnits[sizeUnit]/(rate*rateUnits[rateUnit]);
     return Number.isFinite(seconds)&&seconds>0&&seconds<=Number.MAX_SAFE_INTEGER?seconds:null;
   }

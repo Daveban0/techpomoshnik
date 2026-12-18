@@ -189,7 +189,7 @@
 
   function setupSingleGuide() {
     if (embeddedWebView || !navigator.serviceWorker || typeof MessageChannel !== "function") return;
-    const filename = location.pathname.split("/").at(-1);
+    const filename = location.pathname.split("/").pop();
     const index = /^guide-(\d{2})\.html$/.exec(filename);
     if (!index || Number(index[1]) < 1 || Number(index[1]) > GUIDE_TOTAL) return;
     const article = document.querySelector("main article");

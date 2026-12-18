@@ -22,7 +22,7 @@
     let candidate = " " + normalize(value) + " ";
     // Padding with spaces gives Unicode-safe term boundaries without regexp \b.
     for (const [main, ...variations] of spellings) {
-      for (const variant of variations) candidate = candidate.replaceAll(" "+variant+" ", " "+main+" ");
+      for (const variant of variations) candidate = candidate.split(" "+variant+" ").join(" "+main+" ");
     }
     return candidate.trim();
   };

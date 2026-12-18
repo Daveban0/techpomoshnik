@@ -11,7 +11,7 @@
       count:sorted.length,
       fps:1000 / mean,
       median,
-      longest:sorted.at(-1),
+      longest:sorted[sorted.length - 1],
       threshold,
       slow:sorted.filter(value=>value > threshold).length
     };

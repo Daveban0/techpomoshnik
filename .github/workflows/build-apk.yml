@@ -127,3 +127,40 @@ jobs:
           path: visual-proof/
           retention-days: 3
           if-no-files-found: ignore
+
+  legacy-webview-readability:
+    name: Older Android WebView readability
+    needs: build
+    if: github.ref_name == 'qa/preflight-release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['30', '33']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: TechPomoshnik-APK
+          path: android-candidate
+      - name: Check both themes and languages, guide search and the offline connection helper
+        env:
+          CHECK_GUIDE_BROWSING: '1'
+          CHECK_CONNECTION_ONLY: '1'
+          QA_ANDROID_API: ${{ matrix.api }}
+        run: |
+          CHECK_SHELL_VERSION="$(sed -n 's/^const CACHE_NAME =.*v\([0-9][0-9]*\)`;.*/\1/p' service-worker.js)"
+          test -n "$CHECK_SHELL_VERSION"
+          export CHECK_SHELL_VERSION
+          bash android-app/qa/run_native_readability.sh android-candidate/TechPomoshnik.apk "1.1.$GITHUB_RUN_NUMBER"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Older-Android-API-${{ matrix.api }}-proof
+          path: visual-proof/
+          retention-days: 3
+          if-no-files-found: warn

@@ -44,7 +44,7 @@
     : {theme:"тема",scale:"размер текста",outlines:"чёткие границы"};
   const validReading = value => value && typeof value === "object" && !Array.isArray(value) &&
     Object.keys(value).length > 0 && Object.entries(value).every(([key, setting]) =>
-      Object.hasOwn(readingSpec, key) && readingSpec[key][1].has(setting));
+      Object.prototype.hasOwnProperty.call(readingSpec, key) && readingSpec[key][1].has(setting));
   const readReading = () => Object.fromEntries(Object.entries(readingSpec).flatMap(([key, [storageKey, values]]) => {
     const value = localStorage.getItem(storageKey);
     return values.has(value) ? [[key, value]] : [];
@@ -181,15 +181,15 @@
       }
       if (includeCases?.checked && journal) {
         data.version = 4;
-        data.savedApps ??= [];
+        if (data.savedApps == null) data.savedApps = [];
         data.cases = journal.read();
       }
       if (includeReading?.checked) {
         const reading = readReading();
         if (Object.keys(reading).length) {
           data.version = 5;
-          data.savedApps ??= [];
-          data.cases ??= [];
+          if (data.savedApps == null) data.savedApps = [];
+          if (data.cases == null) data.cases = [];
           data.reading = reading;
         }
       }

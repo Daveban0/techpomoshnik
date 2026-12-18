@@ -67,7 +67,7 @@
       window.TechPomoshnikCaseDraft?.open(en?"Repeated connection check":"Повторная проверка подключения","other","doing",summary);
       return;
     }
-    if(!key || key==="waiting" || !Object.hasOwn(texts,key))return;
+    if(!key || key==="waiting" || !Object.prototype.hasOwnProperty.call(texts,key))return;
     window.TechPomoshnikCaseDraft?.open(en?"Connection check":"Проверка подключения","other","doing",texts[key]);
   });
   get("unavailable").hidden = true;
