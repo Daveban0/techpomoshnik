@@ -402,6 +402,9 @@ html[data-theme="dark"] .keyboard-check textarea:focus-visible,html[data-theme="
 .screen-check h2{margin:0 0 4px;font-size:1.15rem}
 .screen-check p{margin:4px 0 10px}
 .screen-check [hidden]{display:none!important}
+.screen-check .screen-help{margin:12px 0 0}
+.screen-help summary:focus-visible{outline-offset:3px}
+.screen-help a{overflow-wrap:anywhere}
 .screen-check-view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:0;overflow:auto;background:var(--screen-sample,#fff);color:#172033}
 /* Preserve the literal color sample; keep the controls responsive to forced colors. */
 .screen-check-view{forced-color-adjust:none}

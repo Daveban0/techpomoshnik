@@ -82,6 +82,25 @@ async function auditPage(page, url, name, platform, mobile) {
   const result = await page.goto(url + name, { waitUntil: "load" });
   assert.equal(result.status(), 200, name);
   await auditVisible(page, name);
+  if (name === "diagnostics.html") {
+    const details = "#screen-help";
+    const summary = details+" summary";
+    assert.equal(await page.$eval(details, e=>e.open), false);
+    await page.focus(summary);
+    await page.keyboard.press("Enter");
+    assert.equal(await page.$eval(details, e=>e.open), true, "Keyboard opens alternative display checks");
+    const sizes=await page.$$eval(details+" a",links=>links.map(a=>a.getBoundingClientRect().height));
+    assert.equal(sizes.length,4);
+    assert.ok(sizes.every(height=>height>=44), "Alternative checks retain touch targets");
+    await auditVisible(page, "visible alternative display checks");
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), true, "Display alternatives fit the current viewport");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.$eval(details, e=>e.open), false);
+    await page.click("[data-screen-start]");
+    assert.equal(await page.$eval("#screen-test dialog", e=>e.open),true);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.$eval("#screen-test dialog", e=>e.open),false);
+  }
   if (name === "index.html") {
     const more = "[data-guide-pager] button";
     const countCards = () => page.$$eval("#grid .card", cards=>cards.length);
