@@ -1,0 +1,38 @@
+name: Publish Android 1.1.187
+on:
+  push:
+    branches:
+      - release/android-v1.1.187
+    paths:
+      - .github/workflows/publish-android-1-1-187.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-v1.1.187
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Daveban0/techpomoshnik
+    steps:
+      - name: Verify the exact APK, then publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17205843783" --jq .workflow_run.head_sha | grep -Fx 'f6edbeffcd6e9162fc2a34ceff1740932d92cd9d'
+          gh api "repos/$GH_REPO/actions/artifacts/17205843783/zip" > artifact.zip
+          printf '%s  artifact.zip\n' '764b432c9aa4e5e44357c9470fcce4c6bb26be900bdf56ecab70b96925a40b33' | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' 'ef3e32c1c5f3b74970308ac50d07aad91b4da31275c77209f9e57b89aa14d751' | sha256sum --check
+          cat > notes.md <<'END'
+          Каталог из 15 инструментов с фильтрами и отметками доступности. В Android инструменты, которым нужен браузер, явно открываются на сайте.
+          
+          **Это APK для новой установки, не обновление поверх 1.1.186.** Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если экспорт доступен, сохрани его файл отдельно.
+          END
+          printf '\nSHA-256 файла: %s\n' 'ef3e32c1c5f3b74970308ac50d07aad91b4da31275c77209f9e57b89aa14d751' >> notes.md
+          gh release create 'android-v1.1.187' TechPomoshnik.apk --repo "$GH_REPO" --target 'f6edbeffcd6e9162fc2a34ceff1740932d92cd9d' --title 'Техпомощник 1.1.187 для Android' --notes-file notes.md --latest
+          gh release view 'android-v1.1.187' --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
