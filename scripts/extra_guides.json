@@ -628,5 +628,95 @@
       ],
       "safe": "Do not begin by uninstalling drivers, disabling protection or reconfiguring every app. Avoid unofficial driver installers and high test volumes."
     }
+  },
+  {
+    "id": 58,
+    "platform": "android",
+    "icon": "👆",
+    "source": "https://support.google.com/pixelphone/answer/6010316",
+    "diagnostic": "diagnostics.html#input-test",
+    "related": [
+      12,
+      2,
+      51
+    ],
+    "ru": {
+      "title": "Android пропускает касания или нажимает сам",
+      "description": "Сравни сетку касаний, работу без зарядки и поведение в разных приложениях, не стирая данные.",
+      "intro": "Неотвечающая область, ложные нажатия и зависание одной программы требуют разных проверок. Сначала выясни, повторяется ли симптом вне этой программы.",
+      "version": "Сценарий подходит для первичной проверки Android. Системный тест сенсора есть не у всех моделей.",
+      "steps": [
+        [
+          "Проверь чистый сухой экран",
+          "Вытри экран сухой мягкой салфеткой, сними перчатки и временно убери чехол, если он давит на края. Не отрывай заводскую или приклеенную плёнку без инструкции производителя: повторно установить её может не получиться."
+        ],
+        [
+          "Сравни работу с зарядкой и без неё",
+          "Если ложные нажатия появились во время зарядки, отключи кабель и повтори тот же жест. Не проверяй снова с повреждённым или перегревающимся кабелем либо адаптером."
+        ],
+        [
+          "Проверь одну и ту же область в разных местах",
+          "Используй сетку касаний, затем попробуй нажать в этой же части экрана в обычных настройках. Если можно повернуть устройство, сравни положение дефекта на стекле, а не положение кнопки приложения. Системные жесты у самого края могут перехватывать касания."
+        ],
+        [
+          "Запиши результат до изменения настроек",
+          "Запиши, в какой области возник сбой, был ли подключён кабель и повторился ли он в другом приложении. Если ошибки везде одинаковые, сначала сохрани важные данные и проверь официальный тест производителя, если он есть."
+        ]
+      ],
+      "checks": [
+        [
+          "Сбой только в одном приложении",
+          "Сохрани текущую работу, закрой и снова открой приложение, проверь доступность обычного обновления. Не стирай его данные для первой проверки."
+        ],
+        [
+          "Экран реагирует только после снятия чехла",
+          "Убедись, что чехол не касается стекла и не нажимает физические кнопки. Для сравнения запусти сетку повторно, не меняя другие параметры."
+        ],
+        [
+          "Сбой появился после падения или влаги",
+          "Не дави на экран и не пытайся вскрыть устройство. Если корпус разошёлся, устройство перегревается либо внутрь могла попасть жидкость, прекрати зарядку и обратись за обслуживанием."
+        ]
+      ],
+      "safe": "Веб-тест показывает только события, полученные браузером: он не заменяет диагностику сенсора. Сброс телефона не нужен для первых проверок."
+    },
+    "en": {
+      "title": "Android misses touches or taps by itself",
+      "description": "Compare a touch grid, operation while unplugged and different apps without erasing data.",
+      "intro": "A dead area, phantom taps and a frozen app need different checks. First find out whether the same symptom occurs outside the affected app.",
+      "version": "Settings can vary by Android phone. A built-in touchscreen test is not available on every model.",
+      "steps": [
+        [
+          "Check the clean, dry screen",
+          "Wipe the screen with a soft dry cloth, take off gloves and temporarily remove a case that presses on the edges. Do not peel off a factory or bonded protector without the maker’s instructions; you may not be able to reattach it."
+        ],
+        [
+          "Compare charging and unplugged use",
+          "If phantom taps occur while charging, unplug the cable and repeat the same gesture. Do not retry a charger or cable that looks damaged or overheats."
+        ],
+        [
+          "Compare the same area in two places",
+          "Use the touch grid, then tap the same physical area in Settings. If your phone can rotate, compare the position on the glass rather than an app button’s position. System gestures can claim touches at the very edge."
+        ],
+        [
+          "Record the result before changing settings",
+          "Write down the physical area, whether the charger was connected and whether another app showed the same symptom. If the same error repeats everywhere, back up important data and use the maker’s built-in test if available."
+        ]
+      ],
+      "checks": [
+        [
+          "Only one app is affected",
+          "Save your work, reopen the app and check for a normal update. Do not wipe its data as a first step."
+        ],
+        [
+          "It only improves without the case",
+          "Make sure the case does not press the screen or physical buttons. Repeat the grid without changing any other setting."
+        ],
+        [
+          "It started after a drop or liquid exposure",
+          "Do not press on the screen or open the phone. If the enclosure has split, the device overheats or liquid may have entered, stop charging and seek service."
+        ]
+      ],
+      "safe": "A browser test sees only events delivered to the browser. It cannot diagnose the hardware, and a reset is not a first check."
+    }
   }
 ]

@@ -752,7 +752,8 @@
     54:[37,31,51],
     55:[15,17,6],
     56:[20,36,3],
-    57:[20,6,13]
+    57:[20,6,13],
+    58:[12,2,51]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -815,6 +816,7 @@
       55: ["Браузер не видит камеру или микрофон", "Отличи запрет конкретного сайта от системных разрешений и проверь, какое устройство выбрано для звонка."],
       56: ["На ноутбуке нет Wi-Fi, хотя телефон подключается", "Проверь один и тот же Wi-Fi на телефоне и ноутбуке, чтобы отличить сбой Windows от проблемы домашней сети."],
       57: ["Bluetooth-наушники подключены, но Windows не выводит звук", "Проверь, куда Windows отправляет звук, почему молчит только одно приложение и отчего звук ухудшается в звонке."],
+      58: ["Android пропускает касания или нажимает сам", "Сравни сетку касаний, работу без зарядки и поведение в разных приложениях, не стирая данные."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -874,6 +876,7 @@
       55: ["Your browser cannot access the camera or microphone", "Separate a site permission from a system setting and check which camera or microphone the call is using."],
       56: ["Your laptop has no Wi-Fi even though your phone connects", "Compare the same Wi-Fi network on both devices to tell a Windows issue from a home network problem."],
       57: ["Bluetooth headphones connect but Windows plays no sound", "Check the selected output, single-app audio and why headphones can sound different in a call."],
+      58: ["Android misses touches or taps by itself", "Compare a touch grid, operation while unplugged and different apps without erasing data."],
     },
   };
   // END RELATED GUIDE PREVIEWS
