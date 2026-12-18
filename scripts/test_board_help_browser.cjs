@@ -28,6 +28,16 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
  try{
   browser=await puppeteer.launch({executablePath:process.env.CHROME_BIN||await require("@sparticuz/chromium").executablePath(),
    args:["--no-sandbox","--disable-dev-shm-usage","--disable-background-networking",...(local?["--ignore-certificate-errors"]:[])],headless:true});
+  async function tapCentered(page,selector){
+   await page.waitForSelector(selector,{visible:true});
+   await page.$eval(selector,el=>el.scrollIntoView({block:"center",inline:"center",behavior:"instant"}));
+   await page.waitForFunction(sel=>{
+    const el=document.querySelector(sel),r=el.getBoundingClientRect();
+    const x=r.left+r.width/2,y=r.top+r.height/2;
+    return y>=0&&y<innerHeight&&r.height>=44&&el.contains(document.elementFromPoint(x,y));
+   },{},selector);
+   await page.tap(selector);
+  }
   for(const [language,width,theme] of [["ru",320,"light"],["en",360,"dark"]]){
    const prefix=language==="en"?"en/":"",home=base+prefix;
    const ctx=await browser.createBrowserContext(),p=await ctx.newPage(),errors=[];
@@ -47,19 +57,22 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
    const noOverflow=()=>p.evaluate(()=>document.documentElement.scrollWidth===innerWidth);
    assert.ok(await noOverflow());assert.equal(await p.$eval("html",x=>x.dataset.theme),theme);
    const requestLines=[];p.on("request",r=>requestLines.push(r.url()+" "+(r.postData()||"")));
-   await p.tap(input);await p.keyboard.type("Wrong chip argument "+marker);await p.tap(submit);
+   await tapCentered(p,input);
+   await p.waitForFunction(sel=>document.activeElement===document.querySelector(sel),{},input);
+   await p.keyboard.type("Wrong chip argument "+marker);
+   assert.equal(await p.$eval(input,e=>e.value),"Wrong chip argument "+marker);
+   await tapCentered(p,submit);
    await p.waitForSelector("#board-chip",{visible:true});
    assert.equal(await focus(),"board-chip-title");assert.equal(await p.$$eval(current,x=>x.length),1);
    assert.ok(await noOverflow());
    assert.equal(await p.$eval("body",(e,m)=>e.textContent.includes(m),marker),false);
    assert.equal(await p.$eval('[aria-current="true"][data-board-choose]',e=>e.dataset.boardChoose),"chip");
-   const clear="[data-board-clear]";await p.tap(clear);assert.equal(await p.$eval(input,e=>e.value),"");
-   await p.keyboard.type("exit status 2");await p.tap(submit);assert.equal(await focus(),"board-line");
+   const clear="[data-board-clear]";await tapCentered(p,clear);assert.equal(await p.$eval(input,e=>e.value),"");
+   await p.keyboard.type("exit status 2");await tapCentered(p,submit);assert.equal(await focus(),"board-line");
    assert.equal(await p.$eval(input,e=>e.getAttribute("aria-invalid")),"true");
    assert.equal(await p.$$eval(current,x=>x.length),0);
    const manual='[data-board-choose="sync"]';
-   await p.$eval(manual,a=>a.scrollIntoView({block:"center",behavior:"instant"}));
-   await p.tap(manual);await p.waitForSelector("#board-sync",{visible:true});
+   await tapCentered(p,manual);await p.waitForSelector("#board-sync",{visible:true});
    assert.equal(await focus(),"board-sync-title");
    assert.ok(requestLines.every(r=>!r.includes(marker)));assert.equal(new URL(p.url()).search,"");
    assert.equal(await p.evaluate(m=>Object.values(localStorage).some(x=>x.includes(m))||Object.values(sessionStorage).some(x=>x.includes(m)),marker),false);
@@ -67,7 +80,7 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
    await p.setOfflineMode(true);
    assert.ok((await p.reload({waitUntil:"load"}))?.ok());
    const sample='[data-board-example="Invalid head of packet"]';
-   await p.$eval(sample,a=>a.scrollIntoView({block:"center",behavior:"instant"}));await p.tap(sample);
+   await tapCentered(p,sample);
    await p.waitForSelector("#board-write",{visible:true});assert.equal(await focus(),"board-write-title");
    assert.deepEqual(errors,[]);
    await p.setOfflineMode(false);
