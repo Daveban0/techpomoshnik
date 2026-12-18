@@ -113,6 +113,7 @@
       : { title: "Отметки шагов", label: index => `Отметить шаг ${index} выполненным`, reset: "Сбросить отметки", count: (done, total) => `Выполнено шагов: ${done} из ${total}.`, cleared: "Отметки шагов сброшены.", storageError: "Не удалось сохранить прогресс в хранилище браузера." };
     const stepProgress = document.createElement("section");
     stepProgress.className = "guide-step-progress";
+    stepProgress.id = "guide-checklist";
     stepProgress.setAttribute("role", "group");
     stepProgress.setAttribute("aria-labelledby", "guide-step-progress-title");
     const stepTitle = document.createElement("strong");
@@ -133,6 +134,10 @@
     resetSteps.type = "button";
     resetSteps.className = "guide-step-reset";
     resetSteps.textContent = copy.reset;
+    const nextStep = document.createElement("button");
+    nextStep.type = "button";
+    nextStep.className = "guide-step-next";
+    nextStep.textContent = isEnglish ? "Go to next unchecked step" : "К следующему неотмеченному шагу";
     const stepChecks = stepItems.map((item, index) => {
       item.classList.add("guide-step-item");
       const checkbox = document.createElement("input");
@@ -157,10 +162,18 @@
       const done = stepChecks.filter(check => check.checked).length;
       stepMeter.value = done;
       resetSteps.disabled = done === 0;
+      nextStep.disabled = done === stepChecks.length;
       stepStatus.textContent = `${prefix}${prefix ? " " : ""}${copy.count(done, stepChecks.length)}`;
     };
     readChecks().forEach((checked, index) => { stepChecks[index].checked = checked; });
     renderStepProgress();
+    nextStep.addEventListener("click", () => {
+      const first = stepChecks.find(check => !check.checked);
+      if (!first) return;
+      first.focus({preventScroll:true});
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      first.closest(".guide-step-item")?.scrollIntoView?.({behavior:reduce?"instant":"smooth",block:"center"});
+    });
     stepChecks.forEach(check => check.addEventListener("change", () => {
       const saved = writeChecks();
       renderStepProgress(saved ? "" : copy.storageError);
@@ -175,8 +188,16 @@
       readChecks().forEach((checked, index) => { stepChecks[index].checked = checked; });
       renderStepProgress();
     });
-    stepProgress.append(stepTitle, stepMeter, stepStatus, resetSteps);
+    const actions = document.createElement("div");
+    actions.className = "guide-step-actions";
+    actions.append(nextStep, resetSteps);
+    stepProgress.append(stepTitle, stepMeter, stepStatus, actions);
     stepItems[0].parentElement.insertAdjacentElement("beforebegin", stepProgress);
+    if (window.location.hash === "#guide-checklist") {
+      window.requestAnimationFrame(() => {
+        if (window.location.hash === "#guide-checklist") stepProgress.scrollIntoView?.({behavior:"instant",block:"start"});
+      });
+    }
   }
   const noteKey = `techpomoshnik-guide-notes-${currentId}`;
   const noteCopy = isEnglish

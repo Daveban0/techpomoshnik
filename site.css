@@ -608,3 +608,14 @@ html[data-theme="dark"] .guide-contents :is(a,summary):focus-visible{outline-col
  .mobile-nav-content a{white-space:normal;min-height:44px;text-align:center}
  html[data-theme="dark"] .mobile-nav-toggle{background:#1b2a3e;border-color:#7893bd;color:#e3efff}
 }
+
+/* Resume unfinished work on this device without moving notes or creating a new history. */
+.guide-resume-row{flex-wrap:wrap}
+.guide-resume-count{color:#46566f;font-size:.88rem;font-weight:650}
+html[data-theme="dark"] .guide-resume-count{color:#c3d2e8}
+.guide-resume>[data-resume-more]{margin-top:8px;min-height:44px}
+#continue-guides,#guide-checklist{scroll-margin-top:5rem}
+.guide-step-actions{display:flex;flex-wrap:wrap;justify-content:end;grid-column:1/-1;gap:7px}
+.guide-step-actions button{width:auto;min-height:44px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:.86rem;font-weight:650;max-width:100%;overflow-wrap:anywhere}
+.guide-step-actions .guide-step-next{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+html[data-theme="dark"] .guide-step-actions .guide-step-next{background:#acd0ff;color:#10203a;border-color:#acd0ff}

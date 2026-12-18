@@ -124,6 +124,53 @@
     });
   }
 
+  const resumeSection = document.querySelector("[data-guide-resume]");
+  let showAllInProgress = false;
+  function renderResumeList() {
+    if (!resumeSection || !Array.isArray(window.guideResumeTitles)) return;
+    const list = resumeSection.querySelector("[data-resume-list]");
+    const more = resumeSection.querySelector("[data-resume-more]");
+    const recent = new Map(readRecent().map(item => [item.id, item.openedAt]));
+    const items = [];
+    for (let id = 1; id <= 50; id++) {
+      try {
+        const raw = window.localStorage.getItem(`techpomoshnik-guide-progress-${id}`);
+        if (!raw || raw.length > 2000) continue;
+        const steps = JSON.parse(raw);
+        if (!Array.isArray(steps) || steps.length < 2 || steps.length > 80 || steps.some(v => typeof v !== "boolean")) continue;
+        const done = steps.filter(Boolean).length;
+        if (done > 0 && done < steps.length && typeof window.guideResumeTitles[id - 1] === "string") {
+          items.push({id, done, total: steps.length, title: window.guideResumeTitles[id - 1]});
+        }
+      } catch (_) { /* A missing/corrupt checklist does not alter other local data. */ }
+    }
+    items.sort((a,b) => (recent.get(b.id) || 0) - (recent.get(a.id) || 0) || a.id-b.id);
+    resumeSection.hidden = items.length === 0;
+    list.replaceChildren();
+    for (const item of (showAllInProgress ? items : items.slice(0,5))) {
+      const row = document.createElement("div");
+      row.className = "saved-guide-row guide-resume-row";
+      const link = document.createElement("a");
+      link.href = guideUrl(item.id) + "#guide-checklist";
+      link.textContent = item.title;
+      const steps = document.createElement("span");
+      steps.className = "guide-resume-count";
+      steps.textContent = lang === "en" ? `${item.done} of ${item.total} steps` : `${item.done} из ${item.total} шагов`;
+      row.append(link, steps);
+      list.append(row);
+    }
+    more.hidden = items.length <= 5;
+    more.setAttribute("aria-expanded", String(showAllInProgress));
+    more.textContent = showAllInProgress ? (lang === "en" ? "Show fewer" : "Показать меньше")
+      : (lang === "en" ? `Show all (${items.length})` : `Показать все (${items.length})`);
+  }
+  resumeSection?.querySelector("[data-resume-more]")?.addEventListener("click", () => {
+    showAllInProgress = !showAllInProgress;
+    renderResumeList();
+  });
+  renderResumeList();
+  window.addEventListener("pageshow", renderResumeList);
+
   const savedFilterInput = document.querySelector("[data-saved-filter]");
   const savedFilterClear = document.querySelector("[data-saved-filter-clear]");
   const savedSortSelect = document.querySelector("[data-saved-sort]");
@@ -152,6 +199,7 @@
       try {
         window.localStorage.setItem(recentKey, "[]");
         renderRecentList();
+        renderResumeList();
         status.textContent = copy.recentCleared;
       } catch (_) {
         status.textContent = copy.recentStorageError;
@@ -188,6 +236,7 @@
   }
   renderSavedList();
   window.addEventListener("storage", event => {
+    if (event.key === null || event.key === recentKey || /^techpomoshnik-guide-progress-\d{1,2}$/.test(event.key || "")) renderResumeList();
     if (event.key !== storageKey && event.key !== recentKey && event.key !== null) return;
     if (event.key === storageKey || event.key === null) {
       if (currentButton) updateGuideButton(currentButton, readSaved().some(item => item.id === Number(currentButton.dataset.guideId)));

@@ -118,6 +118,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <div class="saved-guides-heading"><h2 id="saved-guides-title">Сохранённые инструкции</h2><span class="hint">Хранятся только в этом браузере</span></div>
   <div class="saved-guide-tools" data-saved-filter-wrap hidden><div class="saved-guide-sort"><label class="sr-only" for="savedGuideSort">Порядок сохранённых инструкций</label><select id="savedGuideSort" data-saved-sort><option value="recent">Сначала новые</option><option value="title">По названию</option></select></div><div class="saved-guide-filter"><label class="sr-only" for="savedGuideFilter">Поиск по сохранённым инструкциям</label><div class="saved-guide-filter-controls"><input id="savedGuideFilter" type="search" maxlength="120" data-saved-filter autocomplete="off"><button type="button" data-saved-filter-clear hidden>Очистить</button></div></div></div>
   <p data-saved-empty>Нажми ☆ в инструкции — она появится здесь на этом устройстве.</p><p class="saved-guide-no-match" data-saved-no-match role="status" aria-live="polite" hidden></p><div class="saved-guide-list" data-saved-list></div>
+  <section class="recent-guides guide-resume" id="continue-guides" data-guide-resume hidden aria-labelledby="guide-resume-title"><h3 id="guide-resume-title">Продолжить инструкции</h3><p>Здесь только инструкции с незавершёнными отметками на этом устройстве.</p><div class="saved-guide-list" data-resume-list></div><button type="button" class="saved-guide-remove" data-resume-more hidden>Показать все</button></section>
   <div class="recent-guides" data-recent-section aria-labelledby="recent-guides-title"><div class="saved-guides-heading"><h3 id="recent-guides-title">Недавно открытые инструкции</h3><button class="saved-guide-remove" type="button" data-recent-clear>Очистить историю</button></div><p data-recent-empty>Недавно просмотренные инструкции появятся здесь.</p><div class="saved-guide-list" data-recent-list></div><p class="recent-status" data-recent-status role="status" aria-live="polite"></p></div>
  </section>
  <div class="section-head" id="topics" tabindex="-1"><h2>Популярные инструкции</h2><span class="hint" id="count" aria-live="polite"></span></div>
@@ -256,6 +257,7 @@ const suggestions=document.getElementById("guideSuggestions");
 articles.forEach(a=>{const option=document.createElement("option");option.value=a.title;option.label=a.cat;suggestions.append(option);});
 const grid=document.getElementById('grid'),search=document.getElementById('search'),empty=document.getElementById('empty'),count=document.getElementById('count');
 articles.forEach((a,i)=>a.url=`guide-${String(i+1).padStart(2,"0")}.html`);
+window.guideResumeTitles=articles.map(item=>item.title);
 let category="Все";
 const initialParams=new URLSearchParams(window.location.search);
 search.value=window.localGuideSearch.read(window.location);

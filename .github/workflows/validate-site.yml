@@ -98,6 +98,9 @@ jobs:
       - name: Test guide sharing
         run: npm run test:guide-share
 
+      - name: Test resuming unfinished guide checklists
+        run: node scripts/test_guide_resume.js
+
       - name: Test guide step checklists
         run: npm run test:guide-steps
 
