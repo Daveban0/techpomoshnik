@@ -1,0 +1,143 @@
+name: Verify migration and publish Android 1.1.233
+
+on:
+  push:
+    branches:
+      - release/android-v1.1.233
+    paths:
+      - .github/workflows/publish-android-1-1-233.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-v1.1.233
+  cancel-in-progress: false
+
+env:
+  GH_REPO: Daveban0/techpomoshnik
+  SOURCE: ff1644aee3e185e509539b78e826c2f93ff46384
+  BASELINE: 133d2007152b3e9bfd77e57067ff15d840e8044f
+  PUBLIC_PREVIOUS: android-v1.1.229
+  OLD_SHA: 1d01a332fa5e5edd6e277ab81019eeb8e8a1302ef8792b4981843d66e0aef31b
+  OLD_SIGNER: 33d80a661b10ab2ef6124403164d051b2ee56ae825d47afeacb86fa62262720c
+  APP_RUN: "50313811345"
+  SITE_RUN: "50313811493"
+  ARTIFACT: "17235310815"
+  ZIP_SHA: d4a0ee8c265a0bc6ce516ebdbef981799d37f03cc3692f92f69809db93075bc8
+  APK_SHA: fed8ef67b2b6f29ca2b0fb5103c31c15818e53927b695ad6fac38daa51f3f6a2
+  SIGNER: ec5101551213924742ad98c23eecb84a28ad2ef632f2c1e7cc229c1eb5c05739
+
+jobs:
+  verify:
+    name: Verify the exact app, compare signatures and migrate only synthetic data
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Require successful preflight on the exact website and Android source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for run in "$APP_RUN" "$SITE_RUN"; do
+            gh api "repos/$GH_REPO/actions/runs/$run" --jq '.head_sha' | grep -Fx "$SOURCE"
+            gh api "repos/$GH_REPO/actions/runs/$run" --jq '.conclusion' | grep -Fx success
+          done
+          gh api "repos/$GH_REPO/actions/runs/$APP_RUN/jobs" --jq '.jobs[] | select(.name=="Test reading, diagnostics and permission handling on Android 14").conclusion' | grep -Fx success
+      - name: Verify APK bytes, app identifier and certificates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT" --jq .workflow_run.head_sha | grep -Fx "$SOURCE"
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT/zip" > verified.zip
+          printf '%s  verified.zip\n' "$ZIP_SHA" | sha256sum --check
+          unzip -p verified.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' "$APK_SHA" | sha256sum --check
+          curl -fsSL --retry 2 --max-time 60 "https://github.com/$GH_REPO/releases/download/$PUBLIC_PREVIOUS/TechPomoshnik.apk" > previous.apk
+          printf '%s  previous.apk\n' "$OLD_SHA" | sha256sum --check
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          TOOLS="$SDK/build-tools/35.0.0"
+          if ! test -x "$TOOLS/apksigner"; then "$SDK/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"; fi
+          "$TOOLS/apksigner" verify --verbose --print-certs TechPomoshnik.apk > signing.txt
+          "$TOOLS/apksigner" verify --verbose --print-certs previous.apk > previous-signing.txt
+          grep -Fx 'Verified using v2 scheme (APK Signature Scheme v2): true' signing.txt
+          grep -Fx "Signer #1 certificate SHA-256 digest: $SIGNER" signing.txt
+          grep -Fx "Signer #1 certificate SHA-256 digest: $OLD_SIGNER" previous-signing.txt
+          test "$SIGNER" != "$OLD_SIGNER"
+          "$TOOLS/aapt2" dump badging TechPomoshnik.apk > apk-manifest.txt
+          grep -F "package: name='no.techpomoshnik.app' versionCode='233' versionName='1.1.233'" apk-manifest.txt
+          grep -F "name='android.permission.CAMERA'" apk-manifest.txt
+          grep -F "name='android.permission.RECORD_AUDIO'" apk-manifest.txt
+          ! grep -F "name='android.permission.INTERNET'" apk-manifest.txt
+          python android-app/sync_site.py --check-apk TechPomoshnik.apk
+      - name: Export a note, favorite and journal in the previous Android app, then restore them offline
+        env:
+          CHECK_READING_BACKUP: "1"
+        run: bash android-app/qa/run_fresh_install_migration.sh previous.apk TechPomoshnik.apk 1.1.229 1.1.233
+      - name: Keep verification output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-233-migration-proof
+          path: |
+            migration-proof/
+            signing.txt
+            previous-signing.txt
+            apk-manifest.txt
+          retention-days: 7
+          if-no-files-found: warn
+
+  publish:
+    name: Publish the verified APK before the paired website
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Confirm baseline, recheck APK digest, and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha | grep -Fx "$BASELINE"
+          gh api "repos/$GH_REPO/compare/${BASELINE}...${SOURCE}" --jq '[.status,.behind_by] | @tsv' | grep -Fx $'ahead\t0'
+          test "$(gh release view --repo "$GH_REPO" --json tagName --jq .tagName)" = "$PUBLIC_PREVIOUS"
+          while read -r hash path; do
+            ok=0
+            for attempt in 1 2 3; do
+              if curl -fsSL --max-time 14 -H 'Cache-Control: no-cache' "https://daveban0.github.io/techpomoshnik/${path}?verify=$BASELINE-$attempt" > public.txt &&
+                printf '%s  public.txt\n' "$hash" | sha256sum --check; then ok=1; break; fi
+              sleep 5
+            done
+            test "$ok" = 1
+          done <<'LIVE'
+          2fa5a707b296a053738eeccba192e834717525225cd7a7bf313b86d472f173f5 ./
+          b15087cd4882f468fc284d8acfc27868dd064c73b39004bc3714e4f620782abf en/
+          94d5ccef6572e45a72b833909f1e3204dd574364dd05e5eec19d5c4ec0665866 connection-help.html
+          3ddaa9a495fb1479631583ef28bffe468f58aef5eac5abdfb48f87da60b62639 en/connection-help.html
+          42baf4e9d82e3510f59e62b40ee55c670ae92979cf6a5b381696bd17bdc70a7b service-worker.js
+          785c3730f4eeea9cde41d5c31d7cf2586ae00e5e0a0997d9b89c05f5df906d38 privacy.html
+          LIVE
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT" --jq .workflow_run.head_sha | grep -Fx "$SOURCE"
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT/zip" > verified.zip
+          printf '%s  verified.zip\n' "$ZIP_SHA" | sha256sum --check
+          unzip -p verified.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' "$APK_SHA" | sha256sum --check
+          cat > notes.md <<'END'
+          Уменьшена первая загрузка сайта. Быстрее работают подсказки поиска на главной; результаты и все инструкции сохранены. При сбое или медленном ответе сайта ранее открытые страницы доступны из офлайн-копии. Обновление не удаляет отдельно скачанные инструкции, а уже доступные дополнительные страницы переходят в новую офлайн-копию, если их содержимое не изменилось. Проверки на сбои и размер загрузки входят в автоматическую проверку проекта.
+
+          **Новая установка, не обновление поверх 1.1.229.** Подпись отличается. Перед удалением старой версии сохрани файл через «Ещё → Резервная копия → Сохранить файл на устройстве». Чтобы сохранить записи, включи «Включить журнал проблем». После установки открой копию в новой версии. Перенос тестовых заметок, избранного и журнала проверен на Android 14.
+          END
+          printf '\nSHA-256 файла: %s\n' "$APK_SHA" >> notes.md
+          gh release create android-v1.1.233 TechPomoshnik.apk --repo "$GH_REPO" --target "$SOURCE" --title 'Техпомощник 1.1.233 для Android' --notes-file notes.md --latest
+          gh release view android-v1.1.233 --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
