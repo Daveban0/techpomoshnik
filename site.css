@@ -831,3 +831,23 @@ html[data-theme="dark"] .latest-guide-links summary::marker,html[data-theme="dar
 html[data-theme="dark"] .latest-guide-links li{border-color:#415576}
 html[data-theme="dark"] .latest-guide-links p{color:#c4d2e7}
 @media print{.latest-guide-links{display:none!important}}
+
+.guide-step-item.step-is-checked{background-color:#edf8f2;box-shadow:inset 3px 0 #297455;border-radius:8px}
+.guide-step-item.step-is-checked .guide-step-checkbox{accent-color:#216b4c}
+.guide-step-finished{border:1px solid #68a98a;border-inline-start:4px solid #297455;border-radius:10px;padding:.85rem 1rem;margin:1.15rem 0;background:#edf8f2;color:#233b30}
+.guide-step-finished strong{font-size:1.08rem;color:inherit}
+.guide-step-finished p{color:inherit;margin:.3rem 0 .45rem}
+.guide-step-finished a{font-weight:700;color:#20553f}
+html[data-theme="dark"] .guide-step-item.step-is-checked{background-color:#182e2a;box-shadow:inset 3px 0 #63b392}
+html[data-theme="dark"] .guide-step-item.step-is-checked .guide-step-checkbox{accent-color:#8fdbb4}
+html[data-theme="dark"] .guide-step-finished{background:#182e2a;color:#def5e9;border-color:#629a82}
+html[data-theme="dark"] .guide-step-finished a{color:#a7e4c6}
+@keyframes step-check-confirm{
+  0%{transform:scale(.88)}
+  34%{transform:scale(1.34);box-shadow:0 0 0 3px #4ba482}
+  100%{transform:scale(1);box-shadow:0 0 0 8px transparent}
+}
+@media(prefers-reduced-motion:no-preference){.step-check-pulse .guide-step-checkbox{animation:step-check-confirm .48s cubic-bezier(.2,.8,.2,1) both}}
+@media print{.guide-step-finished{display:none!important}.guide-step-item.step-is-checked{background:transparent;box-shadow:none}}
+.library-group[hidden],.library-group li[hidden]{display:none}
+.library-search input::-webkit-search-cancel-button{appearance:none;display:none}

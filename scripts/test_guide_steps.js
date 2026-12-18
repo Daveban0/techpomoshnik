@@ -44,6 +44,16 @@ assert.equal(ruStatus.textContent, "Выполнено шагов: 1 из 3.");
 assert.equal(ru.panel.querySelector("progress").value, 1);
 assert.equal(ruReset.disabled, false);
 assert.equal(ru.window.localStorage.getItem("techpomoshnik-guide-progress-5"), "[true,false,false]");
+const finished = ru.window.document.querySelector(".guide-step-finished");
+assert.ok(finished.hidden);
+assert.ok(ruChecks[0].parentElement.classList.contains("step-is-checked"));
+assert.ok(ruChecks[0].parentElement.classList.contains("step-check-pulse"));
+ruChecks[1].click(); ruChecks[2].click();
+assert.equal(finished.hidden,false,"show the follow-up only after all steps are checked");
+assert.match(finished.textContent,/Проблема осталась/);
+assert.equal(ruChecks[2].checked,true);
+ruChecks[1].click();
+assert.equal(finished.hidden,true,"unchecking a step removes the follow-up");
 ru.dom.window.close();
 
 const restored = boot({ id: 5, saved: [true, false, true] });

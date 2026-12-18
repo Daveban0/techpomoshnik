@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 56; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v57`;
+const CACHE_NAME = `${CACHE_PREFIX}v58`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
 function isGuideFile(path) {

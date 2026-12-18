@@ -236,6 +236,22 @@
     nextStep.type = "button";
     nextStep.className = "guide-step-next";
     nextStep.textContent = isEnglish ? "Go to next unchecked step" : "К следующему неотмеченному шагу";
+    const finished = document.createElement("div");
+    finished.className = "guide-step-finished";
+    finished.hidden = true;
+    const finishedTitle = document.createElement("strong");
+    finishedTitle.textContent = isEnglish ? "All steps checked" : "Все шаги отмечены";
+    const finishedText = document.createElement("p");
+    finishedText.textContent = isEnglish ? "Still not working? Try the additional checks." : "Проблема осталась? Посмотри дополнительные проверки.";
+    const finishedLink = document.createElement("a");
+    const moreChecks = article.querySelector("#more-checks, .guide-details[id]");
+    finishedLink.href = moreChecks ? "#" + moreChecks.id : "diagnostics.html";
+    finishedLink.textContent = moreChecks
+      ? (isEnglish ? "What else to check" : "Что ещё проверить")
+      : (isEnglish ? "Open diagnostics" : "Открыть диагностику");
+    finished.append(finishedTitle, finishedText, finishedLink);
+    const lastItem = stepItems[stepItems.length - 1];
+    (lastItem.tagName === "LI" ? lastItem.parentElement : lastItem).after(finished);
     const stepChecks = stepItems.map((item, index) => {
       item.classList.add("guide-step-item");
       const checkbox = document.createElement("input");
@@ -261,6 +277,8 @@
       stepMeter.value = done;
       resetSteps.disabled = done === 0;
       nextStep.disabled = done === stepChecks.length;
+      finished.hidden = done !== stepChecks.length;
+      stepChecks.forEach((check,index) => { stepItems[index].classList.toggle("step-is-checked", check.checked); });
       stepStatus.textContent = `${prefix}${prefix ? " " : ""}${copy.count(done, stepChecks.length)}`;
     };
     readChecks().forEach((checked, index) => { stepChecks[index].checked = checked; });
@@ -274,18 +292,24 @@
       return true;
     }
     nextStep.addEventListener("click", () => { focusNextUnchecked(); });
-    stepChecks.forEach(check => check.addEventListener("change", () => {
-      const saved = writeChecks();
-      renderStepProgress(saved ? "" : copy.storageError);
-    }));
+    stepChecks.forEach((check,index) => {
+      check.addEventListener("change", () => {
+        stepItems[index].classList.toggle("step-check-pulse", check.checked);
+        const saved = writeChecks();
+        renderStepProgress(saved ? "" : copy.storageError);
+      });
+      check.addEventListener("animationend", event => {
+        if (event.animationName === "step-check-confirm") stepItems[index].classList.remove("step-check-pulse");
+      });
+    });
     resetSteps.addEventListener("click", () => {
-      stepChecks.forEach(check => { check.checked = false; });
+      stepChecks.forEach((check,index) => { check.checked = false; stepItems[index].classList.remove("step-check-pulse"); });
       const saved = writeChecks();
       renderStepProgress(saved ? copy.cleared : copy.storageError);
     });
     window.addEventListener("storage", event => {
       if (event.key !== stepKey && event.key !== null) return;
-      readChecks().forEach((checked, index) => { stepChecks[index].checked = checked; });
+      readChecks().forEach((checked, index) => { stepChecks[index].checked = checked; stepItems[index].classList.remove("step-check-pulse"); });
       renderStepProgress();
     });
     const actions = document.createElement("div");
@@ -506,7 +530,7 @@
     };
     const cleanGuideText = () => {
       const copy = article.cloneNode(true);
-      copy.querySelectorAll(".reading-progress,.guide-contents,.guide-find,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.guide-diagnostic-link,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
+      copy.querySelectorAll(".reading-progress,.guide-contents,.guide-find,.guide-step-progress,.guide-step-finished,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.guide-diagnostic-link,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
       return copy.textContent.replace(/\s+/g, " ").trim();
     };
     const finishAudio = message => {

@@ -21,6 +21,9 @@ for (const prefix of ["","en/"]) for(const platform of ["windows","android","sma
  assert.ok(visible().length>0 && visible().length<total, file + " has " + visible().length + " matches for " + input.value);
  if(platform==="windows") assert.ok(visible().includes("guide-56.html"));
  assert.equal(d.querySelector("[data-platform-empty]").hidden,true);
+ input.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Enter"}));
+ assert.equal(d.activeElement.getAttribute("href"),visible()[0],"Enter goes to the first match");
+ input.focus();
  query("<script>not a device<\/script>");
  assert.equal(visible().length,0);
  assert.equal(d.querySelector("[data-platform-empty]").hidden,false);

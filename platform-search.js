@@ -53,7 +53,11 @@
   clear.addEventListener("click", reset);
   input.addEventListener("keydown", event => {
     if (event.key === "Escape" && input.value) { event.preventDefault(); reset(); }
-    else if (event.key === "Enter") event.preventDefault();
+    else if (event.key === "Enter") {
+      event.preventDefault();
+      const firstLink = document.querySelector(".library-group:not([hidden]) li:not([hidden]) a");
+      if (firstLink) firstLink.focus();
+    }
   });
   controls.hidden = false;
   render();
