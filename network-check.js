@@ -6,7 +6,7 @@
   if (typeof window.fetch !== "function" || !window.AbortController ||
       document.querySelector('meta[name="techpomoshnik-native-app"]')) return;
 
-  const start = get("start"), status = get("status"), journal=get("journal");
+  const start = get("start"), repeat = get("repeat"), status = get("status"), journal=get("journal");
   const en = document.documentElement.lang === "en";
   const texts = en ? {
     waiting: "Waiting for a fresh response from Tech Helper…",
@@ -38,22 +38,28 @@
     active = undefined;
     window.clearTimeout(run.limit);
     start.removeAttribute("aria-disabled");
+    repeat?.removeAttribute("aria-disabled");
     show(key);
   }
 
   journal?.addEventListener("click",()=>{
     const key=status.dataset.result;
+    if(key==="series"&&seriesSummary){
+      window.TechPomoshnikCaseDraft?.open(en?"Repeated connection check":"Повторная проверка подключения","other","doing",seriesSummary);
+      return;
+    }
     if(!key || key==="waiting" || !Object.hasOwn(texts,key))return;
     window.TechPomoshnikCaseDraft?.open(en?"Connection check":"Проверка подключения","other","doing",texts[key]);
   });
   get("unavailable").hidden = true;
   get("controls").hidden = false;
   start.addEventListener("click", async () => {
-    if (active) return; // Keep keyboard focus, but ignore repeated clicks.
+    if (active || series) return; // Keep keyboard focus, but ignore repeated clicks.
     if (navigator.onLine === false) { show("offline"); return; }
     const run = { controller: new AbortController() };
     active = run;
     start.setAttribute("aria-disabled", "true");
+    repeat?.setAttribute("aria-disabled", "true");
     show("waiting");
     run.limit = window.setTimeout(() => {
       run.controller.abort();
@@ -78,7 +84,55 @@
       finish(run, navigator.onLine === false ? "offline" : "unreachable");
     }
   });
+  let series,seriesSummary="";
+  async function sample(run) {
+    const controller=new AbortController();
+    run.controller=controller;
+    const limit=window.setTimeout(()=>controller.abort(),3000);
+    try {
+      const response=await window.fetch(endpoint.href,{
+        cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"manual",signal:controller.signal
+      });
+      return !response.redirected&&response.type!=="opaqueredirect"&&response.ok
+        &&/^text\/plain(?:;|$)/i.test(response.headers.get("content-type")||"")
+        &&(await response.text()).trim()==="techpomoshnik-network-check-v1";
+    }catch(_){return false;}
+    finally {window.clearTimeout(limit);if(run.controller===controller)run.controller=null;}
+  }
+  repeat?.addEventListener("click",async()=>{
+    if(active||series)return;
+    if(navigator.onLine===false){show("offline");return;}
+    const run={controller:null};
+    series=run;seriesSummary="";
+    start.setAttribute("aria-disabled","true");repeat.setAttribute("aria-disabled","true");
+    if(journal)journal.hidden=true;
+    let successful=0;
+    for(let index=1;index<=3;index++){
+      status.dataset.result="waiting";
+      status.textContent=en?`Checking ${index} of 3…`:`Проверка ${index} из 3…`;
+      if(await sample(run))successful++;
+      if(series!==run)return;
+      if(index<3)await new Promise(resolve=>window.setTimeout(resolve,450));
+      if(series!==run)return;
+    }
+    series=undefined;
+    start.removeAttribute("aria-disabled");repeat.removeAttribute("aria-disabled");
+    const guide=successful===3
+      ?(en?"All three worked here. This does not measure speed or guarantee other sites work.":"Сайт ответил каждый раз. Это не замер скорости и не гарантия, что другие сайты работают.")
+      :successful===0
+        ?(en?"Try a different site, then switch networks if available.":"Открой другой сайт и по возможности сравни с другой сетью.")
+        :(en?"Results were mixed. Repeat on the same network, then compare with another if available.":"Ответ пришёл не каждый раз. Повтори на этой сети, затем сравни с другой, если есть возможность.");
+    seriesSummary=(en?`This site responded ${successful} out of 3 times. `:`Сайт ответил ${successful} из 3 раз. `)+guide;
+    status.dataset.result="series";status.textContent=seriesSummary;
+    if(journal)journal.hidden=!window.TechPomoshnikCaseDraft;
+  });
   window.addEventListener("pagehide", () => {
+    if(series){
+      const abandoned=series;series=undefined;
+      abandoned.controller?.abort();
+      start.removeAttribute("aria-disabled");repeat?.removeAttribute("aria-disabled");
+      status.textContent="";delete status.dataset.result;
+    }
     const run = active;
     if (!run) return;
     run.controller.abort();

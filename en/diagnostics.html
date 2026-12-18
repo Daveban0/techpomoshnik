@@ -258,6 +258,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
   <p data-network-unavailable>This check runs in the browser. If you’re in the app, open the live page in a browser.</p>
   <div data-network-controls hidden>
     <button class="action primary" data-network-start type="button">Check connection</button>
+    <button class="action" data-network-repeat type="button" aria-describedby="network-repeat-help">Check 3 times</button>
+    <p id="network-repeat-help">Three small requests in a row, useful when the connection drops intermittently.</p>
     <button class="action" data-network-journal type="button" hidden>Transfer result to the journal</button>
 <p class="network-status" data-network-status role="status"></p>
   </div>
