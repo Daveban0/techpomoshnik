@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GRID = re.compile(r'(<div class="grid" id="grid">).*?(</div>(?=\s*<div class="empty" id="empty"))', re.S)
 QUOTED = r'"(?:[^"\\]|\\.)*"'
 RU_CARD = re.compile(r'\{cat:(' + QUOTED + r'),icon:(' + QUOTED
-                     + r'),title:(' + QUOTED + r'),desc:(' + QUOTED + r'),steps:')
+                     + r'),title:(' + QUOTED + r'),desc:(' + QUOTED + r')(?:,steps:|\})')
 
 
 def read_cards(path: Path, russian: bool) -> list[dict]:

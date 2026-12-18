@@ -114,6 +114,12 @@ function distanceOne(a,b){
 // Promote a precise guide only when the query includes both sides of a
 // common symptom (for example: a Windows device AND missing audio).
 const guideIntents=[
+ ["80", [/(?:android|андроид|телефон|смартфон)/u,/звон[а-я]*|вызов/u,/(?:не слыш[а-я]*|нет звука).*(?:собеседник|говорящ)|собеседник[а-я]*.*(?:не слыш[а-я]*|нет звука)/u],
+        [/\b(?:android|phone|smartphone)\b/u,/\b(?:call\w*|earpiece)\b/u,/\b(?:cant hear|cannot hear|no sound|silent)\b/u]],
+ ["81", [/(?:windows|винд|ноутбук|ноут|лэптоп)/u,/не заряжа[а-я]*|не идет заряд|стоит на \d{2} процент|разряжа[а-я]*.*(?:подключ|зарядк)/u],
+        [/\b(?:windows|laptop|notebook|surface)\b/u,/\b(?:not charging|wont charge|stops? charging|charging slowly|discharg\w* while plugged|stuck at 80)\b/u]],
+ ["82", [/(?:^| )(?:час(?:ы|ах|ов|ам)|wear os)(?: |$)/u,/сенсор|тач|касан[а-я]*|нажати[а-я]*/u,/не работа[а-я]*|не реагиру[а-я]*|завис[а-я]*|пропуска[а-я]*/u],
+        [/\b(?:watch|smartwatch|wear os)\b/u,/\b(?:touch ?screen|touch|tap\w*)\b/u,/\b(?:unresponsive|doesnt respond|not responding|wont respond|not working|frozen|wont register)\b/u]],
  ["77", [/(?:android|андроид|телефон|смартфон)/u,/\bwifi\b|вайфай/u,/(?:нет|без) интернет[а-я]*|интернет[а-я]* не работа[а-я]*/u],
         [/\b(?:android|phone|smartphone)\b/u,/\b(?:wifi|wireless)\b/u,/\b(?:no internet|without internet|internet doesnt work)\b/u]],
  ["78", [/(?:windows|винд|пк|ноут|компьютер)/u,/наушник|гарнитур/u,/звон[а-я]*|созвон[а-я]*|микрофон[а-я]*/u,/глух|плох|портит|качеств|хуже/u],

@@ -102,6 +102,7 @@ const contextualQueries = {
   ["наушники виндовс подключились но звука нет", "57"], ["не хватает места на пк", "34"],
   ["Android подключился к вай фай но нет интернета", "77"], ["на ноуте звук в наушниках хуже во время звонка", "78"],
   ["часы Wear OS теряют связь с телефоном", "79"], ["экран телефона не слушается", "58"], ["на часах пропали уведомления", "08"],
+  ["андроид в звонке не слышно собеседника","80"],["ноутбук подключен но не заряжается","81"],["часы не реагируют на касания","82"],
   ["не грузится плеймаркет", "61"], ["по кабелю телефон только заряжается", "51"]
  ],
  en: [
@@ -109,6 +110,7 @@ const contextualQueries = {
   ["windows sees my bluetooth headphones but no sound", "57"], ["windows low disk space", "34"],
   ["Android phone connected to Wi-Fi but no internet", "77"], ["muffled headphones when using mic on windows", "78"],
   ["Wear OS watch keeps disconnecting from my phone", "79"], ["phone touchscreen is unresponsive", "58"], ["my watch stopped getting notifications", "08"],
+  ["Android phone calls I cant hear the other person","80"],["laptop plugged in but not charging","81"],["wear os watch touchscreen unresponsive","82"],
   ["play store spinning forever", "61"], ["phone connects to PC only to charge", "51"]
  ]
 };
@@ -121,4 +123,4 @@ for (const [locale, catalog, other] of [["ru",ruCatalog,"Безопасност�
 }
 assert.equal(rank(homepageGuides,"watch notifications text is too small","All","en")[0]?.url,"guide-73.html");
 assert.equal(rank(ruCatalog,"на часах трудно читать уведомления","Все","ru")[0]?.url,"guide-73.html");
-console.log("Twenty-two natural queries prioritize the right device and symptom in both languages.");
+console.log("Natural wording tests prioritize the right device and symptom in both languages.");

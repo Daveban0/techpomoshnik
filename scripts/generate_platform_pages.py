@@ -27,7 +27,7 @@ CATALOGS = {
             ("diagnostics.html?device=Android&issue=network", "Нет интернета", "No internet")
         ],
         "groups": [
-            ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,77,14,20,24,16,51]),
+            ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,77,14,80,20,24,16,51]),
             ("Приложения и уведомления", "Apps and notifications", [1,15,11,12,13,21,17,55,58,61]),
             ("Экран телефона", "Phone display", [71,74]),
             ("Батарея, память и обновления", "Battery, storage and updates", [2,4,22,25,23,63,67,68]),
@@ -53,7 +53,7 @@ CATALOGS = {
             ("windows-errors.html", "Найти код ошибки обновления", "Look up an update error code")
         ],
         "groups": [
-            ("Скорость, место и обновления", "Speed, storage and updates", [5,18,34,7,33]),
+            ("Скорость, место и обновления", "Speed, storage and updates", [5,18,81,34,7,33]),
             ("Звук, печать и подключение", "Sound, printing and connectivity", [6,19,20,36,38,52,55,56,57,78,62,64,66,69]),
             ("Экран и спящий режим", "Display and sleep", [72,75]),
             ("Файлы и накопители", "Files and drives", [31,37,39,54,60]),
@@ -79,7 +79,7 @@ CATALOGS = {
         "groups": [
             ("Подключение и синхронизация", "Pairing and sync", [9,79,41,45,59,70]),
             ("Уведомления и приложения", "Notifications and apps", [8,40,27,44,65]),
-            ("Циферблат и экран", "Watch face and display", [73,76]),
+            ("Циферблат и экран", "Watch face and display", [73,76,82]),
             ("Батарея, обновления и уход", "Battery, updates and care", [26,42,28,43,46,53])
         ]
     }

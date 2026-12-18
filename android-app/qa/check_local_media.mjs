@@ -122,6 +122,25 @@ try {
       await move(prefix+route,"document.querySelectorAll('#"+id+" li').length===3");
       assert.equal(await evalWeb("document.documentElement.lang"),lang);
     }
+    await move(prefix+"index.html#new-guides","document.querySelectorAll('#new-guides li').length===3");
+    assert.deepEqual(await evalWeb("Array.from(document.querySelectorAll('#new-guides li a'), a=>a.getAttribute('href'))"),
+      ["guide-82.html","guide-81.html","guide-80.html"]);
+    const queries=lang==="ru" ? ["андроид в звонке не слышно собеседника","ноутбук подключен но не заряжается","часы не реагируют на касания"]
+      : ["Android phone calls I cant hear the other person","laptop plugged in but not charging","wear os watch touchscreen unresponsive"];
+    for(const [i,query] of queries.entries()){
+      await move(prefix+"index.html","document.querySelector('#searchForm input')");
+      const dest="guide-"+(i+80)+".html";
+      const top=await evalWeb(`(()=>{
+        const field=document.querySelector('#searchForm input');
+        field.value=${JSON.stringify(query)};
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+        return document.querySelector('#grid article a')?.getAttribute('href');
+      })()`);
+      assert.equal(top,dest);
+      await evalWeb("document.querySelector('#grid article a').click();null");
+      await expectWeb("location.pathname.endsWith('/"+dest+"') && document.querySelectorAll('article .step').length===4",
+        "New guide was not searchable and accessible offline: "+dest);
+    }
     await move(prefix+"connection-help.html#wifi","document.querySelector('[data-connection-question=wifi]')?.hidden===false");
     const checklist=await evalWeb(`(()=>{
       const question=document.querySelector('[data-connection-question=wifi]');

@@ -910,7 +910,10 @@
     76:[26,42,73],
     77:[3,14,16],
     78:[57,6,56],
-    79:[9,41,65]
+    79:[9,41,65],
+    80:[13,14,20],
+    81:[18,52,63],
+    82:[28,53,76]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -995,6 +998,9 @@
       77: ["Android подключён к Wi-Fi, но интернета нет", "Проверь, проблема в телефоне, отдельном приложении или в самой сети. Не начинай со сброса настроек."],
       78: ["В Windows звук в Bluetooth-наушниках становится глухим во время звонка", "Сравни звук до и во время звонка, проверь выбранный микрофон и выясни, что меняется именно в режиме гарнитуры."],
       79: ["Часы Wear OS постоянно теряют связь с телефоном", "Отличи разрыв Bluetooth от задержки уведомлений или синхронизации, не разрывая сопряжение."],
+      80: ["В звонке на Android не слышно собеседника", "Проверь громкость разговора, громкую связь и вывод на Bluetooth. Отличи проблему со звуком телефона от сбоя связи."],
+      81: ["Ноутбук Windows подключён к питанию, но не заряжается", "Отличи лимит заряда от слишком слабого адаптера, кабеля или проблемы с батареей."],
+      82: ["Экран часов Wear OS не реагирует на касания", "Отличи режим блокировки, зависшее приложение и участок экрана, который пропускает касания."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1076,6 +1082,9 @@
       77: ["Android is connected to Wi-Fi but has no internet", "Work out whether the problem is the phone, a single app or the network before resetting settings."],
       78: ["Bluetooth headphones sound muffled during Windows calls", "Compare playback before and during a call, then test a different input without changing your headphones."],
       79: ["Wear OS watch keeps disconnecting from its phone", "Tell a lost Bluetooth connection apart from delayed notifications or sync without unpairing the watch."],
+      80: ["Cannot hear the caller on Android", "Check call volume, speakerphone, and Bluetooth output. Distinguish phone audio from a connection issue."],
+      81: ["Windows laptop is plugged in but not charging", "Distinguish a charge limit from an underpowered adapter, a cable problem, or a battery issue."],
+      82: ["Wear OS watch touchscreen does not respond", "Distinguish a touch lock, a frozen app, and a section of the display that misses touches."],
     },
   };
   // END RELATED GUIDE PREVIEWS

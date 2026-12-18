@@ -2608,5 +2608,275 @@
       ],
       "safe": "Do not forget or reset the watch just for this comparison. Before following a manufacturer’s re-pairing process, verify what is backed up and what you will need to set up again."
     }
+  },
+  {
+    "id": 80,
+    "platform": "android",
+    "icon": "📞",
+    "related": [
+      13,
+      14,
+      20
+    ],
+    "source": "https://support.google.com/pixelphone/answer/9706190",
+    "diagnostic": "diagnostics.html#mic-test",
+    "ru": {
+      "title": "В звонке на Android не слышно собеседника",
+      "description": "Проверь громкость разговора, громкую связь и вывод на Bluetooth. Отличи проблему со звуком телефона от сбоя связи.",
+      "intro": "Если музыка играет, а в обычном звонке тишина, это не обязательно поломка динамика. Сначала сравни разговорный динамик, громкую связь и вызов другому человеку.",
+      "version": "Кнопки выбора звука и названия пунктов зависят от приложения «Телефон» и модели.",
+      "steps": [
+        [
+          "Подними громкость во время разговора",
+          "Позвони знакомому с его согласия. Когда он ответит, нажми увеличение громкости на телефоне. Если делать это до звонка, можно поменять громкость музыки или рингтона вместо громкости разговора."
+        ],
+        [
+          "Проверь, куда направлен звук",
+          "На экране вызова выбери сам телефон. Для сравнения отключи Bluetooth после завершения вызова, если гарнитура или автомобиль сейчас не нужны. Повтори звонок. Если звук вернулся, сначала разбирайся с выбором устройства, а не с динамиком."
+        ],
+        [
+          "Сравни разговорный динамик и громкую связь",
+          "На умеренной громкости включи громкую связь и выключи её. Если слышно только на громкой связи, сними чехол, если он закрывает верхнюю решётку. Сравни ещё один обычный звонок в тех же режимах."
+        ],
+        [
+          "Сузь круг причин",
+          "Попробуй обычный вызов другому контакту, затем звонок в мессенджере по устойчивой сети. Если плохо слышно только одного человека, проверьте его микрофон. Если проблема только в обычных звонках с разными людьми, запиши место, оператора и время для поддержки."
+        ]
+      ],
+      "safe": "Не звони на экстренный номер ради теста. Не прочищай решётку иглой и не лей жидкость. В общественном месте не включай громкую связь для личных разговоров.",
+      "checks": [
+        [
+          "Слышат тебя, но ты не слышишь",
+          "Проверь вывод звука. Разрешение микрофона не исправляет тишину в разговорном динамике."
+        ],
+        [
+          "Ты слышишь, но тебя нет",
+          "Это другая сторона звонка: сними отключение микрофона в вызове и сравни короткую запись в диктофоне. Если запись чистая, проверь приложение звонков и подключённую гарнитуру."
+        ],
+        [
+          "Звук пропадает вместе с вызовом",
+          "Если связь рвётся или голос прерывается в конкретном месте, повтори тест там, где сигнал устойчив. Проблема в покрытии не означает, что динамик сломан."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Cannot hear the caller on Android",
+      "description": "Check call volume, speakerphone, and Bluetooth output. Distinguish phone audio from a connection issue.",
+      "intro": "If music plays but a regular call is silent, the speaker is not necessarily broken. Compare the earpiece, speakerphone, and a call to another person.",
+      "version": "Settings can vary. Audio routing controls vary with the phone model and calling app.",
+      "steps": [
+        [
+          "Raise the volume during the call",
+          "Make a test call to someone who agrees to help. Press volume up after they answer. Pressing it before the call may adjust media or ringtone volume instead."
+        ],
+        [
+          "Check where call audio goes",
+          "Select the phone itself on the call screen. If you do not need a headset or car connection, end the call, turn off Bluetooth, and call again. If sound returns, check audio routing before blaming the speaker."
+        ],
+        [
+          "Compare the earpiece with speakerphone",
+          "At a moderate volume, switch speakerphone on and off. If only speakerphone works, remove the case if it covers the top grille, then repeat with another regular call."
+        ],
+        [
+          "Narrow down the cause",
+          "Call another contact, then try a calling app on a stable connection. If only one caller sounds quiet, have them check their microphone. If regular calls fail with several people, note when and where it happens and tell your mobile carrier."
+        ]
+      ],
+      "safe": "Do not call emergency services to test a phone. Do not poke the speaker grille or apply liquid. Keep private calls off speakerphone in public.",
+      "checks": [
+        [
+          "They can hear you, but you cannot hear them",
+          "Check the audio output. Microphone permission does not fix a silent earpiece."
+        ],
+        [
+          "You can hear them, but they cannot hear you",
+          "Check mute on the call and make a short voice recording. If that sounds clear, check the calling app and selected headset."
+        ],
+        [
+          "The call also cuts out",
+          "If calls drop or sound breaks up in one location, repeat where the signal is stable. Poor coverage does not mean the speaker is faulty."
+        ]
+      ]
+    }
+  },
+  {
+    "id": 81,
+    "platform": "windows",
+    "icon": "🔌",
+    "related": [
+      18,
+      52,
+      63
+    ],
+    "source": "https://support.microsoft.com/en-us/windows/experience/power-battery/pc-is-charging-slowly-or-discharging-while-it-s-plugged-in",
+    "diagnostic": "devices.html#usb-c-check",
+    "ru": {
+      "title": "Ноутбук Windows подключён к питанию, но не заряжается",
+      "description": "Отличи лимит заряда от слишком слабого адаптера, кабеля или проблемы с батареей.",
+      "intro": "Сообщение «Подключено, не заряжается» не всегда означает поломку. Важно, стоит ли заряд у выбранного лимита или падает даже с подходящим блоком питания.",
+      "version": "Значок и лимит заряда зависят от модели ноутбука. Не все порты USB‑C поддерживают зарядку.",
+      "steps": [
+        [
+          "Запиши показание батареи",
+          "Наведи курсор на значок батареи Windows или открой Параметры → Система → Питание и батарея. Запиши процент и сообщение. Если процент стабильно держится на установленном максимуме, проверь режим защиты батареи в приложении производителя."
+        ],
+        [
+          "Подключи правильное питание напрямую",
+          "Возьми штатный исправный адаптер или совместимый по документации производителя. Подключи его прямо к ноутбуку и обычной рабочей розетке, без док-станции. Для USB‑C сверь, какой порт принимает питание и какой мощности требуют ноутбук и кабель."
+        ],
+        [
+          "Сравни под нагрузкой и в простое",
+          "Сохрани работу, закрой тяжёлые программы и отметь, растёт ли заряд после короткого простоя. Если напрямую заряд растёт, а через док — нет, ищи ограничение питания дока или его кабеля. Если заряд растёт только в простое, проверь мощность адаптера."
+        ],
+        [
+          "Запиши, что проверено",
+          "Если с подходящим блоком питания заряд не растёт и лимит ни при чём, запиши модель ноутбука, мощность адаптера и точное сообщение Windows. Передай данные производителю или сервису, не разбирая корпус."
+        ]
+      ],
+      "safe": "При вздутии, запахе гари или повреждённом кабеле прекрати использование. Не вставляй разъём силой и не пробуй блок питания с неподходящим напряжением. Не начинай обновление BIOS, пока питание нестабильно.",
+      "checks": [
+        [
+          "Останавливается ровно у выбранного лимита",
+          "Это может быть нормальным режимом. Например, некоторые Surface ограничивают заряд до 80%; у других производителей значение и настройка отличаются."
+        ],
+        [
+          "Значок питания виден, но проценты падают",
+          "Ноутбук может получать меньше мощности, чем потребляет. Сравни штатный адаптер, прямое подключение и работу без тяжёлых программ."
+        ],
+        [
+          "Windows не видит батарею",
+          "Это не то же самое, что 80% на лимите. Запиши сообщение и проверь подсказки для своей модели; не покупай батарею по одному значку."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Windows laptop is plugged in but not charging",
+      "description": "Distinguish a charge limit from an underpowered adapter, a cable problem, or a battery issue.",
+      "intro": "Plugged in, not charging does not always mean a fault. Check whether charge stays at a configured limit or falls even with a suitable adapter.",
+      "version": "Settings can vary. The battery icon and charge limit vary by model. Not every USB-C port accepts charging power.",
+      "steps": [
+        [
+          "Record the battery status",
+          "Hover over the Windows battery icon or open Settings → System → Power & battery. Note the percentage and message. If the percentage stays at a set maximum, check battery protection in the manufacturer's app."
+        ],
+        [
+          "Connect suitable power directly",
+          "Use the working original adapter or a replacement approved for your model. Connect it directly to the laptop and a working outlet, without a dock. For USB-C, check which port accepts power and whether the adapter and cable meet the laptop's power requirements."
+        ],
+        [
+          "Compare load and idle",
+          "Save your work, close demanding apps, and check whether charge rises after a short idle period. If it rises only without the dock, check the dock's power delivery and its cable. If it rises only at idle, check adapter wattage."
+        ],
+        [
+          "Keep a record of what you tested",
+          "If charge does not rise with a suitable adapter and no limit is active, note the laptop model, adapter wattage, and exact Windows message. Share that with the manufacturer or repair service rather than opening the case."
+        ]
+      ],
+      "safe": "Stop using the laptop if its case swells, you smell burning, or the cable is damaged. Do not force a connector or try an adapter with the wrong voltage. Do not start a BIOS update while power is unstable.",
+      "checks": [
+        [
+          "Charging stops at the configured maximum",
+          "That may be normal. Some Surface models use an 80% limit; other manufacturers use different settings and thresholds."
+        ],
+        [
+          "It shows power but the percentage falls",
+          "The laptop may draw more power than it receives. Compare the original adapter, direct connection, and operation without demanding apps."
+        ],
+        [
+          "Windows cannot see a battery",
+          "That differs from charging up to an 80% limit. Record the exact message and consult support for your model rather than ordering a battery based on one icon."
+        ]
+      ]
+    }
+  },
+  {
+    "id": 82,
+    "platform": "smartwatch",
+    "icon": "⌚",
+    "related": [
+      28,
+      53,
+      76
+    ],
+    "source": "https://support.google.com/googlepixelwatch/answer/13575675?hl=en",
+    "diagnostic": "guide-28.html",
+    "ru": {
+      "title": "Экран часов Wear OS не реагирует на касания",
+      "description": "Отличи режим блокировки, зависшее приложение и участок экрана, который пропускает касания.",
+      "intro": "Если циферблат виден, а касания не работают, сначала проверь, реагирует ли физическая кнопка. Дальше сравни системное меню и одно приложение.",
+      "version": "Комбинации кнопок, режимы блокировки и поведение экрана зависят от модели часов.",
+      "steps": [
+        [
+          "Проверь реакцию на кнопку",
+          "Нажми кнопку или головку один раз. Если открывается системное меню, часы не зависли целиком. Если дисплей не светится вообще, начни с проверки питания или пробуждения экрана."
+        ],
+        [
+          "Проверь, не заблокированы ли касания",
+          "Если включён водный режим или блокировка экрана, выйди из неё по инструкции производителя. Высуши руки и аккуратно протри экран мягкой сухой салфеткой; не тестируй касания мокрыми пальцами."
+        ],
+        [
+          "Сравни два экрана",
+          "Если работает системное меню, но не работает одно приложение, закрой его и попробуй снова. Если касания пропадают с одного края и в меню, и на циферблате, запомни, где именно, и проверь, не заходит ли на экран чехол."
+        ],
+        [
+          "Перезапусти без сброса",
+          "Выполни обычный перезапуск, если он доступен. Когда сенсор совсем не отвечает, найди указание для своей модели: комбинации кнопок различаются. Сброс к заводским настройкам не нужен для первой проверки."
+        ]
+      ],
+      "safe": "Не продавливай экран и не используй иглы для кнопок или отверстий. Если причиной мог быть удар, экран треснул или появился зазор у крышки, прекрати эксперименты и обратись в сервис.",
+      "checks": [
+        [
+          "Касания вернулись после отключения водного режима",
+          "Это указывает на блокировку ввода, а не на поломку сенсора. После теста верни нужный режим."
+        ],
+        [
+          "Не отвечает одна и та же зона",
+          "Если это повторяется в разных меню после перезапуска, опиши зону и модель часов поддержке. Браузерный тест на телефоне не проверяет сенсор часов."
+        ],
+        [
+          "Часы реагируют только на зарядку",
+          "Сначала проверь питание и пробуждение экрана. Отсутствие изображения ещё не позволяет судить о сенсоре."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Wear OS watch touchscreen does not respond",
+      "description": "Distinguish a touch lock, a frozen app, and a section of the display that misses touches.",
+      "intro": "If you can see the watch face but taps do not work, start with the physical button. Then compare a system screen and an app.",
+      "version": "Settings can vary. Button shortcuts, lock modes, and wake behavior vary by watch model.",
+      "steps": [
+        [
+          "Check the physical button",
+          "Press the button or crown once. If a system menu opens, the watch is not completely frozen. If the display stays dark, start with power or screen wake instead."
+        ],
+        [
+          "Check whether touch is locked",
+          "If water lock or another touch lock is on, exit it using the manufacturer's instructions. Dry your hands and gently wipe the display with a soft dry cloth before testing."
+        ],
+        [
+          "Compare two screens",
+          "If the system menu works but one app does not, close the app and try again. If the same edge misses touches on the face and in a menu, note the area and check whether a case overlaps the display."
+        ],
+        [
+          "Restart without erasing data",
+          "Try a normal restart if available. If touch is completely unresponsive, look up the procedure for your model: button shortcuts differ. Do not factory-reset the watch as a first check."
+        ]
+      ],
+      "safe": "Do not press hard on the screen or insert objects into the buttons or openings. If the watch was dropped, the display is cracked, or the case has separated, stop testing and contact service.",
+      "checks": [
+        [
+          "Touch returned after leaving water lock",
+          "That points to input lock rather than a faulty screen. Restore your preferred mode after the check."
+        ],
+        [
+          "The same area is always unresponsive",
+          "If different screens show the same dead area after restart, tell support the area and model. A browser test on your phone cannot test the watch's digitizer."
+        ],
+        [
+          "The watch only responds to the charger",
+          "Check power and screen wake first. A blank display does not tell you whether the touch sensor works."
+        ]
+      ]
+    }
   }
 ]

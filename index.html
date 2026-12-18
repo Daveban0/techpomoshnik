@@ -138,10 +138,10 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 </section>
 
  <!-- BEGIN LATEST GUIDE LINKS -->
-<details id="new-guides" class="latest-guide-links"><summary>Новое в библиотеке<span class="latest-guide-teaser">Последняя: Часы Wear OS постоянно теряют связь с телефоном</span></summary><ul aria-label="Новые инструкции">
-  <li><a href="guide-79.html">Часы Wear OS постоянно теряют связь с телефоном</a><p>Отличи разрыв Bluetooth от задержки уведомлений или синхронизации, не разрывая сопряжение.</p></li>
-  <li><a href="guide-78.html">В Windows звук в Bluetooth-наушниках становится глухим во время звонка</a><p>Сравни звук до и во время звонка, проверь выбранный микрофон и выясни, что меняется именно в режиме гарнитуры.</p></li>
-  <li><a href="guide-77.html">Android подключён к Wi-Fi, но интернета нет</a><p>Проверь, проблема в телефоне, отдельном приложении или в самой сети. Не начинай со сброса настроек.</p></li>
+<details id="new-guides" class="latest-guide-links"><summary>Новое в библиотеке<span class="latest-guide-teaser">Последняя: Экран часов Wear OS не реагирует на касания</span></summary><ul aria-label="Новые инструкции">
+  <li><a href="guide-82.html">Экран часов Wear OS не реагирует на касания</a><p>Отличи режим блокировки, зависшее приложение и участок экрана, который пропускает касания.</p></li>
+  <li><a href="guide-81.html">Ноутбук Windows подключён к питанию, но не заряжается</a><p>Отличи лимит заряда от слишком слабого адаптера, кабеля или проблемы с батареей.</p></li>
+  <li><a href="guide-80.html">В звонке на Android не слышно собеседника</a><p>Проверь громкость разговора, громкую связь и вывод на Bluetooth. Отличи проблему со звуком телефона от сбоя связи.</p></li>
 </ul></details>
  <!-- END LATEST GUIDE LINKS -->
  <section class="home-resources" id="home-resources" aria-labelledby="home-resources-title">
@@ -291,6 +291,9 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
   <article class="card"><div class="icon" aria-hidden="true">📶</div><div class="category">Android</div><h3>Android подключён к Wi-Fi, но интернета нет</h3><p>Проверь, проблема в телефоне, отдельном приложении или в самой сети. Не начинай со сброса настроек.</p><a class="open" href="guide-77.html" aria-label="Читать инструкцию: Android подключён к Wi-Fi, но интернета нет">Читать инструкцию →</a></article>
   <article class="card"><div class="icon" aria-hidden="true">🎧</div><div class="category">Windows</div><h3>В Windows звук в Bluetooth-наушниках становится глухим во время звонка</h3><p>Сравни звук до и во время звонка, проверь выбранный микрофон и выясни, что меняется именно в режиме гарнитуры.</p><a class="open" href="guide-78.html" aria-label="Читать инструкцию: В Windows звук в Bluetooth-наушниках становится глухим во время звонка">Читать инструкцию →</a></article>
   <article class="card"><div class="icon" aria-hidden="true">⌚</div><div class="category">Умные часы</div><h3>Часы Wear OS постоянно теряют связь с телефоном</h3><p>Отличи разрыв Bluetooth от задержки уведомлений или синхронизации, не разрывая сопряжение.</p><a class="open" href="guide-79.html" aria-label="Читать инструкцию: Часы Wear OS постоянно теряют связь с телефоном">Читать инструкцию →</a></article>
+  <article class="card"><div class="icon" aria-hidden="true">📞</div><div class="category">Android</div><h3>В звонке на Android не слышно собеседника</h3><p>Проверь громкость разговора, громкую связь и вывод на Bluetooth. Отличи проблему со звуком телефона от сбоя связи.</p><a class="open" href="guide-80.html" aria-label="Читать инструкцию: В звонке на Android не слышно собеседника">Читать инструкцию →</a></article>
+  <article class="card"><div class="icon" aria-hidden="true">🔌</div><div class="category">Windows</div><h3>Ноутбук Windows подключён к питанию, но не заряжается</h3><p>Отличи лимит заряда от слишком слабого адаптера, кабеля или проблемы с батареей.</p><a class="open" href="guide-81.html" aria-label="Читать инструкцию: Ноутбук Windows подключён к питанию, но не заряжается">Читать инструкцию →</a></article>
+  <article class="card"><div class="icon" aria-hidden="true">⌚</div><div class="category">Умные часы</div><h3>Экран часов Wear OS не реагирует на касания</h3><p>Отличи режим блокировки, зависшее приложение и участок экрана, который пропускает касания.</p><a class="open" href="guide-82.html" aria-label="Читать инструкцию: Экран часов Wear OS не реагирует на касания">Читать инструкцию →</a></article>
  </div>
  <div class="empty" id="empty" role="status"><p class="empty-query" id="emptyQuery"></p><p class="empty-help">Попробуй более короткий запрос или ключевые слова: например, «Wi‑Fi», «звук» или «уведомления».</p><div class="empty-actions"><button type="button" class="clear-guide-search" id="clearGuideSearch">Очистить поиск</button></div></div>
  <div class="notice"><strong>Совет:</strong> перед изменением важных настроек прочитай инструкцию полностью. Не отключай защиту устройства и не устанавливай программы с неизвестных сайтов.</div>
@@ -379,7 +382,10 @@ const articles=[
 {cat:"Умные часы",icon:"⌚",title:"Экран Wear OS быстро гаснет или не просыпается от движения",desc:"Различи тайм-аут яркого экрана, тусклый циферблат и пробуждение при поднятии запястья."},
 {cat:"Android",icon:"📶",title:"Android подключён к Wi-Fi, но интернета нет",desc:"Проверь, проблема в телефоне, отдельном приложении или в самой сети. Не начинай со сброса настроек."},
 {cat:"Windows",icon:"🎧",title:"В Windows звук в Bluetooth-наушниках становится глухим во время звонка",desc:"Сравни звук до и во время звонка, проверь выбранный микрофон и выясни, что меняется именно в режиме гарнитуры."},
-{cat:"Умные часы",icon:"⌚",title:"Часы Wear OS постоянно теряют связь с телефоном",desc:"Отличи разрыв Bluetooth от задержки уведомлений или синхронизации, не разрывая сопряжение."}
+{cat:"Умные часы",icon:"⌚",title:"Часы Wear OS постоянно теряют связь с телефоном",desc:"Отличи разрыв Bluetooth от задержки уведомлений или синхронизации, не разрывая сопряжение."},
+{cat:"Android",icon:"📞",title:"В звонке на Android не слышно собеседника",desc:"Проверь громкость разговора, громкую связь и вывод на Bluetooth. Отличи проблему со звуком телефона от сбоя связи."},
+{cat:"Windows",icon:"🔌",title:"Ноутбук Windows подключён к питанию, но не заряжается",desc:"Отличи лимит заряда от слишком слабого адаптера, кабеля или проблемы с батареей."},
+{cat:"Умные часы",icon:"⌚",title:"Экран часов Wear OS не реагирует на касания",desc:"Отличи режим блокировки, зависшее приложение и участок экрана, который пропускает касания."}
 // END EXTRA GUIDES
 ];
 

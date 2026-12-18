@@ -88,7 +88,9 @@ jobs:
         run: node scripts/test_prep.js
 
       - name: Verify the expanded bilingual guide inventory
-        run: python scripts/sync_extended_guides.py --check
+        run: |
+          python scripts/sync_extended_guides.py --check
+          python scripts/sync_home_cards.py --check
 
       - name: Verify static platform libraries match their guides
         run: python scripts/generate_platform_pages.py --check
