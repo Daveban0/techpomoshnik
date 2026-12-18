@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 93; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v116`;
+const CACHE_NAME = `${CACHE_PREFIX}v117`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
@@ -61,7 +61,7 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "battery-tools.css": [1541, "8b33d646cfbe72967b69e74e4c903607374d93871c6be82c41f7d8ed94e4b02b"],
   "battery-tools.html": [6965, "1d574e618b02f95c3c71ce8f6ad8a8cd6809b8361a9ba455a24c2f889e2d2c05"],
   "battery-tools.js": [6238, "dc197d5a2d791c3012b25873758e9c9361f63b5417b461a429d4a59b0dd6f42d"],
-  "board-help.css": [2160, "c4a4dd81f14ce6c48aac879f32e7408165ab1cd83891918cf2e5b173bcd3b0d3"],
+  "board-help.css": [2506, "f73a9013dc5d0f202b4b2bc488bcf8bc53dda6dc1a316bd699104cc0d0c4a374"],
   "board-help.html": [12565, "022df4cb1f28be1fd5489689cb3506f75a7b768b634dbc7fee102802139710ef"],
   "board-help.js": [4374, "f6a122bb8ab1a1e8ecbfd90e54cf9ece929677f5e563aa50423adb88fd24a769"],
   "device-compare-link.js": [820, "3a89adee9d423a4f7032ac1b4caca37987f1428d359ec3b88a5eb305d7f33882"],

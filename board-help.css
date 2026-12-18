@@ -20,3 +20,12 @@
 .board-page .board-result h2{scroll-margin-top:5rem}
 .board-page .board-result li+li{margin-top:.5rem}
 .board-page .board-result h2,.board-page .board-result p,.board-page .board-stage-picker a{overflow-wrap:anywhere}
+
+@media (forced-colors:active) {
+  .board-page .board-stage-picker a[aria-current="true"] {
+    border-color:LinkText;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em
+  }
+  .board-page :is(button,textarea):focus,.board-page a:focus-visible,.board-page .board-result h2:focus {
+    outline-color:Highlight
+  }
+}

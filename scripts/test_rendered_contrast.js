@@ -277,6 +277,92 @@ async function checkReadingSettings(browser, origin) {
   }
 }
 
+async function checkForcedPalette(browser, origin) {
+  for (const [platform, lang, scheme, width] of [
+    ["site", "", "light", 393], ["site", "en/", "dark", 1024],
+    ["apk", "", "dark", 320], ["apk", "en/", "light", 393]
+  ]) {
+    const context=await browser.createBrowserContext();
+    try {
+      const p=await context.newPage();p.setDefaultTimeout(6000);
+      await p.setViewport({width,height:830,isMobile:width<500,hasTouch:width<500});
+      const cdp=await p.createCDPSession();
+      await cdp.send("Emulation.setEmulatedMedia",{features:[
+        {name:"forced-colors",value:"active"},
+        {name:"prefers-color-scheme",value:scheme},
+        {name:"prefers-reduced-motion",value:"reduce"}
+      ]});
+      const go=async name=>{
+        const response=await p.goto(`${origin}/${platform}/${lang}${name}`,{waitUntil:"load"});
+        assert.ok(response.ok(),name);
+        assert.ok(await p.evaluate(()=>matchMedia("(forced-colors: active)").matches));
+      };
+      // Derive concrete system colors from the actual palette used by this browser.
+      const colors=()=>p.evaluate(()=>{
+        const e=document.createElement("span");document.body.append(e);
+        e.style.forcedColorAdjust="none";
+        const pairs=["Canvas","CanvasText","LinkText","ButtonText","Highlight"].map(name=>{
+          e.style.color=name;return [name,getComputedStyle(e).color];
+        });e.remove();return Object.fromEntries(pairs);
+      });
+      const style=(selector,...props)=>p.$eval(selector,(e,props)=>{
+        const s=getComputedStyle(e);return Object.fromEntries(props.map(x=>[x,s[x]]));
+      },props);
+      await go("index.html");
+      const system=await colors();
+      assert.notEqual(system.Canvas,system.CanvasText);
+      await p.keyboard.press("Tab");
+      const shortcut=".hero-platforms a:not(.hero-web-offline)";
+      await p.focus(shortcut);
+      const focus=await style(shortcut,"outlineColor","outlineWidth","outlineStyle","borderTopColor");
+      assert.equal(focus.outlineColor,system.Highlight,"Shortcuts stay visibly focused when theme colors are replaced");
+      assert.ok(parseFloat(focus.outlineWidth)>=2);assert.equal(focus.outlineStyle,"solid");
+      assert.equal(focus.borderTopColor,system.LinkText);
+      assert.equal((await style(".case-entry-point>a","borderTopWidth")).borderTopWidth,"1px");
+      if(platform==="apk") {
+        await p.waitForSelector('.app-tab[aria-current="page"]',{visible:true});
+        assert.equal((await style('.app-tab[aria-current="page"] span',"textDecorationLine")).textDecorationLine,"underline");
+        assert.equal((await style('.app-tab:not([aria-current]) span',"textDecorationLine")).textDecorationLine,"none");
+      }
+
+      await go("board-help.html");
+      const selected='[data-board-choose="chip"]';
+      const standby='[data-board-choose="port"]';
+      await p.focus(selected);await p.keyboard.press("Enter");
+      await p.waitForSelector("#board-chip",{visible:true});
+      assert.equal(await p.$eval(selected,e=>e.getAttribute("aria-current")),"true");
+      assert.equal((await style(selected,"textDecorationLine")).textDecorationLine,"underline");
+      assert.equal((await style(standby,"textDecorationLine")).textDecorationLine,"none");
+      assert.equal((await style("#board-chip h2","outlineColor")).outlineColor,system.Highlight);
+      assert.equal(await p.$eval("#board-chip h2",e=>e===document.activeElement),true);
+
+      await go("connection-help.html#usb");
+      await p.waitForSelector("[data-connection-result=usb-drive]",{visible:true});
+      await p.focus("[data-connection-result=usb-drive]");
+      await p.keyboard.press("Enter");
+      const route="[data-connection-card=usb-drive] .usb-route";
+      await p.waitForSelector(route,{visible:true});
+      assert.equal((await style(route+" .usb-track","stroke")).stroke,system.CanvasText);
+      assert.equal((await style(route+" .usb-trace","stroke","animationName")).stroke,system.Highlight);
+      assert.equal((await style(route+" .usb-trace","animationName")).animationName,"none");
+      assert.equal(await p.$$eval(route+" .usb-labels span",xs=>xs.length),3);
+
+      await go("diagnostics.html#screen-test");
+      await p.focus("[data-screen-start]");await p.keyboard.press("Enter");
+      const red='[data-screen-color="red"]';
+      await p.waitForSelector(red,{visible:true});
+      await p.focus(red);await p.keyboard.press("Enter");
+      assert.equal(await p.$eval(red,e=>e.getAttribute("aria-pressed")),"true");
+      assert.equal((await style(".screen-check-view","forcedColorAdjust")).forcedColorAdjust,"none");
+      assert.equal((await style("[data-screen-panel]","forcedColorAdjust")).forcedColorAdjust,"auto");
+      const sample=(await style(".screen-check-view","backgroundColor")).backgroundColor;
+      const [r,g,b]=sample.match(/\d+/g).map(Number);
+      assert.ok(r>200 && g<50 && b<50,`Display diagnosis keeps the actual red sample, got ${sample}`);
+    } finally {await context.close();}
+  }
+  console.log("PASS: four forced-color views keep keyboard focus, selections and the literal display-test colors.");
+}
+
 async function main() {
   assert.ok(fs.existsSync(path.join(bundled, "index.html")), "Run python android-app/sync_site.py first");
   const server = await serve();
@@ -292,6 +378,8 @@ async function main() {
       dumpio: process.env.CHROME_DEBUG === "1",
       headless: true
     });
+    await checkForcedPalette(browser, origin);
+    if (process.env.TP_FORCED_ONLY === "1") return;
     const jobs = [];
     for (const platform of ["site", "apk"]) {
       for (const theme of ["light", "dark"]) {

@@ -1132,3 +1132,11 @@ html[data-theme="dark"] .first-checks{--check-line:#566b8d;--check-panel:#182338
     box-sizing:border-box;
   }
 }
+
+/* Keep meaningful outlines and selected states when the OS replaces author colors. */
+@media (forced-colors:active) {
+  .hero-platforms a { border-color:LinkText }
+  .hero-platforms a:focus-visible { outline-color:Highlight }
+  .screen-check-panel button[aria-pressed="true"] { border-style:double;border-width:3px;text-decoration:underline;text-underline-offset:.15em }
+  .screen-check-panel button:focus-visible { outline-color:Highlight }
+}

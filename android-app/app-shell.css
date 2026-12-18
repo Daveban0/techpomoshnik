@@ -273,3 +273,11 @@ html.app-shell.native-bottom-nav .app-more-panel{bottom:calc(74px + env(safe-are
 html.app-shell body.app-guide>header{padding:5px 0!important;border-radius:0 0 16px 16px}
 html.app-shell body.app-guide .app-topbar{min-height:52px;padding:8px 5vw 6px}
 html.app-shell body.app-guide main.wrap{padding-top:17px!important}
+
+@media (forced-colors:active) {
+  html.app-shell .app-bottom-nav { border-top-color:CanvasText }
+  html.app-shell .app-tab[aria-current="page"] span {
+    text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.1em;padding-bottom:2px
+  }
+  html.app-shell :is(.app-tab,.app-more-item):focus-visible { outline:2px solid Highlight;outline-offset:-3px }
+}

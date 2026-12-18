@@ -45,3 +45,12 @@ html.app-shell .connection-offline-note{display:none}
  .usb-route-active .usb-trace{animation:usb-route-draw 900ms cubic-bezier(.14,.66,.35,1) both}
 }
 @keyframes usb-route-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+
+@media (forced-colors:active) {
+  /* Use the OS palette explicitly for the decorative SVG strokes only. */
+  .usb-route svg { forced-color-adjust:none }
+  .usb-track { stroke:CanvasText }
+  .usb-trace,.usb-target,.usb-dots { stroke:Highlight }
+  .usb-dots { fill:Canvas }
+  .connection-card h3:focus,.connection-page .connection-choice:focus-visible { outline:2px solid Highlight;outline-offset:3px }
+}
