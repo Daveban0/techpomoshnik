@@ -86,5 +86,52 @@ try {
       return [overridden,reset,localStorage.getItem("techpomoshnik-theme")];
     })()`);
     assert.deepEqual(manual,["light","dark",null],"Manual theme works and System follows Android again");
+    if(process.env.CHECK_GUIDE_BROWSING==="1"){
+      const waitFor=async expression=>{
+        for(let i=0;i<32;i++){
+          try { if(await evalWeb(expression))return; } catch { /* document is changing */ }
+          await new Promise(resolve=>setTimeout(resolve,300));
+        }
+        throw Error("The new local page did not become ready: "+expression);
+      };
+      const proof=[];
+      const sets=[
+        ["ru",["экран не тухнет на андроиде","ноутбук быстро уходит в сон","экран часов не просыпается от поднятия руки"]],
+        ["en",["android screen times out too soon","laptop screen turns off too quickly","watch will not wake with a gesture"]]
+      ];
+      for(const [language,queries] of sets){
+        if(language==="en"){
+          await evalWeb(`location.assign("https://appassets.androidplatform.net/assets/site/en/index.html");null`);
+        }
+        await waitFor(`document.documentElement.lang===${JSON.stringify(language)} && document.querySelectorAll("#grid article").length===12 && !document.querySelector("[data-guide-pager]").hidden`);
+        const pager=await evalWeb(`(()=>{
+          const grid=document.getElementById("grid"),button=document.querySelector("[data-guide-pager] button");
+          const rect=button.getBoundingClientRect();
+          button.click();
+          return {width:rect.width,height:rect.height,cards:grid.children.length,focus:document.activeElement===grid.children[12].querySelector("a")};
+        })()`);
+        assert.equal(pager.cards,24);
+        assert.equal(pager.focus,true);
+        assert.ok(pager.width>=44&&pager.height>=44);
+        for(const [index,query] of queries.entries()){
+          const href="guide-"+(74+index)+".html";
+          const found=await evalWeb(`(()=>{
+            const field=document.querySelector("#searchForm input");
+            field.value=${JSON.stringify(query)};
+            field.dispatchEvent(new Event("input",{bubbles:true}));
+            return {quick:document.querySelector("#guideAssistList a").getAttribute("href"),
+              first:document.querySelector("#grid a").getAttribute("href"),sent:location.search.includes("q=")};
+          })()`);
+          assert.deepEqual(found,{quick:href,first:href,sent:false});
+        }
+        await evalWeb(`document.querySelector("#guideAssistList a").click();null`);
+        await waitFor(`document.documentElement.lang===${JSON.stringify(language)} && location.pathname.endsWith("/guide-76.html") && document.querySelector("[data-guide-favorite]")?.dataset.guideId==="76"`);
+        const title=await evalWeb(`document.querySelector("h1").textContent`);
+        assert.match(title,/Wear OS/);
+        proof.push({language,cardsAfterShowMore:pager.cards,title,queries:queries.length});
+      }
+      await fs.writeFile(dir+"/native-browse-search.json",JSON.stringify(proof,null,2));
+      console.log("Exact bundled APK guides and search work offline: "+JSON.stringify(proof));
+    }
   }
 } finally { socket.close(); }
