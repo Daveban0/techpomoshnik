@@ -101,6 +101,7 @@ async function main(){
       });
       const shortcut="[data-guide-resume-shortcut]";
       await page.waitForSelector(shortcut,{visible:true});
+      await page.$eval(shortcut,el=>el.scrollIntoView({block:"center",behavior:"instant"}));
       await page.click(shortcut);
       await page.waitForFunction(()=>location.hash==="#continue-checks" && document.activeElement?.classList.contains("guide-step-checkbox"));
       assert.equal(page.url(),base+locale+"guide-78.html#continue-checks");

@@ -1118,3 +1118,5 @@ html[data-theme="dark"] .first-checks{--check-line:#566b8d;--check-panel:#182338
 @media(forced-colors:active){.first-checks details{border-color:CanvasText}.first-checks .first-checks-body a{color:LinkText!important}}
 
 .guide-resume-shortcut span:first-child{min-width:0;overflow-wrap:anywhere}
+
+.guide-resume-shortcut{scroll-margin-top:6rem}
