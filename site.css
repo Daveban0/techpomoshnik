@@ -1114,5 +1114,5 @@ html[data-theme="dark"] .first-checks{--check-line:#566b8d;--check-panel:#182338
 .first-checks-body p{margin:.25rem 0;color:var(--check-ink)}
 .first-checks .first-checks-body a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;color:var(--check-link)!important;font-weight:650}
 @media(max-width:780px){.first-checks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.first-checks-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.first-checks-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}}
 @media(forced-colors:active){.first-checks details{border-color:CanvasText}.first-checks .first-checks-body a{color:LinkText!important}}
