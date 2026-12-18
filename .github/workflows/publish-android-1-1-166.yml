@@ -1,0 +1,38 @@
+name: Publish Android 1.1.166
+on:
+  push:
+    branches:
+      - release/android-v1.1.166
+    paths:
+      - .github/workflows/publish-android-1-1-166.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-v1.1.166
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Daveban0/techpomoshnik
+    steps:
+      - name: Verify the exact APK, then publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17202355076" --jq .workflow_run.head_sha | grep -Fx 'f7feeddaef48e3487561cb28db6f61cd10baf437'
+          gh api "repos/$GH_REPO/actions/artifacts/17202355076/zip" > artifact.zip
+          printf '%s  artifact.zip\n' 'd981b3776286288c976df702a751ff132701312f2869fa25a6ac18cdba9c0759' | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' '9051f3cea30d7dd96142f2eb2a1e0b143b918a366cd87f9fe34897a26c75cd17' | sha256sum --check
+          cat > notes.md <<'END'
+          Добавлены три новые инструкции на русском и английском: когда Windows подключила Bluetooth-наушники без звука, Android пропускает касания, а часы сохраняют прогулку без карты. Инструкции доступны и офлайн.
+          
+          **Это APK для новой установки, не обновление поверх 1.1.164.** Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если экспорт доступен, сохрани его файл отдельно.
+          END
+          printf '\nSHA-256 файла: %s\n' '9051f3cea30d7dd96142f2eb2a1e0b143b918a366cd87f9fe34897a26c75cd17' >> notes.md
+          gh release create 'android-v1.1.166' TechPomoshnik.apk --repo "$GH_REPO" --target 'f7feeddaef48e3487561cb28db6f61cd10baf437' --title 'Техпомощник 1.1.166 для Android' --notes-file notes.md --latest
+          gh release view 'android-v1.1.166' --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
