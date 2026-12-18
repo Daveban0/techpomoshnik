@@ -1,6 +1,6 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
-const GUIDE_TOTAL = 58; // synced with guide inventory
+const GUIDE_TOTAL = 59; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
 const CACHE_NAME = `${CACHE_PREFIX}v59`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;

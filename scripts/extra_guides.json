@@ -718,5 +718,95 @@
       ],
       "safe": "A browser test sees only events delivered to the browser. It cannot diagnose the hardware, and a reset is not a first check."
     }
+  },
+  {
+    "id": 59,
+    "platform": "smartwatch",
+    "icon": "🧭",
+    "source": "https://support.google.com/googlehealth/answer/14225688?hl=en",
+    "diagnostic": "diagnostics.html#guided-check",
+    "related": [
+      45,
+      26,
+      24
+    ],
+    "ru": {
+      "title": "Часы записали тренировку, но на карте нет маршрута",
+      "description": "Отличи потерю GPS от проблемы с синхронизацией и проверь короткую прогулку без общего сброса часов.",
+      "intro": "У тренировки могут сохраниться время и шаги, но не точки на карте. Сначала посмотри, есть ли маршрут на самих часах. Это помогает отличить сбой записи от задержки на телефоне.",
+      "version": "Пункты зависят от часов и приложения. В примере речь о трекере прогулки на улице, а не о навигации или экстренной связи.",
+      "steps": [
+        [
+          "Проверь тип тренировки и наличие GPS",
+          "Выбери прогулку на улице, не режим дорожки или другую практику в помещении. Уточни, использует ли модель собственный GPS или берёт координаты с телефона. Во втором случае возьми с собой подключённый телефон."
+        ],
+        [
+          "Разреши геопозицию только нужному приложению",
+          "Проверь настройки местоположения часов и доступ приложения тренировки. Если маршрут пишет телефон, проверь доступ у приложения на телефоне. Для первого теста начни с разрешения во время использования, если оно подходит приложению, а не открывай доступ всем приложениям."
+        ],
+        [
+          "Дождись готовности GPS на улице",
+          "На открытом участке подожди индикатор готовности, если он предусмотрен. Пройди короткий знакомый участок и закончи тренировку обычной кнопкой сохранения. Не выбирай для проверки маршрут, в котором нужно следить за экраном во время движения."
+        ],
+        [
+          "Сравни результат на часах и телефоне",
+          "Если маршрут появился только на часах, проверь соединение с телефоном и открой запись после синхронизации. Если точек нигде нет, снова проверь режим тренировки и разрешение местоположения, меняя только один параметр за раз."
+        ]
+      ],
+      "checks": [
+        [
+          "Линия сильно срезает углы",
+          "Для сравнения начни тест уже на улице, подальше от высоких зданий и густых деревьев. У разных устройств точность отличается."
+        ],
+        [
+          "На часах есть тренировка, а в телефоне нет даже времени",
+          "Сначала проверь синхронизацию с приложением-компаньоном, Bluetooth и учётную запись приложения. Не удаляй тренировку, пока проверяешь."
+        ],
+        [
+          "Нужно показать проблему на скриншоте",
+          "Перед отправкой скрой начало и конец маршрута, если они раскрывают адрес. Для обращения в поддержку обычно достаточно модели часов, режима тренировки и примерного описания проблемы."
+        ]
+      ],
+      "safe": "Проверка GPS не требует публиковать маршрут или удалять историю. Не ориентируйся по часам в незнакомом месте, пока не убедишься, что они работают как надо."
+    },
+    "en": {
+      "title": "Your watch saved a workout but there is no route map",
+      "description": "Separate a GPS recording problem from sync and try a short outdoor test without resetting the watch.",
+      "intro": "A workout can retain elapsed time or steps without a location track. Check for a route on the watch first to separate recording from phone sync.",
+      "version": "Settings can vary by watch and workout app. This is a test of outdoor recording, not navigation or an emergency feature.",
+      "steps": [
+        [
+          "Check the workout type and source of GPS",
+          "Choose an outdoor walk, not an indoor treadmill session. Check whether your watch has its own GPS or uses the paired phone. Bring the connected phone if that is the source."
+        ],
+        [
+          "Grant location only to the workout app you use",
+          "Check watch location settings and the workout app permission. Check the phone app too if the phone records the route. Start with location while using the app if it supports that mode, rather than granting location to every app."
+        ],
+        [
+          "Wait for GPS outdoors",
+          "Choose an open spot and wait for a ready indicator if the app has one. Walk a short, familiar route and save the workout normally. Choose a location where you do not need to watch the screen while moving."
+        ],
+        [
+          "Compare the watch and phone",
+          "If the route appears only on the watch, check the connection and look again after syncing. If neither device has location points, review workout mode and permission, changing one setting at a time."
+        ]
+      ],
+      "checks": [
+        [
+          "The track cuts across turns",
+          "Start the test outdoors away from tall buildings and dense tree cover. Different devices and conditions can produce different accuracy."
+        ],
+        [
+          "The phone does not show even the workout duration",
+          "Check companion-app sync, Bluetooth and the app account first. Do not delete the workout during the check."
+        ],
+        [
+          "You want to share a screenshot",
+          "Cover start and end points if they reveal an address. The watch model, workout mode and a description are usually enough for support."
+        ]
+      ],
+      "safe": "Testing GPS does not require publishing your route or erasing history. Do not navigate by an untested watch in an unfamiliar place."
+    }
   }
 ]
