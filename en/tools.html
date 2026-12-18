@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/tools.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/tools.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/tools.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/tools.html">
 <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta name="theme-color" content="#10234c"><link rel="manifest" href="../site-en.webmanifest">
 <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../prep.css"><link rel="stylesheet" href="../tools-directory.css">
-<script src="../site-theme.js"></script><script src="../pwa.js" defer></script></head>
+<script src="../site-theme.js"></script><script src="../pwa.js" defer></script><script src="../tools-directory.js" defer></script></head>
 <body class="prep-page tools-page">
 <a class="skip-link" href="#main-content">Skip to content</a><header class="prep-hero"><div class="prep-wrap">
 <div class="library-brand"><a class="logo" href="index.html">⚡ Tech Helper</a><a href="../tools.html" lang="ru" hreflang="ru">Русский</a></div>
@@ -15,6 +15,15 @@
 <main class="prep-wrap" id="main-content" tabindex="-1" data-tools-directory>
 <nav class="prep-jump" aria-label="Tool categories"><a href="#tools-display">Display and video</a><a href="#tools-input">Keyboard and input</a><a href="#tools-audio">Audio</a><a href="#tools-network">Connection</a><a href="#tools-utility">Files and preparation</a></nav>
 <p class="prep-privacy">“Offline after loading” means the tool needs no network once its page is available. Camera and microphone need browser permission. The connection check needs internet.</p>
+<section class="prep-card tools-filter" data-tools-filter hidden aria-labelledby="tools-filter-title">
+<h2 id="tools-filter-title">Find a tool</h2>
+<div class="tools-filter-grid">
+<div><label for="tools-query">Name or task</label><input id="tools-query" data-tools-query type="search" maxlength="72" autocomplete="off" placeholder="For example: microphone"></div>
+<div><label for="tools-category">Category</label><select id="tools-category" data-tools-category><option value="all">All categories</option><option value="display">Display and video</option><option value="input">Keyboard and input</option><option value="audio">Audio</option><option value="network">Connection</option><option value="utility">Files and preparation</option></select></div>
+<div><label for="tools-access">Availability</label><select id="tools-access" data-tools-access><option value="all">Any</option><option value="local">Offline after loading</option><option value="browser">Browser only</option><option value="live">Internet required</option></select></div>
+</div>
+<div class="prep-actions"><button type="button" data-tools-clear hidden>Clear filters</button></div><p data-tools-count role="status" aria-atomic="true"></p></section>
+<p data-tools-empty hidden>No matching tools. Try a different word or clear the filters.</p>
 <section class="tool-group" id="tools-display" data-tool-group="display" aria-labelledby="tools-display-title">
  <h2 id="tools-display-title">Display and video</h2><div class="tools-grid"><article class="prep-card tool-entry" data-tool-entry data-group="display" data-access="local">
    <p class="tool-availability">Offline after loading</p>

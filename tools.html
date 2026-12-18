@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/tools.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/tools.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/tools.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/tools.html">
 <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta name="theme-color" content="#10234c"><link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="prep.css"><link rel="stylesheet" href="tools-directory.css">
-<script src="site-theme.js"></script><script src="pwa.js" defer></script></head>
+<script src="site-theme.js"></script><script src="pwa.js" defer></script><script src="tools-directory.js" defer></script></head>
 <body class="prep-page tools-page">
 <a class="skip-link" href="#main-content">Перейти к содержимому</a><header class="prep-hero"><div class="prep-wrap">
 <div class="library-brand"><a class="logo" href="index.html">⚡ Техпомощник</a><a href="en/tools.html" lang="en" hreflang="en">English</a></div>
@@ -15,6 +15,15 @@
 <main class="prep-wrap" id="main-content" tabindex="-1" data-tools-directory>
 <nav class="prep-jump" aria-label="Группы проверок"><a href="#tools-display">Экран и видео</a><a href="#tools-input">Клавиши и касания</a><a href="#tools-audio">Звук</a><a href="#tools-network">Связь</a><a href="#tools-utility">Файлы и подготовка</a></nav>
 <p class="prep-privacy">Метка «Офлайн после загрузки» означает, что инструмент не требует сети, если сама страница уже сохранена. Камера и микрофон требуют разрешения в браузере. Проверке связи нужен интернет.</p>
+<section class="prep-card tools-filter" data-tools-filter hidden aria-labelledby="tools-filter-title">
+<h2 id="tools-filter-title">Найти инструмент</h2>
+<div class="tools-filter-grid">
+<div><label for="tools-query">Название или задача</label><input id="tools-query" data-tools-query type="search" maxlength="72" autocomplete="off" placeholder="Например: микрофон"></div>
+<div><label for="tools-category">Раздел</label><select id="tools-category" data-tools-category><option value="all">Все разделы</option><option value="display">Экран и видео</option><option value="input">Клавиши и касания</option><option value="audio">Звук</option><option value="network">Связь</option><option value="utility">Файлы и подготовка</option></select></div>
+<div><label for="tools-access">Доступность</label><select id="tools-access" data-tools-access><option value="all">Любая</option><option value="local">Офлайн после загрузки</option><option value="browser">Только в браузере</option><option value="live">Нужен интернет</option></select></div>
+</div>
+<div class="prep-actions"><button type="button" data-tools-clear hidden>Сбросить фильтры</button></div><p data-tools-count role="status" aria-atomic="true"></p></section>
+<p data-tools-empty hidden>Нет подходящих инструментов. Попробуй другое слово или сбрось фильтры.</p>
 <section class="tool-group" id="tools-display" data-tool-group="display" aria-labelledby="tools-display-title">
  <h2 id="tools-display-title">Экран и видео</h2><div class="tools-grid"><article class="prep-card tool-entry" data-tool-entry data-group="display" data-access="local">
    <p class="tool-availability">Офлайн после загрузки</p>

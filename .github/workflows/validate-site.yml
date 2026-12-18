@@ -54,6 +54,9 @@ jobs:
           node scripts/test_cases.js
           node scripts/test_case_workflow.js
 
+      - name: Test filtering of the bilingual tool directory
+        run: node scripts/test_tool_directory.js
+
       - name: Test the battery drain comparison and timer
         run: node scripts/test_battery_tools.js
 

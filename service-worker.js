@@ -11,7 +11,7 @@ function isGuideFile(path) {
 }
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
-  "index.html", "en/index.html", "prep.html", "en/prep.html", "prep.css", "prep.js", "windows-errors.html", "en/windows-errors.html", "windows-errors.css", "windows-errors.js", "battery-tools.html", "en/battery-tools.html", "battery-tools.css", "battery-tools.js", "tools.html", "en/tools.html", "tools-directory.css", "cases.html", "en/cases.html", "file-tools.html", "en/file-tools.html", "offline.html", "en/offline.html",
+  "index.html", "en/index.html", "prep.html", "en/prep.html", "prep.css", "prep.js", "windows-errors.html", "en/windows-errors.html", "windows-errors.css", "windows-errors.js", "battery-tools.html", "en/battery-tools.html", "battery-tools.css", "battery-tools.js", "tools.html", "en/tools.html", "tools-directory.css", "tools-directory.js", "cases.html", "en/cases.html", "file-tools.html", "en/file-tools.html", "offline.html", "en/offline.html",
   "android-guides.html", "windows-guides.html", "smartwatch-guides.html",
   "en/android-guides.html", "en/windows-guides.html", "en/smartwatch-guides.html",
   "contact.html", "en/contact.html", "privacy.html", "en/privacy.html",
