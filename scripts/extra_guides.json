@@ -988,5 +988,95 @@
       ],
       "safe": "Do not remove your account or download an APK from an unknown site just to get a pending download moving."
     }
+  },
+  {
+    "id": 62,
+    "platform": "windows",
+    "icon": "📹",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/camera/camera-doesn-t-work-in-windows",
+    "diagnostic": "diagnostics.html#camera-test",
+    "related": [
+      55,
+      12,
+      52
+    ],
+    "ru": {
+      "title": "Веб-камера Windows показывает чёрный экран",
+      "description": "Проверь шторку и освещение, отличи сбой камеры от проблем с доступом в одном приложении.",
+      "intro": "Чёрная картинка и отсутствие камеры в списке устройств — разные симптомы. Сначала проверь, открывается ли видео в системной «Камере».",
+      "version": "Пункты меню могут отличаться между Windows 10 и 11. Сначала проверь встроенную камеру отдельно от внешней.",
+      "steps": [
+        [
+          "Убери физические препятствия",
+          "Открой шторку, если она есть, и проверь освещение. Проверь клавишу отключения камеры, если она отмечена на клавиатуре. У внешней камеры сначала переподключи обычный исправный кабель напрямую."
+        ],
+        [
+          "Открой системное приложение «Камера»",
+          "Закрой Zoom, Teams и другие программы, которые могут использовать камеру. Открой «Камеру» из меню «Пуск». Если изображение есть, не переустанавливай драйвер: сначала проверь ту программу, где экран чёрный."
+        ],
+        [
+          "Проверь выбранную камеру и разрешение",
+          "В настройках программы выбери нужную камеру, а не виртуальный источник. В Windows 11 открой «Параметры → Конфиденциальность и безопасность → Камера» и проверь доступ для нужной программы или класса классических приложений. В браузере проверь разрешение для конкретного сайта."
+        ],
+        [
+          "Сравни другой порт или устройство",
+          "Если внешняя камера тёмная во всех приложениях, проверь другой USB-порт. Если есть возможность, проверь её на другом компьютере. Запиши, видит ли система устройство, появляется ли индикатор и есть ли разница между портами."
+        ]
+      ],
+      "checks": [
+        [
+          "Индикатор горит, а видео чёрное",
+          "Проверь крышку объектива, освещение и выбранный источник. На ярком свету сравни системную «Камеру» и программу звонков. Не включай камеру на незнакомом сайте для проверки."
+        ],
+        [
+          "Изображение есть только в системной «Камере»",
+          "Проблема вероятнее связана с выбранной камерой или разрешением конкретного приложения. Не меняй доступ для всех сайтов. После проверки закрой ненужные вкладки с камерой."
+        ],
+        [
+          "Доступом управляет организация",
+          "На рабочем или школьном компьютере разрешение может быть заблокировано администратором. Передай ему название программы и результат теста в системной «Камере»."
+        ]
+      ],
+      "safe": "Для первой проверки не отключай защиту Windows, не устанавливай драйвер с непроверенного сайта и не разбирай камеру."
+    },
+    "en": {
+      "title": "The Windows webcam shows a black picture",
+      "description": "Check the shutter and lighting and tell one app’s permission problem from a camera problem.",
+      "intro": "A black image and a webcam missing from the device list are different symptoms. Start by testing the system Camera app.",
+      "version": "Settings can vary between Windows 10 and Windows 11. Test a built-in camera separately from any external one.",
+      "steps": [
+        [
+          "Check physical obstructions",
+          "Open the privacy shutter if your camera has one and check the lighting. Check for a camera toggle key. For an external camera, first reconnect a known-good cable directly."
+        ],
+        [
+          "Open the Windows Camera app",
+          "Close your calling apps and other programs that may use the camera. Open Camera from Start. If it shows an image, check the affected app before reinstalling a driver."
+        ],
+        [
+          "Check the selected camera and permission",
+          "Select the real camera in the app, not a virtual input. In Windows 11 check Settings → Privacy & security → Camera for the relevant app or the desktop-app setting. In a browser check only that site’s permission."
+        ],
+        [
+          "Try a different port or computer",
+          "If an external camera is black in every app, try a different USB port. Test on another computer if possible. Note whether Windows detects it, whether its indicator lights up and whether ports behave differently."
+        ]
+      ],
+      "checks": [
+        [
+          "The indicator turns on but the picture is black",
+          "Check the cover, lighting and selected source. In good light compare Camera with your calling app. Avoid granting access to unfamiliar sites."
+        ],
+        [
+          "Only the system Camera app shows an image",
+          "Review the affected app’s selected camera and permissions. Do not change permissions for all sites. Close tabs with camera access when finished."
+        ],
+        [
+          "An organization manages the setting",
+          "A school or work device may have a policy that controls camera access. Report the app name and system Camera result to the administrator."
+        ]
+      ],
+      "safe": "Do not disable Windows protection, install an unverified driver or open the camera enclosure for these first checks."
+    }
   }
 ]
