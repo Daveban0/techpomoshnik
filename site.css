@@ -191,6 +191,18 @@ html[data-theme="dark"] .guide-audio-button.secondary{background:#1b2a3e;color:#
 .site-nav-search input:focus-visible,.site-nav-search button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
 @media(max-width:520px){.site-nav-search input{width:170px;min-width:120px}.site-nav-search button{padding:8px 10px}}
 
+/* The guided view is rendered after choosing a symptom; keep those nested controls dark too. */
+#guided-check .action{min-height:44px;box-sizing:border-box}
+#detail-screen .related-list a{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+html[data-theme="dark"] #detail-screen .check-item{background:#192941;border-color:#4f6487;color:#e9f1ff}
+html[data-theme="dark"] #detail-screen .check-item span{color:#bfd0e8}
+html[data-theme="dark"] #detail-screen .check-item.done{background:#19362d;border-color:#537f70}
+html[data-theme="dark"] #detail-screen .check-item.done strong{color:#d8f2e6}
+html[data-theme="dark"] #detail-screen :is(.check-progress,.more-steps){color:#c2d2e9}
+html[data-theme="dark"] #detail-screen .more-box summary{color:#bdd8ff}
+html[data-theme="dark"] #detail-screen .related-list a{background:#213652;border-color:#607da6;color:#c9e0ff}
+html[data-theme="dark"] #detail-screen .related-list a:hover{background:#2c4870;border-color:#8aadda}
+
 /* Global dark theme: respects the device preference and can be overridden by the visitor. */
 html[data-theme="dark"]{
   color-scheme:dark!important;

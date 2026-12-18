@@ -6,6 +6,7 @@ const stopWords={
 };
 const synonymGroups={
  ru:[
+  {aliases:["нет карты маршрута","часы не пишут gps","часы не записали трек","нет маршрута прогулки"],terms:["карта","gps","маршрут","часы"],preferred:["без карты маршрута","на карте нет маршрута"]},
   {aliases:["наушники подключены нет звука","наушники подключены но звука нет","блютуз без звука"],terms:["наушники","звук","вывод"],preferred:["bluetooth наушники подключены"]},
   {aliases:["фантомные касания","тачскрин не реагирует","не работает сенсор","мертвая зона экрана"],terms:["тачскрин","касания"],preferred:["тачскрин пропускает","android пропускает касания"]},
   {aliases:["флешку просит отформатировать","флешка не видна","флешка raw"],terms:["usb","накопитель","форматировать"],preferred:["просит ее отформатировать"]},
@@ -39,6 +40,7 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
+  {aliases:["watch no gps route","workout has no map","watch route missing"],terms:["route","map","watch","workout"],preferred:["watch saved a workout"]},
   {aliases:["bluetooth connected no sound","headphones connected but no sound","bluetooth headphones silent"],terms:["bluetooth","headphones","output"],preferred:["bluetooth headphones connect but windows"]},
   {aliases:["ghost touches","touchscreen dead zone","touchscreen not responding"],terms:["touchscreen","touches","taps"],preferred:["touchscreen misses","android misses touches"]},
   {aliases:["usb drive not showing","windows asks to format usb","usb drive is raw"],terms:["usb drive","format","windows"],preferred:["cannot see a usb drive"]},

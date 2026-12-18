@@ -544,7 +544,7 @@
     "platform": "windows",
     "icon": "🎧",
     "source": "https://support.microsoft.com/en-us/windows/hardware/bluetooth/fix-bluetooth-connected-but-no-sound-issue-on-windows",
-    "diagnostic": "diagnostics.html?device=Windows&issue=pc-audio",
+    "diagnostic": "diagnostics.html?device=Windows&issue=pc-bluetooth-audio",
     "related": [
       20,
       6,
@@ -724,7 +724,7 @@
     "platform": "smartwatch",
     "icon": "🧭",
     "source": "https://support.google.com/googlehealth/answer/14225688?hl=en",
-    "diagnostic": "diagnostics.html#guided-check",
+    "diagnostic": "diagnostics.html?device=%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5+%D1%87%D0%B0%D1%81%D1%8B&issue=watch-workout-map",
     "related": [
       45,
       26,
