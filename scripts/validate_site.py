@@ -201,7 +201,7 @@ def check_guide_pairs() -> None:
 
 
 def check_internal_links() -> None:
-    html_files = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts and "android-app" not in p.parts)
+    html_files = sorted(p for p in ROOT.rglob("*.html") if not {".git", "android-app", "node_modules"}.intersection(p.parts))
     broken: list[str] = []
     for path in html_files:
         relative = path.relative_to(ROOT).as_posix()
@@ -223,7 +223,7 @@ def check_primary_navigation() -> None:
     error_count = len(errors)
     html_files = sorted(
         path for path in ROOT.rglob("*.html")
-        if ".git" not in path.parts and "android-app" not in path.parts and path.name not in {"404.html", "offline.html", "google2b81bcbe55b36764.html"}
+        if not {".git", "android-app", "node_modules"}.intersection(path.parts) and path.name not in {"404.html", "offline.html", "google2b81bcbe55b36764.html"}
     )
     required = {
         "ru": ("Инструкции", "Диагностика", "Приложения", "Устройства", "О проекте"),
@@ -286,7 +286,7 @@ def check_primary_navigation() -> None:
     theme_script_content = read_text("site-theme.js")
     for marker, description in (
         ('document.addEventListener("click", event =>', "delegated theme toggle handler"),
-        ('localStorage.setItem(themeKey, nextTheme)', "persistent theme preference"),
+        ('localStorage.setItem(themeKey, savedTheme)', "persistent theme preference"),
         ('button.textContent = label', "visible theme action label updates"),
         ('english ? "Light theme" : "Светлая тема"', "light-theme action label"),
         ('english ? "Dark theme" : "Тёмная тема"', "dark-theme action label"),

@@ -335,6 +335,17 @@
     window.addEventListener("techpomoshnik-theme-change", syncTheme);
     themePanel.append(themeLabel, themeMode, themeStatus);
     menu.append(themePanel);
+    if (sharedTheme) {
+      const outlines = doc.createElement("button");
+      outlines.type = "button";
+      outlines.className = "app-more-item app-outline-choice";
+      outlines.textContent = en ? "Stronger outlines" : "Чётче границы";
+      const sync = () => outlines.setAttribute("aria-pressed", String(sharedTheme.getStrongerOutlines()));
+      sync();
+      outlines.addEventListener("click", () => sharedTheme.setStrongerOutlines(!sharedTheme.getStrongerOutlines()));
+      window.addEventListener("techpomoshnik-outlines-change", sync);
+      menu.append(outlines);
+    }
     syncTheme();
     doc.body.append(backdrop, menu);
     if (!sharedTheme && media.addEventListener) {

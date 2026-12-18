@@ -27,23 +27,33 @@ function boot({ language = "ru", systemDark = false, storedTheme = null, storage
     addEventListener(name, callback) { mediaListeners[name] = callback; }
   };
   const window = {
-    matchMedia() { return media; },
+    matchMedia(query) { return query.includes("prefers-contrast") ? { matches: false } : media; },
     addEventListener() {},
     localStorage: {
       getItem(key) { if (storageBlocked) throw new Error("blocked"); return values.get(key) || null; },
-      setItem(key, value) { if (storageBlocked) throw new Error("blocked"); values.set(key, value); }
+      setItem(key, value) { if (storageBlocked) throw new Error("blocked"); values.set(key, value); },
+      removeItem(key) { if (storageBlocked) throw new Error("blocked"); values.delete(key); }
     }
   };
   vm.runInNewContext(source, { window, document });
   listeners.DOMContentLoaded?.();
   const click = () => listeners.click({ target: { closest: selector => selector === "#themeToggle" ? button : null } });
-  return { root, button, click, mediaListeners, values };
+  return { root, button, click, mediaListeners, values, settings: window.TechPomoshnikTheme };
 }
 
 const ru = boot();
 assert.equal(ru.button.textContent, "Тёмная тема", "light mode offers the action to switch to dark");
 assert.equal(ru.button.attrs["aria-label"], "Тёмная тема", "accessible name matches the light-theme action");
 assert.equal(ru.button.attrs["aria-pressed"], "false");
+ru.settings.setPreference("system");
+assert.equal(ru.root.dataset.themePreference, "system");
+assert.equal(ru.values.has("techpomoshnik-theme"), false);
+ru.settings.setStrongerOutlines(true);
+assert.equal(ru.root.dataset.strongerOutlines, "true");
+assert.equal(ru.values.get("techpomoshnik-stronger-outlines"), "true");
+ru.settings.setStrongerOutlines(false);
+assert.equal(ru.root.dataset.strongerOutlines, "false");
+assert.equal(ru.values.has("techpomoshnik-stronger-outlines"), false);
 ru.click();
 assert.equal(ru.root.dataset.theme, "dark");
 assert.equal(ru.button.textContent, "Светлая тема", "dark mode offers the action to switch back to light");

@@ -79,6 +79,8 @@ html.app-shell .app-theme-choice select{min-width:0;width:100%;min-height:44px;p
 html.app-shell .app-theme-choice small{grid-column:2;color:var(--app-muted);font-weight:560}
 html.app-shell .app-theme-choice select:focus-visible{outline:2px solid var(--home-focus);outline-offset:2px}
 @media(forced-colors:active){html.app-shell .app-theme-choice select:focus-visible{outline-color:Highlight}}
+html.app-shell .app-outline-choice{grid-column:1/-1;gap:8px;text-align:start;padding-block:9px;cursor:pointer}
+html.app-shell .app-outline-choice[aria-pressed="true"]::before{content:"✓";font-weight:800}
 html.app-shell .app-more-item svg{width:20px;height:20px;flex:0 0 20px;margin-right:8px;stroke:#9db8ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html.app-shell .app-more-backdrop{position:fixed;z-index:85;inset:0;background:#02071680;display:none}
 html.app-shell .app-more-backdrop.is-open{display:block}

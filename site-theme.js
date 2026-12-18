@@ -38,6 +38,7 @@ for (const type of ["pageswap", "pagereveal"]) {
 (() => {
   "use strict";
   const themeKey = "techpomoshnik-theme";
+  const contrastKey = "techpomoshnik-stronger-outlines";
   const textSizeKey = "techpomoshnik-text-size";
   const textSizes = [90, 100, 110, 120, 130];
   const root = document.documentElement;
@@ -61,6 +62,9 @@ for (const type of ["pageswap", "pagereveal"]) {
     }
   };
   const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const contrastMedia = window.matchMedia("(prefers-contrast: more)");
+  let strongerOutlines = false;
+  try { strongerOutlines = window.localStorage.getItem(contrastKey) === "true"; } catch (_) {}
   let textSize = 100;
   try {
     const savedSize = Number(window.localStorage.getItem(textSizeKey));
@@ -103,9 +107,27 @@ for (const type of ["pageswap", "pagereveal"]) {
     } catch (_) {}
     applyTheme(savedTheme || (media.matches ? "dark" : "light"));
   };
+  const syncOutlines = () => {
+    root.dataset.strongerOutlines = String(strongerOutlines || contrastMedia.matches);
+    const outline = document.getElementById("readingOutlines");
+    if (outline) outline.setAttribute("aria-pressed", String(strongerOutlines));
+    if (typeof window.CustomEvent === "function" && typeof window.dispatchEvent === "function") {
+      window.dispatchEvent(new window.CustomEvent("techpomoshnik-outlines-change"));
+    }
+  };
+  const selectOutlines = checked => {
+    strongerOutlines = checked === true;
+    try {
+      if (strongerOutlines) window.localStorage.setItem(contrastKey, "true");
+      else window.localStorage.removeItem(contrastKey);
+    } catch (_) {}
+    syncOutlines();
+  };
   window.TechPomoshnikTheme = Object.freeze({
     setPreference: selectTheme,
-    getPreference: () => savedTheme || "system"
+    getPreference: () => savedTheme || "system",
+    setStrongerOutlines: selectOutlines,
+    getStrongerOutlines: () => strongerOutlines
   });
 
   function setupSystemThemeControl() {
@@ -120,6 +142,14 @@ for (const type of ["pageswap", "pagereveal"]) {
     reset.setAttribute("aria-pressed", String(savedTheme === null));
     reset.addEventListener("click", () => selectTheme("system"));
     toggle.insertAdjacentElement("afterend", reset);
+    const outlines = document.createElement("button");
+    outlines.id = "readingOutlines";
+    outlines.className = "theme-system";
+    outlines.type = "button";
+    outlines.textContent = english ? "Stronger outlines" : "Чётче границы";
+    outlines.setAttribute("aria-pressed", String(strongerOutlines));
+    outlines.addEventListener("click", () => selectOutlines(!strongerOutlines));
+    reset.insertAdjacentElement("afterend", outlines);
   }
 
   function setupTextSizeControls() {
@@ -218,6 +248,7 @@ for (const type of ["pageswap", "pagereveal"]) {
   }
 
   applyTheme(savedTheme || (media.matches ? "dark" : "light"));
+  syncOutlines();
 
   // Delegate rather than binding directly so the toggle remains reliable on every static page.
   document.addEventListener("click", event => {
@@ -244,6 +275,10 @@ for (const type of ["pageswap", "pagereveal"]) {
   }
 
   window.addEventListener("storage", event => {
+    if (event.key === contrastKey || event.key === null) {
+      strongerOutlines = event.newValue === "true";
+      syncOutlines();
+    }
     if (event.key === textSizeKey || event.key === null) {
       let nextSize = 100;
       try {
@@ -271,4 +306,5 @@ for (const type of ["pageswap", "pagereveal"]) {
       if (!savedTheme) applyTheme(event.matches ? "dark" : "light");
     });
   }
+  contrastMedia.addEventListener?.("change", syncOutlines);
 })();

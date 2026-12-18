@@ -1,0 +1,190 @@
+#!/usr/bin/env node
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const chromium = require("@sparticuz/chromium");
+const puppeteer = require("puppeteer-core");
+
+const root = path.resolve(__dirname, "..");
+const bundled = path.join(root, "android-app/app/src/main/assets/site");
+const mime = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
+const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "guide-06.html"];
+const minimum = 4.5;
+
+function serve() {
+  const server = http.createServer((req, res) => {
+    try {
+      const relative = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+      const base = relative.startsWith("/apk/") ? bundled : root;
+      const file = path.resolve(base, relative.replace(/^\/(apk|site)\//, ""));
+      if (!/^\/(apk|site)\//.test(relative) || !file.startsWith(base + path.sep)) return res.writeHead(404).end();
+      fs.readFile(file, (error, bytes) => {
+        if (error) return res.writeHead(404).end();
+        res.writeHead(200, { "Content-Type": mime[path.extname(file)] || "application/octet-stream" }).end(bytes);
+      });
+    } catch {
+      res.writeHead(400).end();
+    }
+  });
+  return new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", () => resolve(server));
+  });
+}
+
+// Check actual computed foreground, opaque background and touch target geometry.
+// Axe does not evaluate every gradient or state. These highlighted controls have
+// solid surfaces in the Android shell, so transparent/unknown pairs fail here.
+async function assertAndroidHomePairs(page) {
+  const pairs = await page.evaluate(() => {
+    const luminance = color => color.slice(0, 3).map(value => {
+      const c = value / 255;
+      return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+    }).reduce((result, channel, index) => result + channel * [.2126, .7152, .0722][index], 0);
+    const parse = color => color.match(/[\d.]+/g)?.map(Number) || [];
+    return [...document.querySelectorAll(".hero-platforms>p,.hero-platforms a:not(.hero-web-offline),.case-entry-point>a")].map(el => {
+      const foreground = parse(getComputedStyle(el).color);
+      let background = [];
+      for (let node = el; node; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        const rgb = parse(style.backgroundColor);
+        if (style.backgroundImage !== "none" || rgb[3] > 0 && rgb[3] < 1) break;
+        if (rgb.length === 3 || rgb[3] === 1) { background = rgb; break; }
+      }
+      const a = luminance(foreground), b = luminance(background);
+      const ratio = foreground.length >= 3 && background.length >= 3 ? (Math.max(a,b)+.05)/(Math.min(a,b)+.05) : 0;
+      return { label: el.textContent.trim(), ratio, height: el.getBoundingClientRect().height, link: el.tagName === "A" };
+    });
+  });
+  assert.equal(pairs.length, 6, "Expected shortcut heading, four links and journal");
+  for (const pair of pairs) {
+    assert.ok(pair.ratio >= minimum, `${pair.label}: ${pair.ratio.toFixed(2)}:1 < ${minimum}:1`);
+    if (pair.link) assert.ok(pair.height >= 44, `${pair.label}: target is ${pair.height}px tall`);
+  }
+}
+
+async function auditPage(page, url, name, platform, mobile) {
+  const result = await page.goto(url + name, { waitUntil: "load" });
+  assert.equal(result.status(), 200, name);
+  // CSS is exercised normally; bypass CSP only in this local test to attach axe.
+  await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  const failures = await page.evaluate(async () => {
+    const audit = await axe.run(document, { runOnly: ["color-contrast"] });
+    return audit.violations.flatMap(v => v.nodes.map(n => `${n.target.join(" ")}: ${n.any[0]?.data?.contrastRatio || "?"}:1`));
+  });
+  assert.deepEqual(failures, [], name);
+  if (mobile && name === "index.html") {
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), await page.evaluate(() => innerWidth));
+    if (platform === "apk") {
+      await assertAndroidHomePairs(page);
+      await page.keyboard.press("Tab");
+      await page.focus(".hero-platforms a");
+      const focusRing = await page.$eval(".hero-platforms a", a => [getComputedStyle(a).outlineStyle, getComputedStyle(a).outlineWidth]);
+      assert.equal(focusRing[0], "solid");
+      assert.ok(parseFloat(focusRing[1]) >= 2);
+    }
+  }
+}
+
+async function checkReadingSettings(browser, origin) {
+  for (const [platform, locale] of [["site", ""], ["apk", ""], ["apk", "en/"]]) {
+    const context = await browser.createBrowserContext();
+    try {
+      const p = await context.newPage();
+      await p.setViewport({ width:393, height:850, isMobile:true, hasTouch:true });
+      const media = theme => p.emulateMediaFeatures([{ name:"prefers-color-scheme",value:theme },{ name:"prefers-reduced-motion",value:"reduce" }]);
+      await media("light");
+      const home = `${origin}/${platform}/${locale}index.html`;
+      await p.goto(home,{ waitUntil:"load" });
+      if (platform === "apk") {
+        await p.click(".app-tab[href='#app-more']");
+        assert.equal(await p.$eval("#app-theme-mode",e=>e.value),"system");
+        await p.select("#app-theme-mode","dark");
+      } else {
+        await p.click(".mobile-nav-toggle");
+        await p.click("#themeToggle");
+      }
+      assert.equal(await p.$eval("html", e=>e.dataset.theme),"dark");
+      const stronger = platform === "apk" ? ".app-outline-choice" : "#readingOutlines";
+      await p.click(stronger);
+      assert.equal(await p.$eval("html",e=>e.dataset.strongerOutlines),"true");
+      const claim = ".hero-platforms a:not(.hero-web-offline)";
+      assert.match(await p.$eval(claim,e=>getComputedStyle(e).boxShadow),/inset/);
+      await p.reload({ waitUntil:"load" });
+      assert.equal(await p.$eval("html",e=>e.dataset.themePreference),"dark");
+      assert.equal(await p.$eval("html",e=>e.dataset.strongerOutlines),"true");
+      if (platform === "apk") {
+        await p.click(".app-tab[href='#app-more']");
+        await p.select("#app-theme-mode","system");
+      } else {
+        await p.click(".mobile-nav-toggle");
+        await p.click("#themeSystem");
+      }
+      assert.equal(await p.$eval("html",e=>e.dataset.theme),"light");
+      assert.equal(await p.evaluate(()=>localStorage.getItem("techpomoshnik-theme")),null);
+      await media("dark");
+      await p.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
+      await p.click(stronger);
+      assert.equal(await p.$eval("html",e=>e.dataset.strongerOutlines),"false");
+      assert.equal(await p.evaluate(()=>localStorage.getItem("techpomoshnik-stronger-outlines")),null);
+    } finally { await context.close(); }
+  }
+}
+
+async function main() {
+  assert.ok(fs.existsSync(path.join(bundled, "index.html")), "Run python android-app/sync_site.py first");
+  const server = await serve();
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      executablePath: process.env.CHROME_BIN || await chromium.executablePath(),
+      args: [...chromium.args.filter(arg => arg !== "--single-process"), "--disable-dev-shm-usage"],
+      headless: true
+    });
+    const jobs = [];
+    for (const platform of ["site", "apk"]) {
+      for (const theme of ["light", "dark"]) {
+        for (const locale of ["", "en/"]) jobs.push({ platform, theme, locale, width: theme === "light" ? 393 : 320 });
+      }
+    }
+    jobs.push({ platform:"site", theme:"dark", locale:"", width:1280, names:["index.html"] });
+    const failures = [];
+    let count = 0;
+    await Promise.all(Array.from({ length: 2 }, async () => {
+      while (jobs.length) {
+        const { platform, theme, locale, width, names = pages } = jobs.shift();
+        const context = await browser.createBrowserContext();
+        try {
+          const p = await context.newPage();
+          const mobile = width < 500;
+          await p.setBypassCSP(true);
+          await p.setViewport({ width, height: 850, isMobile: mobile, hasTouch: mobile });
+          await p.emulateMediaFeatures([{ name:"prefers-color-scheme", value:theme }, { name:"prefers-reduced-motion", value:"reduce" }]);
+          await p.setRequestInterception(true);
+          p.on("request", req => {
+            const u = req.url();
+            void (u.startsWith(origin + "/") || u.startsWith("data:") || u.startsWith("blob:") ? req.continue() : req.abort()).catch(() => {});
+          });
+          const address = `${origin}/${platform}/${locale}`;
+          for (const name of names) {
+            try { await auditPage(p, address, name, platform, mobile); count++; }
+            catch (error) { failures.push(`${platform}/${locale}${name} ${theme} ${width}: ${error.message}`); }
+          }
+        } finally { await context.close(); }
+      }
+    }));
+    if (failures.length) throw Error(failures.join("\n"));
+    await checkReadingSettings(browser, origin);
+    console.log(`PASS: ${count} rendered page/theme checks. Android shortcuts and journal meet 4.5:1 with 44px touch targets.`);
+    console.log("PASS: manual and system themes and stronger outlines persist and can be reversed in web and Android views.");
+  } finally {
+    try { await browser?.close(); }
+    finally { await new Promise(resolve => server.close(resolve)); }
+  }
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });

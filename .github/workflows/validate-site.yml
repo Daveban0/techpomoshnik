@@ -38,6 +38,9 @@ jobs:
       - name: Audit accessibility in website and Android pages
         run: npm run test:accessibility
 
+      - name: Check computed contrast, touch targets and reading settings in Chromium
+        run: npm run test:rendered-contrast
+
       - name: Test Android touch, Bluetooth audio and watch-workout diagnostic routes
         run: node scripts/test_diagnostics_new_problems.js
 

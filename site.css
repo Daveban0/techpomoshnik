@@ -1020,3 +1020,27 @@ html[data-theme="dark"] .device-grid .device-count{color:#8de0bd}
 html[data-theme="dark"] .search-wrap label{color:#cad9ef}
 html[data-theme="dark"] #deviceGrid .card li,
 html[data-theme="dark"] .project-about>p{color:#c3d1e7}
+
+/* The optional setting strengthens control edges, not screen-test colors. */
+html[data-stronger-outlines="true"]{
+  --reading-edge:#435e88;
+  --reading-ring:#123c91;
+}
+html[data-theme="dark"][data-stronger-outlines="true"]{
+  --reading-edge:#acc7ed;
+  --reading-ring:#c2daff;
+}
+html[data-stronger-outlines="true"] :is(
+  .hero-platforms a,.quick-guides a,.site-nav-search input,.search input,.app-search-box input,
+  .theme-system,.theme-toggle,.app-theme-choice select,.app-outline-choice,.case-entry-point>a,
+  .device-compare-fields select,.diagnostic-tool-filters button,[data-tools-query],[data-tools-category],[data-tools-access]
+){
+  box-shadow:inset 0 0 0 1px var(--reading-edge)!important;
+}
+html[data-stronger-outlines="true"] :is(
+  .site-nav-search input,.search input,.app-search-box input,.theme-system,.theme-toggle,.app-theme-choice select,
+  .app-outline-choice,.device-compare-fields select,.case-entry-point>a
+):focus-visible{outline:3px solid var(--reading-ring)!important;outline-offset:3px}
+@media(forced-colors:active){
+  html[data-stronger-outlines="true"] :is(.theme-system,.app-outline-choice,.case-entry-point>a,.hero-platforms a){border-color:ButtonText}
+}

@@ -193,7 +193,7 @@ async function main() {
   }
 
   try {
-    await Promise.all(Array.from({ length: 8 }, worker));
+    await Promise.all(Array.from({ length: 4 }, worker));
   } finally {
     await new Promise(resolve => server.close(resolve));
   }
