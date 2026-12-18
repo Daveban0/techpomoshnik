@@ -26,3 +26,13 @@ The GitHub Actions workflow builds the same APK and uploads it as the `TechPomos
 Prepare one public Android version after every three website updates published from `main`. Count one production website change per first-parent commit, even if it changes both languages or includes several files. Docs, CI, Android-only changes and cache-version-only edits do not count. The current cycle starts after the camera test commit; Actions shows the progress in the build summary.
 
 Public release is paused until a stable signing key is under the owner's control and the new APK can be installed **over** the previous compatible version without deleting it. Verify this in an emulator with a saved note and a favorite. Do not send signing keys or passwords through chat, upload them as artifacts, or commit them. If the previous key cannot be recovered, agree on a one-time migration and backup before publishing with a new key. Move the `START` checkpoint in `release_cadence.py` only after a public release passes these checks.
+
+### Check a candidate before any publication
+
+With Android SDK Build Tools on the path (or specify their executable paths explicitly):
+
+```sh
+python3 android-app/verify_apk_update.py previous-public.apk candidate.apk
+```
+
+This conservative check rejects changed certificates (including unverified rotation), different package IDs, non-increasing version codes and unrecognized results. A pass is not proof of data retention. On a disposable emulator, install the exact old public APK, save a guide note and a favorite, install the candidate with `adb -s emulator-5554 install -r candidate.apk` without clearing data, reopen it and confirm both entries. Keep the existing public version if any check fails.

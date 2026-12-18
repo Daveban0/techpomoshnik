@@ -28,6 +28,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Test compatibility gate for public APK candidates
+        run: python3 android-app/test_verify_apk_update.py
+
       - name: Test release cycle counting
         run: python3 android-app/test_release_cadence.py
 
