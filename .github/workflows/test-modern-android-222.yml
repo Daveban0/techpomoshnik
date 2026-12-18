@@ -1,0 +1,47 @@
+name: Check the exact Android 1.1.222 on Android 15 and 16
+on:
+  push:
+    branches:
+      - qa/modern-android-222
+    paths:
+      - .github/workflows/test-modern-android-222.yml
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['35', '36']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and verify the exact APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Daveban0/techpomoshnik/actions/artifacts/17229021403 --jq .workflow_run.head_sha | grep -Fx 45496033062daeaca553e30577f5e0e51cc34490
+          gh api repos/Daveban0/techpomoshnik/actions/artifacts/17229021403/zip > artifact.zip
+          printf '%s  artifact.zip\n' 306646f10768ea162ab39fe26ac53eebb0c3a40d047e96d0fa99dd4383b4d771 | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > current.apk
+          printf '%s  current.apk\n' cad72c898e05d2a5203c964233c130b02f908b8ccce021f1646ef818212a34d4 | sha256sum --check
+          python android-app/sync_site.py --check-apk current.apk
+      - name: Test recent Android stock WebView themes, offline use and actual sensors
+        env:
+          CHECK_GUIDE_BROWSING: '1'
+          CHECK_LOCAL_MEDIA: '1'
+          CHECK_SHELL_VERSION: '98'
+          QA_ANDROID_API: ${{ matrix.api }}
+        run: bash android-app/qa/run_native_readability.sh current.apk 1.1.222
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Media-API-${{ matrix.api }}-222-proof
+          path: visual-proof/
+          retention-days: 3
+          if-no-files-found: warn

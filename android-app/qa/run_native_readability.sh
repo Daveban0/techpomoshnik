@@ -7,7 +7,7 @@ sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
 export ANDROID_AVD_HOME="${RUNNER_TEMP:-/tmp}/techpomoshnik-readability-avd"
 export PATH="$sdk/platform-tools:$PATH"
 api="${QA_ANDROID_API:-34}"
-case "$api" in 30|33) image=google_apis ;; 34) image=default ;; *) echo "Unexpected API"; exit 1 ;; esac
+case "$api" in 30|33|35|36) image=google_apis ;; 34) image=default ;; *) echo "Unexpected API"; exit 1 ;; esac
 name=readability$api
 proof="$PWD/visual-proof"
 dir="$ANDROID_AVD_HOME/$name.avd"
