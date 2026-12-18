@@ -23,7 +23,7 @@
 </div></div></header>
 <nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
 <main class="file-wrap" id="main-content" tabindex="-1" data-file-tools>
-<nav class="file-jump" aria-label="Что можно проверить"><a href="#file-details">Размер и тип</a></nav>
+<nav class="file-jump" aria-label="Что можно проверить"><a href="#file-details">Размер и тип</a><a href="#file-checksum">SHA-256</a></nav>
 <section class="file-panel" id="file-details" aria-labelledby="file-title">
 <h2 id="file-title">Размер и тип</h2><p>Выбери свой файл. Страница прочитает размер и первые 32 байта. Она не открывает файл как программу и не показывает его содержимое.</p>
 <noscript><p>Для проверки файла нужен современный браузер с JavaScript.</p></noscript>
@@ -42,6 +42,23 @@
 </div>
 <details class="file-hint"><summary>Как читать результат</summary><p>Совпавшее расширение не доказывает безопасность файла. Не запускай вложения из неизвестных источников. Для сложных форматов первые байты указывают лишь семейство. <a href="guide-48.html">Как безопасно скачивать программы</a>.</p></details>
 </section>
+
+<section class="file-panel" id="file-checksum" aria-labelledby="checksum-title">
+<h2 id="checksum-title">Сверка контрольной суммы SHA-256</h2><p>Сверь скачанный файл с SHA-256, опубликованной в доверенном источнике. Выбери файл выше, затем вычисли контрольную сумму.</p><p>До 64 МиБ. Тест сверяет файл с известной копией; совпадение само по себе не доказывает безопасность.</p>
+<p data-file-hash-unavailable>Для проверки нужен JavaScript, защищённое соединение и браузер с выбором локальных файлов.</p>
+<div data-file-hash-controls hidden>
+<button type="button" class="file-primary" data-file-hash-start disabled>Вычислить SHA-256</button>
+<p data-file-hash-status role="status" aria-live="polite"></p>
+<div data-file-hash-output hidden>
+<label for="file-checksum-actual">Вычисленная контрольная сумма</label>
+<div class="file-actions"><input id="file-checksum-actual" type="text" data-file-hash-value readonly spellcheck="false" autocomplete="off">
+<button type="button" data-file-hash-copy>Скопировать сумму</button></div>
+</div>
+<label for="file-checksum-expected">Ожидаемая SHA-256 (необязательно)</label>
+<input id="file-checksum-expected" type="text" data-file-hash-expected maxlength="180" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="checksum-format">
+<p id="checksum-format">Вставь только 64 шестнадцатеричных символа, без названия файла.</p>
+<p class="file-verdict" data-file-hash-match role="status" aria-live="polite"></p>
+</div></section>
 </main>
 <footer class="file-wrap file-footer"><a href="index.html">Главная</a> · <a href="privacy.html">Конфиденциальность</a></footer>
 </body></html>

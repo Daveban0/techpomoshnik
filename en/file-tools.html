@@ -23,7 +23,7 @@
 </div></div></header>
 <nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
 <main class="file-wrap" id="main-content" tabindex="-1" data-file-tools>
-<nav class="file-jump" aria-label="What you can check"><a href="#file-details">Size and type</a></nav>
+<nav class="file-jump" aria-label="What you can check"><a href="#file-details">Size and type</a><a href="#file-checksum">SHA-256</a></nav>
 <section class="file-panel" id="file-details" aria-labelledby="file-title">
 <h2 id="file-title">Size and type</h2><p>Choose a file you already have. The page reads its size and up to 32 starting bytes. It does not run the file or display its content.</p>
 <noscript><p>File checks require a modern browser with JavaScript.</p></noscript>
@@ -42,6 +42,23 @@
 </div>
 <details class="file-hint"><summary>How to read the result</summary><p>A matching extension does not make a file safe. Do not run unexpected attachments. Some formats share the same first bytes, so this can identify only the family. <a href="guide-48.html">How to download software safely</a>.</p></details>
 </section>
+
+<section class="file-panel" id="file-checksum" aria-labelledby="checksum-title">
+<h2 id="checksum-title">Check a SHA-256 checksum</h2><p>Compare a downloaded file with the SHA-256 published by a trusted source. Select it above, then compute a checksum.</p><p>Up to 64 MiB. This checks the file against a known copy; a match does not prove the file is safe.</p>
+<p data-file-hash-unavailable>This check needs JavaScript, a secure connection and a browser that supports choosing local files.</p>
+<div data-file-hash-controls hidden>
+<button type="button" class="file-primary" data-file-hash-start disabled>Calculate SHA-256</button>
+<p data-file-hash-status role="status" aria-live="polite"></p>
+<div data-file-hash-output hidden>
+<label for="file-checksum-actual">Calculated checksum</label>
+<div class="file-actions"><input id="file-checksum-actual" type="text" data-file-hash-value readonly spellcheck="false" autocomplete="off">
+<button type="button" data-file-hash-copy>Copy checksum</button></div>
+</div>
+<label for="file-checksum-expected">Expected SHA-256 (optional)</label>
+<input id="file-checksum-expected" type="text" data-file-hash-expected maxlength="180" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="checksum-format">
+<p id="checksum-format">Paste only the 64 hexadecimal characters, without the file name.</p>
+<p class="file-verdict" data-file-hash-match role="status" aria-live="polite"></p>
+</div></section>
 </main>
 <footer class="file-wrap file-footer"><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></footer>
 </body></html>

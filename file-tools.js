@@ -22,7 +22,12 @@
     pdf:["pdf"],zip:["zip","apk","aab","jar","docx","xlsx","pptx","odt","ods","odp","epub"],
     seven:["7z"],rar:["rar"],gzip:["gz","tgz"],mz:["exe","dll","scr"],bmff:["mp4","m4a","mov","m4v","heic","heif","avif","3gp"]};
   const getExtension=name=>/\.([a-z0-9]{1,12})$/i.exec(name)?.[1].toLowerCase()??"";
-  window.TechPomoshnikFileTools=Object.freeze({classify,getExtension});
+  const toHex=buffer=>Array.from(new Uint8Array(buffer),byte=>byte.toString(16).padStart(2,"0")).join("");
+  const expectedHex=value=>{
+    const normalized=String(value).replace(/\s/g,"").toLowerCase();
+    return /^[a-f0-9]{64}$/.test(normalized)?normalized:"";
+  };
+  window.TechPomoshnikFileTools=Object.freeze({classify,getExtension,expectedHex,toHex});
   const host=document.querySelector("[data-file-tools]");
   if(!host)return;
   const q=name=>host.querySelector("[data-file-"+name+"]");
@@ -84,4 +89,71 @@
   }
   file.addEventListener("change",()=>load(file.files?.[0]??null));
   clear.addEventListener("click",()=>{file.value="";load(null);status.textContent=copy.selected;file.focus();});
+  const hashButton=q("hash-start"), hashControl=q("hash-controls"), hashStatus=q("hash-status");
+  const hashValue=q("hash-value"), hashOutput=q("hash-output"), hashExpected=q("hash-expected"), match=q("hash-match");
+  if(window.isSecureContext && typeof window.crypto?.subtle?.digest==="function" && hashButton){
+    const maxBytes=64*1024*1024;
+    const H=en?{
+      choose:"Choose a file first.",limit:"This file exceeds the 64 MiB browser limit. Its checksum was not calculated.",
+      working:"Calculating on this device…",ready:"SHA-256 ready.",error:"Could not calculate the checksum. The file was not changed.",
+      invalid:"Enter exactly 64 hexadecimal characters.",
+      equal:"The calculated and expected values match.",diff:"The values differ. Verify the source and the file version before using the download.",
+      copied:"Checksum copied.",manual:"The checksum is selected. Copy it manually."
+    }:{
+      choose:"Сначала выбери файл.",limit:"Файл больше 64 МиБ. Контрольная сумма не вычислялась.",
+      working:"Вычисляем на этом устройстве…",ready:"SHA-256 готова.",error:"Не удалось вычислить сумму. Файл не изменён.",
+      invalid:"Введи ровно 64 шестнадцатеричных символа.",
+      equal:"Вычисленная и ожидаемая суммы совпали.",diff:"Суммы различаются. Перед использованием проверь источник и версию файла.",
+      copied:"Сумма скопирована.",manual:"Сумма выделена. Скопируй её вручную."
+    };
+    let running=false;
+    function verdict(){
+      match.textContent="";
+      delete match.dataset.result;
+      const expected=hashExpected.value.trim();
+      if(!hashValue.value||!expected)return;
+      const normalized=expectedHex(expected);
+      if(!normalized){match.textContent=H.invalid;return;}
+      const same=normalized===hashValue.value;
+      match.dataset.result=same?"match":"different";
+      match.textContent=same?H.equal:H.diff;
+    }
+    function ready(){
+      hashButton.disabled=running||!selected||selected.size>maxBytes;
+      if(!selected)hashStatus.textContent=H.choose;
+      else if(selected.size>maxBytes)hashStatus.textContent=H.limit;
+    }
+    afterSelection.push(()=>{
+      hashValue.value="";hashOutput.hidden=true;
+      hashStatus.textContent="";
+      verdict();ready();
+    });
+    hashButton.addEventListener("click",async()=>{
+      if(running||!selected||selected.size>maxBytes)return;
+      const source=selected,target=revision;
+      running=true;ready();hashValue.value="";hashOutput.hidden=true;verdict();
+      hashStatus.textContent=H.working;
+      try{
+        const bytes=await source.arrayBuffer();
+        if(target!==revision)return;
+        const result=await window.crypto.subtle.digest("SHA-256",bytes);
+        if(target!==revision)return;
+        hashValue.value=toHex(result);hashOutput.hidden=false;
+        hashStatus.textContent=H.ready;verdict();
+      }catch(_){if(target===revision)hashStatus.textContent=H.error;}
+      finally{running=false;ready();}
+    });
+    hashExpected.addEventListener("input",verdict);
+    q("hash-copy").addEventListener("click",async()=>{
+      if(!hashValue.value)return;
+      const selectedHash=hashValue.value;
+      try{
+        await navigator.clipboard.writeText(selectedHash);
+        if(hashValue.value===selectedHash)hashStatus.textContent=H.copied;
+      }catch(_){
+        if(hashValue.value===selectedHash){hashValue.focus();hashValue.select();hashStatus.textContent=H.manual;}
+      }
+    });
+    q("hash-unavailable").hidden=true;hashControl.hidden=false;ready();
+  }
 })();
