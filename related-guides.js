@@ -870,7 +870,8 @@
     67:[2,63,26],
     68:[22,25,51],
     69:[38,66,18],
-    70:[9,41,65]
+    70:[9,41,65],
+    71:[25,58,67]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -946,6 +947,7 @@
       68: ["Как перенести приложения и данные на новый Android", "Начни перенос штатным мастером, проверь кабель и отдельно сверь чаты, входы и файлы."],
       69: ["Тачпад ноутбука Windows не двигает курсор или не нажимает", "Отличи отключённый тачпад от проблем с жестами, настройкой мыши и общим зависанием."],
       70: ["Часы Wear OS показывают неправильное время или часовой пояс", "Сверь время на телефоне и часах. Отличи неправильный часовой пояс от формата 12/24 часа."],
+      71: ["Мелкий текст на Android: как увеличить шрифт и кнопки", "Настрой размер шрифта, масштаб интерфейса или только одно приложение. Проверь результат и узнай, как вернуть прежний вид."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1018,6 +1020,7 @@
       68: ["Move apps and data to a new Android phone", "Use the official setup flow, check the cable, and verify chats, sign-ins and important files separately."],
       69: ["Your Windows laptop touchpad does not move or click", "Tell a disabled touchpad from a gesture setting, an external-mouse option or a frozen PC."],
       70: ["A Wear OS watch shows the wrong time or time zone", "Compare the phone and watch. Distinguish a wrong time zone from the 12- or 24-hour format."],
+      71: ["Small Android text: make font and buttons easier to see", "Adjust text size, display size or a single app, then compare and undo the change if needed."],
     },
   };
   // END RELATED GUIDE PREVIEWS

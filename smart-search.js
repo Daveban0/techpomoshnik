@@ -6,6 +6,9 @@ const stopWords={
 };
 const synonymGroups={
  ru:[
+  // BEGIN READABILITY GUIDES ru
+  {"aliases":["увеличить шрифт на телефоне","текст мелкий на андроиде","мелкие кнопки на андроид","размер шрифта android"],"terms":["шрифт","текст","android"],"preferred":["мелкий текст на android"],"weight":24},
+  // END READABILITY GUIDES ru
   {"aliases":["часы показывают неправильное время","неверный часовой пояс на часах","часы отстают на час","wear os сбилось время"],"terms":["время","часовой пояс","wear os"],"preferred":["wear os показывают не то время","wear os показывают неправильное время"]},
   {"aliases":["не реагирует тачпад ноутбука","тачпад не работает","не работает сенсорная панель","курсор не двигается тачпад"],"terms":["тачпад","курсор","windows"],"preferred":["тачпад windows не двигает","тачпад ноутбука windows не двигает"]},
   {"aliases":["не переносятся данные на новый телефон","не переносятся приложения","новый телефон не копирует данные","перенести данные андроид"],"terms":["перенос","данные","android"],"preferred":["перенести данные на новый android","перенести приложения и данные на новый android"]},
@@ -46,6 +49,9 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
+  // BEGIN READABILITY GUIDES en
+  {"aliases":["increase phone font","android text too small","make android buttons bigger","android display too small"],"terms":["font","text","android"],"preferred":["small android text"],"weight":24},
+  // END READABILITY GUIDES en
   {"aliases":["watch wrong time","wear os time zone wrong","wear os watch wrong time","watch off by one hour"],"terms":["watch","time zone","wear os"],"preferred":["wear os watch shows the wrong time"]},
   {"aliases":["windows touchpad does not move","trackpad not clicking","laptop touchpad not working","touchpad pointer frozen"],"terms":["touchpad","pointer","windows"],"preferred":["windows touchpad does not move","windows laptop touchpad does not move"]},
   {"aliases":["apps missing after android transfer","copy android apps and data","data not transferring to new android","apps not copied to new phone"],"terms":["transfer","apps","data"],"preferred":["apps or data are missing after a move","move apps and data to a new android phone"]},

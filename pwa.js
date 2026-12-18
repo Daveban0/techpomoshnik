@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 70; // synced with guide inventory
+  const GUIDE_TOTAL = 71; // synced with guide inventory
   const english = document.documentElement.lang === "en";
   const button = document.getElementById("installSite");
   const status = document.getElementById("installStatus");

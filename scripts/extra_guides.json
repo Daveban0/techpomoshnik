@@ -1798,5 +1798,95 @@
       ],
       "safe": "Do not factory reset the watch to change the display format. Until the clock is verified, use another device for important reminders."
     }
+  },
+  {
+    "id": 71,
+    "platform": "android",
+    "icon": "🔎",
+    "source": "https://support.google.com/accessibility/android/answer/11183305",
+    "diagnostic": "diagnostics.html#screen-test",
+    "related": [
+      25,
+      58,
+      67
+    ],
+    "ru": {
+      "title": "Мелкий текст на Android: как увеличить шрифт и кнопки",
+      "description": "Настрой размер шрифта, масштаб интерфейса или только одно приложение. Проверь результат и узнай, как вернуть прежний вид.",
+      "intro": "Открой «Настройки» и то приложение, где плохо видно. Если в настройках всё читается, начни с самого приложения, а не с системной яркости или сброса телефона.",
+      "version": "На Android 13 и новее Google описывает отдельные настройки размера шрифта и интерфейса. У производителей названия и расположение отличаются, поэтому удобнее искать по словам.",
+      "steps": [
+        [
+          "Сначала определи, где мелкий текст",
+          "Сравни одну и ту же задачу в системных «Настройках» и в нужном приложении. Если проблема только в браузере или читалке, начни с настройки масштаба или шрифта там. В приложении Техпомощник размер текста меняется через «Ещё»."
+        ],
+        [
+          "Увеличь только шрифт",
+          "В поиске настроек введи «Размер шрифта». Запомни исходное значение, передвинь ползунок на один шаг и открой экран, где читалось хуже всего. Некоторые приложения не поддерживают системный размер."
+        ],
+        [
+          "Если мелкие и кнопки, измени масштаб",
+          "Найди «Размер отображения» или «Масштаб экрана». Прибавь один шаг и проверь, что нужные кнопки видны, а длинные строки можно прокрутить. Не меняй одновременно и размер шрифта, и масштаб: так проще понять, что помогло."
+        ],
+        [
+          "Если размер нормальный, проверь различимость",
+          "Выбери светлую или тёмную тему по тому, на какой текст различим лучше. Если есть настройка жирного шрифта, проверь её отдельно. В Техпомощнике можно включить «Чётче границы», чтобы удобнее видеть края кнопок."
+        ]
+      ],
+      "checks": [
+        [
+          "Увеличилось не везде",
+          "Системный шрифт может не влиять на отдельное приложение. Проверь его собственные параметры и, если нужно, повтори действие в другом приложении для сравнения."
+        ],
+        [
+          "Стало неудобно помещать текст",
+          "Верни только последнее изменение. Если настройки показывают «Сбросить настройки» внутри раздела шрифта и отображения, это сброс параметров вида, а не телефона. Не выбирай заводской сброс устройства."
+        ],
+        [
+          "Одни и те же полосы видны во всех приложениях",
+          "Открой встроенную проверку экрана и не дави на стекло. Системная тема и размер шрифта не исправляют дефект матрицы."
+        ]
+      ],
+      "safe": "Не устанавливай сторонний «улучшатель экрана» и не выдавай ему доступ к специальным возможностям ради базового увеличения текста. Начни со встроенных настроек."
+    },
+    "en": {
+      "title": "Small Android text: make font and buttons easier to see",
+      "description": "Adjust text size, display size or a single app, then compare and undo the change if needed.",
+      "intro": "Open Android Settings and the app that is hard to read. If Settings looks fine, check that app before changing the whole phone.",
+      "version": "Settings can vary. Google documents separate font and display sizes for recent Android releases. Manufacturers may use different names or locations; use Settings search.",
+      "steps": [
+        [
+          "Work out what is too small",
+          "Compare Settings with the affected app. For one browser or reader, check its own zoom or text preferences first. In the Tech Helper Android app, the More menu includes a reading text-size control."
+        ],
+        [
+          "Increase text only",
+          "Search Settings for Font size. Note the original notch and move one step. Reopen the view that was hardest to read. Some apps do not honor the system text-size setting."
+        ],
+        [
+          "Use display size for small buttons as well",
+          "Search Settings for Display size and increase it one step. Check whether controls still fit, long text wraps and the screen still scrolls. Change one setting at a time."
+        ],
+        [
+          "If the size is right, check contrast",
+          "Compare the light and dark themes. Try bold text separately if available. Tech Helper also offers Stronger outlines for supported controls."
+        ]
+      ],
+      "checks": [
+        [
+          "Only some apps changed",
+          "Try the affected app’s own settings and compare it with a separate app. Not every app respects Android font size."
+        ],
+        [
+          "Less fits on the screen",
+          "Revert the last change. Reset settings within the font/display section can restore the original appearance preferences, but do not choose a phone factory reset."
+        ],
+        [
+          "Identical lines appear in all apps",
+          "Use the screen check without pressing on the glass. A display defect will not disappear when changing the theme or text size."
+        ]
+      ],
+      "safe": "Use the built-in features before installing a display utility or granting an app accessibility control."
+    }
   }
 ]
