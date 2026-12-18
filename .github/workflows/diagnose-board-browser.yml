@@ -1,0 +1,25 @@
+name: Compare board helper behavior in Chromium builds
+on:
+  push:
+    branches:
+      - qa/overnight-board-browser-debug
+    paths:
+      - .github/workflows/diagnose-board-browser.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Record actual runner Chrome and bundled Chromium interaction
+        run: |
+          system="$(command -v google-chrome || command -v chromium)"
+          "$system" --version
+          CHROME_BIN="$system" node scripts/diagnose_board_browser.cjs || true
+          node scripts/diagnose_board_browser.cjs
