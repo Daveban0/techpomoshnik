@@ -854,7 +854,8 @@
     57:[20,6,13],
     58:[12,2,51],
     59:[45,26,24],
-    60:[31,37,54]
+    60:[31,37,54],
+    61:[3,7,55]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -920,6 +921,7 @@
       58: ["Android пропускает касания или нажимает сам", "Сравни сетку касаний, работу без зарядки и поведение в разных приложениях, не стирая данные."],
       59: ["Часы записали тренировку, но на карте нет маршрута", "Отличи потерю GPS от проблемы с синхронизацией и проверь короткую прогулку без общего сброса часов."],
       60: ["Как проверить скачанный файл по SHA-256", "Сверь контрольную сумму с данными издателя, не открывая файл и не отправляя его онлайн."],
+      61: ["Google Play завис на ожидании скачивания", "Проверь сеть, очередь и свободное место, прежде чем очищать данные или менять аккаунт."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -982,6 +984,7 @@
       58: ["Android misses touches or taps by itself", "Compare a touch grid, operation while unplugged and different apps without erasing data."],
       59: ["Your watch saved a workout but there is no route map", "Separate a GPS recording problem from sync and try a short outdoor test without resetting the watch."],
       60: ["Verify a downloaded file with SHA-256", "Compare a checksum with the publisher’s value without opening the file or uploading it."],
+      61: ["A Google Play download is stuck on Pending", "Check the queue, connection and available space before clearing data or changing accounts."],
     },
   };
   // END RELATED GUIDE PREVIEWS

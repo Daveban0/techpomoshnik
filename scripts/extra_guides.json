@@ -898,5 +898,95 @@
       ],
       "safe": "Even a matching value does not make an unknown source trustworthy. Do not run a suspicious file just to check it."
     }
+  },
+  {
+    "id": 61,
+    "platform": "android",
+    "icon": "📥",
+    "source": "https://support.google.com/googleplay/answer/14122894",
+    "diagnostic": "diagnostics.html#network-test",
+    "related": [
+      3,
+      7,
+      55
+    ],
+    "ru": {
+      "title": "Google Play завис на ожидании скачивания",
+      "description": "Проверь сеть, очередь и свободное место, прежде чем очищать данные или менять аккаунт.",
+      "intro": "Надпись «Ожидание скачивания» не означает, что нужно переустанавливать Play Маркет. Выясни, зависла одна загрузка или не скачивается ничего.",
+      "version": "Пункты зависят от версии Android и Play Маркета. Инструкция подходит для приложений из Google Play.",
+      "steps": [
+        [
+          "Начни с одной загрузки",
+          "Открой Play Маркет, нажми на аватар и найди управление приложениями. Если уже обновляются другие приложения, дождись окончания. Затем повтори только одну застрявшую загрузку."
+        ],
+        [
+          "Проверь обычный сайт на той же сети",
+          "Открой знакомый сайт через тот же Wi-Fi. Если не получается, сравни с другой сетью, если она доступна. Мобильная загрузка может расходовать трафик, поэтому начни с небольшого приложения."
+        ],
+        [
+          "Проверь место и автоматическое время",
+          "Открой «Настройки → Хранилище». Для установки может потребоваться больше места, чем размер загрузки. Убедись, что автоматические дата, время и часовой пояс выставлены правильно."
+        ],
+        [
+          "Закрой Play Маркет и повтори один раз",
+          "Закрой приложение через экран недавних и открой снова. Если зависает всё, перезапусти телефон. Затем уточни, выдаёт ли магазин код ошибки, и сверь его с официальной справкой."
+        ]
+      ],
+      "checks": [
+        [
+          "Только одно приложение недоступно",
+          "Посмотри на его официальной странице, совместимо ли оно с телефоном. Если других ошибок нет, общий сброс не поможет с несовместимостью."
+        ],
+        [
+          "Проблема только на мобильной сети",
+          "Проверь настройки загрузки по Wi-Fi в Play Маркете и свой пакет данных. Не отключай экономию трафика для всех приложений ради одной проверки."
+        ],
+        [
+          "Магазин показывает ограничения",
+          "На детском или управляемом аккаунте могут действовать правила организации или семьи. Проверь их с владельцем настроек, а не пытайся обходить ограничения."
+        ]
+      ],
+      "safe": "Не удаляй учётную запись и не ставь APK со случайных сайтов ради запуска загрузки. Для первых проверок этого не нужно."
+    },
+    "en": {
+      "title": "A Google Play download is stuck on Pending",
+      "description": "Check the queue, connection and available space before clearing data or changing accounts.",
+      "intro": "A Pending message does not mean you need to reinstall the Play Store. First determine whether one download or every download is affected.",
+      "version": "Settings can vary by Android and Play Store version. These checks apply to apps downloaded through Google Play.",
+      "steps": [
+        [
+          "Start with one download",
+          "Open the Play Store, tap the profile photo and check the app management area. Wait for other downloads or updates to finish. Then retry only the one that is stuck."
+        ],
+        [
+          "Open a normal website on the same network",
+          "Try a familiar website on the same Wi-Fi network. If it fails, compare with a second network when convenient. Mobile downloads use data, so choose a small app for a test."
+        ],
+        [
+          "Check free space and automatic time",
+          "Open Settings → Storage. Installation may need more space than the listed download size. Check that automatic date, time and time zone are correct."
+        ],
+        [
+          "Reopen the Play Store and retry once",
+          "Close it from recent apps and reopen it. If everything is stuck, restart the phone. Note any error code and check it against official help."
+        ]
+      ],
+      "checks": [
+        [
+          "Only one app is unavailable",
+          "Check the official app listing for compatibility. A general reset does not make an incompatible device supported."
+        ],
+        [
+          "This happens only on mobile data",
+          "Check the Play Store’s Wi-Fi-only download preferences and your data allowance. Do not disable data-saving controls for every app just to test one download."
+        ],
+        [
+          "The store reports a restriction",
+          "A child or managed account may have family or organization rules. Check with the person managing those settings rather than bypassing them."
+        ]
+      ],
+      "safe": "Do not remove your account or download an APK from an unknown site just to get a pending download moving."
+    }
   }
 ]
