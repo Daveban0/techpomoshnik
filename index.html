@@ -77,6 +77,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 
 <main class="wrap" id="main-content">
 
+<a class="diagnostic-resume" id="continue-diagnostics" href="diagnostics.html#detail-title" hidden><span><strong>Продолжить диагностику</strong><small data-diagnostic-resume-status>Прогресс сохранён в этой вкладке</small></span><span aria-hidden="true">→</span></a>
 <section class="start-hubs" id="start-hubs" aria-labelledby="start-hubs-title">
   <h2 id="start-hubs-title">С чего начать</h2>
   <p class="start-hubs-intro">Выбери, что нужно: найти причину сбоя, проверить устройство или подобрать программу.</p>
@@ -198,7 +199,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Независимый информационный проект. Названия брендов принадлежат их владельцам. Инструкции носят справочный характер. <a href="index.html#topics">Все инструкции</a> · <a href="about.html">О проекте</a> · <a href="contact.html">Обратная связь</a> · <a href="privacy.html">Конфиденциальность</a></div></footer>
 <dialog id="modal" aria-labelledby="mtitle" aria-describedby="mdesc"><div class="modal"><div class="modal-head"><div><div class="category" id="mcat"></div><h2 id="mtitle"></h2></div><button type="button" class="close" id="close" aria-label="Закрыть">✕</button></div><p id="mdesc"></p><ol class="steps" id="msteps"></ol><div class="safety" id="msafety"></div></div></dialog>
-<script src="smart-search.js"></script><script src="site-favorites.js" defer></script>
+<script src="smart-search.js"></script><script src="site-favorites.js" defer></script><script src="diagnostics-progress.js" defer></script>
 <script>
 const articles=[
 {cat:"Android",icon:"🔔",title:"Не приходят уведомления на Android",desc:"Проверь разрешения, каналы уведомлений, режимы тишины и ограничения фоновой работы.",steps:["Разреши уведомления для приложения в настройках Android.","Проверь категории уведомлений и режим «Не беспокоить».","Проверь ограничения фоновой работы и настройки самого приложения."],safe:"Не устанавливай неизвестные приложения для разблокировки уведомлений."},

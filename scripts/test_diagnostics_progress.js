@@ -33,6 +33,17 @@ assert.equal(afterReload.screen, "detail");
 assert.equal(afterReload.filter, "Подключение");
 assert.equal(afterReload.query, "wi-fi");
 assert.deepEqual(Array.from(afterReload.checked), [0, 2]);
+assert.deepEqual({ ...ru.pending("ru") }, { checked: 2, total: 4 });
+assert.equal(ru.pending("en"), null, "continue shortcut does not expose progress in other locales");
+ru.save({ device: "Android", issue: data.Android[0], checked: new Set([0]) }, "issues", "ru");
+assert.equal(ru.restoreInitial(data, "ru", "https://example.test/diagnostics.html").screen, "issues");
+assert.equal(ru.restoreInitial(data, "ru", "https://example.test/diagnostics.html#detail-title").screen, "detail");
+ru.save({ device: "Android", issue: data.Android[0], checked: new Set([0,1,2,3]) }, "detail", "ru");
+assert.equal(ru.pending("ru"), null, "the homepage doesn't advertise a completed checklist");
+ru.save({ device: "Android", issue: data.Android[0], checked: new Set([0,2]) }, "done", "ru");
+assert.equal(ru.pending("ru"), null, "explicitly solved diagnostics vanish from the homepage");
+ru.save({ ...afterReload, checked: new Set(afterReload.checked) }, "detail", "ru");
+
 assert.equal(loadHelper().restore(data, "en"), null, "languages use isolated tab state");
 const shared = ru.restoreFromURL(data, "https://example.test/techpomoshnik/diagnostics.html?device=Android&issue=wifi&keep=1");
 assert.equal(shared.issue.id, "wifi");
@@ -67,4 +78,29 @@ const blockedWindow = { sessionStorage: { getItem() { throw new Error("blocked")
 vm.runInNewContext(source, { window: blockedWindow, Set, JSON, Number, Array });
 assert.equal(blockedWindow.TechPomoshnikDiagnosticsProgress.restore(data, "ru"), null);
 assert.doesNotThrow(() => blockedWindow.TechPomoshnikDiagnosticsProgress.save({ device: "Android", checked: new Set() }, "issues", "ru"));
-console.log("Diagnostic session persistence checks passed.");
+
+const { JSDOM } = require("jsdom");
+for(const locale of ["ru","en"]){
+  const prefix=locale==="en"?"en/":"";
+  const { window } = new JSDOM(fs.readFileSync(prefix+"index.html","utf8"), {
+    url:"https://example.test/techpomoshnik/"+prefix,runScripts:"outside-only"
+  });
+  const doc=window.document;
+  window.eval(source);
+  const a=doc.getElementById("continue-diagnostics");
+  assert.equal(a.hidden,true);
+  assert.equal(a.getAttribute("href"),"diagnostics.html#detail-title","the link does not encode the issue or answers");
+  const sessionKey="techpomoshnik-diagnostics-v1-"+locale;
+  window.sessionStorage.setItem(sessionKey,JSON.stringify({
+    version:1,device:"Android",issueId:"wifi",screen:"detail",checked:[0,1,1,42],total:4
+  }));
+  window.dispatchEvent(new window.Event("pageshow"));
+  assert.equal(a.hidden,false);
+  assert.match(a.textContent,locale==="en"?/2 of 4/:/2 из 4/);
+  window.sessionStorage.removeItem(sessionKey);
+  window.dispatchEvent(new window.Event("pageshow"));
+  assert.equal(a.hidden,true);
+  assert.equal(window.localStorage.length,0);
+  window.close();
+}
+console.log("Diagnostic session persistence and bilingual homepage resume work without new storage or shared URLs.");

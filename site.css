@@ -391,6 +391,13 @@ html[data-theme="dark"] .keyboard-check textarea:focus-visible,html[data-theme="
 @media print{.screen-check{display:none!important}}
 
 /* The three service entries on the bilingual homepage. */
+.diagnostic-resume{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:0 0 19px;padding:12px 15px;border:1px solid #9db8ec;border-radius:14px;background:#edf4ff;color:#183973;text-decoration:none}
+.diagnostic-resume[hidden]{display:none}
+.diagnostic-resume small{display:block;color:#364d73;margin-top:3px}
+.diagnostic-resume:hover,.diagnostic-resume:focus-visible{border-color:#3866b4}
+html[data-theme="dark"] .diagnostic-resume{background:#1b3050;color:#e3efff;border-color:#7896c6}
+html[data-theme="dark"] .diagnostic-resume small{color:#c3d6f1}
+#detail-title{scroll-margin-top:6rem}
 .start-hubs{margin:0 0 28px;color:#172033}
 .start-hubs h2{margin:0 0 3px;font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.2}
 .start-hubs-intro{margin:0 0 15px;color:#46566d}

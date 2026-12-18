@@ -7,10 +7,19 @@
     return `techpomoshnik-diagnostics-v${VERSION}-${language === "en" ? "en" : "ru"}`;
   }
 
-  function restore(data, language) {
+  function readSaved(language) {
     try {
       const saved = JSON.parse(window.sessionStorage.getItem(key(language)) || "null");
-      if (!saved || saved.version !== VERSION || typeof saved.device !== "string" || !Array.isArray(data[saved.device])) return null;
+      return saved?.version === VERSION ? saved : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function restore(data, language) {
+    try {
+      const saved = readSaved(language);
+      if (!saved || typeof saved.device !== "string" || !Object.hasOwn(data,saved.device) || !Array.isArray(data[saved.device])) return null;
       const issue = typeof saved.issueId === "string"
         ? data[saved.device].find(item => item.id === saved.issueId)
         : null;
@@ -55,11 +64,26 @@
   function restoreInitial(data, language, href) {
     const saved = restore(data, language);
     const shared = restoreFromURL(data, href);
-    if (!shared) return saved;
+    if (!shared) {
+      // The homepage link does not encode the issue or any answers.
+      if (saved?.issue && saved.screen !== "done" && saved.checked.length &&
+          String(href).endsWith("#detail-title")) return { ...saved, screen: "detail" };
+      return saved;
+    }
     if (saved?.device === shared.device && saved.issueId === shared.issueId) {
       return { ...shared, checked: saved.checked, filter: saved.filter, query: saved.query };
     }
     return shared;
+  }
+
+  function pending(language) {
+    const saved = readSaved(language);
+    if (!saved || typeof saved.device !== "string" || !saved.device || typeof saved.issueId !== "string" ||
+        !saved.issueId || !["issues","detail"].includes(saved.screen) || !Array.isArray(saved.checked)) return null;
+    const total = Number.isInteger(saved.total) && saved.total > 0 ? saved.total : null;
+    const checked = new Set(saved.checked.filter(index => Number.isInteger(index) && index >= 0 &&
+      (total === null || index < total))).size;
+    return checked && (total === null || checked < total) ? { checked, total } : null;
   }
 
   function createShareURL(href, state) {
@@ -101,6 +125,7 @@
         screen: allowedScreens.has(screen) ? screen : "device",
         filter: typeof state.filter === "string" ? state.filter.slice(0, 80) : "",
         query: typeof state.query === "string" ? state.query.slice(0, 180) : "",
+        total: state.issue && Array.isArray(state.issue.steps) ? state.issue.steps.length : null,
         checked: state.issue && state.checked instanceof Set ? [...state.checked] : []
       }));
     } catch (_) {
@@ -108,5 +133,21 @@
     }
   }
 
-  window.TechPomoshnikDiagnosticsProgress = { restore, restoreFromURL, restoreInitial, createShareURL, createLanguageSwitchURL, save };
+  window.TechPomoshnikDiagnosticsProgress = { restore, restoreFromURL, restoreInitial, createShareURL, createLanguageSwitchURL, save, pending };
+
+  const shortcut = window.document?.getElementById("continue-diagnostics");
+  if (shortcut) {
+    const language = window.document.documentElement.lang;
+    const status = shortcut.querySelector("[data-diagnostic-resume-status]");
+    const fallback = status.textContent;
+    function refreshShortcut() {
+      const progress = pending(language);
+      shortcut.hidden = !progress;
+      status.textContent = progress?.total ? (language === "en"
+        ? `${progress.checked} of ${progress.total} checks marked in this tab`
+        : `В этой вкладке отмечено ${progress.checked} из ${progress.total} проверок`) : fallback;
+    }
+    refreshShortcut();
+    window.addEventListener("pageshow", refreshShortcut);
+  }
 })();

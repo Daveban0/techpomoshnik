@@ -428,8 +428,9 @@ navigation=window.TechPomoshnikDiagnosticsNavigation.create(restoredScreen,name=
  if(name==="detail"&&state.issue)renderDetail();
  showScreen(name,true);
 });
-showScreen(restoredScreen, Boolean(savedProgress?.cleanUrl));
-if(savedProgress?.cleanUrl)window.addEventListener("load",()=>{
+const focusRestored=restoredScreen==="detail"&&(Boolean(savedProgress?.cleanUrl)||window.location.hash==="#detail-title");
+showScreen(restoredScreen,focusRestored);
+if(focusRestored)window.addEventListener("load",()=>{
  window.requestAnimationFrame(()=>{
   const heading=document.getElementById("detail-title");
   if(document.activeElement===heading)heading.scrollIntoView?.({block:"start"});
