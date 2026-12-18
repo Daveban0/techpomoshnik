@@ -125,6 +125,39 @@
       previewText.focus();previewText.select();previewStatus.textContent=T.manualCopy;
     }
   });
+  const downloadPreview=q("[data-case-summary-download]");
+  const canDownload=!document.querySelector('meta[name="techpomoshnik-native-app"]')
+    &&typeof URL.createObjectURL==="function"&&typeof URL.revokeObjectURL==="function";
+  let blobUrl="",blobTimeout=0;
+  function clearBlob(){
+    if(blobTimeout)window.clearTimeout(blobTimeout);
+    if(blobUrl)URL.revokeObjectURL(blobUrl);
+    blobTimeout=0;blobUrl="";
+  }
+  function updateDownload(){
+    downloadPreview.disabled=!previewText.value.trim();
+  }
+  if(canDownload){
+    downloadPreview.hidden=false;
+    preview.addEventListener("case-summary-updated",updateDownload);
+    previewText.addEventListener("input",updateDownload);
+    downloadPreview.addEventListener("click",()=>{
+      if(preview.hidden||!previewText.value.trim())return;
+      clearBlob();
+      const contents=previewText.value.slice(0,1600).replace(/\r\n?/g,"\n");
+      try {
+        blobUrl=URL.createObjectURL(new Blob([contents],{type:"text/plain;charset=utf-8"}));
+        const link=node("a");link.href=blobUrl;link.download="techpomoshnik-summary.txt";
+        link.hidden=true;preview.append(link);link.click();link.remove();
+        blobTimeout=window.setTimeout(clearBlob,30000);
+        previewStatus.textContent=en?"The draft is ready to save as plain text.":"Черновик готов к сохранению в текстовый файл.";
+      }catch(_){
+        clearBlob();
+        previewText.focus();previewText.select();previewStatus.textContent=T.manualCopy;
+      }
+    });
+    window.addEventListener("pagehide",clearBlob);
+  }
   function render() {
     const expanded=new Set([...list.querySelectorAll("details[open]")].map(x=>x.dataset.caseEntry));
     list.replaceChildren();

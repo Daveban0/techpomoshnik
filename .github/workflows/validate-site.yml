@@ -50,7 +50,9 @@ jobs:
           node scripts/test_diagnostic_toolbox.js
 
       - name: Test the local troubleshooting journal and backup
-        run: node scripts/test_cases.js
+        run: |
+          node scripts/test_cases.js
+          node scripts/test_case_workflow.js
 
       - name: Verify the expanded bilingual guide inventory
         run: python scripts/sync_extended_guides.py --check
