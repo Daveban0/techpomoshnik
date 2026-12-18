@@ -38,6 +38,9 @@ jobs:
       - name: Audit accessibility in website and Android pages
         run: npm run test:accessibility
 
+      - name: Verify static platform libraries match their guides
+        run: python scripts/generate_platform_pages.py --check
+
       - name: Check inline JavaScript syntax
         run: python scripts/check_inline_js.py
 

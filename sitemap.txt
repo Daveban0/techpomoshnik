@@ -112,3 +112,9 @@ https://daveban0.github.io/techpomoshnik/en/guide-49.html
 https://daveban0.github.io/techpomoshnik/en/guide-50.html
 https://daveban0.github.io/techpomoshnik/devices.html
 https://daveban0.github.io/techpomoshnik/en/devices.html
+https://daveban0.github.io/techpomoshnik/android-guides.html
+https://daveban0.github.io/techpomoshnik/en/android-guides.html
+https://daveban0.github.io/techpomoshnik/windows-guides.html
+https://daveban0.github.io/techpomoshnik/en/windows-guides.html
+https://daveban0.github.io/techpomoshnik/smartwatch-guides.html
+https://daveban0.github.io/techpomoshnik/en/smartwatch-guides.html

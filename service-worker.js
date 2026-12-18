@@ -1,13 +1,15 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v51`;
+const CACHE_NAME = `${CACHE_PREFIX}v52`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
 const PINNED_GUIDE_FILE = /^(?:en\/)?guide-(?:0[1-9]|[1-4]\d|50)\.html$/;
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   "index.html", "en/index.html", "offline.html", "en/offline.html",
+  "android-guides.html", "windows-guides.html", "smartwatch-guides.html",
+  "en/android-guides.html", "en/windows-guides.html", "en/smartwatch-guides.html",
   "contact.html", "en/contact.html", "privacy.html", "en/privacy.html",
   "diagnostics.html", "en/diagnostics.html", "devices.html", "en/devices.html", "apps.html", "en/apps.html",
   "site.css", "site-theme.js", "privacy-controls.js", "privacy-controls.css", "privacy-backup.js", "privacy-backup.css", "motion.js", "site-favorites.js", "smart-search.js",

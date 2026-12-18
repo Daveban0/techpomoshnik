@@ -684,4 +684,40 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/devices.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/devices.html" />
   </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/android-guides.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/android-guides.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/android-guides.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/android-guides.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/android-guides.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/android-guides.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/android-guides.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/android-guides.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/windows-guides.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/windows-guides.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/windows-guides.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/windows-guides.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/windows-guides.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/windows-guides.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/windows-guides.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/windows-guides.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/smartwatch-guides.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/smartwatch-guides.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/smartwatch-guides.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/smartwatch-guides.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/smartwatch-guides.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/smartwatch-guides.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/smartwatch-guides.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/smartwatch-guides.html" />
+  </url>
 </urlset>

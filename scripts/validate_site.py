@@ -423,8 +423,8 @@ def check_sitemap() -> None:
     if not text_sitemap.is_file() or text_sitemap.read_text(encoding="utf-8").splitlines() != locs:
         fail("sitemap.txt must list the same URLs as sitemap.xml, one per line")
 
-    if len(locs) != 114:
-        fail(f"sitemap.xml should contain 114 URLs, found {len(locs)}")
+    if len(locs) != 120:
+        fail(f"sitemap.xml should contain 120 URLs, found {len(locs)}")
     if len(locs) != len(set(locs)):
         fail("sitemap.xml contains duplicate URLs")
 
