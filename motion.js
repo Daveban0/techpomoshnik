@@ -31,10 +31,10 @@
     if (!hubs || !wrap) return;
     const english = doc.documentElement.lang === "en";
     const words = english ? {
-      title: "Troubleshooting demo", button: "Replay", next: "Next step",
+      title: "Troubleshooting demo", button: "Replay", next: "Next step", steps: "Demo steps",
       label: ["Find", "Check", "Fix"], stages: ["Wi-Fi not responding", "Checking the connection", "Connection restored"]
     } : {
-      title: "Демо диагностики", button: "Повторить", next: "Дальше",
+      title: "Демо диагностики", button: "Повторить", next: "Дальше", steps: "Шаги демонстрации",
       label: ["Найти", "Проверить", "Решить"], stages: ["Wi-Fi не отвечает", "Проверяем соединение", "Связь восстановлена"]
     };
     const meter = doc.createElement("section");
@@ -68,16 +68,16 @@
         </svg>
       </div>
       <div class="motion-scope-status"><strong></strong><span>01 / 03</span></div>
-      <div class="motion-scope-stages">${words.label.map((label, index) => `<span><b>0${index + 1}</b> ${label}</span>`).join("")}</div>`;
+      <div class="motion-scope-stages" role="group" aria-label="${words.steps}">${words.label.map((label, index) => `<button type="button"><b>0${index + 1}</b> ${label}</button>`).join("")}</div>`;
     wrap.classList.add("motion-home-wrap");
-    const packaged = doc.querySelector('meta[name="techpomoshnik-native-app"]');
-    const before = wrap.querySelector(packaged ? ".quick-guides, .site-install-box" : ".site-install-box");
-    wrap.insertBefore(meter, before);
+    wrap.insertBefore(meter, wrap.querySelector(".quick-guides, .site-install-box"));
 
     const button = meter.querySelector(".motion-replay");
     const status = meter.querySelector(".motion-scope-status strong");
     const count = meter.querySelector(".motion-scope-status span");
-    const stages = [...meter.querySelectorAll(".motion-scope-stages span")];
+    const stages = [...meter.querySelectorAll(".motion-scope-stages button")];
+    const dial = meter.querySelector(".motion-scope-dial");
+    let userControlled = false;
     let current = 0;
     let playing = false;
     let timers = [];
@@ -122,7 +122,20 @@
     setStage(0);
     syncPreference();
     setting?.addEventListener?.("change", syncPreference);
-    button.addEventListener("click", () => startScene(true));
+    button.addEventListener("click", () => {
+      userControlled = true;
+      startScene(true);
+    });
+    stages.forEach((stage, index) => stage.addEventListener("click", () => {
+      userControlled = true;
+      stopScene();
+      setStage(index, true);
+      play(dial, [
+        { opacity: .46, transform: "scale(.76) rotate(-17deg)" },
+        { opacity: 1, transform: "scale(1.17) rotate(4deg)" },
+        { opacity: 1, transform: "scale(1) rotate(0deg)" }
+      ], { id: "tp-stage-preview", duration: 520 });
+    }));
     doc.addEventListener("visibilitychange", () => {
       if (doc.hidden && playing) {
         stopScene();
@@ -135,7 +148,7 @@
         const observer = new IntersectionObserver(entries => {
           if (!entries.some(entry => entry.isIntersecting)) return;
           observer.disconnect();
-          if (!playing && current === 0) startScene();
+          if (!userControlled && !playing && current === 0) startScene();
         }, { threshold: .35 });
         observer.observe(meter);
       } else startScene();
@@ -156,7 +169,7 @@
       if (event.pointerType === "mouse") react(event);
     });
     function react(event) {
-      if (playing) return;
+      if (playing || userControlled) return;
       const index = cards.indexOf(event.target.closest(".start-card"));
       if (index < 0 || index === current) return;
       setStage(index);

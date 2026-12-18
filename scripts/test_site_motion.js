@@ -41,11 +41,16 @@ function boot(file, reduced = false) {
     assert.equal(meter.querySelectorAll(".motion-scope-node").length, 3);
     const search = home.doc.getElementById("searchForm");
     assert.equal(search.getAttribute("role"), "search");
-    assert.ok(search.compareDocumentPosition(meter) & home.window.Node.DOCUMENT_POSITION_FOLLOWING);
-    assert.ok(home.doc.querySelector(".quick-guides").compareDocumentPosition(meter) & home.window.Node.DOCUMENT_POSITION_FOLLOWING,
-      "The hero prioritizes useful actions ahead of the optional demo in keyboard order");
+    assert.ok(search.compareDocumentPosition(meter) & home.window.Node.DOCUMENT_POSITION_FOLLOWING,
+      "The hero prioritizes search ahead of the optional demo in keyboard order");
+    assert.ok(meter.compareDocumentPosition(home.doc.querySelector(".quick-guides")) & home.window.Node.DOCUMENT_POSITION_FOLLOWING,
+      "The animated preview stays close to the top without delaying access to search");
     assert.ok(home.seen.some(a => a.options.id === "tp-sequence"));
     const replay = meter.querySelector(".motion-replay");
+    const cardLink = home.doc.querySelectorAll(".start-card-primary")[0];
+    home.doc.querySelectorAll(".start-card-primary")[1].dispatchEvent(new home.window.FocusEvent("focusin", { bubbles: true }));
+    assert.equal(meter.dataset.stage, "2");
+    assert.ok(home.seen.some(a => a.options.id === "tp-signal-focus"));
     replay.click();
     assert.equal(meter.dataset.stage, "1");
     assert.ok(meter.classList.contains("motion-scene-playing"));
@@ -58,10 +63,17 @@ function boot(file, reduced = false) {
     assert.equal(meter.querySelector(".motion-scope-stages [aria-current]").textContent.trim().slice(0, 2), "03");
     home.at(3450);
     assert.ok(!meter.classList.contains("motion-scene-playing"), "the story finishes rather than looping");
-    const cardLink = home.doc.querySelectorAll(".start-card-primary")[0];
+    const steps = [...meter.querySelectorAll(".motion-scope-stages button")];
+    assert.equal(steps.length, 3);
+    replay.click();
+    steps[1].focus();
+    steps[1].click();
+    assert.equal(meter.dataset.stage, "2");
+    assert.equal(home.doc.activeElement, steps[1]);
+    assert.ok(home.seen.some(a => a.options.id === "tp-stage-preview"));
     cardLink.dispatchEvent(new home.window.FocusEvent("focusin", { bubbles: true }));
-    assert.equal(meter.dataset.stage, "1");
-    assert.ok(home.seen.some(a => a.options.id === "tp-signal-focus"));
+    home.at(3450);
+    assert.equal(meter.dataset.stage, "2", "User-chosen stages are not overwritten by auto timers or card focus");
     replay.click();
     home.setting.matches = true;
     const changed = new home.window.Event("change");
@@ -76,8 +88,10 @@ function boot(file, reduced = false) {
     const quiet = boot(prefix + "index.html", true);
     const quietMeter = quiet.doc.querySelector(".motion-scope");
     assert.equal(quietMeter.dataset.stage, "1");
-    quietMeter.querySelector("button").click();
+    quietMeter.querySelector(".motion-replay").click();
     assert.equal(quietMeter.dataset.stage, "2", "each step remains usable without animation");
+    quietMeter.querySelector(".motion-scope-stages button:last-child").click();
+    assert.equal(quietMeter.dataset.stage, "3", "Reduced-motion visitors may jump directly to a stage");
     assert.ok(!quietMeter.classList.contains("motion-scene-playing"));
     assert.equal(quiet.seen.length, 0);
     quiet.window.close();

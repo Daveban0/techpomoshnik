@@ -461,6 +461,9 @@ html[data-theme="dark"] .legal-contact{border-color:#52617a}
   html:not(.app-shell) .site-home > header{padding:18px 0 24px}
   html:not(.app-shell) .site-home > header > .wrap{padding-inline:clamp(16px,5vw,25px)}
   html:not(.app-shell) .site-home > header h1{font-size:clamp(1.7em,7vw,2.1em);margin:23px 0 9px;line-height:1.13}
+  html:not(.app-shell) .site-home > header #searchForm{margin-top:16px;flex-direction:row;align-items:stretch}
+  html:not(.app-shell) .site-home > header #searchForm input{flex:1 1 0;min-width:0;width:1px}
+  html:not(.app-shell) .site-home > header #searchForm button{flex:0 0 auto;width:auto;padding-inline:12px}
 }
 .motion-home-wrap{position:relative}
 .motion-scope{
@@ -503,7 +506,9 @@ html[data-theme="dark"] .legal-contact{border-color:#52617a}
 .motion-scope-status strong{color:var(--scope-accent);overflow-wrap:anywhere}
 .motion-scope-status>span{font:650 .7rem/1.2 ui-monospace,monospace;color:var(--scope-muted);white-space:nowrap}
 .motion-scope-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:3px}
-.motion-scope-stages span{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;padding:5px 1px;border-radius:6px;border:1px solid #5b7aa8;color:var(--scope-ink);font-size:.68rem;line-height:1.16;white-space:normal;overflow-wrap:anywhere}
+.motion-scope-stages button{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:44px;padding:4px 2px;border-radius:8px;border:1px solid #728cb5;background:#162642;color:var(--scope-ink);font-family:inherit;font-size:.72rem;line-height:1.16;white-space:normal;overflow-wrap:anywhere}
+.motion-scope-stages button:not([aria-current]):hover{background:#2c4774}
+.motion-scope-stages button:focus-visible{outline:2px solid #c9fcff!important;outline-offset:-3px!important}
 .motion-scope-stages b{font-family:ui-monospace,monospace}
 .motion-scope-stages [aria-current="step"]{color:#102038;background:var(--scope-accent);border-color:var(--scope-accent);font-weight:800}
 html.app-shell body.app-home-compact .motion-scope{margin-top:10px}
@@ -513,7 +518,7 @@ html.app-shell body.app-home-compact .motion-scope-graph{height:72px}
     position:absolute;right:18px;top:58px;width:34%;padding:13px 15px 15px;margin:0;border-radius:20px
   }
   html:not(.app-shell) .motion-home-wrap>.motion-scope .motion-scope-graph{height:128px;margin:5px 0}
-  html:not(.app-shell) .motion-home-wrap>.motion-scope .motion-scope-stages span{font-size:.78rem}
+  html:not(.app-shell) .motion-home-wrap>.motion-scope .motion-scope-stages button{font-size:.78rem}
   html:not(.app-shell) .motion-home-wrap>.motion-scope .motion-scope-title{font-size:.85rem}
   html:not(.app-shell) .motion-home-wrap>.motion-scope .motion-scope-status{font-size:1rem}
   html:not(.app-shell) .motion-home-wrap > :is(h1,.lead,h1 + p,#searchForm,#searchHelp,#guideSearchAssist){max-width:min(61%,680px)}
@@ -537,7 +542,7 @@ html.app-shell body.app-home-compact .motion-scope-graph{height:72px}
   .motion-scene-playing[data-stage="3"] .motion-scope-dial{animation:tp-scene-success .75s cubic-bezier(.19,.75,.29,1) both}
   .motion-scene-playing[data-stage="3"] .motion-scope-ping{animation:tp-scene-ping 1.16s ease-out both}
   .motion-scene-playing[data-stage="3"] .motion-scope-check{stroke-dasharray:1 1;animation:tp-scene-trace .56s ease-out both}
-  .motion-scope-stages span{transition:background .33s ease,color .25s ease}
+  .motion-scope-stages button{transition:background .33s ease,color .25s ease}
   @view-transition{navigation:auto}
   ::view-transition{pointer-events:none}
   ::view-transition-old(root){animation:tp-page-out .24s ease-in both}
