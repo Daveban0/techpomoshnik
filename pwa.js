@@ -173,7 +173,7 @@
       if (!worker || typeof MessageChannel !== "function") return settle(null);
       try {
         channel = new MessageChannel();
-        channel.port1.onmessage = ({ data }) => settle(data?.type === "guide-pin-status" ? data : null);
+        channel.port1.onmessage = ({ data }) => settle(["guide-pin-status", "guide-pin-list"].includes(data?.type) ? data : null);
         timer = window.setTimeout(() => settle(null), wait);
         worker.postMessage({ type, file }, [channel.port2]);
       } catch (_) { settle(null); }
@@ -252,6 +252,98 @@
     if (navigator.serviceWorker.controller) void refresh();
   }
   setupSingleGuide();
+
+  function setupPinnedShelf() {
+    const shelf = document.getElementById("downloaded-guides");
+    if (!shelf || embeddedWebView || !navigator.serviceWorker || typeof MessageChannel !== "function") return;
+    const heading = shelf.querySelector("h3");
+    const list = shelf.querySelector("[data-pinned-guides-list]");
+    const empty = shelf.querySelector("[data-pinned-guides-empty]");
+    const status = shelf.querySelector("[data-pinned-guides-status]");
+    let paths = [];
+    let busy = false;
+    let request = 0;
+    const valid = /^(?:en\/)?guide-(0[1-9]|[1-4]\d|50)\.html$/;
+    const manifest = document.querySelector('link[rel="manifest"]');
+    if (!manifest) return;
+    const siteRoot = new URL("./", manifest.href);
+    const copy = english ? {
+      guide: number => `Guide ${number}`,
+      remove: "Remove copy", removeTitle: name => `Remove copy: ${name}`,
+      removed: "Downloaded copy removed.", failure: "Could not remove the copy. Try again."
+    } : {
+      guide: number => `Инструкция ${number}`,
+      remove: "Убрать копию", removeTitle: name => `Убрать копию: ${name}`,
+      removed: "Скачанная копия удалена.", failure: "Не удалось убрать копию. Попробуй снова."
+    };
+    function render(files, force = false) {
+      const unique = [...new Set(files)].filter(file => typeof file === "string" && valid.test(file))
+        .sort((a,b) => Number(a.match(valid)[1]) - Number(b.match(valid)[1]) || a.localeCompare(b));
+      if (!force && unique.length === paths.length && unique.every((file,i)=>file===paths[i])) return;
+      const focusedFile = list.contains(document.activeElement)
+        ? document.activeElement?.closest?.("[data-pin-file]")?.dataset.pinFile : null;
+      const previousIndex = focusedFile ? paths.indexOf(focusedFile) : -1;
+      paths = unique;
+      const rows = paths.map(file => {
+        const number = Number(file.match(valid)[1]);
+        const label = file.startsWith("en/") ? "EN" : "RU";
+        const title = window.guideResumeTitles?.[number - 1] || copy.guide(number);
+        const row = document.createElement("li");
+        row.dataset.pinFile = file;
+        const link = document.createElement("a");
+        link.href = new URL(file,siteRoot).href;
+        link.textContent = title;
+        const language = document.createElement("span");
+        language.className = "pinned-language";
+        language.textContent = label;
+        link.append(" ", language);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = copy.remove;
+        remove.setAttribute("aria-label", copy.removeTitle(`${title} (${label})`));
+        remove.addEventListener("click", async () => {
+          if (busy) return;
+          busy = true;
+          request++;
+          remove.setAttribute("aria-disabled","true");
+          status.textContent = "";
+          try {
+            const result = await sendPinnedGuide("REMOVE_PINNED_GUIDE", file);
+            if (result.saved) throw new Error("Copy not removed");
+            render(paths.filter(item=>item!==file), true);
+            status.textContent = copy.removed;
+          } catch (_) {
+            remove.removeAttribute("aria-disabled");
+            status.textContent = copy.failure;
+          } finally { busy = false; }
+        });
+        row.append(link,remove);
+        return row;
+      });
+      list.replaceChildren(...rows);
+      empty.hidden = paths.length !== 0;
+      if (paths.length || force) shelf.hidden = false;
+      if (previousIndex >= 0) {
+        const next = [...list.children].find(row => row.dataset.pinFile === focusedFile) ||
+          list.children[Math.max(0, Math.min(previousIndex,list.children.length - 1))];
+        if (next) next.querySelector("button")?.focus({preventScroll:true});
+        else heading.focus({preventScroll:true});
+      }
+    }
+    const refresh = async () => {
+      if (busy) return;
+      const id = ++request;
+      try {
+        const data = await sendPinnedGuide("LIST_PINNED_GUIDES");
+        if (!busy && id === request && Array.isArray(data.files)) render(data.files);
+      } catch (_) { /* Other saved sections still work without an active worker. */ }
+    };
+    navigator.serviceWorker.addEventListener?.("controllerchange", refresh);
+    window.addEventListener("pageshow", refresh);
+    window.addEventListener("focus", refresh);
+    if (navigator.serviceWorker.controller) void refresh();
+  }
+  setupPinnedShelf();
 
   if (offlineButton && embeddedWebView) offlineButton.hidden = true;
   if (removeOfflineButton && embeddedWebView) removeOfflineButton.hidden = true;

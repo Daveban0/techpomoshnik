@@ -110,6 +110,17 @@ async function countOfflineLibrary(cache) {
 
 async function managePinnedGuide(type, file, port) {
   if (!port) return;
+  if (type === "LIST_PINNED_GUIDES") {
+    try {
+      const cache = await caches.open(PINNED_GUIDE_CACHE);
+      const files = (await cache.keys()).map(request => request.url)
+        .filter(url => url.startsWith(SCOPE_URL.href))
+        .map(url => url.slice(SCOPE_URL.href.length))
+        .filter(path => PINNED_GUIDE_FILE.test(path));
+      port.postMessage({ type: "guide-pin-list", files: [...new Set(files)].sort() });
+    } catch (_) { port.postMessage({ type: "guide-pin-error" }); }
+    return;
+  }
   if (typeof file !== "string" || !PINNED_GUIDE_FILE.test(file)) {
     port.postMessage({ type: "guide-pin-error" });
     return;
@@ -141,7 +152,7 @@ async function managePinnedGuide(type, file, port) {
 self.addEventListener("message", event => {
   const type = event.data?.type;
   const port = event.ports && event.ports[0];
-  if (["GET_PINNED_GUIDE", "SAVE_PINNED_GUIDE", "REMOVE_PINNED_GUIDE"].includes(type)) {
+  if (["GET_PINNED_GUIDE", "SAVE_PINNED_GUIDE", "REMOVE_PINNED_GUIDE", "LIST_PINNED_GUIDES"].includes(type)) {
     event.waitUntil(managePinnedGuide(type, event.data?.file, port));
     return;
   }

@@ -65,6 +65,9 @@ async function navigate(path) {
   assert.equal((await message("SAVE_PINNED_GUIDE",en)).type,"guide-pin-error");
   assert.equal((await message("GET_PINNED_GUIDE",en)).saved,false);
   badMime=false;
+  await (await caches.open("techpomoshnik-shell-pinned-guides-v1")).put("https://other.invalid/guide-03.html", new Response("foreign"));
+  const shelf=await message("LIST_PINNED_GUIDES");
+  assert.deepEqual(Array.from(shelf.files),[ru],"only whitelisted saved guides from this site's cache scope can be listed");
   await event("activate");
   assert.equal((await message("GET_PINNED_GUIDE",ru)).saved,true,"activating a new site version preserves explicitly pinned files");
   await message("CLEAR_OFFLINE_GUIDES");
