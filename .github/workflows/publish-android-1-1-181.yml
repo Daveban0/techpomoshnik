@@ -1,0 +1,38 @@
+name: Publish Android 1.1.181
+on:
+  push:
+    branches:
+      - release/android-v1.1.181
+    paths:
+      - .github/workflows/publish-android-1-1-181.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-v1.1.181
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Daveban0/techpomoshnik
+    steps:
+      - name: Verify the exact APK, then publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17205821557" --jq .workflow_run.head_sha | grep -Fx 'a94534eca8964588b9ce1138b32b0cba66e417d0'
+          gh api "repos/$GH_REPO/actions/artifacts/17205821557/zip" > artifact.zip
+          printf '%s  artifact.zip\n' '0020258848814ea172cb50f6712dcca122e075d939b6fd038b344c0b1050b31a' | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' 'c43d74000627c83afad7bfbca04948f55d9e072a1ba45f77bf444b379c2b0224' | sha256sum --check
+          cat > notes.md <<'END'
+          Добавлены чек-листы перед обновлением, переездом на новый телефон и ремонтом. Отметки остаются на устройстве; выбранные шаги можно отправить только в редактируемый черновик собственного журнала.
+          
+          **Это APK для новой установки, не обновление поверх 1.1.180.** Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если экспорт доступен, сохрани его файл отдельно.
+          END
+          printf '\nSHA-256 файла: %s\n' 'c43d74000627c83afad7bfbca04948f55d9e072a1ba45f77bf444b379c2b0224' >> notes.md
+          gh release create 'android-v1.1.181' TechPomoshnik.apk --repo "$GH_REPO" --target 'a94534eca8964588b9ce1138b32b0cba66e417d0' --title 'Техпомощник 1.1.181 для Android' --notes-file notes.md --latest
+          gh release view 'android-v1.1.181' --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
