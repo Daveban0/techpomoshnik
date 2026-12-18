@@ -104,6 +104,23 @@
     }
   });
   let series,seriesSummary="";
+  const stop = get("cancel");
+  function cancelSeries(report){
+    if(!series)return;
+    const run=series;series=undefined;
+    run.controller?.abort();
+    start.removeAttribute("aria-disabled");repeat.removeAttribute("aria-disabled");
+    stop.hidden=true;
+    if(journal)journal.hidden=true;
+    if(report){
+      status.dataset.result="cancelled";
+      status.textContent=en?`Stopped after ${run.attempts.length} of 3 attempts.`:`Остановлено. Завершено попыток: ${run.attempts.length} из 3.`;
+      repeat.focus();
+    }else{
+      status.textContent="";delete status.dataset.result;renderAttempts([]);
+    }
+  }
+  stop?.addEventListener("click",()=>cancelSeries(true));
   async function sample(run) {
     const controller=new AbortController();
     run.controller=controller;
@@ -129,6 +146,7 @@
     if(navigator.onLine===false){show("offline");return;}
     const run={controller:null,attempts:[]};
     series=run;seriesSummary="";
+    stop.hidden=false;
     start.setAttribute("aria-disabled","true");repeat.setAttribute("aria-disabled","true");
     if(journal)journal.hidden=true;
     let successful=0;
@@ -143,6 +161,9 @@
       if(series!==run)return;
     }
     series=undefined;
+    const hadStopFocus=document.activeElement===stop;
+    stop.hidden=true;
+    if(hadStopFocus)repeat.focus();
     start.removeAttribute("aria-disabled");repeat.removeAttribute("aria-disabled");
     const guide=successful===3
       ?(en?"All three worked here. This does not measure speed or guarantee other sites work.":"Сайт ответил каждый раз. Это не замер скорости и не гарантия, что другие сайты работают.")
@@ -154,12 +175,7 @@
     if(journal)journal.hidden=!window.TechPomoshnikCaseDraft;
   });
   window.addEventListener("pagehide", () => {
-    if(series){
-      const abandoned=series;series=undefined;
-      abandoned.controller?.abort();
-      start.removeAttribute("aria-disabled");repeat?.removeAttribute("aria-disabled");
-      status.textContent="";delete status.dataset.result;
-    }
+    cancelSeries(false);
     const run = active;
     if (!run) return;
     run.controller.abort();

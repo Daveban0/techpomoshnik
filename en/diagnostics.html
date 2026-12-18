@@ -259,6 +259,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
   <div data-network-controls hidden>
     <button class="action primary" data-network-start type="button">Check connection</button>
     <button class="action" data-network-repeat type="button" aria-describedby="network-repeat-help">Check 3 times</button>
+    <button class="action" data-network-cancel type="button" hidden>Stop this check</button>
     <p id="network-repeat-help">Three small requests in a row, useful when the connection drops intermittently.</p>
     <button class="action" data-network-journal type="button" hidden>Transfer result to the journal</button>
     <ol class="network-outcomes" data-network-attempts aria-label="Results by attempt" hidden></ol>
