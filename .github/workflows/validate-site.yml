@@ -92,6 +92,9 @@ jobs:
       - name: Test bilingual USB-C task chooser
         run: node scripts/test_port_chooser.js
 
+      - name: Test individually downloaded guides
+        run: node scripts/test_pinned_guides.js
+
       - name: Test narrow-screen navigation
         run: node scripts/test_mobile_navigation.js
 

@@ -1,8 +1,10 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v49`;
+const CACHE_NAME = `${CACHE_PREFIX}v50`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
+const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
+const PINNED_GUIDE_FILE = /^(?:en\/)?guide-(?:0[1-9]|[1-4]\d|50)\.html$/;
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
   "index.html", "en/index.html", "offline.html", "en/offline.html",
@@ -36,7 +38,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME)
+    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME && name !== PINNED_GUIDE_CACHE)
       .map(name => caches.delete(name)));
     // Refresh legal pages in an existing offline library as well as in the shell.
     if (names.includes(OFFLINE_CACHE_NAME)) {
@@ -106,10 +108,44 @@ async function countOfflineLibrary(cache) {
   return present.filter(Boolean).length;
 }
 
+async function managePinnedGuide(type, file, port) {
+  if (!port) return;
+  if (typeof file !== "string" || !PINNED_GUIDE_FILE.test(file)) {
+    port.postMessage({ type: "guide-pin-error" });
+    return;
+  }
+  const key = absolute(file);
+  let timeout;
+  try {
+    const cache = await caches.open(PINNED_GUIDE_CACHE);
+    if (type === "SAVE_PINNED_GUIDE" && !await cache.match(key)) {
+      const controller = new AbortController();
+      timeout = setTimeout(() => controller.abort(), 15000);
+      const response = await fetch(key, { cache: "reload", redirect: "error", signal: controller.signal });
+      if (!response.ok || response.type !== "basic" ||
+          !/^text\/html\b/i.test(response.headers.get("content-type") || "")) {
+        throw new Error("A guide is not available at this address");
+      }
+      await cache.put(key, response);
+    } else if (type === "REMOVE_PINNED_GUIDE") {
+      await cache.delete(key);
+    }
+    port.postMessage({ type: "guide-pin-status", saved: Boolean(await cache.match(key)) });
+  } catch (_) {
+    port.postMessage({ type: "guide-pin-error" });
+  } finally {
+    if (timeout !== undefined) clearTimeout(timeout);
+  }
+}
+
 self.addEventListener("message", event => {
   const type = event.data?.type;
-  if (!["CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES"].includes(type)) return;
   const port = event.ports && event.ports[0];
+  if (["GET_PINNED_GUIDE", "SAVE_PINNED_GUIDE", "REMOVE_PINNED_GUIDE"].includes(type)) {
+    event.waitUntil(managePinnedGuide(type, event.data?.file, port));
+    return;
+  }
+  if (!["CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES"].includes(type)) return;
   event.waitUntil((async () => {
     if (type === "CACHE_OFFLINE_GUIDES") return cacheOfflineLibrary(port);
     try {
@@ -164,6 +200,12 @@ self.addEventListener("fetch", event => {
       } catch (_) { /* Continue with a previously saved copy. */ }
       const saved = await cache.match(key);
       if (saved) return saved;
+      const guideFile = url.pathname.slice(SCOPE_URL.pathname.length);
+      if (PINNED_GUIDE_FILE.test(guideFile)) {
+        const pinnedCache = await caches.open(PINNED_GUIDE_CACHE);
+        const pinned = await pinnedCache.match(key);
+        if (pinned) return pinned;
+      }
       const offlineLibrary = await caches.open(OFFLINE_CACHE_NAME);
       const libraryPage = await offlineLibrary.match(key);
       if (libraryPage) return libraryPage;

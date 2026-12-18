@@ -160,6 +160,99 @@
       message.textContent = updateCopy.message;
     });
   }
+  function sendPinnedGuide(type, file, wait = 5000) {
+    return new Promise((resolve, reject) => {
+      let channel, timer;
+      function settle(value) {
+        window.clearTimeout(timer);
+        channel?.port1.close();
+        if (value) resolve(value);
+        else reject(new Error("Offline guide action was unavailable"));
+      }
+      const worker = navigator.serviceWorker?.controller;
+      if (!worker || typeof MessageChannel !== "function") return settle(null);
+      try {
+        channel = new MessageChannel();
+        channel.port1.onmessage = ({ data }) => settle(data?.type === "guide-pin-status" ? data : null);
+        timer = window.setTimeout(() => settle(null), wait);
+        worker.postMessage({ type, file }, [channel.port2]);
+      } catch (_) { settle(null); }
+    });
+  }
+
+  function setupSingleGuide() {
+    if (embeddedWebView || !navigator.serviceWorker || typeof MessageChannel !== "function") return;
+    const filename = location.pathname.split("/").at(-1);
+    if (!/^guide-(?:0[1-9]|[1-4]\d|50)\.html$/.test(filename)) return;
+    const article = document.querySelector("main article");
+    if (!article || article.querySelector("[data-offline-pin]")) return;
+    const file = (english ? "en/" : "") + filename;
+    const copy = english ? {
+      save: "Save this guide offline", remove: "Remove offline copy", saved: "Saved for offline use in this browser.",
+      removed: "The individual offline copy was removed.", busy: "Updating this guide’s offline copy…",
+      failed: "Could not change the offline copy. Try again when connected.",
+      offline: "Connect to the internet to save this guide.",
+      separate: "This copy is separate from favorites and the full offline library."
+    } : {
+      save: "Скачать эту инструкцию офлайн", remove: "Убрать офлайн-копию", saved: "Инструкция доступна без интернета в этом браузере.",
+      removed: "Отдельная офлайн-копия удалена.", busy: "Обновляем офлайн-копию инструкции…",
+      failed: "Не удалось изменить офлайн-копию. Попробуй ещё раз при подключении к сети.",
+      offline: "Подключись к интернету, чтобы скачать инструкцию.",
+      separate: "Эта копия хранится отдельно от избранного и полной офлайн-библиотеки."
+    };
+    const row = document.createElement("div");
+    row.className = "guide-offline-pin";
+    row.dataset.offlinePin = "";
+    row.hidden = true;
+    const button = document.createElement("button");
+    button.type = "button";
+    const hint = document.createElement("small");
+    hint.textContent = copy.separate;
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    status.hidden = true;
+    row.append(button, hint, status);
+    const heading = article.querySelector("h1");
+    if (heading) heading.insertAdjacentElement("afterend", row);
+    else article.prepend(row);
+    let saved = false;
+    let busy = false;
+    const show = message => {
+      status.textContent = message;
+      status.hidden = !message;
+    };
+    const render = () => { button.textContent = saved ? copy.remove : copy.save; };
+    const refresh = async () => {
+      if (busy) return;
+      try {
+        const result = await sendPinnedGuide("GET_PINNED_GUIDE", file);
+        if (busy) return;
+        saved = result.saved;
+        render();
+        row.hidden = false;
+        show(saved ? copy.saved : "");
+      } catch (_) { /* A guide remains readable if this browser cannot manage offline storage. */ }
+    };
+    button.addEventListener("click", async () => {
+      if (busy) return;
+      if (!saved && navigator.onLine === false) { show(copy.offline); return; }
+      busy = true;
+      button.setAttribute("aria-disabled", "true");
+      show(copy.busy);
+      try {
+        const result = await sendPinnedGuide(saved ? "REMOVE_PINNED_GUIDE" : "SAVE_PINNED_GUIDE", file, 18000);
+        saved = result.saved;
+        render();
+        show(saved ? copy.saved : copy.removed);
+      } catch (_) { show(copy.failed); }
+      finally { busy = false; button.removeAttribute("aria-disabled"); }
+    });
+    navigator.serviceWorker.addEventListener?.("controllerchange", refresh);
+    window.addEventListener("pageshow", refresh);
+    if (navigator.serviceWorker.controller) void refresh();
+  }
+  setupSingleGuide();
+
   if (offlineButton && embeddedWebView) offlineButton.hidden = true;
   if (removeOfflineButton && embeddedWebView) removeOfflineButton.hidden = true;
   if (removeOfflineButton) removeOfflineButton.textContent = offlineMessages.remove;
