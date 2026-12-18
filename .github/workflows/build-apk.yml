@@ -32,8 +32,10 @@ jobs:
       - name: Test compatibility gate for public APK candidates
         run: python3 android-app/test_verify_apk_update.py
 
-      - name: Test release cycle counting
-        run: python3 android-app/test_release_cadence.py
+      - name: Test paired source detection and public download checks
+        run: |
+          python3 android-app/test_release_cadence.py
+          python3 android-app/test_verify_live_assets.py
 
       - name: Check that the public website has a paired Android release
         if: github.ref == 'refs/heads/main'

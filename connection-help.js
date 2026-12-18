@@ -72,17 +72,27 @@
     bookmark(state,true);
     apply(state,"start");
   }
+  function finishTraversedFocus() {
+    // Chromium can restore the old session focus after popstate runs.
+    const element=document.activeElement, renderNumber=visitor;
+    window.setTimeout(()=>{
+      if(visitor===renderNumber&&document.activeElement===document.body&&
+        element?.isConnected&&!element.closest("[hidden]"))element.focus({preventScroll:true});
+    },0);
+  }
   function popState(event) {
     const state=validState(event.state?.[historyKey]);
     if(resetPending) {
       resetPending=moving=false;
       returnToStart();
+      finishTraversedFocus();
       return;
     }
     const explicitBack=moving;
     moving=false;
     if(!state||(!explicitBack&&state.group===group&&state.result===result))return;
     apply(state,state.result?"result":state.group?"question":"start");
+    finishTraversedFocus();
   }
   function goBack() {
     if(moving)return;

@@ -72,8 +72,13 @@ async function main(){
       await page.waitForSelector(card,{visible:true});
       const active=await page.evaluate(()=>document.activeElement?.dataset.connectionTitle);
       assert.equal(active,"","The visible result receives focus");
+      const before=await page.evaluate(()=>({state:history.state,length:history.length,url:location.href}));
       await page.evaluate(()=>history.back());
-      await page.waitForFunction(s=>document.activeElement===document.querySelector(s),{},choice);
+      await page.waitForFunction(s=>document.activeElement===document.querySelector(s),{timeout:3000},choice).catch(async()=>{
+        const after=await page.evaluate(s=>({state:history.state,length:history.length,url:location.href,
+          active:document.activeElement?.outerHTML.slice(0,200), hidden:document.querySelector(s)?.closest("[hidden]")?.outerHTML.slice(0,100)}),choice);
+        assert.fail("History restored the previous screen and focus: "+JSON.stringify({before,after}));
+      });
       await page.evaluate(()=>history.forward());
       await page.waitForSelector(card,{visible:true});
       await page.click(card+" a[href='guide-77.html']");
