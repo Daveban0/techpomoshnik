@@ -69,15 +69,30 @@ async function touch(selector){
     point=await evalWeb(`(()=>{
       const el=document.querySelector(${JSON.stringify(selector)}),r=el.getBoundingClientRect();
       const x=r.left+r.width/2,y=r.top+r.height/2;
-      return {x,y,target:el.contains(document.elementFromPoint(x,y)),width:r.width,height:r.height,viewport:innerHeight,
+      const v=window.visualViewport,left=v?.offsetLeft||0,top=v?.offsetTop||0;
+      return {x:x-left,y:y-top,target:el.contains(document.elementFromPoint(x,y)),width:r.width,height:r.height,
+        w:v?.width||innerWidth,viewport:v?.height||innerHeight,visualLeft:left,visualTop:top,
         scroll:scrollY,body:document.body.scrollTop,main:document.querySelector("main")?.scrollTop};
     })()`);
-    if(point.target&&point.y>=0&&point.y<point.viewport-64) break;
+    if(point.target&&point.x>=0&&point.x<point.w&&point.y>=0&&point.y<point.viewport-64) break;
   }
-  assert.ok(point.target&&point.width>=44&&point.height>=36 && point.y<point.viewport-64,selector+" is not a reachable foreground button: "+JSON.stringify(point));
+  assert.ok(point.target&&point.width>=44&&point.height>=36&&point.x>=0&&point.x<point.w&&point.y>=0&&point.y<point.viewport-64,
+    selector+" is not a reachable foreground button: "+JSON.stringify(point));
   await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:point.x,y:point.y}]});
   await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+  return point;
 }
+async function trustedStop(selector,label){
+  await evalWeb(`(()=>{
+    window.qaTrustedSensorStop=false;
+    const stop=document.querySelector(${JSON.stringify(selector)});
+    stop.addEventListener("click",ev=>{window.qaTrustedSensorStop=ev.isTrusted;},{once:true});
+    return null;
+  })()`);
+  const point=await touch(selector);
+  await expectWeb("window.qaTrustedSensorStop===true",label+" did not receive a trusted Stop tap: "+JSON.stringify(point));
+}
+
 async function choosePermission(resource,allow){
   const button = allow ? "permission_allow_foreground_only_button" : "permission_deny_button";
   const xml = await until(()=>{
@@ -310,7 +325,7 @@ try {
   proof.media.camera={resolution:await evalWeb("document.querySelector('[data-camera-size]').textContent"),
     withAudio:await evalWeb("document.querySelector('[data-camera-video]').srcObject.getAudioTracks().length")};
   assert.equal(proof.media.camera.withAudio,0,"Camera did not open the microphone");
-  await touch("[data-camera-stop]");
+  await trustedStop("[data-camera-stop]","Camera");
   const cameraClosed="document.querySelector('[data-camera-video]').srcObject===null&&document.querySelector('[data-camera-timer]').hidden";
   await expectWeb(cameraClosed,"Stop did not release the camera");
   await touch(cameraButton);
@@ -341,7 +356,7 @@ try {
   }))()`),{audio:1,video:0,ready:"live"},"The native microphone opens one real audio track and no video");
   proof.media.microphone={timer:await evalWeb("document.querySelector('[data-mic-timer]').textContent"),nativeAudioStream:true};
   assert.match(proof.media.microphone.timer,/^(?:[1-9]|1[0-9]|20) s$/);
-  await touch("[data-mic-stop]");
+  await trustedStop("[data-mic-stop]","Microphone");
   await expectWeb("document.querySelector('[data-mic-timer]').hidden&&!document.querySelector('[data-mic-start]').hidden","Stop did not close the microphone meter");
   await expectWeb("window.qaMicrophoneStream?.getAudioTracks()[0]?.readyState==='ended'","Stop did not release the actual audio track");
   proof.media.microphone.trackReleased=true;
