@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+
+const [mode,fixture]=process.argv.slice(2);
+assert.ok(mode==="export"||mode==="restore");
+assert.ok(fixture);
+const endpoint="http://127.0.0.1:9225";
+const origin="https://appassets.androidplatform.net/assets/site/";
+let target;
+for(let i=0;i<32&&!target;i++){
+  try{
+    const list=await (await fetch(endpoint+"/json/list",{signal:AbortSignal.timeout(1500)})).json();
+    target=list.find(page=>page.url.startsWith(origin)&&page.webSocketDebuggerUrl?.startsWith("ws://127.0.0.1:9225/"));
+  }catch{ /* Wait for the isolated WebView after install. */ }
+  if(!target)await new Promise(resolve=>setTimeout(resolve,350));
+}
+assert.ok(target);
+const ws=new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((ok,fail)=>{
+ const timer=setTimeout(()=>fail(Error("No local WebView debugger")),4500);
+ ws.addEventListener("open",()=>{clearTimeout(timer);ok();},{once:true});
+ ws.addEventListener("error",event=>{clearTimeout(timer);fail(event);},{once:true});
+});
+let serial=0;
+const evaluate=expression=>new Promise((resolve,reject)=>{
+ const id=++serial;
+ const done=event=>{
+  const message=JSON.parse(event.data);
+  if(message.id!==id)return;
+  ws.removeEventListener("message",done);
+  clearTimeout(timer);
+  if(message.error||message.result.exceptionDetails)reject(Error(JSON.stringify(message.error||message.result.exceptionDetails)));
+  else resolve(message.result.result.value);
+ };
+ const timer=setTimeout(()=>{ws.removeEventListener("message",done);reject(Error("Timed out reading local WebView"));},6000);
+ ws.addEventListener("message",done);
+ ws.send(JSON.stringify({id,method:"Runtime.evaluate",params:{expression,returnByValue:true}}));
+});
+async function waitFor(expression){
+ for(let i=0;i<45;i++){
+  try{if(await evaluate(expression))return;}catch{ /* Navigation is settling. */ }
+  await new Promise(resolve=>setTimeout(resolve,250));
+ }
+ throw Error("The mobile backup UI did not load");
+}
+async function go(path,ready){
+ await evaluate(`location.assign(${JSON.stringify(origin+path)});null`);
+ await waitFor(`location.href===${JSON.stringify(origin+path)} && (${ready})`);
+}
+try{
+ if(mode==="export"){
+  await go("guide-02.html",'document.querySelector("#guide-note-input")');
+  await evaluate(`(()=>{
+    const note=document.querySelector("#guide-note-input");
+    note.value="Synthetic backup note";
+    note.dispatchEvent(new Event("input",{bubbles:true}));
+    document.querySelector("[data-guide-favorite]").click();
+    localStorage.setItem("techpomoshnik-guide-notes-3","Old note should not overwrite a newer copy");
+    return null;
+  })()`);
+  await go("index.html",'document.querySelector(".app-tab[href=\'#app-more\']")');
+  await evaluate(`document.querySelector(".app-tab[href='#app-more']").click();null`);
+  await waitFor('document.querySelector(".app-more-backdrop a[href$=\'privacy.html#guide-backup\']")?.offsetHeight>0');
+  await evaluate(`document.querySelector(".app-more-backdrop a[href$='privacy.html#guide-backup']").click();null`);
+  await waitFor('location.pathname.endsWith("/privacy.html") && document.querySelector("[data-guide-backup]:not([hidden])")');
+  const result=await evaluate(`(()=>{
+    TechPomoshnikCaseStore.write([{id:"a".repeat(32),title:"Synthetic journal record",device:"android",state:"doing",observation:"Synthetic intermittent screen",attempts:"Synthetic cable check",created:10,updated:20}]);
+    document.querySelector("[data-backup-create]").click();
+    const optional=JSON.parse(document.querySelector("[data-backup-output]").value);
+    document.querySelector("[data-backup-include-cases]").checked=true;
+    document.querySelector("[data-backup-create]").click();
+    return {omitted:!optional.cases, exportText:document.querySelector("[data-backup-output]").value,
+      fileOption:!document.querySelector("[data-backup-native-actions]").hidden};
+  })()`);
+  assert.equal(result.omitted,true);
+  assert.equal(result.fileOption,true);
+  const data=JSON.parse(result.exportText);
+  assert.ok(data.notes.some(x=>x.id===2&&x.text==="Synthetic backup note"));
+  assert.ok(data.savedGuides.some(x=>x.id===2));
+  assert.equal(data.cases.length,1);
+  await fs.writeFile(fixture,result.exportText,{mode:0o600});
+  console.log("The old app's backup opened from More, and a checked journal was copied outside the app.");
+ }else{
+  const backup=await fs.readFile(fixture,"utf8");
+  await go("privacy.html#guide-backup",'document.querySelector("[data-guide-backup]:not([hidden])")');
+  const state=await evaluate(`(()=>{
+    const storage=localStorage, q=s=>document.querySelector("[data-backup-"+s+"]");
+    const fresh=!storage.getItem("techpomoshnik-guide-notes-2");
+    storage.setItem("techpomoshnik-guide-notes-3","New note stays");
+    const input=q("input");input.value=${JSON.stringify(backup)};
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+    const disabledFirst=q("restore").disabled;
+    q("check").click();
+    const preview=q("preview").textContent;
+    const beforeConfirm=storage.getItem("techpomoshnik-guide-notes-2");
+    q("restore").click();
+    const result={fresh,disabledFirst,beforeConfirm,preview,note:storage.getItem("techpomoshnik-guide-notes-2"),
+      newer:storage.getItem("techpomoshnik-guide-notes-3"),favorites:JSON.parse(storage.getItem("techpomoshnik-saved-guides")),
+      journal:TechPomoshnikCaseStore.read()};
+    q("check").click(); result.noDuplicate=q("restore").disabled;
+    return result;
+  })()`);
+  assert.equal(state.fresh,true);
+  assert.equal(state.disabledFirst,true);
+  assert.equal(state.beforeConfirm,null);
+  assert.match(state.preview,/Записей журнала: 1/i);
+  assert.equal(state.note,"Synthetic backup note");
+  assert.equal(state.newer,"New note stays");
+  assert.ok(state.favorites.some(x=>x.id===2));
+  assert.equal(state.journal.length,1);
+  assert.equal(state.journal[0].title,"Synthetic journal record");
+  assert.equal(state.noDuplicate,true);
+  await go("cases.html",'document.querySelector(".case-entry details")');
+  assert.match(await evaluate('document.querySelector(".case-entry").textContent'),/Synthetic journal record/);
+  console.log("Fresh installation restored the note, favorite and journal only after confirmation, without replacing an existing note.");
+ }
+}finally{ws.close();}

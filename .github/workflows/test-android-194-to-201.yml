@@ -1,0 +1,36 @@
+name: Test Android 1.1.194 to 1.1.201 backup migration
+on:
+  push:
+    branches:
+      - qa/android-migrate-194-201
+    paths:
+      - .github/workflows/test-android-194-to-201.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fetch and hash the two public APK files
+        run: |
+          set -euo pipefail
+          for version in 1.1.194 1.1.201; do
+            curl -fsSL --retry 2 --max-time 60 "https://github.com/Daveban0/techpomoshnik/releases/download/android-v$version/TechPomoshnik.apk" > "$version.apk"
+          done
+          printf '%s  %s\n' b4acd8228c70eab2640add9f8ae16bf0fbe67d747eacc316d03a0fb656b845f2 1.1.194.apk | sha256sum --check
+          printf '%s  %s\n' 120fcf81cfb6c5c82d5889b4d29fd62471746e829a519b5c59aee4cf01a830be 1.1.201.apk | sha256sum --check
+      - name: Test backup, signature rejection and fresh installation in an isolated emulator
+        run: bash android-app/qa/run_fresh_install_migration.sh 1.1.194.apk 1.1.201.apk
+      - name: Save synthetic verification summary
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-fresh-install-check
+          path: migration-proof/
+          retention-days: 7
+          if-no-files-found: warn
