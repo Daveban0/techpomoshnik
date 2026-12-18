@@ -4,6 +4,7 @@
   const button = document.getElementById("installSite");
   const status = document.getElementById("installStatus");
   const offlineButton = document.getElementById("downloadOfflineGuides");
+  const cancelOfflineButton = document.getElementById("cancelOfflineGuides");
   const removeOfflineButton = document.getElementById("removeOfflineGuides");
   const offlineStatus = document.getElementById("offlineLibraryStatus");
   let installPrompt = null;
@@ -31,7 +32,9 @@
   const offlineMessages = english
     ? {
         start: "Downloading the bilingual guide library for offline use…",
-        progress: (done, total) => `Saved ${done} of ${total} pages…`,
+        progress: (done, total) => `Checked ${done} of ${total} pages…`,
+        stopping: "Stopping the download…",
+        cancelled: (cached, total) => `Download stopped. ${cached} of ${total} pages are kept for offline use. Run the download again to continue.`,
         complete: (cached, total) => `Offline library ready: ${cached} of ${total} pages saved.`,
         partial: (cached, total) => `Saved ${cached} of ${total} pages. Reconnect and try again to download the remaining pages.`,
         unavailable: "Offline saving is not available in this browser. Install the site or open pages while online.",
@@ -46,7 +49,9 @@
       }
     : {
         start: "Загружаем библиотеку инструкций для офлайн-доступа…",
-        progress: (done, total) => `Сохранено страниц: ${done} из ${total}…`,
+        progress: (done, total) => `Проверено страниц: ${done} из ${total}…`,
+        stopping: "Останавливаем загрузку…",
+        cancelled: (cached, total) => `Загрузка остановлена. Сохранено ${cached} из ${total} страниц. Нажми «Сохранить библиотеку», чтобы продолжить.`,
         complete: (cached, total) => `Библиотека готова: сохранено ${cached} из ${total} страниц.`,
         partial: (cached, total) => `Сохранено ${cached} из ${total} страниц. Подключись к интернету и повтори загрузку недостающих страниц.`,
         unavailable: "Этот браузер не поддерживает офлайн-загрузку. Установи сайт или открывай страницы при подключении к интернету.",
@@ -145,6 +150,9 @@
   }
 
   if (offlineButton && offlineStatus) {
+    // At most one registered cancel handler per active download.
+    let stopCurrent = null;
+    cancelOfflineButton?.addEventListener("click", () => stopCurrent?.());
     offlineButton.addEventListener("click", async () => {
       if (!navigator.serviceWorker || typeof MessageChannel !== "function") {
         offlineStatus.textContent = offlineMessages.unavailable;
@@ -156,34 +164,64 @@
         offlineStatus.hidden = false;
         return;
       }
+      const restoreButton = removeOfflineButton && !removeOfflineButton.disabled;
+      const moveFocus = document.activeElement === offlineButton;
       offlineButton.disabled = true;
+      if (removeOfflineButton) removeOfflineButton.disabled = true;
       offlineStatus.textContent = offlineMessages.start;
       offlineStatus.hidden = false;
-      let timeout = 0, finished = false, channel = null;
+      let timeout = 0, finished = false, channel = null, stopping = false;
       const finish = message => {
         if (finished) return;
         finished = true;
+        stopCurrent = null;
         window.clearTimeout(timeout);
         offlineButton.disabled = false;
+        if (removeOfflineButton && restoreButton) removeOfflineButton.disabled = false;
+        if (cancelOfflineButton) {
+          const refocus = document.activeElement === cancelOfflineButton;
+          cancelOfflineButton.hidden = true;
+          cancelOfflineButton.removeAttribute("aria-disabled");
+          if (refocus) offlineButton.focus();
+        }
         offlineStatus.textContent = message;
         channel?.port1.close();
       };
       try {
+        timeout = window.setTimeout(() => {
+          channel?.port1.postMessage({ type: "CANCEL_OFFLINE_GUIDES" });
+          finish(offlineMessages.timeout);
+        }, 120000);
         const registration = await navigator.serviceWorker.ready;
+        if (finished) return;
         const worker = registration.active || navigator.serviceWorker.controller;
         if (!worker) throw new Error("No active service worker");
         channel = new MessageChannel();
+        stopCurrent = () => {
+          if (stopping) return;
+          stopping = true;
+          // Keep the focused button available to assistive technology while waiting.
+          cancelOfflineButton?.setAttribute("aria-disabled", "true");
+          offlineStatus.textContent = offlineMessages.stopping;
+          channel.port1.postMessage({ type: "CANCEL_OFFLINE_GUIDES" });
+        };
         channel.port1.onmessage = event => {
           const data = event.data || {};
-          if (data.type === "offline-guides-progress") offlineStatus.textContent = offlineMessages.progress(data.done, data.total);
-          if (data.type === "offline-guides-complete") {
+          if (data.type === "offline-guides-progress" && !stopping) offlineStatus.textContent = offlineMessages.progress(data.done, data.total);
+          if (data.type === "offline-guides-complete" || data.type === "offline-guides-cancelled") {
             if (removeOfflineButton) removeOfflineButton.hidden = data.cached === 0;
-            finish(data.failed ? offlineMessages.partial(data.cached, data.total) : offlineMessages.complete(data.cached, data.total));
+            const message = data.type === "offline-guides-cancelled" ? offlineMessages.cancelled(data.cached, data.total)
+              : data.failed ? offlineMessages.partial(data.cached, data.total) : offlineMessages.complete(data.cached, data.total);
+            finish(message);
           }
           if (data.type === "offline-guides-error") finish(offlineMessages.failed);
         };
-        timeout = window.setTimeout(() => finish(offlineMessages.timeout), 120000);
         worker.postMessage({ type: "CACHE_OFFLINE_GUIDES" }, [channel.port2]);
+        if (cancelOfflineButton) {
+          cancelOfflineButton.removeAttribute("aria-disabled");
+          cancelOfflineButton.hidden = false;
+          if (moveFocus && (document.activeElement === document.body || document.activeElement === offlineButton)) cancelOfflineButton.focus();
+        }
       } catch (_) {
         finish(offlineMessages.failed);
       }

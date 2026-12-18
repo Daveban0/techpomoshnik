@@ -11,6 +11,8 @@ async function exerciseWorker(failingPath = "") {
   const stored = new Map();
   const requested = [];
   let offline = false;
+  const shellName = source.match(/CACHE_PREFIX\}v(\d+)/)?.[1];
+  assert.ok(shellName);
   const self = {
     registration: { scope: "https://example.test/techpomoshnik/" },
     addEventListener(name, callback) { listeners[name] = callback; },
@@ -28,13 +30,14 @@ async function exerciseWorker(failingPath = "") {
     async keys() { return []; },
     async delete() { return true; }
   };
-  const fetch = async url => {
+  const fetch = async (url, options) => {
+    if (options?.signal?.aborted) throw new Error("cancelled");
     requested.push(String(url));
     if (offline) throw new Error("offline");
     const failed = Boolean(failingPath) && String(url).endsWith(failingPath);
     return { url: String(url), ok: !failed, type: "basic", clone() { return this; } };
   };
-  vm.runInNewContext(source, { self, caches, fetch, URL, Promise, Array });
+  vm.runInNewContext(source, { self, caches, fetch, URL, Promise, Array, AbortController, Response });
   async function navigate(file) {
     let response;
     listeners.fetch({
@@ -43,18 +46,24 @@ async function exerciseWorker(failingPath = "") {
     });
     return response;
   }
-  async function send(type) {
+  async function send(type, cancelAt = Infinity) {
     const messages = [];
     let task;
+    const port = { postMessage(message) {
+      messages.push(message);
+      if (message.type === "offline-guides-progress" && message.done >= cancelAt) {
+        this.onmessage?.({data:{type:"CANCEL_OFFLINE_GUIDES"}});
+      }
+    }};
     listeners.message({
       data: { type },
-      ports: [{ postMessage(message) { messages.push(message); } }],
+      ports: [port],
       waitUntil(promise) { task = promise; }
     });
     await task;
     return messages;
   }
-  return { stored, requested, send, navigate, setOffline(value) { offline = value; } };
+  return { stored, requested, send, navigate, shellName, setOffline(value) { offline = value; } };
 }
 
 (async () => {
@@ -72,7 +81,7 @@ async function exerciseWorker(failingPath = "") {
   assert.ok(downloadMessages.some(message => message.type === "offline-guides-progress" && message.done === 112));
   assert.equal([...result.stored.keys()].filter(key => key.startsWith("techpomoshnik-shell-offline-v1:")).length, 112,
     "explicit offline downloads use a dedicated cache");
-  assert.equal([...result.stored.keys()].filter(key => key === "techpomoshnik-shell-v8:https://example.test/techpomoshnik/guide-01.html").length, 0,
+  assert.equal([...result.stored.keys()].filter(key => key === `techpomoshnik-shell-v${result.shellName}:https://example.test/techpomoshnik/guide-01.html`).length, 0,
     "the offline pack does not overwrite normal runtime guide cache entries");
 
   const status = await result.send("GET_OFFLINE_GUIDES_STATUS");
@@ -88,6 +97,18 @@ async function exerciseWorker(failingPath = "") {
   assert.equal([...result.stored.keys()].filter(key => key.startsWith("techpomoshnik-shell-offline-v1:")).length, 0);
   const emptyStatus = await result.send("GET_OFFLINE_GUIDES_STATUS");
   assert.equal(emptyStatus[0].cached, 0, "the pack is hidden after it is removed");
+
+  const resume = await exerciseWorker();
+  const stopped = await resume.send("CACHE_OFFLINE_GUIDES", 8);
+  assert.equal(stopped.at(-1).type, "offline-guides-cancelled");
+  assert.equal(stopped.at(-1).cached, 8);
+  assert.equal(resume.requested.length, 8);
+  const resumed = await resume.send("CACHE_OFFLINE_GUIDES");
+  assert.equal(resumed.at(-1).cached, 112);
+  assert.equal(resume.requested.length, 112, "Retry only downloads missing pages in this version");
+  await resume.send("CLEAR_OFFLINE_GUIDES");
+  await resume.send("CACHE_OFFLINE_GUIDES");
+  assert.equal(resume.requested.length, 224, "A removed page is downloaded again despite an old marker");
 
   const partial = await exerciseWorker("en/guide-03.html");
   const partialMessages = await partial.send("CACHE_OFFLINE_GUIDES");

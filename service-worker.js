@@ -1,7 +1,7 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v41`;
+const CACHE_NAME = `${CACHE_PREFIX}v42`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
@@ -55,31 +55,49 @@ self.addEventListener("activate", event => {
 });
 
 async function cacheOfflineLibrary(port) {
-  let cached = 0, failed = 0, done = 0;
+  let failed = 0, done = 0;
+  const controller = new AbortController();
+  const marker = file => absolute(".offline-saved/" + file);
+  if (port) port.onmessage = event => {
+    if (event.data?.type === "CANCEL_OFFLINE_GUIDES") controller.abort();
+  };
   try {
     const cache = await caches.open(OFFLINE_CACHE_NAME);
-    for (let offset = 0; offset < OFFLINE_GUIDE_FILES.length; offset += 4) {
+    const shell = await caches.open(CACHE_NAME);
+    for (let offset = 0; offset < OFFLINE_GUIDE_FILES.length && !controller.signal.aborted; offset += 4) {
       const batch = OFFLINE_GUIDE_FILES.slice(offset, offset + 4);
       await Promise.all(batch.map(async file => {
         const url = absolute(file);
         try {
-          const response = await fetch(url, { cache: "reload" });
-          if (!response.ok || response.type !== "basic") {
-            failed++;
-          } else {
-            await cache.put(cacheKey(url), response.clone());
-            cached++;
+          // A marker belongs to this shell version. A fresh deployment still
+          // refreshes every page; retrying the same version skips completed pages.
+          const alreadyCurrent = await shell.match(marker(file)) && await cache.match(cacheKey(url));
+          if (controller.signal.aborted) return;
+          if (!alreadyCurrent) {
+            const response = await fetch(url, { cache: "reload", signal: controller.signal });
+            if (!response.ok || response.type !== "basic") {
+              failed++;
+            } else if (!controller.signal.aborted) {
+              await cache.put(cacheKey(url), response.clone());
+              await shell.put(marker(file), new Response(""));
+            }
           }
         } catch (_) {
-          failed++;
+          if (!controller.signal.aborted) failed++;
         }
-        done++;
+        if (!controller.signal.aborted) done++;
       }));
-      port?.postMessage({ type: "offline-guides-progress", done, total: OFFLINE_GUIDE_FILES.length, cached, failed });
+      if (!controller.signal.aborted) port?.postMessage({ type: "offline-guides-progress", done, total: OFFLINE_GUIDE_FILES.length });
     }
-    port?.postMessage({ type: "offline-guides-complete", total: OFFLINE_GUIDE_FILES.length, cached, failed });
+    const cached = await countOfflineLibrary(cache);
+    port?.postMessage({
+      type: controller.signal.aborted ? "offline-guides-cancelled" : "offline-guides-complete",
+      total: OFFLINE_GUIDE_FILES.length, cached, failed
+    });
   } catch (_) {
     port?.postMessage({ type: "offline-guides-error" });
+  } finally {
+    if (port) port.onmessage = null;
   }
 }
 
