@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci
-      - name: Record actual runner Chrome and bundled Chromium interaction
+      - name: Record visual viewport, trusted pointer events and actual hit targets
         run: |
           system="$(command -v google-chrome || command -v chromium)"
           "$system" --version

@@ -91,7 +91,20 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
       active:document.activeElement?.outerHTML?.slice(0,200)};
    });
    console.log("before",JSON.stringify(await showState()));
-   await clickCentered(p,submit);
+   await centered(p,submit);
+   const coords=await p.$eval(submit,btn=>{
+    const r=btn.getBoundingClientRect(),v=visualViewport;
+    const x=r.left+r.width/2,y=r.top+r.height/2;
+    const offenders=[...document.querySelectorAll("body *")].filter(e=>e instanceof HTMLElement&&e.offsetWidth>0)
+      .map(e=>[e,e.getBoundingClientRect()]).filter(([e,r])=>r.right>screen.width+1&&r.width>4)
+      .sort((a,b)=>b[1].right-a[1].right).slice(0,8).map(([e,r])=>[e.tagName,e.id,e.className,Math.round(r.right)]);
+    return {x,y,actual:document.elementFromPoint(x,y)?.outerHTML?.slice(0,150),
+      g:scrollY,screen:screen.width,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,
+      zoom:getComputedStyle(document.querySelector("main")).zoom,visual:[v.width,v.height,v.scale,v.offsetLeft,v.offsetTop],offenders};
+   });
+   console.log("coords",JSON.stringify(coords));
+   await p.mouse.click(coords.x,coords.y);
+
    await new Promise(r=>setTimeout(r,350));
    console.log("after pointer",JSON.stringify(await showState()));
    if(await p.$eval("#board-chip",e=>e.hidden)){
@@ -99,7 +112,7 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
      await new Promise(r=>setTimeout(r,200));
      console.log("after Enter",JSON.stringify(await showState()));
    }
-   await p.waitForSelector("#board-chip",{visible:true});
+   await p.waitForSelector("#board-chip",{visible:true,timeout:6000});
    assert.equal(await focus(),"board-chip-title");assert.equal(await p.$$eval(current,x=>x.length),1);
    assert.ok(await noOverflow());
    assert.equal(await p.$eval("body",(e,m)=>e.textContent.includes(m),marker),false);
