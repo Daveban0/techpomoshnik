@@ -1,0 +1,42 @@
+name: Verify public APK 1.1.242 on Android 15 and 16
+on:
+  push:
+    branches:
+      - qa/android-modern-242
+    paths:
+      - .github/workflows/smoke-modern-242.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['35','36']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and verify the exact public APK
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 --max-time 50 https://github.com/Daveban0/techpomoshnik/releases/download/android-v1.1.242/TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' aa83cdb8bfa36f0b3821e82e152496a67fc5a49ae52161b80d0001ea2f6aba79 | sha256sum --check
+          python android-app/sync_site.py --check-apk TechPomoshnik.apk
+      - name: Open new guides and browse locally in both languages
+        env:
+          CHECK_GUIDE_BROWSING: "1"
+          CHECK_CONNECTION_ONLY: "1"
+          CHECK_SHELL_VERSION: "104"
+          QA_ANDROID_API: "${{ matrix.api }}"
+        run: bash android-app/qa/run_modern_readability.sh TechPomoshnik.apk 1.1.242
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-API-${{ matrix.api }}-242-proof
+          path: visual-proof/
+          retention-days: 7
+          if-no-files-found: warn
