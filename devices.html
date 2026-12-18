@@ -3,16 +3,25 @@
 
 .device-compare{border:1px solid #b8cce8;background:#edf5ff;color:#172033;border-radius:16px;padding:clamp(12px,3vw,20px);margin:18px 0 24px;scroll-margin-top:100px}
 .device-compare h2,.device-compare h3{margin:0 0 6px}.device-compare p{margin:0 0 10px}
-.device-compare-fields,.device-compare-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.device-compare-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .device-compare-fields label{min-width:0;font-weight:700}
 .device-compare-fields select{box-sizing:border-box;display:block;width:100%;margin-top:5px;min-height:44px;border:1px solid #64748b;border-radius:9px;padding:5px 8px;color:#172033;background:#fff;font:inherit}
-.device-compare-results article{border:1px solid #b8cce8;border-radius:12px;background:#fff;padding:14px;min-width:0;overflow-wrap:anywhere}
-.device-compare-results ul{padding-inline-start:1.25rem}.device-compare-results a{color:#1745a1;text-decoration:underline}
+.device-compare-results a{color:#1745a1;text-decoration:underline}
 .device-compare button,.device-add-compare{min-height:44px}.device-compare-reset{margin:10px 0}.device-add-compare{display:block;margin:10px 0 0}
 html[data-theme="dark"] .device-compare{color:#e2e8f0;background:#18263e;border-color:#475569}
-html[data-theme="dark"] .device-compare-results article,html[data-theme="dark"] .device-compare-fields select{color:#e2e8f0;background:#111b2d;border-color:#64748b}
+html[data-theme="dark"] .device-compare-fields select{color:#e2e8f0;background:#111b2d;border-color:#64748b}
 html[data-theme="dark"] .device-compare-results a{color:#bfdbfe}
-@media(max-width:600px){.device-compare-fields,.device-compare-results{grid-template-columns:1fr}}
+@media(max-width:600px){.device-compare-fields{grid-template-columns:1fr}}
+
+.device-compare-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.92rem;background:#fff}
+.device-compare-table caption{text-align:start;font-weight:700;padding:0 0 8px}
+.device-compare-table th,.device-compare-table td{padding:9px 7px;border:1px solid #b8cce8;vertical-align:top;text-align:start;overflow-wrap:anywhere;line-height:1.4}
+.device-compare-table th{background:#e8f1ff}
+.device-compare-table ul{margin:0;padding-inline-start:1.04em}
+html[data-theme="dark"] .device-compare-table{background:#111b2d}
+html[data-theme="dark"] .device-compare-table :is(th,td){border-color:#64748b}
+html[data-theme="dark"] .device-compare-table th{background:#223451}
+@media(max-width:420px){.device-compare-table{font-size:.875rem}.device-compare-table :is(th,td){padding:6px 4px}}
 </style><script src="site-theme.js"></script>
 <link rel="manifest" href="site.webmanifest">
 <link rel="apple-touch-icon" href="icons/app-192.png">
@@ -29,6 +38,7 @@ html[data-theme="dark"] .device-compare-results a{color:#bfdbfe}
 <label for="deviceCompareB">Вторая категория<select id="deviceCompareB"><option value="">Выбери категорию</option></select></label>
 </div>
 <button type="button" class="filter device-compare-reset">Очистить сравнение</button>
+<button type="button" class="filter device-compare-swap" disabled>Поменять местами</button>
 <p id="deviceCompareStatus" role="status"></p><div id="deviceCompareResults" class="device-compare-results"></div>
 </section>
 <div class="grid" id="deviceGrid"></div><div class="empty" id="deviceEmpty" role="status">Ничего не найдено. Попробуй изменить запрос или категорию.<p><button type="button" class="filter" id="clearDeviceFilters">Очистить поиск и фильтр</button></p></div><div class="note"><strong>Важно:</strong> Характеристики зависят от точной модели и региона. Сначала найди номер модели в настройках или на корпусе, затем сверяй спецификацию у производителя. Не публикуй IMEI, серийный номер, MAC-адрес или пароль; перед форматированием и сбросом сделай резервную копию.</div><a class="back" href="index.html">← На главную</a></main><footer><div class="wrap">© 2026 TechПомощник · Справочная информация. Названия брендов принадлежат их владельцам. · <a href="about.html">О проекте</a> · <a href="contact.html">Обратная связь</a></div></footer>
@@ -45,22 +55,54 @@ for(const select of [compareA,compareB]){
 deviceCompare.querySelector(".device-compare-reset").addEventListener("click",()=>{
  compareA.value=compareB.value="";renderComparison();compareA.focus();
 });
+const compareSwap=deviceCompare.querySelector(".device-compare-swap");
+compareSwap.addEventListener("click",()=>{
+ const value=compareA.value;
+ compareA.value=compareB.value;compareB.value=value;renderComparison();
+});
+const compareRows={"android-phone":[[2],[3],[1]],"iphone":[[2],[],[1,3]],"windows-pc":[[1,2],[3],[]],"mac":[[],[2],[1,3]],"smartwatch":[[],[1,2],[3]],"router":[[1],[],[2,3]],"printer":[[3],[1,2],[]],"headphones":[[],[1,2],[3]],"android-tablet":[[1],[2,3],[]],"smart-tv":[[1],[2],[3]],"external-storage":[[],[1],[2,3]],"webcam":[[],[1,3],[2]]};
+const compareLabels=["Сравнение по пунктам", "Что проверить", "Модель и сведения", "Характеристики", "Совместимость и подключение", "Обновления и безопасная настройка", "Справка", "Не указано в каталоге"];
 function renderComparison(){
  compareResults.replaceChildren();compareStatus.textContent="";
+ compareSwap.disabled=!compareA.value||!compareB.value||compareA.value===compareB.value;
  if(!compareA.value||!compareB.value)return;
  if(compareA.value===compareB.value){compareStatus.textContent=compareText.distinct;return;}
- for(const id of [compareA.value,compareB.value]){
-  const device=devices.find(item=>item.id===id);
-  if(!device)return;
-  const article=document.createElement("article");
-  const heading=document.createElement("h3");heading.textContent=device.name;
-  const description=document.createElement("p");description.textContent=device.desc;
-  const check=document.createElement("strong");check.textContent=compareText.check;
-  const list=document.createElement("ul");
-  for(const item of device.checks){const li=document.createElement("li");li.textContent=item;list.append(li);}
-  const source=document.createElement("a");source.href=device.url;source.textContent=compareText.support+" ("+device.name+")";
-  article.append(heading,description,check,list,source);compareResults.append(article);
+ const pair=[compareA.value,compareB.value].map(id=>devices.find(item=>item.id===id));
+ if(pair.some(device=>!device))return;
+ const [caption,corner,model,spec,compat,safe,help,missing]=compareLabels;
+ const table=document.createElement("table");
+ table.className="device-compare-table";
+ table.createCaption().textContent=caption;
+ const columns=document.createElement("colgroup");
+ [26,37,37].forEach(width=>{const col=document.createElement("col");col.style.width=width+"%";columns.append(col);});
+ table.append(columns);
+ function heading(row,text,scope){
+  const cell=document.createElement("th");
+  cell.scope=scope;cell.textContent=text;row.append(cell);
  }
+ const header=table.createTHead().insertRow();
+ heading(header,corner,"col");
+ pair.forEach(device=>heading(header,device.name,"col"));
+ const body=table.createTBody();
+ [model,spec,compat,safe,help].forEach((label,index)=>{
+  const row=body.insertRow();
+  heading(row,label,"row");
+  pair.forEach(device=>{
+   const cell=row.insertCell();
+   if(index===4){
+    const link=document.createElement("a");link.href=device.url;link.textContent=compareText.support;
+    link.setAttribute("aria-label",compareText.support+" ("+device.name+")");cell.append(link);
+    return;
+   }
+   const checks=(index===0?[0]:compareRows[device.id][index-1]).map(i=>device.checks[i]);
+   if(checks.length===0){cell.textContent=missing;return;}
+   if(checks.length===1){cell.textContent=checks[0];return;}
+   const list=document.createElement("ul");
+   checks.forEach(text=>{const item=document.createElement("li");item.textContent=text;list.append(item);});
+   cell.append(list);
+  });
+ });
+ compareResults.append(table);
  compareStatus.textContent=compareText.ready;
 }
 function comparisonButton(device){
