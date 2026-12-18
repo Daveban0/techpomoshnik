@@ -726,7 +726,8 @@
     52:[18,38,6],
     53:[42,28,46],
     54:[37,31,51],
-    55:[15,17,6]
+    55:[15,17,6],
+    56:[20,36,3]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -787,6 +788,7 @@
       53: ["Умные часы не заряжаются или не включаются", "Различи плохой контакт с док-станцией, разряженные часы и чёрный экран без сброса устройства."],
       54: ["Windows не видит флешку или просит её отформатировать", "Проверь, где виден USB-накопитель и что означает RAW, не форматируя носитель с важными файлами."],
       55: ["Браузер не видит камеру или микрофон", "Отличи запрет конкретного сайта от системных разрешений и проверь, какое устройство выбрано для звонка."],
+      56: ["На ноутбуке нет Wi-Fi, хотя телефон подключается", "Проверь один и тот же Wi-Fi на телефоне и ноутбуке, чтобы отличить сбой Windows от проблемы домашней сети."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -844,6 +846,7 @@
       53: ["Smartwatch won’t charge or turn on", "Tell apart a poor charging-dock connection, a flat watch and a blank display without resetting the device."],
       54: ["Windows cannot see a USB drive or asks to format it", "Check where Windows can see the drive and what RAW means without formatting important files."],
       55: ["Your browser cannot access the camera or microphone", "Separate a site permission from a system setting and check which camera or microphone the call is using."],
+      56: ["Your laptop has no Wi-Fi even though your phone connects", "Compare the same Wi-Fi network on both devices to tell a Windows issue from a home network problem."],
     },
   };
   // END RELATED GUIDE PREVIEWS

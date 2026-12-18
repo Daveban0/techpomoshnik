@@ -323,7 +323,7 @@
       "title": "Windows cannot see a USB drive or asks to format it",
       "description": "Check where Windows can see the drive and what RAW means without formatting important files.",
       "intro": "A drive missing from File Explorer does not prove that the files are gone. First see whether Windows detects the drive at all, without writing to it.",
-      "version": "These menu names use Windows 11. Windows 10 or managed computers may look different.",
+      "version": "Settings can vary. These menu names use Windows 11. Windows 10 or managed computers may look different.",
       "steps": [
         [
           "Decline format and repair prompts",
@@ -364,7 +364,7 @@
     "platform": "android",
     "icon": "🎙️",
     "source": "https://support.google.com/chrome/answer/2693767",
-    "diagnostic": "diagnostics.html#microphone-test",
+    "diagnostic": "diagnostics.html#mic-test",
     "related": [
       15,
       17,
@@ -413,7 +413,7 @@
       "title": "Your browser cannot access the camera or microphone",
       "description": "Separate a site permission from a system setting and check which camera or microphone the call is using.",
       "intro": "A muted call or black video can come from the website, the browser or a disabled device. There is no need to allow the camera and microphone on every site.",
-      "version": "The examples use Chrome on Android and Windows. Other browsers may place these controls elsewhere.",
+      "version": "Settings can vary. The examples use Chrome on Android and Windows. Other browsers may place these controls elsewhere.",
       "steps": [
         [
           "Check the site and where it is open",
@@ -447,6 +447,96 @@
         ]
       ],
       "safe": "Grant access only to the site you expect, for as long as needed. Tech Helper’s local tests do not require sending audio or video."
+    }
+  },
+  {
+    "id": 56,
+    "platform": "windows",
+    "icon": "📶",
+    "source": "https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows",
+    "diagnostic": "diagnostics.html?device=Windows&issue=pc-network",
+    "related": [
+      20,
+      36,
+      3
+    ],
+    "ru": {
+      "title": "На ноутбуке нет Wi-Fi, хотя телефон подключается",
+      "description": "Проверь один и тот же Wi-Fi на телефоне и ноутбуке, чтобы отличить сбой Windows от проблемы домашней сети.",
+      "intro": "Телефон может незаметно выйти в интернет через мобильную сеть, пока ноутбук остаётся без связи. Перед перезагрузкой роутера проверь, действительно ли оба устройства используют один Wi-Fi.",
+      "version": "Шаги рассчитаны на Windows 11. Не меняй параметры рабочего или школьного ноутбука без согласования.",
+      "steps": [
+        [
+          "Убедись, что телефон не использует мобильные данные",
+          "На время проверки оставь Wi-Fi включённым, а мобильные данные на телефоне выключи. Сравни точное имя сети и попробуй открыть обычный сайт на обоих устройствах. После проверки верни мобильные данные, если они были включены."
+        ],
+        [
+          "Посмотри, видна ли сеть в Windows",
+          "Проверь, выключен ли режим «В самолёте» и включён ли Wi-Fi. Сядь ближе к роутеру. Если он показывает отдельные сети 2,4 и 5 ГГц, проверь обе по очереди, если знаешь пароль."
+        ],
+        [
+          "Проверь другой надёжный Wi-Fi",
+          "Если доступна другая доверенная сеть, например собственная точка доступа телефона, попробуй подключить ноутбук на минуту. Учти расход мобильного трафика. Если ноутбук видит только другую сеть, не торопись менять драйверы."
+        ],
+        [
+          "Различи сбой подключения и отсутствие интернета",
+          "Если Windows подключилась, но сайты не открываются, сначала проверь пару обычных HTTPS-страниц и статус сети в настройках. Не удаляй VPN или рабочий прокси; на личном устройстве проверь, не задан ли прокси, которого ты не настраивал."
+        ]
+      ],
+      "checks": [
+        [
+          "Wi-Fi пропал из быстрых настроек",
+          "Перезагрузи ноутбук после сохранения работы. Если переключателя всё ещё нет, проверь наличие беспроводного адаптера в «Диспетчере устройств» или запусти средство Windows «Сеть и Интернет». Ищи драйвер только у производителя или в Windows Update."
+        ],
+        [
+          "Не подключается только к одной знакомой сети",
+          "Если знаешь пароль, забудь только эту сеть и подключись снова. Не делай общий сброс сети: он удаляет параметры адаптеров и может потребовать заново установить или настроить VPN."
+        ],
+        [
+          "Оба устройства без интернета при выключенных мобильных данных",
+          "Это больше похоже на проблему роутера, провайдера или входа в гостевую сеть. Не сбрасывай роутер до заводских настроек. Сначала проверь индикаторы и наличие предупреждения об аварии у провайдера."
+        ]
+      ],
+      "safe": "Не выключай защиту и не ставь универсальные «починщики Wi-Fi». Меняй по одному параметру и записывай, что изменилось."
+    },
+    "en": {
+      "title": "Your laptop has no Wi-Fi even though your phone connects",
+      "description": "Compare the same Wi-Fi network on both devices to tell a Windows issue from a home network problem.",
+      "intro": "A phone can quietly fall back to mobile data while a laptop stays offline. Before restarting the router, confirm that both devices are actually using the same Wi-Fi.",
+      "version": "Settings can vary. These steps use Windows 11. Do not change settings on a work or school laptop without approval.",
+      "steps": [
+        [
+          "Make sure the phone is not on mobile data",
+          "Leave Wi-Fi on but briefly turn off mobile data. Check the exact network name and try a normal site on both devices. Turn mobile data back on afterward if it was previously enabled."
+        ],
+        [
+          "See whether Windows lists the network",
+          "Check that airplane mode is off and Wi-Fi is on. Move closer to the router. If it lists separate 2.4 GHz and 5 GHz networks, test each one if you have the password."
+        ],
+        [
+          "Try another trusted Wi-Fi network",
+          "If available, test the laptop briefly on another trusted network, such as your own phone hotspot. This may use mobile data. If only the other network works, do not rush to change drivers."
+        ],
+        [
+          "Separate joining Wi-Fi from reaching the internet",
+          "When Windows is connected but sites do not open, try a couple of ordinary HTTPS pages and check network status in Settings. Do not remove a work VPN or proxy. On your own device, check whether there is an unexpected proxy."
+        ]
+      ],
+      "checks": [
+        [
+          "The Wi-Fi control disappeared",
+          "Save your work and restart. If there is still no Wi-Fi option, check for the wireless adapter in Device Manager or run the Windows Network and Internet troubleshooter. Use only Windows Update or your device maker for drivers."
+        ],
+        [
+          "The laptop fails on one known network only",
+          "If you know the password, forget just that network, then reconnect. Avoid a full network reset at this stage; it can remove adapter settings and require reinstalling or reconfiguring a VPN."
+        ],
+        [
+          "Neither device works without mobile data",
+          "This points more toward the router, ISP or a guest network sign-in. Do not factory-reset the router. Check the indicator lights and whether the ISP reports an outage first."
+        ]
+      ],
+      "safe": "Do not disable security or run random Wi-Fi repair tools. Change one thing at a time and note what happened."
     }
   }
 ]

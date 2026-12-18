@@ -6,6 +6,9 @@ const stopWords={
 };
 const synonymGroups={
  ru:[
+  {aliases:["флешку просит отформатировать","флешка не видна","флешка raw"],terms:["usb","накопитель","форматировать"],preferred:["просит ее отформатировать"]},
+  {aliases:["браузер не видит камеру","камера не работает в браузере","браузер не видит микрофон"],terms:["браузер","камера","микрофон"],preferred:["браузер не видит камеру или микрофон"]},
+  {aliases:["на телефоне wifi работает","на телефоне wi fi работает","на ноутбуке нет wifi","на ноутбуке нет wi fi"],terms:["ноутбук","wi fi","сеть"],preferred:["ноутбуке нет wi fi"]},
   {aliases:["компьютер не видит телефон","телефон не видит компьютер","передача файлов по usb","телефон только заряжается"],terms:["usb","файлы","телефон","передача"],preferred:["компьютер не видит телефон по usb"]},
   {aliases:["веб камера","вебкамера","не работает камера","камера черный экран"],terms:["камера","разрешения"],preferred:["камера не запускается"]},
   {aliases:["меня не слышно","микрофон не работает","не работает микрофон"],terms:["микрофон","запись","приложение"],preferred:["микрофон не работает"]},
@@ -34,6 +37,10 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
+  {aliases:["usb drive not showing","windows asks to format usb","usb drive is raw"],terms:["usb drive","format","windows"],preferred:["cannot see a usb drive"]},
+  {aliases:["camera not working in browser","microphone blocked in browser","browser microphone permission"],terms:["browser","camera","microphone"],preferred:["browser cannot access the camera or microphone"]},
+  {aliases:["wifi works on my phone","wi fi works on my phone","laptop has no wifi","laptop has no wi fi"],terms:["laptop","wifi","windows"],preferred:["laptop has no wi fi"]},
+  {aliases:["wifi wont connect","wi fi wont connect"],terms:["connect to","wi fi"],preferred:["android will not connect to wi fi"]},
   {aliases:["computer cannot see phone","pc wont recognize my phone","usb file transfer","phone only charges"],terms:["usb","files","transfer","android"],preferred:["computer does not see your android phone over usb"]},
   {aliases:["web camera","webcam","camera wont open","camera not working"],terms:["camera","permissions"],preferred:["camera that will not open"]},
   {aliases:["can hear me","hear me on calls","cant hear me","microphone not working","mic not working"],terms:["microphone","audio","permission"],preferred:["microphone access"]},

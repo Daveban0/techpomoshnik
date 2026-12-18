@@ -51,7 +51,7 @@ CATALOGS = {
         ],
         "groups": [
             ("Скорость, место и обновления", "Speed, storage and updates", [5,18,34,7,33]),
-            ("Звук, печать и подключение", "Sound, printing and connectivity", [6,19,20,36,38,52,55]),
+            ("Звук, печать и подключение", "Sound, printing and connectivity", [6,19,20,36,38,52,55,56]),
             ("Файлы и накопители", "Files and drives", [31,37,39,54]),
             ("Безопасность и поддержка", "Security and support", [35,32,30,49,50])
         ]

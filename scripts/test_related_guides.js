@@ -15,7 +15,7 @@ for (const prefix of ["", "en/"]) {
   assert.deepEqual([...catalog.keys()].sort(), available, "every authored guide appears exactly once in the catalog");
   home.window.close();
 
-  for (const [id, expectedFirst] of [["01","15"],["08","40"],["31","39"],["47","29"],["50","47"],["51","22"],["52","18"],["53","42"]]) {
+  for (const [id, expectedFirst] of [["01","15"],["08","40"],["31","39"],["47","29"],["50","47"],["51","22"],["52","18"],["53","42"],["54","37"],["55","15"],["56","20"]]) {
     const file = `guide-${id}.html`;
     const html = fs.readFileSync(path.join(root, prefix, file), "utf8");
     const {window:w} = new JSDOM(html, {url:`https://test.invalid/techpomoshnik/${prefix}${file}?x=1#guide-checklist`,

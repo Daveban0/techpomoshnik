@@ -57,7 +57,8 @@ const homepageGuides = JSON.parse(homepageMatch[1]);
 const exactTitleResults = rank(homepageGuides, "Restore a file from the Windows Recycle Bin", "All", "en");
 assert.equal(exactTitleResults.length, 1, "an exact guide title returns only that guide, not loosely related Windows results");
 assert.equal(exactTitleResults[0].url, "guide-39.html");
-assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "All", "en"), item => item.url), ["guide-03.html"], "a single-word Wi-Fi alias returns the direct matching guide");
+assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "All", "en"), item => item.url), ["guide-03.html", "guide-56.html"], "a single-word Wi-Fi alias returns only direct matches, including the newer laptop guide");
+assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "Windows", "en"), item => item.url), ["guide-56.html"], "Windows can find its more specific Wi-Fi guide");
 console.log("Smart guide search tests passed: bilingual synonyms, typos, exact-match precision, relevance, categories and no-results behavior.");
 const recover = window.guideSearchRecovery;
 assert.equal(recover(russianGuides, "ytn pderf", "Все", "ru")?.query, "нет звука");
@@ -78,11 +79,13 @@ for (const [locale, catalog, queries] of [
   ["ru", ruCatalog, [
     ["микрофно", "13"], ["вай фай не ловит", "03"], ["на телефоне не приходят пуши", "01"],
     ["не работает веб камера", "12"], ["в звонке меня не слышно", "13"], ["мой пароль слили", "47"],
-    ["окно обновления зависло", "07"], ["комп долго включается", "05"], ["не могу подключить наушники", "20"]
+    ["окно обновления зависло", "07"], ["комп долго включается", "05"], ["не могу подключить наушники", "20"],
+    ["флешка raw","54"], ["браузер не видит микрофон","55"], ["на ноутбуке нет wifi","56"]
   ]],
   ["en", homepageGuides, [
     ["camrea", "12"], ["wifi won’t connect", "03"], ["can’t open a website", "36"], ["my C drive is full", "34"],
-    ["nobody can hear me on calls", "13"], ["my password was leaked", "47"], ["Windows won’t install updates", "07"]
+    ["nobody can hear me on calls", "13"], ["my password was leaked", "47"], ["Windows won’t install updates", "07"],
+    ["usb drive not showing","54"], ["microphone blocked in browser","55"], ["wifi works on my phone","56"]
   ]]
 ]) {
   for (const [query, expected] of queries) {
