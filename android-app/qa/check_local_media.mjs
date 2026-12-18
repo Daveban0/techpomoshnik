@@ -75,8 +75,11 @@ async function touch(selector){
     if(point.target&&point.y>=0&&point.y<point.viewport-64) break;
   }
   assert.ok(point.target&&point.width>=44&&point.height>=36 && point.y<point.viewport-64,selector+" is not a reachable foreground button: "+JSON.stringify(point));
-  await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:point.x,y:point.y}]});
-  await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+  // Older emulator UI images can drop Chrome DevTools touch injection after leaving an activity.
+  // Use the focused visible button and Android's own real key dispatch on these images.
+  const focus=await evalWeb(`(()=>{const node=document.querySelector(${JSON.stringify(selector)}); node.focus({preventScroll:true}); return document.activeElement===node;})()`);
+  assert.equal(focus,true,selector+" is keyboard reachable");
+  adb("shell","input","keyevent","KEYCODE_ENTER");
 }
 async function choosePermission(resource,allow){
   const button = allow ? "permission_allow_foreground_only_button" : "permission_deny_button";
