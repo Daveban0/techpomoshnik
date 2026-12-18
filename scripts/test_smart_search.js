@@ -57,7 +57,7 @@ const homepageGuides = JSON.parse(homepageMatch[1]);
 const exactTitleResults = rank(homepageGuides, "Restore a file from the Windows Recycle Bin", "All", "en");
 assert.equal(exactTitleResults.length, 1, "an exact guide title returns only that guide, not loosely related Windows results");
 assert.equal(exactTitleResults[0].url, "guide-39.html");
-assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "All", "en"), item => item.url), ["guide-03.html", "guide-56.html", "guide-77.html"], "a single-word Wi-Fi alias returns only direct matches, including the newer laptop guide");
+assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "All", "en"), item => item.url), ["guide-03.html", "guide-56.html", "guide-77.html", "guide-86.html"], "a single-word Wi-Fi alias returns only direct matches, including the newer laptop guide");
 assert.deepEqual(Array.from(rank(homepageGuides, "wifi", "Windows", "en"), item => item.url), ["guide-56.html"], "Windows can find its more specific Wi-Fi guide");
 console.log("Smart guide search tests passed: bilingual synonyms, typos, exact-match precision, relevance, categories and no-results behavior.");
 const recover = window.guideSearchRecovery;
@@ -124,3 +124,28 @@ for (const [locale, catalog, other] of [["ru",ruCatalog,"Безопасност�
 assert.equal(rank(homepageGuides,"watch notifications text is too small","All","en")[0]?.url,"guide-73.html");
 assert.equal(rank(ruCatalog,"на часах трудно читать уведомления","Все","ru")[0]?.url,"guide-73.html");
 console.log("Natural wording tests prioritize the right device and symptom in both languages.");
+
+for(const [locale, catalog, queries] of [
+  ["ru",ruCatalog,[
+    ["Cannot configure port COM3","83"],["esp32 не прошивается","83"],["arduino не видит com порт","83"],
+    ["This chip is ESP32, not ESP32-S2. Wrong chip argument?","84"],["не тот чип ESP32","84"],
+    ["на андроиде не работает автоповорот","85"],["экран телефона не поворачивается","85"],
+    ["часы wear os не подключаются к Wi-Fi","86"],["на часах пропадает вайфай без телефона","86"],
+    ["вайфай на ноутбуке пропал","56"],["флешку просит отформатировать","54"],["часы не реагируют на касания","82"]
+  ]],
+  ["en",homepageGuides,[
+    ["Arduino cannot configure port COM3","83"],["esptool: PermissionError with COM3","83"],
+    ["no upload port provided","83"],["Wrong chip argument ESP32-S2","84"],["ESP32 wrong chip","84"],
+    ["Android phone screen won’t rotate","85"],["android auto rotate not working","85"],
+    ["Wear OS watch won’t connect to Wi-Fi","86"],["watch wifi drops when away from phone","86"],
+    ["laptop can’t find wifi","56"],["USB flash drive RAW","54"],["Wear OS watch touchscreen unresponsive","82"]
+  ]]
+]){
+  for(const [query,id] of queries){
+    assert.equal(rank(catalog,query,"",locale)[0]?.url,"guide-"+id+".html",query);
+  }
+  for(const query of locale==="ru"?["зарядка телефона","отключить подсветку клавиатуры"]:["reset windows password","connect bluetooth headphones"]){
+    assert.ok(!/^guide-8[3456]\.html$/.test(rank(catalog,query,"",locale)[0]?.url||""),query);
+  }
+}
+console.log("COM-port vs chip mismatch, auto-rotate and watch Wi-Fi intents, on both languages, with unrelated nearby queries.");

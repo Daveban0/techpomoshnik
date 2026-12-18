@@ -114,6 +114,16 @@ function distanceOne(a,b){
 // Promote a precise guide only when the query includes both sides of a
 // common symptom (for example: a Windows device AND missing audio).
 const guideIntents=[
+ ["84", [/wrong chip argument|this chip is|(?:esp32|esp8266|esptool).*(?:не тот чип|другая плат|неверн[а-я]* (?:чип|плат|модел))|esp32 (?:вместо|не) esp32/u],
+         [/wrong chip argument|this chip is|\b(?:esp32|esp8266|esptool)\b.*(?:wrong board|wrong chip|different chip|chip mismatch)|chip mismatch.*\b(?:esp32|esp8266|esptool)\b/u]],
+ ["83", [/cannot configure port|no upload port provided|can t set com state|cant set com state|(?:arduino|\bэс(п|пи)32|esp32|esp8266|esptool|ch340|\bcom\d*\b).*(?:не вид[а-я]*|нет порт|не открыв[а-я]*|не находит|не прошив[а-я]*|занят|permissionerror|пропал|отказано)|(?:нет|пропал|не видит) (?:com|ком) порт.*(?:arduino|esp32|esp8266)/u],
+         [/cannot configure port|no upload port provided|cant set com state|(?:arduino|esp32|esp8266|esptool|ch340|\bcom\d*\b).*(?:port (?:busy|missing|not shown|not found)|permissionerror|access denied|doesnt show|not uploading|cant (?:open|configure|upload)|failed to open)|(?:no|missing) (?:serial|com) port.*(?:arduino|esp32|esp8266)/u]],
+ ["03", [/\bwifi\b|вайфай/u,/не лов[а-я]*|не находит|не подключа[а-я]*/u,/^(?!.*(?:windows|винд|ноутбук|компьютер|ноут|ноуте|(?:^| )пк(?: |$)|часы|часах|часов|wear os|ipad|iphone|айфон)).*$/u],
+        [/\bwifi\b/u,/\b(?:wont connect|cant connect|doesnt connect|not connecting|not working)\b/u,/^(?!.*\b(?:windows|pc|laptop|computer|wear os|watch|smartwatch|iphone|ipad)\b).*$/u]],
+ ["85", [/авто ?поворот|автоматическ[а-я]* поворот[а-я]* экран[а-я]*|(?:android|андроид|телефон|смартфон).*экран[а-я]* не поворачива[а-я]*|экран[а-я]* телефон[а-я]* не поворачива[а-я]*/u,/^(?!.*(?:windows|винд|ноутбук|компьютер|wear os|часах|монитор)).*$/u],
+         [/\b(?:auto ?rotat\w*|automatic (?:screen )?rotation|(?:android|phone) screen (?:wont|doesnt) rotate|screen wont rotate (?:on )?(?:android|phone))\b/u,/^(?!.*\b(?:windows|laptop|computer|monitor|watch|wear os)\b).*$/u]],
+ ["86", [/(?:^| )(?:час(?:ы|ах|ов|ам)|wear os)(?: |$)/u,/\bwifi\b|вайфай/u,/не|без телефон|нет связи|пропада[а-я]*|подключ[а-я]*/u],
+         [/\b(?:watch|smartwatch|wear os)\b/u,/\bwifi\b/u,/\b(?:not|wont|without|cannot|cant|connect\w*|drops?)\b/u]],
  ["13", [/(?:меня (?:совсем |почти )?не слыш[а-я]*|микрофон[а-я]* (?:в |на )?(?:звон|вызов))/u, /звон[а-я]*|вызов[а-я]*|собеседник[а-я]*/u, /^(?!.*(?:windows|винд|ноутбук|компьютер|гарнитур|наушник)).*$/u],
         [/\b(?:they cant hear me|people cant hear me|caller cant hear me|cant hear my voice|they cannot hear me)\b/u,/\b(?:call\w*|android|phone)\b/u,/^(?!.*\b(?:windows|laptop|computer|headset|headphones)\b).*$/u]],
  ["80", [/(?:android|андроид|телефон|смартфон)/u,/звон[а-я]*|вызов/u,/(?:не слыш[а-я]*|нет звука).*(?:собеседник|говорящ)|собеседник[а-я]*.*(?:не слыш[а-я]*|нет звука)/u],

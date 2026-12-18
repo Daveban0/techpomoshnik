@@ -124,7 +124,7 @@ def catalog_changes(entries):
 def latest_guides(content, entries, lang):
     start, end = " <!-- BEGIN LATEST GUIDE LINKS -->", " <!-- END LATEST GUIDE LINKS -->"
     content = re.sub(re.escape(start) + r".*?" + re.escape(end) + r"\n", "", content, flags=re.S)
-    recent = entries[-3:][::-1]
+    recent = entries[-4:][::-1]
     label = "Recently added guides" if lang == "en" else "Новые инструкции"
     summary = "New in the library" if lang == "en" else "Новое в библиотеке"
     lines = []

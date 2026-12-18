@@ -122,14 +122,14 @@ try {
       await move(prefix+route,"document.querySelectorAll('#"+id+" li').length===3");
       assert.equal(await evalWeb("document.documentElement.lang"),lang);
     }
-    await move(prefix+"index.html#new-guides","document.querySelectorAll('#new-guides li').length===3");
+    await move(prefix+"index.html#new-guides","document.querySelectorAll('#new-guides li').length===4");
     assert.deepEqual(await evalWeb("Array.from(document.querySelectorAll('#new-guides li a'), a=>a.getAttribute('href'))"),
-      ["guide-82.html","guide-81.html","guide-80.html"]);
-    const queries=lang==="ru" ? ["андроид в звонке не слышно собеседника","ноутбук подключен но не заряжается","часы не реагируют на касания"]
-      : ["Android phone calls I cant hear the other person","laptop plugged in but not charging","wear os watch touchscreen unresponsive"];
+      ["guide-86.html","guide-85.html","guide-84.html","guide-83.html"]);
+    const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi"]
+      : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi"];
     for(const [i,query] of queries.entries()){
       await move(prefix+"index.html","document.querySelector('#searchForm input')");
-      const dest="guide-"+(i+80)+".html";
+      const dest="guide-"+(i+83)+".html";
       const top=await evalWeb(`(()=>{
         const field=document.querySelector('#searchForm input');
         field.value=${JSON.stringify(query)};

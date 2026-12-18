@@ -2880,5 +2880,365 @@
         ]
       ]
     }
+  },
+  {
+    "id": 83,
+    "platform": "windows",
+    "icon": "🔌",
+    "source": "https://docs.espressif.com/projects/esptool/en/latest/esp32/troubleshooting.html",
+    "diagnostic": "devices.html#usb-c-check",
+    "related": [
+      84,
+      51,
+      54
+    ],
+    "ru": {
+      "title": "Arduino IDE не открывает COM-порт ESP32 или ESP8266",
+      "description": "Различи исчезнувший порт, занятый порт и Cannot configure port. Проверь USB и драйвер без стирания платы.",
+      "intro": "Если загрузчик пишет «Cannot configure port», «PermissionError» или «No upload port provided», сначала выясни, видит ли Windows плату. Выбор другой модели платы не вернёт пропавший COM-порт.",
+      "version": "Шаги рассчитаны на Windows и Arduino IDE. Номер COM не постоянный. USB-мост и способ подключения зависят от платы.",
+      "steps": [
+        [
+          "Проверь, появляется ли порт при подключении",
+          "Открой Диспетчер устройств → Порты (COM и LPT). Отключи плату и подключи обратно, сравнив список. Если меняется запись только в разделе «Другие устройства», Windows видит USB-устройство, но рабочего COM-порта может не быть."
+        ],
+        [
+          "Исключи кабель только для зарядки",
+          "Подключи плату напрямую к компьютеру заведомо исправным кабелем передачи данных, без хаба. Светодиод питания не доказывает, что в кабеле есть линии данных. Проверь один другой USB-порт."
+        ],
+        [
+          "Закрой программы, которые держат порт",
+          "Закрой монитор и плоттер порта, другие окна IDE, терминалы и старый процесс загрузки. Выбери в Arduino IDE именно текущий номер из «Инструменты → Порт» и повтори загрузку один раз."
+        ],
+        [
+          "Если ошибка та же, проверь конкретный интерфейс",
+          "Сверь название устройства и аппаратные идентификаторы в свойствах, затем документацию платы. У разных плат бывают CH340/CH341, CP210x или встроенный USB. Бери драйвер с сайта производителя только для найденного интерфейса и своей Windows."
+        ]
+      ],
+      "checks": [
+        [
+          "Порт стабилен, но его не открыть",
+          "Если порт всё время виден, сначала исключи занятость программы и не меняй несколько драйверов подряд. Если это рабочий или школьный компьютер, не обходи ограничения устройства."
+        ],
+        [
+          "Порт виден только на секунду",
+          "Проверь провод и разъём платы без натяжения. На некоторых платах с родным USB порт в режиме загрузчика отличается. Используй руководство своей модели, а не инструкцию для чужой платы."
+        ],
+        [
+          "Загрузчик уже называет модель чипа",
+          "Если сообщение говорит «This chip is ESP32, not ESP32-S2», связь дошла до определения чипа. Смотри отдельную инструкцию по выбору платы; это не ошибка чтения версии драйвера."
+        ]
+      ],
+      "safe": "Не стирай flash, не отключай защиту Windows и не ставь сборники драйверов. Если плата или кабель заметно греются, отключи питание."
+    },
+    "en": {
+      "title": "Arduino IDE cannot open an ESP32 or ESP8266 COM port",
+      "description": "Distinguish a missing or busy port from Cannot configure port. Check USB and the right driver without erasing the board.",
+      "intro": "For Cannot configure port, PermissionError or No upload port provided, first check whether Windows sees the board. Choosing a different board profile will not bring back a missing COM port.",
+      "version": "Settings can vary. This guide uses Windows and Arduino IDE. A COM number can change. The USB interface depends on your actual board.",
+      "steps": [
+        [
+          "Watch which port appears when you reconnect",
+          "Open Device Manager and look under Ports (COM & LPT). Unplug the board, then plug it back in and compare. A new item only under Other devices can mean Windows detected USB but does not yet have a working COM port."
+        ],
+        [
+          "Rule out a charge-only cable",
+          "Use a known data cable and plug directly into the computer, without a hub. A power LED only proves power. Try one other USB port."
+        ],
+        [
+          "Close anything else using the port",
+          "Close Serial Monitor, Serial Plotter, other IDE windows, terminals and any older upload still running. In Arduino IDE, choose the current number under Tools → Port and retry once."
+        ],
+        [
+          "Identify the actual interface before changing drivers",
+          "Check the device name and hardware IDs in its properties, then the board documentation. Boards can use CH340/CH341, CP210x or built-in USB. Only use the vendor driver for that interface and Windows version."
+        ]
+      ],
+      "checks": [
+        [
+          "The port stays visible but cannot be opened",
+          "Rule out an application holding it first, rather than replacing multiple drivers. On a work or school computer, follow the device owner’s rules."
+        ],
+        [
+          "It only appears for a moment",
+          "Check the cable and socket without pulling on the connector. Some native USB boards use another port in bootloader mode. Follow instructions for your exact board."
+        ],
+        [
+          "The uploader already names a chip",
+          "If it says This chip is ESP32, not ESP32-S2, serial communication got far enough to identify the chip. See board selection next; that message is not a driver-version error."
+        ]
+      ],
+      "safe": "Do not erase flash, turn off Windows protections or install random driver packs. Unplug power if a board or cable gets unusually hot."
+    }
+  },
+  {
+    "id": 84,
+    "platform": "windows",
+    "icon": "🧩",
+    "source": "https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE",
+    "diagnostic": "guide-83.html",
+    "related": [
+      83,
+      18,
+      51
+    ],
+    "ru": {
+      "title": "ESP32 вместо ESP32-S2: ошибка Wrong chip argument",
+      "description": "Узнай, почему esptool видит другой чип, и выбери точное семейство платы в Arduino IDE.",
+      "intro": "«This chip is ESP32, not ESP32-S2» означает, что загрузчик уже поговорил с чипом, но выбран другой профиль. Начни с сопоставления платы и порта, а не с замены драйвера.",
+      "version": "Меню зависит от версии Arduino IDE и пакета ESP32. Название USB-моста и надпись на микроконтроллере — разные вещи.",
+      "steps": [
+        [
+          "Сверь модель по плате и документации",
+          "Посмотри маркировку модуля и модель самой платы, затем страницу производителя. ESP32, ESP32-S2, ESP32-S3, ESP32-C3 и ESP8266 — разные семейства. Не выбирай по одному похожему названию из объявления."
+        ],
+        [
+          "Убедись, что выбран порт именно этой платы",
+          "Если соединено несколько плат, сохрани работу и отключи лишние. Найди порт, который исчезает и возвращается при подключении нужной платы. Порт указывает устройство, а профиль платы — способ сборки и загрузки."
+        ],
+        [
+          "Выбери совпадающий профиль",
+          "В Arduino IDE открой селектор платы или «Инструменты → Плата». Выбери точную модель либо рекомендуемый производителем профиль своего семейства. Если профиля нет, используй официальный пакет в менеджере плат по документации, а не профиль другой серии."
+        ],
+        [
+          "Повтори загрузку только после проверки скетча",
+          "Сначала проверь компиляцию. Затем загружай свой скетч, только если действительно хочешь заменить программу на плате. Сверь первую содержательную строку новой ошибки: ошибка COM, зависание Connecting и неверный чип требуют разных проверок."
+        ]
+      ],
+      "checks": [
+        [
+          "Семейство совпало, но модель отличается",
+          "У платы могут отличаться USB, размер flash и выводы. Опираться лучше на профиль производителя, а не на случайно выбранный похожий модуль."
+        ],
+        [
+          "Поменял список плат, а ошибка не изменилась",
+          "Убедись, что в текущем окне IDE изменился выбранный профиль и выбран нужный порт. При нескольких окнах настройки могут относиться к другому скетчу."
+        ],
+        [
+          "Теперь не открывается порт",
+          "Если дошло до Cannot configure port, проверяй кабель, наличие и занятость порта по отдельной инструкции, не меняй семейство наугад."
+        ]
+      ],
+      "safe": "Загрузка нового скетча заменяет работающую программу. Если текущая прошивка нужна и исходника нет, не продолжай загрузку. Для этой ошибки не нужен общий сброс или стирание flash."
+    },
+    "en": {
+      "title": "ESP32 instead of ESP32-S2: Wrong chip argument",
+      "description": "Work out why esptool identifies a different chip and select the correct board family in Arduino IDE.",
+      "intro": "This chip is ESP32, not ESP32-S2 means the uploader has communicated with the chip but is set for a different target. Match the board and port before changing drivers.",
+      "version": "Settings can vary. Menu names depend on Arduino IDE and the ESP32 board package. A USB bridge’s name is not the microcontroller identification.",
+      "steps": [
+        [
+          "Identify the board from its markings and documentation",
+          "Check the module markings and the exact board model against the manufacturer’s page. ESP32, ESP32-S2, ESP32-S3, ESP32-C3 and ESP8266 are different families. Do not select one based on a similar-looking listing."
+        ],
+        [
+          "Confirm the port belongs to that board",
+          "If several boards are attached, save your work and disconnect the others. Note which entry disappears and returns when reconnecting the target. The port selects a device; the board profile selects how to build and upload."
+        ],
+        [
+          "Select the matching board profile",
+          "Use Arduino IDE’s board selector or Tools → Board. Choose the exact board or the vendor-recommended profile for that family. If it is missing, use the official package listed in its documentation rather than selecting another family."
+        ],
+        [
+          "Check the sketch before trying another upload",
+          "Verify compilation. Upload your sketch only if you intend to replace the application on the board. Read the first useful line of any new error. An unopened COM port, a stuck Connecting message and a chip mismatch are different issues."
+        ]
+      ],
+      "checks": [
+        [
+          "The family matches, but the model differs",
+          "USB mode, flash size and pin mapping can vary. Prefer the manufacturer’s documented profile to a similar-looking random board name."
+        ],
+        [
+          "The message did not change",
+          "Check the profile and port in the current IDE window. Another open window might have a different sketch and selection."
+        ],
+        [
+          "The port can no longer be opened",
+          "For Cannot configure port, return to cable, port presence and whether the port is busy rather than changing the chip family at random."
+        ]
+      ],
+      "safe": "Uploading a sketch replaces the running application. If you need the original firmware and do not have its source, do not upload. There is no need to erase flash for this mismatch."
+    }
+  },
+  {
+    "id": 85,
+    "platform": "android",
+    "icon": "🔄",
+    "source": "https://support.google.com/accessibility/android/answer/6006961",
+    "diagnostic": "diagnostics.html#input-test",
+    "related": [
+      71,
+      74,
+      58
+    ],
+    "ru": {
+      "title": "На Android не работает автоповорот экрана",
+      "description": "Проверь блокировку ориентации и отличи ограничение одного приложения от сбоя поворота во всей системе.",
+      "intro": "Если не поворачивается только главный экран или одно приложение, это не обязательно поломка датчика. Проверь две разные программы, которые точно поддерживают альбомный режим.",
+      "version": "Пункты меню зависят от оболочки. Иногда плитка подписана «Книжная» или «Портрет», когда ориентация заблокирована.",
+      "steps": [
+        [
+          "Проверь настройку в системном меню",
+          "Разверни быстрые настройки и найди «Автоповорот». Если плитки нет, открой «Настройки → Экран» или «Экран и касание» и поищи настройку там."
+        ],
+        [
+          "Испытай два разных приложения",
+          "Удерживай телефон вертикально, затем плавно поверни боком, не кладя его плашмя. Сравни, например, обычную страницу в браузере и приложение с альбомной ориентацией."
+        ],
+        [
+          "Различи поворот приложения и главного экрана",
+          "Если в браузере поворот есть, датчик и системный режим уже работают хотя бы там. Главный экран и отдельные приложения могут фиксировать ориентацию. Проверь настройку именно нужного приложения."
+        ],
+        [
+          "Повтори проверку после обычной перезагрузки",
+          "Если ни одно подходящее приложение не поворачивается, сохрани работу, перезапусти телефон и повтори те же две проверки. При повторении ошибки после удара безопаснее обратиться к производителю."
+        ]
+      ],
+      "checks": [
+        [
+          "Поворот нужен только один раз",
+          "На некоторых моделях при заблокированной ориентации появляется временная кнопка поворота. Её отсутствие не доказывает поломку."
+        ],
+        [
+          "Используешь TalkBack",
+          "Оставь привычный режим ориентации: Google рекомендует отключать автоповорот при TalkBack, чтобы смена ориентации не перебивала речь."
+        ],
+        [
+          "Видео само стало горизонтальным",
+          "Полноэкранный проигрыватель может менять ориентацию по своим правилам. Для проверки датчика сравни с обычной страницей."
+        ]
+      ],
+      "safe": "Не сбрасывай телефон и не устанавливай неизвестные приложения для калибровки. Сравни результат в двух приложениях и запиши, где именно проблема."
+    },
+    "en": {
+      "title": "Android screen does not auto-rotate",
+      "description": "Check orientation lock and distinguish a single app’s orientation from a system-wide rotation problem.",
+      "intro": "If just the home screen or one app stays upright, that does not necessarily mean a bad sensor. Compare two apps that support landscape orientation.",
+      "version": "Settings can vary. A quick setting may say Portrait instead of Auto-rotate when orientation is locked.",
+      "steps": [
+        [
+          "Check the system setting",
+          "Expand Quick Settings and look for Auto-rotate. If the tile is not there, look under Settings → Display or Display & touch."
+        ],
+        [
+          "Compare two different apps",
+          "Hold the phone upright, then turn it sideways without laying it flat. Try a regular web page and another app that supports landscape."
+        ],
+        [
+          "Separate app rotation from home screen rotation",
+          "If the browser rotates, the system is responding at least there. A launcher or an app may choose to lock orientation. Check settings for that app."
+        ],
+        [
+          "Repeat after an ordinary restart",
+          "If neither supported app turns, save your work, restart the phone and repeat both checks. If it began after a drop and persists, ask the device maker for help."
+        ]
+      ],
+      "checks": [
+        [
+          "You only want to rotate once",
+          "Some phones show a temporary rotation button when orientation is locked. Its absence is not evidence of a fault."
+        ],
+        [
+          "You use TalkBack",
+          "Keep the orientation setting you rely on. Google recommends turning off automatic rotation with TalkBack to avoid interrupting spoken feedback."
+        ],
+        [
+          "Only a video turns sideways",
+          "A full-screen player may manage orientation by itself. Compare it with a normal browser page."
+        ]
+      ],
+      "safe": "Do not factory-reset the phone or install random calibration apps. Write down which of the two test apps fail."
+    }
+  },
+  {
+    "id": 86,
+    "platform": "smartwatch",
+    "icon": "📶",
+    "source": "https://support.google.com/wearos/answer/6207505?co=GENIE.Platform%3DAndroid",
+    "diagnostic": "connection-help.html#wifi",
+    "related": [
+      79,
+      45,
+      43
+    ],
+    "ru": {
+      "title": "Часы Wear OS не подключаются к Wi-Fi без телефона",
+      "description": "Отличи связь с телефоном по Bluetooth от собственного подключения часов к Wi-Fi. Проверь сохранённую сеть без сброса.",
+      "intro": "То, что приложения часов работают рядом с телефоном, не значит, что часы сами подключены к Wi-Fi. Некоторые модели предпочитают связь через телефон.",
+      "version": "Пункты меню и поддерживаемые сети зависят от модели. Для проверки используй разрешённую домашнюю сеть.",
+      "steps": [
+        [
+          "Проверь Wi-Fi и режим полёта на часах",
+          "Открой настройки подключения на самих часах. Убедись, что Wi-Fi доступен и включён, а режим полёта не мешает подключению."
+        ],
+        [
+          "Найди сеть прямо в списке часов",
+          "Если домашняя сеть не видна, приблизься к роутеру. Сравни доступные сети по инструкции модели. Некоторые часы не подключаются к сетям с веб-формой входа или неподдерживаемым диапазоном."
+        ],
+        [
+          "Кратко проверь отдельно от телефона",
+          "Не удаляя сопряжение, ненадолго отключи Bluetooth на телефоне. Дождись, пока часы покажут подключение к Wi-Fi, и проверь одно действие, которому нужен интернет. Потом сразу включи Bluetooth обратно."
+        ],
+        [
+          "Отличи отсутствие сети от проблемы одного приложения",
+          "Если часы показывают подключение, но одно приложение не обновляется, проверь другое действие с интернетом. Если не работает ничего, сравни ту же сеть на телефоне с отключёнными мобильными данными."
+        ]
+      ],
+      "checks": [
+        [
+          "Часы просят ввести пароль через телефон",
+          "Следуй приглашению приложения-компаньона своей модели. Не вводи пароль в незнакомые страницы и не используй открытые сети ради проверки."
+        ],
+        [
+          "Телефон тоже не выходит в интернет",
+          "Это не доказывает сбой часов. Сначала проверь домашнюю сеть или выбери другую известную сеть, которой разрешено пользоваться."
+        ],
+        [
+          "Wi-Fi работает, а тренировки всё равно не видны",
+          "Верни Bluetooth и проверь синхронизацию в приложении-компаньоне. Это отдельная проверка от подключения к интернету."
+        ]
+      ],
+      "safe": "Не удаляй сопряжение и не сбрасывай часы ради этой проверки. Не меняй защиту роутера, чтобы заставить часы подключиться."
+    },
+    "en": {
+      "title": "Wear OS watch will not join Wi-Fi without its phone",
+      "description": "Separate the Bluetooth phone connection from the watch’s own Wi-Fi. Check a saved network without a reset.",
+      "intro": "If watch apps work near the phone, that does not prove that the watch is using Wi-Fi. A watch can prefer the phone connection when available.",
+      "version": "Settings can vary. Menu names and supported networks depend on the watch. Use a known network you are allowed to join.",
+      "steps": [
+        [
+          "Check Wi-Fi and airplane mode on the watch",
+          "Open the connection settings on the watch itself. Check that Wi-Fi is available and on, and that airplane mode is not blocking it."
+        ],
+        [
+          "Look for the network on the watch",
+          "If a home network does not appear, move closer to the router and check the maker’s network support. Some watches cannot join networks with a web sign-in or an unsupported band."
+        ],
+        [
+          "Briefly test without the phone connection",
+          "Without unpairing, turn off Bluetooth on the phone for a short test. Wait for the watch to show Wi-Fi and try one action that needs internet. Turn Bluetooth back on afterward."
+        ],
+        [
+          "Separate a network failure from one app’s issue",
+          "If the watch shows Wi-Fi but one app fails, try another internet action. If nothing works, compare the same Wi-Fi on the phone with mobile data off, then restore mobile data if it was in use."
+        ]
+      ],
+      "checks": [
+        [
+          "The watch asks for the password on the phone",
+          "Follow the prompt in the supported companion app. Do not type your password into unfamiliar pages or use a public network just for the test."
+        ],
+        [
+          "The phone cannot get online either",
+          "That does not establish a watch fault. Check the home network or try another trusted network that you are allowed to use."
+        ],
+        [
+          "Wi-Fi works, but activities are still missing",
+          "Restore Bluetooth and check sync in the companion app. Sync is separate from network connection."
+        ]
+      ],
+      "safe": "Do not unpair or reset the watch just for this check. Do not weaken router security to make it connect."
+    }
   }
 ]

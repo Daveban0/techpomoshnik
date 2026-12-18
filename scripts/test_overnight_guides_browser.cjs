@@ -1,0 +1,84 @@
+"use strict";
+const assert=require("node:assert/strict"),path=require("node:path"),https=require("node:https"),fs=require("node:fs/promises"),os=require("node:os"),cp=require("node:child_process");
+const root=path.dirname(__dirname);
+const puppeteer=require("puppeteer-core");
+const MIME={html:"text/html; charset=utf-8",js:"application/javascript",css:"text/css",webmanifest:"application/manifest+json",png:"image/png",svg:"image/svg+xml"};
+const route="/techpomoshnik/";
+async function localServer(){
+  const tmp=await fs.mkdtemp(path.join(os.tmpdir(),"tp-content-"));
+  cp.execFileSync("openssl",["req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=localhost","-addext","subjectAltName=IP:127.0.0.1","-keyout",tmp+"/key","-out",tmp+"/cert"],{stdio:"ignore"});
+  const server=https.createServer({key:await fs.readFile(tmp+"/key"),cert:await fs.readFile(tmp+"/cert")},async(req,res)=>{
+    try{
+      const n=new URL(req.url,"http://127.0.0.1").pathname;
+      if(!n.startsWith(route))throw Error("scope");
+      const file=path.resolve(root,n.slice(route.length)+(n.endsWith("/")?"index.html":""));
+      if(!file.startsWith(root+path.sep))throw Error("scope");
+      const buf=await fs.readFile(file);
+      res.writeHead(200,{"content-type":MIME[file.split(".").pop()]||"text/plain","content-length":buf.length}).end(buf);
+    }catch(_){res.writeHead(404).end();}
+  });
+  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  return {server,tmp};
+}
+const go=(page,url)=>page.goto(url,{waitUntil:"load"});
+(async()=>{
+  const local=process.env.TP_LIVE?null:await localServer();
+  const base=(process.env.TP_LIVE||"https://127.0.0.1:"+local.server.address().port+route).replace(/\/$/,"")+"/";
+  let browser;
+  try {
+    browser=await puppeteer.launch({
+      executablePath:process.env.CHROME_BIN||await require("@sparticuz/chromium").executablePath(),
+      args:["--no-sandbox","--disable-dev-shm-usage","--disable-background-networking",...(local?["--ignore-certificate-errors"]:[])],headless:true
+    });
+    const combos=[["ru",320,"light",130],["en",360,"dark",130],["ru",850,"dark",100],["en",1024,"light",100]];
+    for(const [lang,width,theme,textSize] of combos){
+      const ctx=await browser.createBrowserContext(), p=await ctx.newPage();p.setDefaultTimeout(20000);
+      const errors=[];p.on("pageerror",error=>errors.push(String(error)));
+      await p.setViewport({width,height:760,isMobile:width<600,hasTouch:width<600});
+      await p.emulateMediaFeatures([{name:"prefers-color-scheme",value:theme},{name:"prefers-reduced-motion",value:"reduce"}]);
+      const home=base+(lang==="en"?"en/":"");
+      if(textSize!==100){
+        await p.evaluateOnNewDocument(value=>localStorage.setItem("techpomoshnik-text-size",value),String(textSize));
+      }
+      await go(p,home);
+      await p.waitForFunction(()=>navigator.serviceWorker.controller,{timeout:45000});
+
+      const queries=lang==="ru" ?
+        ["Cannot configure port COM3","ESP32 instead of ESP32-S2 wrong chip argument","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi"] :
+        ["esptool cannot configure port COM3","This chip is ESP32, not ESP32-S2","android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi"];
+      const list=await p.$$eval("#new-guides li a",es=>es.map(e=>e.getAttribute("href")));
+      assert.deepEqual(list,["guide-86.html","guide-85.html","guide-84.html","guide-83.html"]);
+      for(const [index,query] of queries.entries()){
+        await go(p,home);
+        const input="#searchForm input";
+        await p.$eval(input,(node,value)=>{node.value=value;node.dispatchEvent(new Event("input",{bubbles:true}));},query);
+        const link="#grid article a", file='guide-'+(83+index)+'.html';
+        await p.waitForSelector(link,{visible:true});
+        assert.equal(await p.$eval(link,a=>a.getAttribute("href")),file,query);
+        await p.$eval(link,a=>a.scrollIntoView({block:"center",behavior:"instant"}));
+        await Promise.all([p.waitForNavigation({waitUntil:"load"}),p.click(link)]);
+        assert.equal(new URL(p.url()).pathname,new URL(home+file).pathname);
+        const view=await p.evaluate(()=>({
+          lang:document.documentElement.lang,theme:document.documentElement.dataset.theme,
+          width:document.documentElement.scrollWidth, viewport:innerWidth,
+          steps:document.querySelectorAll("article .step").length,checks:document.querySelectorAll("#more-checks li").length,
+          links:[...document.querySelectorAll("#more-checks a")].map(x=>x.href)
+        }));
+        assert.equal(view.lang,lang);assert.equal(view.theme,theme);
+        assert.equal(view.width,view.viewport);assert.equal(view.steps,4);assert.equal(view.checks,3);
+        assert.ok(view.links[0].startsWith("https://"));
+        await p.waitForFunction(async()=>!!await caches.match(location.href),{timeout:10000});
+        await p.setOfflineMode(true);
+        assert.ok((await p.reload({waitUntil:"load"}))?.ok());
+        assert.equal(await p.$$eval("article .step",es=>es.length),4);
+        await p.setOfflineMode(false);
+      }
+      assert.deepEqual(errors,[]);
+      console.log(lang,width,theme,"four accurate guide results, exact links, no overflow, offline after first view");
+      await ctx.close();
+    }
+  }finally{
+    await browser?.close();
+    if(local){local.server.closeAllConnections();await new Promise(r=>local.server.close(r));await fs.rm(local.tmp,{recursive:true,force:true});}
+  }
+})().catch(err=>{console.error(err);process.exitCode=1;});

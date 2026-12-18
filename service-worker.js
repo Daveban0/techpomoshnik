@@ -1,8 +1,8 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
-const GUIDE_TOTAL = 82; // synced with guide inventory
+const GUIDE_TOTAL = 86; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v106`;
+const CACHE_NAME = `${CACHE_PREFIX}v107`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
@@ -40,7 +40,7 @@ const VISITED_PAGE_ASSETS = {
 };
 // BEGIN OPTIONAL OFFLINE REVISIONS
 const OPTIONAL_OFFLINE_REVISIONS = {
-  "android-guides.html": [15377, "dac8a8c89ca0b3091f166b0fb6855d455026cbfefd37ef89c26001ff30c485fe"],
+  "android-guides.html": [15681, "125f1c96929328fc5a2a421c222c77cdaa7bc1af3e151832bbb48d030bde8057"],
   "app-search.js": [5668, "f1bad7290f803ebf117e35531a9a429390351e8de1b999c501b6d8a07ad9a340"],
   "apps.html": [29863, "678591571dcf8eb37656b63ece4cb5c367610547ceef1afbc347cfe6fe82ca5b"],
   "battery-tools.css": [1541, "8b33d646cfbe72967b69e74e4c903607374d93871c6be82c41f7d8ed94e4b02b"],
@@ -48,14 +48,14 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "battery-tools.js": [6238, "dc197d5a2d791c3012b25873758e9c9361f63b5417b461a429d4a59b0dd6f42d"],
   "device-compare-link.js": [820, "3a89adee9d423a4f7032ac1b4caca37987f1428d359ec3b88a5eb305d7f33882"],
   "devices.html": [38760, "f794cb0c9cad7cb0b780b4a33fe5d4728bbf92de2bd2a7fcc9a428e02865c5ba"],
-  "en/android-guides.html": [11064, "4f03130f138c201947e07fb4be0d0658559ffc9b545f42477d19dad46793d47d"],
+  "en/android-guides.html": [11247, "abbf7ab470036b09d7f152727d72db85bc58b12c30999939a8c2de01b091e3da"],
   "en/apps.html": [24917, "169d60d4d735d6cad07c3ad40bc92bc65d74dfcfa6fd3d7d7e210d9c63a03d31"],
   "en/battery-tools.html": [5947, "278a79726cee7e590f7913e64ccf1c199f275d6aabd50979f31d611c84e8e53f"],
   "en/devices.html": [29382, "448df044123351cbd2c6cf25a9140c7999faa0b0f70662c3d797fe55da8b9b1e"],
   "en/file-tools.html": [15025, "0f636aa918b2a54376cbb033e4782bb98a93cfc68886be23651790f354bef429"],
   "en/prep.html": [10556, "1e029a70929dac4e90d33b5a088ab5bf1830ca5e15be4cf47646a7642b03c797"],
-  "en/smartwatch-guides.html": [8834, "54eeca0564c9b1958322b24f9cdd9deba743ddab9da9334abc7174562a416184"],
-  "en/windows-guides.html": [11209, "3e157bff46e467f478dde1bf19a458be5b1781e5d57d81c836c0f9595eaafeb5"],
+  "en/smartwatch-guides.html": [9037, "b645db53a5262235596006731b0a471cd07d03b301d4c496cc15298145e2f7f7"],
+  "en/windows-guides.html": [11749, "b89a6058fbcebf9960b8c98152f2369bf7693baa2894cccb65b37ca29c883c3a"],
   "file-tools.css": [8376, "324fa81a86073964b9f99878794a733144ccd38b74b800ff108b6eba2b61ed8a"],
   "file-tools.html": [18246, "eb86b2b1cd0604bcf455841c5b934ccbd2014529716d72667bba2e2feef18188"],
   "file-tools.js": [24813, "23ee9e7f83eca28c5679697c0616a156522a0769883f606950b561b369f7beb9"],
@@ -63,8 +63,8 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "port-chooser.js": [1739, "8d70a5f8eaddc7df02b39980bcd49638b433c4e28e654bc8f733ad72cffe37c1"],
   "prep.html": [13416, "efea7dd0180648db811d3b073c0d59ff2c7d1778771fbc783f458e69d95432f5"],
   "prep.js": [4166, "8fc11e46d568dd6b6f1722a13a072b3ce93f1b4f05ff266284bb4609c5dab037"],
-  "smartwatch-guides.html": [12142, "9bfa378ef3dffd201f6f57a82a25dd092785e2a1840ba965aba35af0c1f41128"],
-  "windows-guides.html": [15580, "d8f23352ddf752ca2cbd29abef560ceab3746234a5c466289ca95f0eb05dc58f"]
+  "smartwatch-guides.html": [12467, "c2f0f5e039d464aa09478f8d21ebf65d6b618c52f5804bc54e9b544b35292931"],
+  "windows-guides.html": [16249, "51d9c08475a5ef24cd3aa3bfbf51e12c14767225ebadf4bcb9a197ccf5f7ac87"]
 };
 // END OPTIONAL OFFLINE REVISIONS
 const PRECACHE_CONCURRENCY = 6;

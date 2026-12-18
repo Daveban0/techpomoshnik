@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 82; // synced with guide inventory
+  const GUIDE_TOTAL = 86; // synced with guide inventory
   const controls = document.querySelector("[data-privacy-controls]");
   if (!controls) return;
   const form = controls.querySelector("form");

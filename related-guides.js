@@ -913,7 +913,11 @@
     79:[9,41,65],
     80:[13,14,20],
     81:[18,52,63],
-    82:[28,53,76]
+    82:[28,53,76],
+    83:[84,51,54],
+    84:[83,18,51],
+    85:[71,74,58],
+    86:[79,45,43]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -1001,6 +1005,10 @@
       80: ["В звонке на Android не слышно собеседника", "Проверь громкость разговора, громкую связь и вывод на Bluetooth. Отличи проблему со звуком телефона от сбоя связи."],
       81: ["Ноутбук Windows подключён к питанию, но не заряжается", "Отличи лимит заряда от слишком слабого адаптера, кабеля или проблемы с батареей."],
       82: ["Экран часов Wear OS не реагирует на касания", "Отличи режим блокировки, зависшее приложение и участок экрана, который пропускает касания."],
+      83: ["Arduino IDE не открывает COM-порт ESP32 или ESP8266", "Различи исчезнувший порт, занятый порт и Cannot configure port. Проверь USB и драйвер без стирания платы."],
+      84: ["ESP32 вместо ESP32-S2: ошибка Wrong chip argument", "Узнай, почему esptool видит другой чип, и выбери точное семейство платы в Arduino IDE."],
+      85: ["На Android не работает автоповорот экрана", "Проверь блокировку ориентации и отличи ограничение одного приложения от сбоя поворота во всей системе."],
+      86: ["Часы Wear OS не подключаются к Wi-Fi без телефона", "Отличи связь с телефоном по Bluetooth от собственного подключения часов к Wi-Fi. Проверь сохранённую сеть без сброса."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1085,6 +1093,10 @@
       80: ["Cannot hear the caller on Android", "Check call volume, speakerphone, and Bluetooth output. Distinguish phone audio from a connection issue."],
       81: ["Windows laptop is plugged in but not charging", "Distinguish a charge limit from an underpowered adapter, a cable problem, or a battery issue."],
       82: ["Wear OS watch touchscreen does not respond", "Distinguish a touch lock, a frozen app, and a section of the display that misses touches."],
+      83: ["Arduino IDE cannot open an ESP32 or ESP8266 COM port", "Distinguish a missing or busy port from Cannot configure port. Check USB and the right driver without erasing the board."],
+      84: ["ESP32 instead of ESP32-S2: Wrong chip argument", "Work out why esptool identifies a different chip and select the correct board family in Arduino IDE."],
+      85: ["Android screen does not auto-rotate", "Check orientation lock and distinguish a single app’s orientation from a system-wide rotation problem."],
+      86: ["Wear OS watch will not join Wi-Fi without its phone", "Separate the Bluetooth phone connection from the watch’s own Wi-Fi. Check a saved network without a reset."],
     },
   };
   // END RELATED GUIDE PREVIEWS
