@@ -1528,5 +1528,95 @@
       ],
       "safe": "Do not run a test if the phone is swollen, unusually hot, damaged or smells wrong. The calculator does not measure battery wear or predict runtime."
     }
+  },
+  {
+    "id": 68,
+    "platform": "android",
+    "icon": "📲",
+    "source": "https://support.google.com/android/answer/13761358",
+    "diagnostic": "prep.html#prep-transfer",
+    "related": [
+      22,
+      25,
+      51
+    ],
+    "ru": {
+      "title": "Как перенести приложения и данные на новый Android",
+      "description": "Начни перенос штатным мастером, проверь кабель и отдельно сверь чаты, входы и файлы.",
+      "intro": "Перенос Android может скопировать приложения и часть данных, но не все входы, загрузки и чаты. Сохрани старый телефон до проверки нового.",
+      "version": "Мастер зависит от производителя, версий Android и настроек аккаунта. На некоторых моделях перенос удобнее начать при первой настройке.",
+      "steps": [
+        [
+          "Подготовь оба телефона",
+          "Заряди телефон, проверь свободное место на новом и вспомни способ разблокировки старого. Подготовь доступ к своему аккаунту и его двухэтапной проверке. Не записывай коды в заметки или чат."
+        ],
+        [
+          "Запусти перенос из мастера нового телефона",
+          "При настройке выбери копирование приложений и данных. Подключи совместимый кабель для передачи данных, если мастер его предложит. Если кабеля нет, выбери беспроводной способ из того же мастера."
+        ],
+        [
+          "Выбери данные и дождись завершения",
+          "Сравни список того, что предложено скопировать. Не отключай устройства посреди копирования. Когда мастер завершится, часть приложений может ещё устанавливаться из магазина."
+        ],
+        [
+          "Проверь важное на новом устройстве",
+          "Открой документы и фото, проверь сообщения, звонок и вход в нужные приложения. Для мессенджеров, банков и менеджеров кодов может потребоваться отдельный перенос или повторный вход."
+        ]
+      ],
+      "checks": [
+        [
+          "Кабель подходит по форме, но мастер не видит телефон",
+          "Он может поддерживать только зарядку. Сравни исправный кабель для данных или воспользуйся беспроводным вариантом мастера."
+        ],
+        [
+          "Скопировались приложения, но внутри нет данных",
+          "Некоторые приложения не передают свои данные через общий перенос. Проверь их официальную справку и копии на старом телефоне."
+        ],
+        [
+          "Новый телефон уже настроен",
+          "Проверь, есть ли предложение завершить настройку или импортировать данные в официальном приложении производителя. Не сбрасывай новый телефон ради переноса, не сделав копию его новых данных."
+        ]
+      ],
+      "safe": "Не стирай старый телефон, пока не проверишь новый. Не вводи коды, пароли и банковские сведения на сторонней странице для переноса."
+    },
+    "en": {
+      "title": "Move apps and data to a new Android phone",
+      "description": "Use the official setup flow, check the cable, and verify chats, sign-ins and important files separately.",
+      "intro": "Android can copy apps and some data, but it does not guarantee every sign-in, download or chat will move. Keep the old phone until you have checked the new one.",
+      "version": "Settings can vary by manufacturer, Android version and account settings. Some models offer the most complete transfer during first setup.",
+      "steps": [
+        [
+          "Prepare both devices",
+          "Charge the phones, check free space on the new one and make sure you can unlock the old one. Confirm access to your account and its two-step sign-in method. Do not write sign-in codes in notes or chat."
+        ],
+        [
+          "Start from the new phone’s setup flow",
+          "Choose to copy apps and data. Connect a compatible data cable when the wizard requests it. If you do not have one, choose the wireless option in the same setup flow."
+        ],
+        [
+          "Choose what to copy and wait",
+          "Review what the wizard offers to copy. Keep the devices connected until it finishes. Some apps may still be installing from the store afterward."
+        ],
+        [
+          "Verify important items on the new phone",
+          "Open key files and photos, check messages and a call, and try signing in to important apps. Banking, chat and authenticator apps can require a separate transfer or another sign-in."
+        ]
+      ],
+      "checks": [
+        [
+          "A cable fits but the setup tool cannot see the phone",
+          "It may only support charging. Try a known-good data cable or use the official wireless transfer option."
+        ],
+        [
+          "Apps moved but their contents did not",
+          "Some apps do not include their data in a general transfer. Check each app’s official help and its backups on the old phone."
+        ],
+        [
+          "The new phone is already set up",
+          "Check for a Finish setup option or official import tool. Do not reset the new phone to restart a transfer without backing up its new data first."
+        ]
+      ],
+      "safe": "Do not erase the old phone until you have checked the new one. Do not enter passwords, codes or banking information on a third-party transfer page."
+    }
   }
 ]

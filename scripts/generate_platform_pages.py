@@ -29,7 +29,7 @@ CATALOGS = {
         "groups": [
             ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,14,20,24,16,51]),
             ("Приложения и уведомления", "Apps and notifications", [1,15,11,12,13,21,17,55,58,61]),
-            ("Батарея, память и обновления", "Battery, storage and updates", [2,4,22,25,23,63,67]),
+            ("Батарея, память и обновления", "Battery, storage and updates", [2,4,22,25,23,63,67,68]),
             ("Безопасность телефона и аккаунта", "Phone and account safety", [10,29,47,48,50])
         ]
     },
