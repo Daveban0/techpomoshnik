@@ -1,0 +1,29 @@
+name: Exercise the published 1.1.219 companion website in Chromium
+on:
+  push:
+    branches:
+      - qa/live-pages-219
+    paths:
+      - .github/workflows/smoke-published-219.yml
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Confirm the ordinary public APK URL serves the exact published file
+        run: |
+          curl -fsSL --retry 2 --max-time 40 https://github.com/Daveban0/techpomoshnik/releases/latest/download/TechPomoshnik.apk > current.apk
+          printf '%s  current.apk\n' a004b1687dd56c20ebf0cbcfd8a9292384d16859158cf9a52ba8aeaaf165c19f | sha256sum --check
+          python android-app/sync_site.py --check-apk current.apk
+      - name: Run real Chrome against the actual public website
+        run: |
+          npm ci
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROME_BIN"
+          CHROME_BIN="$CHROME_BIN" node scripts/check_published_sprint_219.cjs
