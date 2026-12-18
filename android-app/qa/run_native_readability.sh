@@ -6,16 +6,18 @@ root="$(cd "$(dirname "$0")" && pwd)"
 sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
 export ANDROID_AVD_HOME="${RUNNER_TEMP:-/tmp}/techpomoshnik-readability-avd"
 export PATH="$sdk/platform-tools:$PATH"
-name=readability34
+api="${QA_ANDROID_API:?Expected QA_ANDROID_API}"
+case "$api" in 30|33) ;; *) echo "Unexpected Android API"; exit 1 ;; esac
+name=readability$api
 proof="$PWD/visual-proof"
 dir="$ANDROID_AVD_HOME/$name.avd"
 mkdir -p "$dir" "$proof"
 test -c /dev/kvm
 if [ ! -w /dev/kvm ]; then sudo chmod 666 /dev/kvm; fi
-"$sdk/cmdline-tools/latest/bin/sdkmanager" "system-images;android-34;default;x86_64" "platform-tools" "emulator"
-printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-34\n' "$dir" >"$ANDROID_AVD_HOME/$name.ini"
-cat >"$dir/config.ini" <<'AVD'
-AvdId=readability34
+"$sdk/cmdline-tools/latest/bin/sdkmanager" "system-images;android-$api;google_apis;x86_64" "platform-tools" "emulator"
+printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-%s\n' "$dir" "$api" >"$ANDROID_AVD_HOME/$name.ini"
+cat >"$dir/config.ini" <<AVD
+AvdId=$name
 abi.type=x86_64
 hw.cpu.arch=x86_64
 hw.cpu.ncore=2
@@ -25,9 +27,9 @@ hw.lcd.density=240
 hw.ramSize=2048
 hw.gpu.enabled=yes
 hw.keyboard=yes
-image.sysdir.1=system-images/android-34/default/x86_64/
+image.sysdir.1=system-images/android-$api/google_apis/x86_64/
 disk.dataPartition.size=1536M
-tag.id=default
+tag.id=google_apis
 AVD
 "$sdk/emulator/emulator" -list-avds | grep -Fx "$name"
 media_args=(-no-audio)
@@ -64,6 +66,7 @@ for _ in $(seq 1 60); do
 done
 [ "$boot" = 1 ]
 adb shell getprop ro.build.version.release
+adb shell dumpsys webviewupdate | sed -n '1,14p'
 adb shell wm size 590x1280
 adb shell wm density 240
 adb shell input keyevent KEYCODE_WAKEUP
