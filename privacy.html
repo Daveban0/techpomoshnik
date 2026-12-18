@@ -67,14 +67,15 @@
 </section>
 <section class="guide-backup" id="guide-backup" data-guide-backup hidden aria-labelledby="guide-backup-title">
   <h2 id="guide-backup-title">Резервная копия заметок и инструкций</h2>
-  <p>Перенесите заметки к инструкциям и список сохранённых инструкций в другой браузер. Копия не включает историю, настройки, отметки шагов или сохранённые приложения.</p>
-  <p id="guide-backup-warning">Это обычный незашифрованный текст. Любой, у кого есть копия, сможет прочитать заметки. Храните её в закрытом месте и не отправляйте в переписку. Сайт никуда не передаёт этот текст.</p>
+  <p>Перенесите заметки к инструкциям и список сохранённых инструкций в другой браузер. Копия не включает историю, настройки или сохранённые приложения.</p>
+  <p id="guide-backup-warning">Это обычный незашифрованный текст. Любой, у кого есть копия, сможет прочитать заметки и увидеть отметки шагов, если они включены в копию. Храните её в закрытом месте и не отправляйте в переписку. Сайт никуда не передаёт этот текст.</p>
+  <p><label><input type="checkbox" data-backup-include-checklists> Включить отметки шагов</label></p>
   <button type="button" data-backup-create>Создать текст копии</button>
   <label for="guide-backup-output">Текст для копирования</label>
   <textarea id="guide-backup-output" data-backup-output readonly spellcheck="false" aria-describedby="guide-backup-warning"></textarea>
   <label for="guide-backup-input">Вставьте текст копии</label>
   <textarea id="guide-backup-input" data-backup-input maxlength="400000" spellcheck="false" autocomplete="off" aria-describedby="guide-backup-warning guide-backup-explanation"></textarea>
-  <p id="guide-backup-explanation">После проверки появится число новых и уже имеющихся записей. Существующие заметки и инструкции не заменяются.</p>
+  <p id="guide-backup-explanation">После проверки появится число новых и уже имеющихся записей. Существующие заметки, сохранённые инструкции и отметки не заменяются. Старые копии по-прежнему можно восстановить, но в них нет отметок.</p>
   <p id="guide-backup-preview" class="guide-backup-preview" data-backup-preview aria-live="polite"></p>
   <div class="guide-backup-actions">
     <button type="button" data-backup-check>Проверить копию</button>
