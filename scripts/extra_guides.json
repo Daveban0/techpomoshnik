@@ -268,5 +268,95 @@
       ],
       "safe": "Stop charging if you see swelling, liquid damage or excessive heat. Do not open the watch or use an unidentified magnetic charger."
     }
+  },
+  {
+    "id": 54,
+    "platform": "windows",
+    "icon": "💾",
+    "source": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/troubleshooting-disk-management",
+    "diagnostic": "devices.html#usb-c-data",
+    "related": [
+      37,
+      31,
+      51
+    ],
+    "ru": {
+      "title": "Windows не видит флешку или просит её отформатировать",
+      "description": "Проверь, где виден USB-накопитель и что означает RAW, не форматируя носитель с важными файлами.",
+      "intro": "Отсутствие диска в Проводнике ещё не означает, что файлы пропали. Сначала выясни, видит ли Windows сам накопитель, не записывая на него ничего.",
+      "version": "Названия ниже относятся к Windows 11. В Windows 10 и на компьютере организации некоторые действия могут быть недоступны.",
+      "steps": [
+        [
+          "Отмени форматирование и другие предложения исправить диск",
+          "Закрой запрос о форматировании. Если на накопителе есть нужные файлы, не инициализируй его, не создавай том и не запускай программу восстановления, которая записывает изменения на этот же диск."
+        ],
+        [
+          "Проверь подключение напрямую",
+          "Если переноса файлов сейчас нет, безопасно извлеки накопитель, когда это доступно. Подключи его к другому порту без удлинителя или USB-хаба. Съёмный кабель внешнего диска можно отдельно заменить на исправный."
+        ],
+        [
+          "Посмотри статус, ничего не меняя",
+          "Щёлкни правой кнопкой мыши по «Пуску» → «Управление дисками». Найди накопитель по ёмкости и модели; если сомневаешься, не выбирай диск наугад. Отметь, есть ли том, буква, RAW или сообщение «Не инициализирован»."
+        ],
+        [
+          "Если файлы открываются, сразу сделай копию",
+          "Скопируй важное на другой физический накопитель и проверь, что копия открывается. Если диск периодически исчезает, сильно греется или внешний HDD щёлкает, прекрати попытки и не подключай его снова для очередной проверки."
+        ]
+      ],
+      "checks": [
+        [
+          "Виден исправный том без буквы",
+          "Если уверен, что это твой обычный том с данными, а не системный раздел, можно назначить свободную букву через «Изменить букву диска или путь к диску». Не форматируй и не выбирай соседний системный том."
+        ],
+        [
+          "Показано RAW или «Не распределена»",
+          "Windows не видит знакомую файловую систему. Если диск использовали с другим устройством, и он не похож на неисправный, попробуй открыть его на том исходном устройстве. Для важного единственного экземпляра лучше сначала обсудить восстановление."
+        ],
+        [
+          "Не виден ни на одном устройстве",
+          "Если исправные накопители работают в том же порту, проблема вероятнее в носителе, кабеле или корпусе. Для ценного содержимого не разбирай корпус и не соглашайся на удалённое «исправление» от случайной программы."
+        ]
+      ],
+      "safe": "Никакое форматирование не является диагностикой для диска с единственной копией нужных файлов. Сначала сохрани читаемое на другом устройстве."
+    },
+    "en": {
+      "title": "Windows cannot see a USB drive or asks to format it",
+      "description": "Check where Windows can see the drive and what RAW means without formatting important files.",
+      "intro": "A drive missing from File Explorer does not prove that the files are gone. First see whether Windows detects the drive at all, without writing to it.",
+      "version": "These menu names use Windows 11. Windows 10 or managed computers may look different.",
+      "steps": [
+        [
+          "Decline format and repair prompts",
+          "Close the format prompt. If you need the files, do not initialize the drive, create a volume or run a recovery utility that writes changes to the same drive."
+        ],
+        [
+          "Try a direct connection",
+          "If no file transfer is running, eject the device safely where possible. Try another port without a hub or extension. For an external drive with a detachable cable, test a known-good cable separately."
+        ],
+        [
+          "Check the status without changing it",
+          "Right-click Start and open Disk Management. Identify the drive by its size and model; do not guess. Note whether it has a volume and a drive letter, or shows RAW or Not Initialized."
+        ],
+        [
+          "Copy readable files to a different drive",
+          "Copy important files to a separate physical drive and open a few copies to verify them. If the device keeps disappearing, becomes unusually hot, or an external hard drive clicks, stop and avoid repeatedly reconnecting it."
+        ]
+      ],
+      "checks": [
+        [
+          "Healthy data volume with no drive letter",
+          "If you are sure it is your data volume, not a system partition, try assigning an unused letter with Change Drive Letter and Paths. Do not select or format another volume."
+        ],
+        [
+          "The drive is RAW or unallocated",
+          "Windows does not see a usable filesystem. If another device used the drive and there are no signs of failure, look for the files on that original device. For the only copy of valuable data, consider professional recovery first."
+        ],
+        [
+          "The drive is missing on every device",
+          "If another drive works on the same connection, suspect the drive, cable or enclosure. Do not disassemble an important drive or run an unknown repair utility."
+        ]
+      ],
+      "safe": "Formatting is not a diagnostic step when the drive contains your only copy. Save any readable files elsewhere first."
+    }
   }
 ]
