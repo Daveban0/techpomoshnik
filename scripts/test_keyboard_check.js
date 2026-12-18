@@ -41,6 +41,13 @@ for (const file of ["guide-38.html", "en/guide-38.html"]) {
   assert.deepEqual(info(), ["—", "—", "—"]);
   assert.equal(status.textContent, panel.dataset.noKey);
 
+  press(input,{key:"@",code:"KeyQ",ctrlKey:true,altKey:true,modifierAltGraph:true,modifierNumLock:true});
+  assert.deepEqual(info(),["@","KeyQ","AltGr + Num Lock"]);
+  input.dispatchEvent(new window.KeyboardEvent("keyup",{key:"AltGraph",code:"AltRight",modifierNumLock:true}));
+  assert.deepEqual(info(),["@","KeyQ","Num Lock"],"Releasing a modifier never replaces the last character");
+  input.blur();
+  assert.deepEqual(info(),["@","KeyQ","—"],"Focus loss clears stale held state");
+  input.focus();
   input.value = "Test 123";
   press(input, { key: "<", code: "Comma", shiftKey: true });
   assert.equal(info()[0], "<", "The key is displayed as text, never HTML");
