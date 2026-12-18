@@ -85,6 +85,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <script src="../microphone-check.js" defer></script>
 <link rel="stylesheet" href="../camera-check.css">
 <script src="../camera-check.js" defer></script>
+<link rel="stylesheet" href="../network-check.css">
+<script src="../network-check.js" defer></script>
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a>
 <header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../diagnostics.html">Русская версия</a></nav></div>
@@ -102,6 +104,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
     <a href="guide-06.html#sound-check">Speakers</a>
     <a href="guide-38.html#keyboard-test">Keyboard</a>
     <a href="#guided-check">By symptom</a>
+    <a href="#network-test">Internet</a>
   </div>
 </nav>
 <section class="screen-check" id="screen-test" data-screen-check aria-labelledby="screen-test-title">
@@ -207,6 +210,18 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
     </figure>
   </div>
   <p><a href="guide-12.html">What to do when the camera won’t open</a></p>
+</section>
+<section class="panel network-check" id="network-test" data-network-check aria-labelledby="network-test-title">
+  <h2 id="network-test-title">Connection check</h2>
+  <p>See whether the site responds over the network rather than from its offline copy. This does not measure internet speed or check every website.</p>
+  <p data-network-unavailable>This check runs in the browser. If you’re in the app, open the live page in a browser.</p>
+  <div data-network-controls hidden>
+    <button class="action primary" data-network-start type="button">Check connection</button>
+    <p class="network-status" data-network-status role="status"></p>
+  </div>
+  <details class="network-help"><summary>What to check if there’s no reply</summary>
+    <ul><li>Try another website. If it loads, the problem may be specific to Tech Helper.</li><li>If nothing loads, check Wi-Fi or mobile data. You may need to sign in on public Wi-Fi.</li><li><a href="guide-36.html">Why a website won’t load</a> · <a href="guide-03.html">Why Wi-Fi won’t connect</a></li></ul>
+  </details>
 </section>
 <section class="panel input-test" id="input-test" data-input-test aria-labelledby="input-test-title">
   <h2 id="input-test-title">Touchscreen and mouse test</h2>

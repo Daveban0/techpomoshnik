@@ -113,6 +113,13 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"diagnostics.html#network-test", native:false,
+  ru:{title:"Тест подключения", desc:"Проверь, отвечает ли «Техпомощник» по сети, а не из офлайн-копии.",
+      terms:/^интернет[а-я]*$|^(?:вайфай|wifi|wi)$/u,
+      skip:/^(?:bluetooth|блюту[зс][а-я]*|скорост[а-я]*|провод[а-я]*|наушник[а-я]*)$/u},
+  en:{title:"Connection check",desc:"Check whether the site responds over the network, not from its offline copy.",
+      terms:/^(?:internet|wifi|wi|network)$/u,
+      skip:/^(?:bluetooth|speed|headphones?)$/u}},
  {url:"diagnostics.html#camera-test", native:false,
   ru:{title:"Тест камеры", desc:"Проверь, появляется ли изображение с камеры в браузере.",
       terms:/^(?:камер|вебкамер)[а-я]*$/u,

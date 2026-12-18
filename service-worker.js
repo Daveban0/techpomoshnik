@@ -1,7 +1,7 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v38`;
+const CACHE_NAME = `${CACHE_PREFIX}v39`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
@@ -9,7 +9,7 @@ const CORE_FILES = [
   "contact.html", "en/contact.html", "privacy.html", "en/privacy.html",
   "diagnostics.html", "en/diagnostics.html", "devices.html", "en/devices.html", "apps.html", "en/apps.html",
   "site.css", "site-theme.js", "privacy-controls.js", "privacy-controls.css", "motion.js", "site-favorites.js", "smart-search.js",
-  "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js", "camera-check.css", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
+  "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js", "camera-check.css", "network-check.js", "network-check.css", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
   "icons/app-192.png", "icons/app-512.png", "icons/app-maskable-512.png"
 ];
 const OFFLINE_GUIDE_FILES = [
@@ -122,6 +122,8 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== SCOPE_URL.origin || !url.pathname.startsWith(SCOPE_URL.pathname)) return;
+  // The connection test needs a fresh network request, never an offline response.
+  if (url.pathname === new URL("network-signal.txt", SCOPE_URL).pathname) return;
   const key = cacheKey(url.href);
 
   if (request.mode === "navigate") {

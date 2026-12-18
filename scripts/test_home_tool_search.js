@@ -58,7 +58,8 @@ for (const locale of ["", "en/"]) {
     [en ? "touchscreen test" : "проверить тачскрин", "diagnostics.html#input-test"],
     [en ? "keyboard test" : "проверить клавиатуру", "guide-38.html#keyboard-test"],
     [en ? "speaker test" : "нет звука", "guide-06.html#sound-check"],
-    [en ? "test webcam" : "проверка камеры", "diagnostics.html#camera-test"]
+    [en ? "test webcam" : "проверка камеры", "diagnostics.html#camera-test"],
+    [en ? "Wi-Fi connection" : "не работает вайфай", "diagnostics.html#network-test"]
   ];
   for (const [query, href] of checks) {
     type(query);
@@ -68,7 +69,7 @@ for (const locale of ["", "en/"]) {
     assert.equal(window.location.search, "", "Queries are still outside the HTTP request");
     assert.equal(new URLSearchParams(window.location.hash.slice(1)).get("q"), query);
   }
-  for (const query of (en ? ["screen brightness", "notification sound", "keyboard layout", "Wi-Fi"] : ["запись экрана", "звук уведомлений", "раскладка клавиатуры", "вайфай"])) {
+  for (const query of (en ? ["screen brightness", "notification sound", "keyboard layout", "Bluetooth headphones"] : ["запись экрана", "звук уведомлений", "раскладка клавиатуры", "подключение блютуз"])) {
     type(query);
     assert.deepEqual(matches(), [], query);
     assert.equal(panel.hidden, true);

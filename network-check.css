@@ -1,0 +1,9 @@
+.network-check{scroll-margin-top:5rem;margin-block:0 20px}
+.network-check p{margin-block:0 12px}
+.network-check button{min-height:44px;margin-block-end:10px}
+.network-check button[aria-disabled=true]{opacity:.75;cursor:progress}
+.network-check .network-status{font-weight:650}
+.network-check .network-status:empty{display:none}
+.network-check .network-help summary{min-height:44px;display:list-item;padding-block:9px;font-weight:700;cursor:pointer}
+.network-check .network-help ul{margin-block:3px 0;padding-inline-start:24px}
+@media print{.network-check{display:none!important}}

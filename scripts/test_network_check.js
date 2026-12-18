@@ -1,0 +1,101 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const { JSDOM } = require("jsdom");
+const root = path.join(__dirname, "..");
+const read = file => readFileSync(path.join(root, file), "utf8");
+const step = () => new Promise(resolve => setImmediate(resolve));
+
+async function test(locale) {
+  const { window } = new JSDOM(read(locale + "diagnostics.html"), {
+    url: "https://example.test/techpomoshnik/" + locale + "diagnostics.html#network-test",
+    runScripts: "outside-only"
+  });
+  const doc = window.document;
+  const get = label => doc.querySelector("[data-network-" + label + "]");
+  const state = () => get("status").dataset.result;
+  let requests = 0, latest, resolveRequest, rejectRequest, timeout, online = true;
+  Object.defineProperty(window.navigator, "onLine", { get: () => online });
+  window.fetch = (url, opts) => {
+    requests++;
+    latest = opts;
+    assert.equal(url, "https://example.test/techpomoshnik/network-signal.txt");
+    assert.equal(opts.cache, "no-store");
+    assert.equal(opts.credentials, "omit");
+    assert.equal(opts.referrerPolicy, "no-referrer");
+    assert.equal(opts.redirect, "manual");
+    return new Promise((resolve, reject) => {resolveRequest = resolve; rejectRequest = reject;});
+  };
+  window.setTimeout = (cb, ms) => { assert.equal(ms,6000); timeout=cb; return 123; };
+  window.clearTimeout = () => { timeout=null; };
+  const meta = doc.createElement("meta");
+  meta.name = "techpomoshnik-native-app";
+  doc.head.append(meta);
+  window.eval(read("network-check.js"));
+  assert.equal(get("controls").hidden, true);
+  meta.remove();
+  window.eval(read("network-check.js"));
+  assert.equal(get("controls").hidden, false);
+  assert.equal(requests, 0, "Opening page never pings the server");
+  online = false;
+  get("start").click();
+  assert.equal(requests,0);
+  assert.equal(state(),"offline");
+  online = true;
+
+  get("start").focus();
+  get("start").click();
+  get("start").click();
+  assert.equal(requests,1);
+  assert.equal(state(),"waiting");
+  assert.equal(doc.activeElement,get("start"));
+  const body = read("network-signal.txt");
+  resolveRequest({ok:true,headers:new Map([["content-type","text/plain; charset=utf-8"]]),text:async()=>body});
+  await step();
+  assert.equal(state(),"success");
+
+  get("start").click();
+  resolveRequest({type:"opaqueredirect",ok:false});
+  await step();
+  assert.equal(state(),"unexpected");
+
+  get("start").click();
+  resolveRequest({ok:true,headers:new Map([["content-type","text/html"]]),text:async()=>"<html>Login</html>"});
+  await step();
+  assert.equal(state(),"unexpected");
+
+  get("start").click();
+  rejectRequest(new TypeError("fetch failed"));
+  await step();
+  assert.equal(state(),"unreachable");
+
+  get("start").click();
+  timeout();
+  assert.equal(state(),"timeout");
+  assert.equal(latest.signal.aborted,true);
+  resolveRequest({ok:true,headers:new Map([["content-type","text/plain"]]),text:async()=>body});
+  await step();
+  assert.equal(state(),"timeout", "Late replies cannot replace the visible timeout");
+  assert.equal(window.sessionStorage.length,0);
+  assert.equal(window.localStorage.length,0);
+  window.close();
+}
+
+function checkWorker() {
+  const listeners = {};
+  const self = {registration:{scope:"https://example.test/techpomoshnik/"},addEventListener(key,fn){listeners[key]=fn;}};
+  vm.runInNewContext(read("service-worker.js"),{self,URL});
+  listeners.fetch({
+    request:{method:"GET",mode:"cors",cache:"no-store",url:"https://example.test/techpomoshnik/network-signal.txt"},
+    respondWith(){assert.fail("Service worker intercepted the live-only probe");}
+  });
+}
+
+checkWorker();
+Promise.all(["", "en/"].map(test)).then(() => console.log("Connection check passes in both languages: opt-in, no cache/cookies/referrer, offline, timeout, captive responses and retry.")).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

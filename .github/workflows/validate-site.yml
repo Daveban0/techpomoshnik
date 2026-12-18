@@ -53,6 +53,9 @@ jobs:
       - name: Test local touch and mouse checks
         run: node scripts/test_input_check.js
 
+      - name: Test fresh connection checks and offline behavior
+        run: node scripts/test_network_check.js
+
       - name: Test camera preview, permissions and cleanup
         run: node scripts/test_camera_check.js
 
