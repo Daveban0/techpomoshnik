@@ -77,6 +77,15 @@ html[data-theme=dark] :is(.app-task,.app-save):focus-visible{outline-color:#93c5
     <label class="app-saved-filter"><input id="appsSavedOnly" type="checkbox">Saved apps only</label>
     <p id="appStorageNote">Your list stays in this browser.</p>
   </section>
+<section class="guide-details" id="before-install" aria-labelledby="before-install-title">
+<h2 id="before-install-title">Before you install an app</h2>
+<ul>
+  <li><strong>Look for a built-in option first.</strong> For one quick check you may not need to install anything: the display, camera, and microphone can be checked in the browser. <a href="diagnostics.html#quick-checks">Open quick checks</a>.</li>
+  <li><strong>Check the developer and requirements.</strong> Open the official website or store from the listing. Verify the developer, supported OS version, and whether the feature you need is included: free to install does not mean every feature is free.</li>
+  <li><strong>Do not grant extra permissions.</strong> If an app asks for access unrelated to your task, do not approve it just to try the app. For important files, check whether they stay on your device or are uploaded to the cloud. <a href="guide-21.html">Review Android app permissions</a>.</li>
+</ul>
+</section>
+
   <div class="search"><input id="search" type="search" maxlength="180" placeholder="Search apps, e.g. file transfer or notes..." aria-label="Search apps"><button class="clear-search" id="clearSearch" type="button">Clear</button></div>
 <div class="sort-row"><label for="sort">Sort:</label><select id="sort"><option value="match">Best match</option><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div>
 <div class="filters" role="group" aria-label="Filter by platform"><button type="button" class="filter active" data-filter="All" aria-pressed="true">All</button><button type="button" class="filter" data-filter="Android" aria-pressed="false">Android</button><button type="button" class="filter" data-filter="Windows" aria-pressed="false">Windows</button><button type="button" class="filter" data-filter="Wear OS" aria-pressed="false">Wear OS</button><button type="button" class="filter" data-filter="Cross-platform" aria-pressed="false">Cross-platform</button></div><p id="count" class="count" style="font-size:13px" aria-live="polite"></p><details class="apps-export" id="share-apps">
