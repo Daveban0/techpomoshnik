@@ -125,6 +125,9 @@ jobs:
       - name: Test local related-guide recommendations
         run: node scripts/test_related_guides.js
 
+      - name: Test finding text inside a bilingual guide
+        run: node scripts/test_guide_find.js
+
       - name: Test guide contents and jump links
         run: node scripts/test_guide_contents.js
 

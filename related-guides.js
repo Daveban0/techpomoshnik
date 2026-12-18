@@ -72,6 +72,97 @@
       });
     }
   }
+  // Search authored paragraphs and steps only. Do not index personal notes or check state.
+  function addGuideFind() {
+    const parts = [...article.querySelectorAll(":scope > section.step, :scope > ol > li, :scope > section.guide-details li, :scope > .notice")]
+      .filter(el=>el.textContent.trim() && !el.closest("[hidden]"));
+    if (parts.length < 2) return;
+    const cases = parts.map((part,index)=>{
+      const target = part.querySelector(":scope > h2, :scope > h3") || part;
+      if (!target.id) {
+        const base=`guide-passage-${index + 1}`;
+        let id=base;
+        for(let n=2; document.getElementById(id); n++) id=`${base}-${n}`;
+        target.id=id;
+      }
+      target.classList.add("guide-contents-target", "guide-share-target");
+      if (!target.hasAttribute("tabindex")) target.tabIndex=-1;
+      const body=part.textContent.trim().replace(/\s+/g," ");
+      const label=(part.querySelector(":scope > h2, :scope > h3, :scope > strong")?.textContent || body).trim();
+      return {id:target.id,label:label.length>65?label.slice(0,62)+"…":label,body};
+    });
+    const details=document.createElement("details");
+    details.className="guide-find";
+    const title=document.createElement("summary");
+    title.textContent=isEnglish?"Find in this guide":"Найти в этой инструкции";
+    const form=document.createElement("form");
+    form.setAttribute("role","search");
+    form.setAttribute("aria-label",title.textContent);
+    const field=document.createElement("input");
+    field.type="search";
+    field.placeholder=isEnglish?"A term, setting or symptom…":"Слово, настройка или симптом…";
+    field.setAttribute("aria-label",title.textContent);
+    field.autocomplete="off";
+    field.spellcheck=false;
+    field.maxLength=100;
+    const clear=document.createElement("button");
+    clear.type="button";
+    clear.textContent=isEnglish?"Clear":"Очистить";
+    clear.hidden=true;
+    const controls=document.createElement("div");
+    controls.className="guide-find-controls";
+    controls.append(field,clear);
+    const status=document.createElement("p");
+    status.setAttribute("role","status");
+    const list=document.createElement("ul");
+    list.hidden=true;
+    form.append(controls,status,list);
+    details.append(title,form);
+    const contents=article.querySelector(".guide-contents");
+    if (contents) contents.after(details);
+    else parts[0].before(details);
+    const norm=value=>value.toLocaleLowerCase().replace(/ё/g,"е");
+    function renderFind() {
+      const phrase=field.value.trim();
+      const tokens=[...new Set((norm(phrase).match(/[\p{L}\p{N}]+/gu)||[]).filter(t=>t.length>=2))];
+      list.replaceChildren();
+      clear.hidden=!phrase;
+      const found=tokens.length?cases.filter(item=>tokens.every(token=>norm(item.body).includes(token))) : [];
+      for(const item of found.slice(0,6)){
+        const li=document.createElement("li"), link=document.createElement("a"), snippet=document.createElement("p");
+        link.href="#"+encodeURIComponent(item.id);
+        link.textContent=item.label;
+        const body=norm(item.body);
+        const first=body.indexOf(tokens[0]);
+        const start=Math.max(0,first-36);
+        const end=Math.min(item.body.length,start+145);
+        snippet.textContent=(start>0?"…":"")+item.body.slice(start,end)+(end<item.body.length?"…":"");
+        li.append(link,snippet);
+        list.append(li);
+      }
+      list.hidden=!found.length;
+      status.textContent=!phrase?"":found.length
+        ? (isEnglish?`Matches: ${found.length}. Showing ${Math.min(6,found.length)}.`:`Совпадений: ${found.length}. Показано: ${Math.min(6,found.length)}.`)
+        : (isEnglish?"Nothing found in the guide. Try one word.":"В инструкции ничего не найдено. Попробуй одно слово.");
+    }
+    field.addEventListener("input",renderFind);
+    form.addEventListener("submit",event=>{event.preventDefault();renderFind();(list.querySelector("a")||field).focus();});
+    clear.addEventListener("click",()=>{field.value="";field.focus();renderFind();});
+    list.addEventListener("click",event=>{
+      const a=event.target.closest("a");
+      const item=cases.find(x=>a?.getAttribute("href")==="#"+encodeURIComponent(x.id));
+      if(!item||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+      window.requestAnimationFrame(()=>document.getElementById(item.id)?.focus({preventScroll:true}));
+    });
+    const hash=()=>{try{return decodeURIComponent(window.location.hash.slice(1));}catch(_){return "";}};
+    const initialHash=hash();
+    if(initialHash.startsWith("guide-passage-")&&cases.some(item=>item.id===initialHash)){
+      window.requestAnimationFrame(()=>{
+        if(hash()===initialHash)document.getElementById(initialHash)?.scrollIntoView?.({block:"start"});
+      });
+    }
+  }
+  addGuideFind();
   // Link only guides that match the actual symptom of a diagnostic checklist.
   const diagnosticByGuide = {
     1: ["Android", "notifications"], 2: ["Android", "battery"], 3: ["Android", "network"],
@@ -398,7 +489,7 @@
     };
     const cleanGuideText = () => {
       const copy = article.cloneNode(true);
-      copy.querySelectorAll(".reading-progress,.guide-contents,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.guide-diagnostic-link,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
+      copy.querySelectorAll(".reading-progress,.guide-contents,.guide-find,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.guide-diagnostic-link,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
       return copy.textContent.replace(/\s+/g, " ").trim();
     };
     const finishAudio = message => {
