@@ -165,12 +165,16 @@ const guideIntents=[
  ["88", [/автоматическ[а-я]* восстанов[а-я]*|восстанов[а-я]* при загруз[а-я]*|(?:windows|винд[а-я]*).*не (?:груз[а-я]*|загружа[а-я]*|запуска[а-я]*)/u,/^(?!.*(?:установ[а-я]* обнов|не запуска[а-я]* обнов|не запуска[а-я]* прилож|нет сигнал|не включа[а-я]* пк)).*$/u],
         [/\b(?:automatic repair|startup repair|windows(?: 11)? (?:wont|cant|will not|doesnt) (?:start|boot))\b/u,/^(?!.*\b(?:app|update|password|no power)\b).*$/u]],
  ["87", [/(?:android|андроид|телефон|смартфон)/u,/перезагружа[а-я]*|перезапуска[а-я]*|(?:завис|застрял)[а-я]* на логотип[а-я]*|циклич[а-я]* загруз[а-я]*/u,/^(?!.*(?:как перезагрузить|по расписанию|айфон|iphone|wi ?fi|вайфай)).*$/u],
-        [/\b(?:android|phone|smartphone)\b/u,/\b(?:keeps? (?:restarting|rebooting)|boot ?loop|stuck on (?:the |its )?(?:boot )?logo|restarts? itself)\b/u,/^(?!.*\b(?:iphone|ipad|simulator|how to restart|wifi)\b).*$/u]]
+        [/\b(?:android|phone|smartphone)\b/u,/\b(?:keeps? (?:restarting|rebooting)|boot ?loop|stuck on (?:the |its )?(?:boot )?logo|restarts? itself)\b/u,/^(?!.*\b(?:iphone|ipad|simulator|how to restart|wifi)\b).*$/u]],
+ ["90", [/install failed update incompatible|конфликт пакет[а-я]*|(?:apk|апк).*(?:не став[а-я]*|не устан[а-я]*|не обнов[а-я]*|подпис[а-я]*|конфликт[а-я]*)|(?:не став[а-я]*|не устан[а-я]*|не обнов[а-я]*).*(?:apk|апк)/u],
+        [/\b(?:install failed update incompatible|package conflict)\b|\bapk\b.*(?:wont install|not installed|doesnt install|signature mismatch|update failed|cant update)|(?:cant install|wont install).*\bapk\b/u],62],
+ ["91", [/\bwindows\b|винд|пк|монитор|ноут[а-я]*/u,/герц|частот[а-я]* обнов[а-я]*|(?:60|120|144|165|240)\s*(?:гц|hz)/u],
+        [/\b(?:windows|pc|laptop|monitor|display)\b/u,/\brefresh rate\b|\b(?:60|120|144|165|240) ?hz\b/u],61]
 ];
 function contextualGuideWeights(query,language){
  const slot=language==="en"?1:0, weights=new Map();
- guideIntents.forEach(([id,...sets],index)=>{
-  if(sets[slot].every(condition=>condition.test(query)))weights.set("guide-"+id+".html",80-index*3);
+ guideIntents.forEach(([id,ru,en,weight],index)=>{
+  if((slot?en:ru).every(condition=>condition.test(query)))weights.set("guide-"+id+".html",weight??80-index*3);
  });
  return weights;
 }

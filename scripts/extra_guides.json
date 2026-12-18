@@ -3510,5 +3510,185 @@
       ],
       "safe": "Do not publish the 48 digits, turn off protection, or change TPM or firmware settings at random."
     }
+  },
+  {
+    "id": 90,
+    "platform": "android",
+    "icon": "📦",
+    "source": "https://developer.android.com/google/play/app-updates",
+    "diagnostic": "privacy.html#app-migration",
+    "related": [
+      17,
+      49,
+      60
+    ],
+    "ru": {
+      "title": "APK не устанавливается: конфликт пакета или ошибка обновления",
+      "description": "Отличи несовместимую подпись, старую версию и повреждённую загрузку. Сохрани данные до удаления.",
+      "intro": "Общая надпись «Приложение не установлено» не всегда говорит о причине. Сначала выясни, есть ли это приложение на телефоне и откуда взят новый файл.",
+      "version": "Названия меню зависят от Android и производителя. Эта инструкция для своего устройства и APK от известного издателя.",
+      "steps": [
+        [
+          "Проверь, что скачан правильный файл",
+          "Открой официальную страницу издателя и сравни название и версию. Если издатель публикует SHA-256, сверь его со скачанным файлом. ZIP и Android App Bundle не являются обычным устанавливаемым APK."
+        ],
+        [
+          "Если приложение уже стоит, проверь способ обновления",
+          "Android проверяет тот же идентификатор приложения, совместимую подпись и номер версии. Например, APK с другой подписью не установится поверх прежней копии. Если приложение из магазина, обновляй его там, если издатель не объяснил другой поддерживаемый путь."
+        ],
+        [
+          "Перед удалением проверь резервную копию",
+          "Удаление может стереть данные внутри приложения. В «Техпомощнике» сначала открой «Ещё → Резервная копия» и сохрани файл отдельно от приложения. Если нужен журнал проблем, включи его в копию. Проверь, что файл появился в «Загрузках»."
+        ],
+        [
+          "Только потом реши, нужна ли новая установка",
+          "Если официальный выпуск требует чистой установки, а копия сохранена и читается, действуй по инструкции издателя. Если важные данные нельзя экспортировать, оставь старое приложение и не удаляй его ради проверки."
+        ]
+      ],
+      "checks": [
+        [
+          "Файл ни разу не установился",
+          "Уточни у издателя минимальную версию Android и тип файла. При обрыве загрузки скачай заново с того же официального адреса."
+        ],
+        [
+          "Не хватает места",
+          "Проверь свободное место во внутреннем хранилище. Не стирай данные нужного приложения, чтобы освободить место вслепую."
+        ],
+        [
+          "Телефон принадлежит школе или работодателю",
+          "Устройство может запрещать установку вне магазина. Обратись к администратору и не пытайся обойти запрет."
+        ]
+      ],
+      "safe": "Не отключай Play Protect, не меняй подпись чужого APK и не удаляй старую копию, пока не защитил данные."
+    },
+    "en": {
+      "title": "Android APK will not install: package conflict or failed update",
+      "description": "Distinguish a signing mismatch, older version or bad download. Keep your data before removing any app.",
+      "intro": "An App not installed message does not always identify the cause. Check whether the app is already on the device and where the new file came from.",
+      "version": "Settings can vary. These steps are for your own Android device and an APK from a trusted publisher.",
+      "steps": [
+        [
+          "Check the file and publisher",
+          "Open the publisher’s official release page and compare the file name and version. If the publisher gives a SHA-256 checksum, compare it with your download. A ZIP or Android App Bundle is not an ordinary installable APK."
+        ],
+        [
+          "Check the supported update path if the app is already installed",
+          "Android checks the application ID, compatible signing certificate and version. A differently signed APK cannot simply replace an installed copy. If the app came from a store, update there unless its publisher documents another supported path."
+        ],
+        [
+          "Verify a backup before uninstalling",
+          "Uninstalling can erase the app’s local data. In Tech Helper, use More → Backup to save a file outside the app. Include the problem journal if you need it, and verify that the file appears in Downloads."
+        ],
+        [
+          "Only then decide whether a fresh install is needed",
+          "If the official release requires a fresh install and your backup is present and readable, follow the publisher’s directions. If important data cannot be exported, leave the old copy installed."
+        ]
+      ],
+      "checks": [
+        [
+          "The file has never installed",
+          "Look up the required Android version and file type in the official release information. If the download was interrupted, try the same trusted source again."
+        ],
+        [
+          "Internal storage is low",
+          "Check available device space before retrying. Do not clear an important app’s data blindly."
+        ],
+        [
+          "It is a work or school device",
+          "An administrator may block installs outside the store. Contact the administrator rather than trying to bypass the restriction."
+        ]
+      ],
+      "safe": "Do not disable Play Protect, re-sign someone else’s APK or remove the installed copy before protecting your data."
+    }
+  },
+  {
+    "id": 91,
+    "platform": "windows",
+    "icon": "🖥️",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows",
+    "diagnostic": "diagnostics.html#frame-test",
+    "related": [
+      52,
+      72,
+      75
+    ],
+    "ru": {
+      "title": "Монитор в Windows 11 работает на 60 Гц вместо 120 или 144 Гц",
+      "description": "Проверь частоту выбранного экрана в Windows. Отличи настройку монитора от FPS игры или браузера.",
+      "intro": "Частота обновления экрана и количество кадров приложения не одно и то же. Игра или браузер могут показывать меньше кадров даже при правильно настроенном мониторе.",
+      "version": "Маршрут для Windows 11. Доступные режимы зависят от конкретного экрана, разрешения, порта, кабеля и адаптера.",
+      "steps": [
+        [
+          "Открой параметры нужного монитора",
+          "В Windows открой «Параметры → Система → Дисплей → Расширенный дисплей». Если экранов несколько, сначала выбери нужный в списке."
+        ],
+        [
+          "Сравни выбранный режим и доступные частоты",
+          "Найди список частоты обновления. Если подходящая частота есть, выбери поддерживаемый режим. Некоторые варианты меняют разрешение; сравни изображение и верни прежний режим, если новый нестабилен."
+        ],
+        [
+          "Если частоты нет, проверь всю цепочку",
+          "Сверь по документации, какая частота поддерживается при нужном разрешении. Сравни прямое подключение и подключение через док или адаптер, не меняя несколько вещей сразу."
+        ],
+        [
+          "Отдели проблему конкретного приложения",
+          "Если в Windows указана нужная частота, а браузер или игра показывает меньше кадров, проверь другую программу и её ограничения FPS. Браузерный тест показывает частоту отрисовки страницы, а не физически замеренную частоту монитора."
+        ]
+      ],
+      "checks": [
+        [
+          "Высокая частота доступна только при меньшем разрешении",
+          "Это может быть ограничение режима, источника или соединения. Сравни таблицы поддерживаемых режимов у производителя экрана, компьютера и дока."
+        ],
+        [
+          "Частота меняется во время работы",
+          "Некоторые устройства поддерживают динамическую частоту. Проверь, включена ли она, и сравни с фиксированным поддерживаемым режимом."
+        ],
+        [
+          "Второго экрана нет в списке",
+          "Сначала реши проблему его обнаружения. Менять частоту для неактивного экрана пока бессмысленно."
+        ]
+      ],
+      "safe": "Не принуждай монитор к режимам вне списка и не ставь случайные драйверы. При мерцании верни исходную настройку."
+    },
+    "en": {
+      "title": "A Windows 11 monitor is stuck at 60 Hz instead of 120 or 144 Hz",
+      "description": "Check the selected display in Windows and distinguish refresh rate from a game or browser frame rate.",
+      "intro": "Display refresh and an app’s frames per second are not the same. A game or browser can render fewer frames even with the monitor set correctly.",
+      "version": "Settings can vary. These steps are for Windows 11. Available modes depend on the display, resolution, port, cable and adapter.",
+      "steps": [
+        [
+          "Open advanced settings for the intended display",
+          "Use Settings → System → Display → Advanced display. If there are multiple screens, select the correct one before reading the setting."
+        ],
+        [
+          "Compare the active and available rates",
+          "Use the refresh-rate list to select a supported mode if the desired one is present. Some modes also change resolution. Check the picture and restore the old setting if it becomes unstable."
+        ],
+        [
+          "If the rate is absent, check the whole connection",
+          "Confirm support for the desired resolution and refresh rate in the maker’s documentation. Compare a direct connection with a dock or adapter, changing only one part at a time."
+        ],
+        [
+          "Separate an app-specific frame-rate limit",
+          "If Windows shows the intended refresh rate but one game or browser reports fewer frames, compare another application and check its FPS settings. A browser frame test measures page rendering, not the physical refresh of the panel."
+        ]
+      ],
+      "checks": [
+        [
+          "The higher rate needs a lower resolution",
+          "The display mode, computer output or connection can be the limit. Compare the supported mode tables for your hardware."
+        ],
+        [
+          "The rate changes while you work",
+          "Some devices support a dynamic refresh rate. Check whether it is on and compare a supported fixed setting."
+        ],
+        [
+          "A second display is missing from the list",
+          "Fix display detection first. There is no active refresh setting to change for a monitor Windows does not see."
+        ]
+      ],
+      "safe": "Do not force unlisted display modes or install untrusted drivers. Restore the earlier setting if the screen flickers."
+    }
   }
 ]

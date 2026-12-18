@@ -44,10 +44,10 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
       await p.waitForFunction(()=>navigator.serviceWorker.controller,{timeout:45000});
 
       const queries=lang==="ru" ?
-        ["Cannot configure port COM3","ESP32 instead of ESP32-S2 wrong chip argument","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер"] :
-        ["esptool cannot configure port COM3","This chip is ESP32, not ESP32-S2","android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key"];
+        ["Cannot configure port COM3","ESP32 instead of ESP32-S2 wrong chip argument","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц"] :
+        ["esptool cannot configure port COM3","This chip is ESP32, not ESP32-S2","android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz"];
       const list=await p.$$eval("#new-guides li a",es=>es.map(e=>e.getAttribute("href")));
-      assert.deepEqual(list,["guide-89.html","guide-88.html","guide-87.html","guide-86.html"]);
+      assert.deepEqual(list,["guide-91.html","guide-90.html","guide-89.html","guide-88.html"]);
       for(const [index,query] of queries.entries()){
         await go(p,home);
         const input="#searchForm input";
@@ -82,9 +82,9 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
       assert.equal(accessible.role,"link");
       assert.ok(accessible.name.includes(heading),accessible.name);
       assert.match(accessible.name,lang==="en"?/^Read step-by-step/:/^Читать инструкцию/);
-      assert.equal(await staticPage.$$eval('#grid article a',els=>new Set(els.map(a=>a.href)).size),89);
+      assert.equal(await staticPage.$$eval('#grid article a',els=>new Set(els.map(a=>a.href)).size),91);
       assert.deepEqual(errors,[]);
-      console.log(lang,width,theme,"seven accurate guide results, exact links, no overflow, offline after first view");
+      console.log(lang,width,theme,"nine accurate guide results, exact links, no overflow, offline after first view");
       await ctx.close();
     }
   }finally{

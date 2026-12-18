@@ -157,3 +157,12 @@ for (const [locale,catalog,tests] of [
   for(const [query,id] of tests) assert.equal(rank(catalog,query,"",locale)[0]?.url,"guide-"+id+".html",query);
 }
 console.log("Search distinguishes a restarting Android phone, Windows Startup Repair and BitLocker recovery.");
+
+for(const [locale,cat,queries] of [
+ ["ru",ruCatalog,["апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц"]],
+ ["en",homepageGuides,["apk wont install package conflict","windows monitor stuck at 60 hz"]]
+]){
+ assert.equal(rank(cat,queries[0],"",locale)[0]?.url,"guide-90.html");
+ assert.equal(rank(cat,queries[1],"",locale)[0]?.url,"guide-91.html");
+}
+console.log("Search distinguishes APK package conflicts from Windows monitor refresh-rate problems.");
