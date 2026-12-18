@@ -6,9 +6,10 @@ const vm = require("node:vm");
 
 const source = fs.readFileSync("site-theme.js", "utf8");
 
-function boot({ language = "ru", systemDark = false, storedTheme = null, storageBlocked = false } = {}) {
+function boot({ language = "ru", systemDark = false, storedTheme = null, storageBlocked = false, nativeTheme = null } = {}) {
   const listeners = {};
   const mediaListeners = {};
+  const windowListeners = {};
   const values = new Map(storedTheme ? [["techpomoshnik-theme", storedTheme]] : []);
   const button = {
     textContent: language === "en" ? "Dark theme" : "Тёмная тема",
@@ -28,7 +29,8 @@ function boot({ language = "ru", systemDark = false, storedTheme = null, storage
   };
   const window = {
     matchMedia(query) { return query.includes("prefers-contrast") ? { matches: false } : media; },
-    addEventListener() {},
+    TechPomoshnikAndroid: nativeTheme ? { systemTheme: () => nativeTheme } : undefined,
+    addEventListener(name, fn) { windowListeners[name] = fn; },
     localStorage: {
       getItem(key) { if (storageBlocked) throw new Error("blocked"); return values.get(key) || null; },
       setItem(key, value) { if (storageBlocked) throw new Error("blocked"); values.set(key, value); },
@@ -38,7 +40,11 @@ function boot({ language = "ru", systemDark = false, storedTheme = null, storage
   vm.runInNewContext(source, { window, document });
   listeners.DOMContentLoaded?.();
   const click = () => listeners.click({ target: { closest: selector => selector === "#themeToggle" ? button : null } });
-  return { root, button, click, mediaListeners, values, settings: window.TechPomoshnikTheme };
+  const changeDeviceTheme = mode => {
+    nativeTheme = mode;
+    windowListeners["techpomoshnik-system-theme-change"]();
+  };
+  return { root, button, click, mediaListeners, values, settings: window.TechPomoshnikTheme, changeDeviceTheme };
 }
 
 const ru = boot();
@@ -79,4 +85,13 @@ assert.doesNotThrow(() => blocked.click(), "theme still toggles when browser sto
 assert.equal(blocked.button.textContent, "Светлая тема");
 assert.equal(blocked.button.attrs["aria-label"], "Светлая тема");
 assert.equal(blocked.button.attrs["aria-pressed"], "true");
+const native = boot({ systemDark:false, nativeTheme:"dark" });
+assert.equal(native.root.dataset.theme, "dark", "Android's actual device mode takes priority over its fixed WebView media theme");
+native.settings.setPreference("light");
+native.changeDeviceTheme("dark");
+assert.equal(native.root.dataset.theme, "light", "an explicit preference survives device theme changes");
+native.settings.setPreference("system");
+assert.equal(native.root.dataset.theme, "dark");
+native.changeDeviceTheme("light");
+assert.equal(native.root.dataset.theme, "light", "auto mode follows device changes without reloading");
 console.log("Theme-toggle tests passed: bilingual action labels, pressed state, persistence, system preference and blocked storage.");

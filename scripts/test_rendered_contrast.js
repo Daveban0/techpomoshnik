@@ -11,7 +11,7 @@ const puppeteer = require("puppeteer-core");
 const root = path.resolve(__dirname, "..");
 const bundled = path.join(root, "android-app/app/src/main/assets/site");
 const mime = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
-const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "guide-06.html"];
+const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "guide-06.html", "guide-16.html", "guide-33.html"];
 const minimum = 4.5;
 
 function serve() {

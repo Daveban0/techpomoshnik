@@ -62,6 +62,13 @@ for (const type of ["pageswap", "pagereveal"]) {
     }
   };
   const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const automaticTheme = () => {
+    try {
+      const mode = nativeBridge?.systemTheme?.();
+      if (mode === "light" || mode === "dark") return mode;
+    } catch (_) {}
+    return media.matches ? "dark" : "light";
+  };
   const contrastMedia = window.matchMedia("(prefers-contrast: more)");
   let strongerOutlines = false;
   try { strongerOutlines = window.localStorage.getItem(contrastKey) === "true"; } catch (_) {}
@@ -105,7 +112,7 @@ for (const type of ["pageswap", "pagereveal"]) {
       if (savedTheme) window.localStorage.setItem(themeKey, savedTheme);
       else window.localStorage.removeItem(themeKey);
     } catch (_) {}
-    applyTheme(savedTheme || (media.matches ? "dark" : "light"));
+    applyTheme(savedTheme || automaticTheme());
   };
   const syncOutlines = () => {
     root.dataset.strongerOutlines = String(strongerOutlines || contrastMedia.matches);
@@ -260,7 +267,7 @@ for (const type of ["pageswap", "pagereveal"]) {
     adapt();
   }
 
-  applyTheme(savedTheme || (media.matches ? "dark" : "light"));
+  applyTheme(savedTheme || automaticTheme());
   syncOutlines();
 
   // Delegate rather than binding directly so the toggle remains reliable on every static page.
@@ -310,14 +317,20 @@ for (const type of ["pageswap", "pagereveal"]) {
     if ((event.key === themeKey || event.key === null) && event.newValue !== savedTheme) {
       const candidate = event.newValue;
       savedTheme = candidate === "dark" || candidate === "light" ? candidate : null;
-      applyTheme(savedTheme || (media.matches ? "dark" : "light"));
+      applyTheme(savedTheme || automaticTheme());
     }
   });
 
   if (media.addEventListener) {
     media.addEventListener("change", event => {
-      if (!savedTheme) applyTheme(event.matches ? "dark" : "light");
+      if (!savedTheme) {
+        // MediaQueryList event values also work in browsers with no native bridge.
+        applyTheme(typeof nativeBridge?.systemTheme === "function" ? automaticTheme() : (event.matches ? "dark" : "light"));
+      }
     });
   }
   contrastMedia.addEventListener?.("change", syncOutlines);
+  window.addEventListener("techpomoshnik-system-theme-change", () => {
+    if (!savedTheme) applyTheme(automaticTheme());
+  });
 })();

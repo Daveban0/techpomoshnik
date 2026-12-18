@@ -9,6 +9,7 @@ import android.content.pm.ProviderInfo;
 import android.database.Cursor;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -511,6 +512,15 @@ public final class MainActivity extends Activity {
         updateBottomNavigation(webView == null ? START_URL : webView.getUrl());
     }
 
+    @Override
+    public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        if (webView != null && webView.getUrl() != null && webView.getUrl().startsWith(SITE_BASE_URL)) {
+            // Keep the current page and unsaved text when Android changes its color mode.
+            webView.evaluateJavascript("window.dispatchEvent(new Event('techpomoshnik-system-theme-change'))", null);
+        }
+    }
+
     private boolean isTrustedFileToolsPage() {
         if (webView == null || webView.getUrl() == null) return false;
         Uri page = Uri.parse(webView.getUrl());
@@ -826,6 +836,13 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public boolean usesNativeBottomNavigation() {
             return true;
+        }
+
+        /** A two-value UI preference only. Do not expose any other device configuration. */
+        @JavascriptInterface
+        public String systemTheme() {
+            int mode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            return mode == Configuration.UI_MODE_NIGHT_YES ? "dark" : "light";
         }
 
         @JavascriptInterface

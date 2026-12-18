@@ -21,8 +21,15 @@
     if (stored === "dark" || stored === "light") savedTheme = stored;
   } catch (_) {}
   const sharedTheme = window.TechPomoshnikTheme;
+  const deviceTheme = () => {
+    try {
+      const mode = nativeBridge?.systemTheme?.();
+      if (mode === "light" || mode === "dark") return mode;
+    } catch (_) {}
+    return media.matches ? "dark" : "light";
+  };
   if (!sharedTheme) {
-    root.dataset.theme = savedTheme || (media.matches ? "dark" : "light");
+    root.dataset.theme = savedTheme || deviceTheme();
     root.dataset.themePreference = savedTheme || "system";
   }
 
@@ -338,7 +345,7 @@
         else window.localStorage.removeItem("techpomoshnik-theme");
       } catch (_) {}
       root.dataset.themePreference = savedTheme || "system";
-      root.dataset.theme = savedTheme || (media.matches ? "dark" : "light");
+      root.dataset.theme = savedTheme || deviceTheme();
       syncTheme();
     });
     window.addEventListener("techpomoshnik-theme-change", syncTheme);
@@ -358,9 +365,17 @@
     syncTheme();
     doc.body.append(backdrop, menu);
     if (!sharedTheme && media.addEventListener) {
-      media.addEventListener("change", event => {
+      media.addEventListener("change", () => {
         if (!savedTheme) {
-          root.dataset.theme = event.matches ? "dark" : "light";
+          root.dataset.theme = deviceTheme();
+          syncTheme();
+        }
+      });
+    }
+    if (!sharedTheme) {
+      window.addEventListener("techpomoshnik-system-theme-change", () => {
+        if (!savedTheme) {
+          root.dataset.theme = deviceTheme();
           syncTheme();
         }
       });
