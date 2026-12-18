@@ -274,6 +274,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(650px,calc(100% - 28px));
  </div>
  <div class="empty" id="empty" role="status"><p class="empty-query" id="emptyQuery"></p><p class="empty-help">Попробуй более короткий запрос или ключевые слова: например, «Wi‑Fi», «звук» или «уведомления».</p><div class="empty-actions"><button type="button" class="clear-guide-search" id="clearGuideSearch">Очистить поиск</button></div></div>
  <div class="notice"><strong>Совет:</strong> перед изменением важных настроек прочитай инструкцию полностью. Не отключай защиту устройства и не устанавливай программы с неизвестных сайтов.</div>
+<div class="guide-pager" data-guide-pager hidden><p role="status"></p><button type="button" aria-controls="grid">Показать ещё</button></div>
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Независимый информационный проект. Названия брендов принадлежат их владельцам. Инструкции носят справочный характер. <a href="index.html#topics">Все инструкции</a> · <a href="about.html">О проекте</a> · <a href="contact.html">Обратная связь</a> · <a href="privacy.html">Конфиденциальность</a></div></footer>
 <dialog id="modal" aria-labelledby="mtitle" aria-describedby="mdesc"><div class="modal"><div class="modal-head"><div><div class="category" id="mcat"></div><h2 id="mtitle"></h2></div><button type="button" class="close" id="close" aria-label="Закрыть">✕</button></div><p id="mdesc"></p><ol class="steps" id="msteps"></ol><div class="safety" id="msafety"></div></div></dialog>
@@ -376,27 +377,28 @@ const assist=window.createGuideSearchAssist?.({input:search,items:articles,langu
  if(all&&category!=="Все")document.querySelector('.filters [data-filter="Все"]').click();
  else render();
 }})||(()=>{});
-function render(){
- const rawQuery=search.value.trim().slice(0,180);
- const q=rawQuery.toLowerCase();
- const shareUrl=new URL(window.location.href);
- window.localGuideSearch.write(shareUrl,rawQuery);
- if(category==="Все")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);
- window.history.replaceState(null,"",shareUrl);
- const found=window.rankGuideSearch(articles,q,category,"ru");
- document.querySelector("#topics h2").textContent=rawQuery?"Результаты поиска":"Популярные инструкции";
- toolsFound=renderTools(rawQuery);updateQueryControls(rawQuery,found.length||toolsFound.length);
- assist(rawQuery,category,found,toolsFound);
- grid.innerHTML="";
- found.forEach(a=>{
+function makeGuideCard(a){
   const card=document.createElement("article");card.className="card";
   const icon=document.createElement("div");icon.className="icon";icon.setAttribute("aria-hidden","true");icon.textContent=a.icon;
   const cat=document.createElement("div");cat.className="category";cat.textContent=a.cat;
   const title=document.createElement("h3");title.textContent=a.title;
   const desc=document.createElement("p");desc.textContent=a.desc;
   const link=document.createElement("a");link.className="open";link.textContent="Читать инструкцию →";link.href=a.url;link.setAttribute("aria-label","Читать инструкцию: "+a.title);
-  card.append(icon,cat,title,desc,link);grid.append(card);
- });
+  card.append(icon,cat,title,desc,link);return card;
+}
+const drawGuideCards=window.createGuidePager(grid,makeGuideCard,"ru");
+function render(){
+ const rawQuery=search.value.trim().slice(0,180);
+ const q=rawQuery.toLowerCase();
+ const shareUrl=new URL(window.location.href);
+ window.localGuideSearch.write(shareUrl,rawQuery);
+ if(category==="Все")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);
+ window.history.replaceState(window.history.state,"",shareUrl);
+ const found=window.rankGuideSearch(articles,q,category,"ru");
+ document.querySelector("#topics h2").textContent=rawQuery?"Результаты поиска":"Популярные инструкции";
+ toolsFound=renderTools(rawQuery);updateQueryControls(rawQuery,found.length||toolsFound.length);
+ assist(rawQuery,category,found,toolsFound);
+ drawGuideCards(found,JSON.stringify([rawQuery,category]));
  const countLastTwo=found.length%100,countLast=found.length%10;
  const guideNoun=countLast===1&&countLastTwo!==11?"инструкция":countLast>=2&&countLast<=4&&(countLastTwo<12||countLastTwo>14)?"инструкции":"инструкций";
  count.textContent=found.length+" "+guideNoun;

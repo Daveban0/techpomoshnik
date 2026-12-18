@@ -335,6 +335,51 @@ window.createToolSearch=function(language){
   return tools;
  };
 };
+window.createGuidePager=function(grid,buildCard,language){
+ const panel=document.querySelector("[data-guide-pager]");
+ if(!panel)return items=>grid.replaceChildren(...items.map(buildCard));
+ const button=panel.querySelector("button"),status=panel.querySelector("[role=status]");
+ const en=language==="en",batch=12;
+ let entries=[],shown=0,identity;
+ function append(until){
+  const first=shown;
+  const fragment=document.createDocumentFragment();
+  for(const entry of entries.slice(shown,until))fragment.append(buildCard(entry));
+  grid.append(fragment);
+  shown=until;
+  const remaining=entries.length-shown;
+  panel.hidden=entries.length<=batch;
+  button.hidden=remaining===0;
+  if(!panel.hidden){
+   status.textContent=en?`Showing ${shown} of ${entries.length} guides`:`Показано ${shown} из ${entries.length}`;
+   button.textContent=en?`Show ${Math.min(batch,remaining)} more`:`Показать ещё ${Math.min(batch,remaining)}`;
+  }
+  return grid.children[first]?.querySelector("a");
+ }
+ button.addEventListener("click",()=>{
+  const first=append(Math.min(shown+batch,entries.length));
+  // Keep the expanded list when returning through browser history.
+  window.history.replaceState({...window.history.state,guideBatch:shown},"");
+  first?.focus();
+ });
+ return (items,key)=>{
+  const remembered=window.history.state?.guideBatch;
+  let limit=shown;
+  if(identity!==key){
+   limit=identity===undefined&&Number.isInteger(remembered)&&remembered>=batch?remembered:batch;
+   if(identity!==undefined&&remembered!==undefined){
+    const state={...window.history.state};
+    delete state.guideBatch;
+    window.history.replaceState(state,"");
+   }
+   identity=key;
+  }
+  entries=items;
+  shown=0;
+  grid.replaceChildren();
+  append(Math.min(Math.max(batch,limit),entries.length));
+ };
+};
 window.createGuideQueryControls=function(input){
  const bar=document.getElementById("guideQueryControls");
  if(!bar)return ()=>{};

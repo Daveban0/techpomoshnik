@@ -143,3 +143,34 @@ for (const locale of ["", "en/"]) {
   native.window.close();
 }
 console.log("Bilingual homepage tool search, real result links, guide filters, history-safe URLs, reduced motion and Android fallback all pass.");
+
+for(const locale of ["","en/"]){
+ const {doc,window,type}=page(locale,{native:true});
+ const grid=doc.getElementById("grid"),pager=doc.querySelector("[data-guide-pager]");
+ const more=pager.querySelector("button"),status=pager.querySelector("[role=status]");
+ const visible=()=>[...grid.querySelectorAll("a")].map(link=>link.getAttribute("href"));
+ assert.equal(visible().length,12,"The first batch stays compact");
+ assert.equal(pager.hidden,false);
+ assert.match(status.textContent,/12.*73/);
+ const first=visible();
+ more.click();
+ assert.deepEqual(visible().slice(0,12),first,"More does not replace existing cards");
+ assert.equal(visible().length,24);
+ assert.equal(doc.activeElement,grid.children[12].querySelector("a"),"Keyboard focus reaches the first newly shown guide");
+ assert.equal(window.history.state.guideBatch,24,"Browser back can restore the amount already browsed");
+ type(locale?"display scale":"масштаб дисплея windows");
+ assert.ok(visible().includes("guide-72.html"));
+ assert.equal(window.history.state.guideBatch,undefined,"Changing the search resets its batch");
+ type("");
+ assert.equal(visible().length,12);
+ let loops=0;
+ while(!more.hidden&&loops++<10)more.click();
+ assert.equal(visible().length,73);
+ assert.equal(new Set(visible()).size,73,"Every guide remains reachable without duplicates");
+ assert.match(status.textContent,/73.*73/);
+ assert.equal(more.hidden,true);
+ type("zznotfoundzz");
+ assert.equal(pager.hidden,true,"The paginator stays hidden for an empty result");
+ window.close();
+}
+console.log("Compact bilingual guide lists, keyboard focus, filtering and last-page state passed.");
