@@ -7,3 +7,7 @@
 .network-check .network-help summary{min-height:44px;display:list-item;padding-block:9px;font-weight:700;cursor:pointer}
 .network-check .network-help ul{margin-block:3px 0;padding-inline-start:24px}
 @media print{.network-check{display:none!important}}
+
+.network-outcomes{margin:.5rem 0 1rem;padding-inline-start:1.55rem;font-size:.94rem}
+.network-outcomes li{margin-block:.28rem;padding:.2rem .35rem;overflow-wrap:anywhere;line-height:1.4;border-inline-start:2px solid currentColor}
+.network-outcomes [data-outcome=success]{font-weight:730}

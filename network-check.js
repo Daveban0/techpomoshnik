@@ -23,6 +23,24 @@
     unreachable: "Ответа от «Техпомощника» нет. Попробуй открыть другой сайт, прежде чем менять настройки подключения.",
     timeout: "За 6 секунд ответа не было. Попробуй открыть другой сайт, а затем повтори проверку."
   };
+  const attempts = get("attempts");
+  const outcomes = en ? {
+    success:"Expected reply",timeout:"No reply within 3 seconds",offline:"Browser offline",
+    unexpected:"Unexpected reply or redirect",unreachable:"Could not get a reply"
+  } : {
+    success:"Получен ожидаемый ответ",timeout:"Ответа нет за 3 секунды",offline:"Браузер офлайн",
+    unexpected:"Неожиданный ответ или перенаправление",unreachable:"Не удалось получить ответ"
+  };
+  function renderAttempts(list) {
+    attempts.replaceChildren();
+    for(const entry of list){
+      const item=document.createElement("li");
+      item.dataset.outcome=entry;
+      item.textContent=outcomes[entry];
+      attempts.append(item);
+    }
+    attempts.hidden=list.length===0;
+  }
   const manifest = document.querySelector('link[rel="manifest"]');
   if (!manifest) return;
   const endpoint = new URL("network-signal.txt", manifest.href);
@@ -54,7 +72,8 @@
   get("unavailable").hidden = true;
   get("controls").hidden = false;
   start.addEventListener("click", async () => {
-    if (active || series) return; // Keep keyboard focus, but ignore repeated clicks.
+    if (active || series) return;
+    renderAttempts([]); // Keep keyboard focus, but ignore repeated clicks.
     if (navigator.onLine === false) { show("offline"); return; }
     const run = { controller: new AbortController() };
     active = run;
@@ -88,21 +107,27 @@
   async function sample(run) {
     const controller=new AbortController();
     run.controller=controller;
-    const limit=window.setTimeout(()=>controller.abort(),3000);
+    let timedOut=false;
+    const limit=window.setTimeout(()=>{timedOut=true;controller.abort();},3000);
     try {
       const response=await window.fetch(endpoint.href,{
         cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"manual",signal:controller.signal
       });
-      return !response.redirected&&response.type!=="opaqueredirect"&&response.ok
-        &&/^text\/plain(?:;|$)/i.test(response.headers.get("content-type")||"")
-        &&(await response.text()).trim()==="techpomoshnik-network-check-v1";
-    }catch(_){return false;}
+      if(timedOut)return "timeout";
+      if(response.redirected||response.type==="opaqueredirect")return "unexpected";
+      if(!response.ok)return "unreachable";
+      if(!/^text\/plain(?:;|$)/i.test(response.headers.get("content-type")||""))return "unexpected";
+      const text=(await response.text()).trim();
+      if(timedOut)return "timeout";
+      return text==="techpomoshnik-network-check-v1"?"success":"unexpected";
+    }catch(_){return timedOut?"timeout":navigator.onLine===false?"offline":"unreachable";}
     finally {window.clearTimeout(limit);if(run.controller===controller)run.controller=null;}
   }
   repeat?.addEventListener("click",async()=>{
     if(active||series)return;
+    renderAttempts([]);
     if(navigator.onLine===false){show("offline");return;}
-    const run={controller:null};
+    const run={controller:null,attempts:[]};
     series=run;seriesSummary="";
     start.setAttribute("aria-disabled","true");repeat.setAttribute("aria-disabled","true");
     if(journal)journal.hidden=true;
@@ -110,8 +135,10 @@
     for(let index=1;index<=3;index++){
       status.dataset.result="waiting";
       status.textContent=en?`Checking ${index} of 3…`:`Проверка ${index} из 3…`;
-      if(await sample(run))successful++;
+      const outcome=await sample(run);
       if(series!==run)return;
+      run.attempts.push(outcome);renderAttempts(run.attempts);
+      if(outcome==="success")successful++;
       if(index<3)await new Promise(resolve=>window.setTimeout(resolve,450));
       if(series!==run)return;
     }

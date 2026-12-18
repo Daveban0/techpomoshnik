@@ -255,12 +255,13 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <section class="panel network-check" id="network-test" data-network-check aria-labelledby="network-test-title">
   <h2 id="network-test-title">Проверка подключения</h2>
   <p>Проверь, отвечает ли этот сайт по сети, а не из офлайн-копии. Это не замер скорости и не проверка всех сайтов.</p>
-  <p data-network-unavailable>Проверка доступна в браузере. В приложении открой эту страницу на сайте.</p>
+  <p data-network-unavailable>Проверка доступна в браузере. В приложении открой эту страницу на сайте. <a href="https://daveban0.github.io/techpomoshnik/diagnostics.html#network-test">Открыть проверку подключения на сайте</a>.</p>
   <div data-network-controls hidden>
     <button class="action primary" data-network-start type="button">Проверить подключение</button>
     <button class="action" data-network-repeat type="button" aria-describedby="network-repeat-help">Проверить 3 раза</button>
     <p id="network-repeat-help">Три коротких запроса подряд. Полезно, если связь иногда пропадает.</p>
     <button class="action" data-network-journal type="button" hidden>Перенести результат в журнал</button>
+    <ol class="network-outcomes" data-network-attempts aria-label="Результаты по попыткам" hidden></ol>
 <p class="network-status" data-network-status role="status"></p>
   </div>
   <details class="network-help"><summary>Что проверить, если ответа нет</summary>

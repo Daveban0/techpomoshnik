@@ -99,6 +99,7 @@ async function test(locale) {
   resolveRequest({ok:true,headers:new Map([["content-type","text/plain"]]),text:async()=>body});
   await step();
   assert.equal(state(),"series");
+  assert.deepEqual([...get("attempts").children].map(el=>el.dataset.outcome),["success","unreachable","success"]);
   assert.match(get("status").textContent,locale?/2 out of 3/:/2 из 3/);
   assert.equal(get("repeat").getAttribute("aria-disabled"),null);
   assert.equal(draft,undefined,"The result is not transferred automatically");
