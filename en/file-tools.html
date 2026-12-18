@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File tools · Tech Helper</title>
+<meta name="description" content="Check the size and first bytes of a file, then compare the detected type with its extension. Nothing is uploaded.">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/file-tools.html">
+<link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/file-tools.html">
+<link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/file-tools.html">
+<link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/file-tools.html">
+<link rel="manifest" href="../site-en.webmanifest">
+<link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta name="theme-color" content="#10234c">
+<link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../file-tools.css">
+<script src="../site-theme.js"></script><script src="../pwa.js" defer></script>
+<script src="../file-tools.js" defer></script>
+</head>
+<body class="file-tools-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="file-hero"><div class="file-wrap">
+<div class="library-brand"><a class="logo" href="index.html">⚡ Tech Helper</a><a href="../file-tools.html" lang="ru" hreflang="ru">Русский</a></div>
+<div class="file-hero-content"><div><p class="file-pill">Only on this device</p><h1>File tools</h1><p>Check the size and first bytes of a file, then compare the detected type with its extension. Nothing is uploaded.</p></div>
+<svg class="file-hero-glyph" width="90" height="90" viewBox="0 0 90 90" fill="none" aria-hidden="true"><rect x="18" y="9" width="50" height="66" rx="10" stroke="currentColor" stroke-width="3"/><path d="M28 30h29M28 41h20M28 52h13m10 8 8 8 15-16" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></div></header>
+<nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
+<main class="file-wrap" id="main-content" tabindex="-1" data-file-tools>
+<nav class="file-jump" aria-label="What you can check"><a href="#file-details">Size and type</a></nav>
+<section class="file-panel" id="file-details" aria-labelledby="file-title">
+<h2 id="file-title">Size and type</h2><p>Choose a file you already have. The page reads its size and up to 32 starting bytes. It does not run the file or display its content.</p>
+<noscript><p>File checks require a modern browser with JavaScript.</p></noscript>
+<p data-file-native hidden><a href="https://daveban0.github.io/techpomoshnik/en/file-tools.html#file-details">Open this check in your browser</a></p>
+<div data-file-controls hidden>
+<label for="file-choice">Choose a file to check</label>
+<div class="file-actions"><input id="file-choice" type="file" data-file-input>
+<button type="button" data-file-clear hidden>Clear the file</button></div>
+<p data-file-status role="status" aria-live="polite"></p>
+<dl class="file-details" data-file-report aria-label="File details" hidden>
+<div><dt>File name</dt><dd data-file-name>—</dd></div>
+<div><dt>Size</dt><dd data-file-size>—</dd></div>
+<div><dt>Extension</dt><dd data-file-ext>—</dd></div>
+<div><dt>Signature in the first bytes</dt><dd data-file-kind>—</dd></div>
+</dl>
+</div>
+<details class="file-hint"><summary>How to read the result</summary><p>A matching extension does not make a file safe. Do not run unexpected attachments. Some formats share the same first bytes, so this can identify only the family. <a href="guide-48.html">How to download software safely</a>.</p></details>
+</section>
+</main>
+<footer class="file-wrap file-footer"><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></footer>
+</body></html>
