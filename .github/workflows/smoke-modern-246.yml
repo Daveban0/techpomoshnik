@@ -1,0 +1,50 @@
+name: Verify candidate APK 1.1.246 on Android 15 and 16
+on:
+  push:
+    branches:
+      - qa/android-modern-246
+    paths:
+      - .github/workflows/smoke-modern-246.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        api: ['35','36']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and verify the exact preflight APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/Daveban0/techpomoshnik/actions/artifacts/17259370522 --jq .workflow_run.head_sha | grep -Fx '8d7f1ef891c650e3bca5b08dc841b47fdf797f5f'
+          gh api repos/Daveban0/techpomoshnik/actions/artifacts/17259370522/zip > verified.zip
+          printf '%s  verified.zip\n' 7dfd856abe1ad2fe775e6b730774c44236d7e9a4ef1234c245bd02df21def12d | sha256sum --check
+          unzip -p verified.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' 811949ae9f04d82d3cf3ad5be9304bb204e1ed0f8b81e3ea020c07534003bf8e | sha256sum --check
+          python android-app/sync_site.py --check-apk TechPomoshnik.apk
+      - name: Use the calculator locally, browse and verify both languages
+        env:
+          CHECK_GUIDE_BROWSING: "1"
+          CHECK_CONNECTION_ONLY: "1"
+          CHECK_SHELL_VERSION: "106"
+          QA_ANDROID_API: "${{ matrix.api }}"
+        run: bash android-app/qa/run_modern_readability.sh TechPomoshnik.apk 1.1.246
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Android-API-${{ matrix.api }}-246-proof
+          path: visual-proof/
+          retention-days: 7
+          if-no-files-found: warn
+
+
