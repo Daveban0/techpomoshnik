@@ -103,6 +103,17 @@ for (const locale of ["", "en/"]) {
   assert.equal(doc.getElementById("guideQueryControls").hidden, true);
   assert.equal(panel.hidden, true);
   assert.equal(window.location.hash, "");
+  const wrongDisplay = en ? "вуфв зшчуды" : ",bnst gbrctkb";
+  type(wrongDisplay);
+  const correction = doc.getElementById("guideAssistAction");
+  assert.equal(correction.hidden, false, "Wrong layout is detected for a tool-only search");
+  assert.ok(correction.textContent.includes(checks[1][0]), correction.textContent);
+  submit();
+  assert.equal(doc.activeElement, input, "Submitting an unmatched phrase keeps the suggestion nearby");
+  correction.click();
+  assert.equal(input.value, checks[1][0]);
+  assert.deepEqual(matches(), [checks[1][1]]);
+  assert.equal(filter.getAttribute("aria-pressed"), "true", "Tool recovery preserves the selected topic");
   window.close();
 
   const deep = page(locale, { initial: "#q=" + encodeURIComponent(query) });

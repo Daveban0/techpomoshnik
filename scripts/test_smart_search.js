@@ -66,6 +66,8 @@ assert.equal(recover(russianGuides, "вайфай", "Windows", "ru")?.kind, "all
 assert.equal(recover(russianGuides, "ytn pderf", "Android", "ru")?.kind, "layout-all");
 assert.equal(recover(englishGuides, "qzxvblorp", "All", "en"), null);
 assert.equal(recover(russianGuides, "xx", "Все", "ru"), null);
+assert.equal(recover([], "ntcn rfvths", "Все", "ru")?.query, "тест камеры");
+assert.equal(recover([], "ntcn rfvths", "Все", "ru", true), null, "Offline Android must not suggest unavailable browser tools");
 console.log("Search recovery tests passed: both keyboard layouts, category recovery and unrelated queries.");
 
 const ruCatalogSource = fs.readFileSync("index.html", "utf8").match(/const articles=\[[\s\S]*?\n\];/);

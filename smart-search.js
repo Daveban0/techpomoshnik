@@ -243,13 +243,14 @@ window.scrollGuideResults=function(){
  const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
  target.scrollIntoView({behavior:reduce?"instant":"smooth",block:"start"});
 };
-window.guideSearchRecovery=function(items,query,category,language){
+window.guideSearchRecovery=function(items,query,category,language,native=false){
  const all=language==="en"?"All":"Все";
  if(category!==all&&window.rankGuideSearch(items,query,all,language).length)return {kind:"all",query};
  const alternative=alternateLayout(query);
  if(!alternative||alternative===query)return null;
  if(window.rankGuideSearch(items,alternative,category,language).length)return {kind:"layout",query:alternative};
  if(category!==all&&window.rankGuideSearch(items,alternative,all,language).length)return {kind:"layout-all",query:alternative};
+ if(rankToolSearch(alternative,language,native).length)return {kind:"layout",query:alternative};
  return null;
 };
 window.createGuideSearchAssist=function({input,items,language,apply}){
@@ -259,6 +260,7 @@ window.createGuideSearchAssist=function({input,items,language,apply}){
  const action=document.getElementById("guideAssistAction");
  if(!panel||!status||!list||!action)return ()=>{};
  const en=language==="en";
+ const native=!!document.querySelector('meta[name="techpomoshnik-native-app"]');
  let selected=null;
  const announce=message=>{if(status.textContent!==message)status.textContent=message;};
  input.removeAttribute("list"); // Named links replace the overlapping native popup.
@@ -287,7 +289,7 @@ window.createGuideSearchAssist=function({input,items,language,apply}){
    list.hidden=false;
    return;
   }
-  selected=window.guideSearchRecovery(items,query,category,language);
+  selected=window.guideSearchRecovery(items,query,category,language,native);
   if(!selected){panel.hidden=true;announce("");return;}
   panel.hidden=false;
   const all=selected.kind==="all",reset=selected.kind==="layout-all";
