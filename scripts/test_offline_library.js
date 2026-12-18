@@ -157,6 +157,23 @@ async function exerciseWorker(failingPath = "") {
   await resume.send("CACHE_OFFLINE_GUIDES");
   assert.equal(resume.requested.length, TOTAL * 2, "A removed page is downloaded again despite an old marker");
 
+  const starter=await exerciseWorker();
+  assert.equal((await starter.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"starter-en"))[0].total,8);
+  assert.equal((await starter.send("CACHE_OFFLINE_GUIDES",Infinity,"starter-en")).at(-1).cached,8);
+  assert.ok(starter.requested.every(url=>url.includes("/en/")));
+  assert.equal((await starter.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"en"))[0].cached,0,"Starter does not count as a full download");
+  await starter.send("CACHE_OFFLINE_GUIDES",Infinity,"ru");
+  await starter.send("CACHE_OFFLINE_GUIDES",Infinity,"starter-ru");
+  const removals=await starter.send("CLEAR_OFFLINE_GUIDES",Infinity,"starter-ru");
+  assert.equal(removals[0].removed,8);
+  assert.equal((await starter.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"ru"))[0].cached,PER_LANGUAGE);
+  assert.equal((await starter.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"starter-en"))[0].cached,8);
+  starter.setOffline(true);
+  assert.ok((await starter.navigate("en/guide-77.html")).url.endsWith("en/guide-77.html"));
+  assert.notEqual((await starter.navigate("en/guide-01.html")).status,200,"An unsaved guide is not treated as part of the starter pack");
+  const invalid=await starter.send("CACHE_OFFLINE_GUIDES",Infinity,"custom-path");
+  assert.equal(invalid[0].type,"offline-guides-error");
+
   const partial = await exerciseWorker("en/guide-03.html");
   const partialMessages = await partial.send("CACHE_OFFLINE_GUIDES");
   const partialDone = partialMessages.find(message => message.type === "offline-guides-complete");

@@ -37,7 +37,7 @@
   const offlineMessages = english
     ? {
         start: "Downloading the selected guide library for offline use…",
-        ready: (cached, total) => `Selected language: ${cached} of ${total} pages saved.`,
+        ready: (cached, total) => `Selected pack: ${cached} of ${total} pages saved.`,
         progress: (done, total) => `Checked ${done} of ${total} pages…`,
         stopping: "Stopping the download…",
         cancelled: (cached, total) => `Download stopped. ${cached} of ${total} pages are kept for offline use. Run the download again to continue.`,
@@ -54,8 +54,8 @@
         clearFailed: "Could not remove the offline library. Reload and try again."
       }
     : {
-        start: "Загружаем библиотеку инструкций на выбранном языке…",
-        ready: (cached, total) => `Выбранный язык: сохранено ${cached} из ${total} страниц.`,
+        start: "Загружаем выбранный пакет инструкций…",
+        ready: (cached, total) => `Выбранный пакет: сохранено ${cached} из ${total} страниц.`,
         progress: (done, total) => `Проверено страниц: ${done} из ${total}…`,
         stopping: "Останавливаем загрузку…",
         cancelled: (cached, total) => `Загрузка остановлена. Сохранено ${cached} из ${total} страниц. Нажми «Сохранить библиотеку», чтобы продолжить.`,

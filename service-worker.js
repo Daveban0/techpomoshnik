@@ -2,8 +2,10 @@
 "use strict";
 const GUIDE_TOTAL = 79; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v99`;
+const CACHE_NAME = `${CACHE_PREFIX}v100`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
+const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
+const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
 const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
 function isGuideFile(path) {
   const match = /^(?:en\/)?guide-(\d{2})\.html$/.exec(path);
@@ -30,6 +32,7 @@ const OFFLINE_GUIDE_FILES = [
 const absolute = file => new URL(file, SCOPE_URL).href;
 function offlinePack(language) {
   if (language === undefined || language === "all") return OFFLINE_GUIDE_FILES;
+  if (language === "starter-ru" || language === "starter-en") return STARTER_FILES.map(file => language === "starter-en" ? "en/" + file : file);
   if (language === "en" || language === "ru") return OFFLINE_GUIDE_FILES.filter(file => file.startsWith("en/") === (language === "en"));
   return null;
 }
@@ -51,7 +54,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME && name !== PINNED_GUIDE_CACHE)
+    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME && name !== OFFLINE_STARTER_CACHE && name !== PINNED_GUIDE_CACHE)
       .map(name => caches.delete(name)));
     // Refresh legal pages in an existing offline library as well as in the shell.
     if (names.includes(OFFLINE_CACHE_NAME)) {
@@ -69,15 +72,15 @@ self.addEventListener("activate", event => {
   })());
 });
 
-async function cacheOfflineLibrary(port, files) {
+async function cacheOfflineLibrary(port, files, cacheName) {
   let failed = 0, done = 0;
   const controller = new AbortController();
-  const marker = file => absolute(".offline-saved/" + file);
+  const marker = file => absolute((cacheName === OFFLINE_STARTER_CACHE ? ".starter-saved/" : ".offline-saved/") + file);
   if (port) port.onmessage = event => {
     if (event.data?.type === "CANCEL_OFFLINE_GUIDES") controller.abort();
   };
   try {
-    const cache = await caches.open(OFFLINE_CACHE_NAME);
+    const cache = await caches.open(cacheName);
     const shell = await caches.open(CACHE_NAME);
     for (let offset = 0; offset < files.length && !controller.signal.aborted; offset += 4) {
       const batch = files.slice(offset, offset + 4);
@@ -175,11 +178,13 @@ self.addEventListener("message", event => {
   }
   if (!["CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES"].includes(type)) return;
   event.waitUntil((async () => {
-    const files = offlinePack(event.data?.language);
+    const language = event.data?.language;
+    const files = offlinePack(language);
+    const cacheName = language === "starter-ru" || language === "starter-en" ? OFFLINE_STARTER_CACHE : OFFLINE_CACHE_NAME;
     if (!files) { port?.postMessage({ type: "offline-guides-error" }); return; }
-    if (type === "CACHE_OFFLINE_GUIDES") return cacheOfflineLibrary(port, files);
+    if (type === "CACHE_OFFLINE_GUIDES") return cacheOfflineLibrary(port, files, cacheName);
     try {
-      const cache = await caches.open(OFFLINE_CACHE_NAME);
+      const cache = await caches.open(cacheName);
       if (type === "GET_OFFLINE_GUIDES_STATUS") {
         const cached = await countOfflineLibrary(cache, files);
         port?.postMessage({ type: "offline-guides-status", cached, total: files.length });
@@ -239,6 +244,10 @@ self.addEventListener("fetch", event => {
       const offlineLibrary = await caches.open(OFFLINE_CACHE_NAME);
       const libraryPage = await offlineLibrary.match(key);
       if (libraryPage) return libraryPage;
+      if (isGuideFile(guideFile) && STARTER_FILES.includes(guideFile.replace(/^en\//,""))) {
+        const starter = await (await caches.open(OFFLINE_STARTER_CACHE)).match(key);
+        if (starter) return starter;
+      }
       if (gatewayError) return gatewayError; // Do not turn an unsaved outage into a successful page.
       const english = /\/en(?:\/|$)/.test(url.pathname);
       const fallback = await cache.match(absolute(english ? "en/offline.html" : "offline.html"));

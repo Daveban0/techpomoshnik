@@ -49,6 +49,18 @@ async function main(){
     await page.waitForSelector("[data-connection-group=wifi]",{visible:true});
     assert.equal(page.url(),base+"connection-help.html");
     await page.goto(base+"index.html",{waitUntil:"load"});
+    await page.select("#offlineLibraryLanguage","starter-en");
+    await page.click("#downloadOfflineGuides");
+    await page.waitForFunction(async()=>{
+      const cache=await caches.open("techpomoshnik-shell-starter-v1");
+      return (await cache.keys()).length===8&&!document.getElementById("downloadOfflineGuides").disabled;
+    },{timeout:30000,polling:120});
+    await page.setOfflineMode(true);
+    const basic=await page.goto(base+"en/guide-78.html",{waitUntil:"load"});
+    assert.equal(basic.fromServiceWorker(),true);
+    await page.waitForSelector('[data-guide-favorite][data-guide-id="78"]');
+    await page.setOfflineMode(false);
+    await page.goto(base+"index.html",{waitUntil:"load"});
     await page.select("#offlineLibraryLanguage","all");
     await page.click("#downloadOfflineGuides");
     await page.waitForFunction(async()=>{
