@@ -1,6 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
 const source=fs.readFileSync("service-worker.js","utf8");
+const {webcrypto}=require("node:crypto");
 const base="https://unit.example/techpomoshnik/";
 function makeWorker(){
   const callbacks={},stores=new Map(),requests=[];
@@ -23,7 +24,7 @@ function makeWorker(){
       return {url,status:httpStatus,ok:httpStatus<300,type:"basic",clone(){return this;}};
     }finally{active--;}
   };
-  vm.runInNewContext(source,{self,caches,fetch,Response,URL,Promise,AbortController,setTimeout:(fn,ms)=>setTimeout(fn,ms===3200||ms===8000?20:ms),clearTimeout});
+  vm.runInNewContext(source,{self,caches,fetch,Response,URL,Promise,AbortController,crypto:webcrypto,setTimeout:(fn,ms)=>setTimeout(fn,ms===3200||ms===8000?20:ms),clearTimeout});
   const lifecycle=type=>{let task;callbacks[type]({waitUntil(p){task=p;}});return task;};
   const navigate=(file,mode="navigate")=>{let response,lifetime;callbacks.fetch({request:{url:base+file,method:"GET",mode},respondWith(p){response=p;},waitUntil(p){lifetime=p;}});return{response,lifetime};};
   const message=(type,extra={})=>{let work;const events=[];callbacks.message({data:{type,...extra},ports:[{postMessage(event){events.push(event);}}],waitUntil(p){work=p;}});return Promise.resolve(work).then(()=>events);};
@@ -34,6 +35,19 @@ function makeWorker(){
  assert.equal(fresh.skipped,1);assert.ok(fresh.peak<=6,"one cold visitor starts no more than six precache transfers at once");
  assert.ok(fresh.requests.length<=70,"cold installation does not pull optional pages");
  assert.ok(!fresh.requests.includes(base+"en/apps.html"));
+ const prior=makeWorker();
+ const unchanged=await fs.promises.readFile("en/battery-tools.html");
+ const changed=await fs.promises.readFile("en/devices.html");
+ changed[0]^=0xff; // Same length but different content cannot be carried forward.
+ const legacy=new Map([[base+"en/battery-tools.html",new Response(unchanged)],[base+"en/devices.html",new Response(changed)]]);
+ prior.stores.set("techpomoshnik-shell-v100",legacy);
+ await prior.lifecycle("install");
+ await prior.lifecycle("activate");
+ assert.ok(!prior.stores.has("techpomoshnik-shell-v100"));
+ assert.ok(!prior.requests.includes(base+"en/battery-tools.html"),"an unchanged previously available optional page was reused without making a request");
+ prior.setStatus(503);
+ assert.equal((await prior.navigate("en/battery-tools.html").response).status,200);
+ assert.equal((await prior.navigate("en/devices.html").response).status,503,"same length does not authorize stale content");
  const over=makeWorker();over.setStatus(429);
  await assert.rejects(over.lifecycle("install"),/retain the active version/);
  assert.equal(over.skipped,0,"a failed upgrade cannot replace the active offline worker");

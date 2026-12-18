@@ -38,6 +38,35 @@ const VISITED_PAGE_ASSETS = {
   "apps.html": ["app-search.js"],
   "devices.html": ["device-compare-link.js", "port-chooser.js"],
 };
+// BEGIN OPTIONAL OFFLINE REVISIONS
+const OPTIONAL_OFFLINE_REVISIONS = {
+  "android-guides.html": [15064, "708e9b0498d19a13cd234b8f5402b0570c23fc675949bca393985824fd124ad8"],
+  "app-search.js": [5668, "f1bad7290f803ebf117e35531a9a429390351e8de1b999c501b6d8a07ad9a340"],
+  "apps.html": [28374, "3b97d6123d0dabe56897bbaadaa6ca66a065ae8885001f60bc6dd6117e56820f"],
+  "battery-tools.css": [1541, "8b33d646cfbe72967b69e74e4c903607374d93871c6be82c41f7d8ed94e4b02b"],
+  "battery-tools.html": [6965, "1d574e618b02f95c3c71ce8f6ad8a8cd6809b8361a9ba455a24c2f889e2d2c05"],
+  "battery-tools.js": [6238, "dc197d5a2d791c3012b25873758e9c9361f63b5417b461a429d4a59b0dd6f42d"],
+  "device-compare-link.js": [820, "3a89adee9d423a4f7032ac1b4caca37987f1428d359ec3b88a5eb305d7f33882"],
+  "devices.html": [37179, "c96023574cd3ca916a56221b0dffe4204976b6f058746979ab1594855bf26cfe"],
+  "en/android-guides.html": [10884, "fdfaecca6d5b3a8b55b78fff2079a6f1cfa15ad28a4a2d097585bf8d877aae65"],
+  "en/apps.html": [23931, "a8f79b16f1b431a0d0de036087195780c6c26768cbf0e515ef7efb5984661f75"],
+  "en/battery-tools.html": [5947, "278a79726cee7e590f7913e64ccf1c199f275d6aabd50979f31d611c84e8e53f"],
+  "en/devices.html": [28372, "ded4499009cda21535ed4f00b339744eea2a6f8e96a3a294dcde86877e1bb9ad"],
+  "en/file-tools.html": [8826, "ae23d0835d61ba3382cc3bdd23e343abe2d9f90bdccdb39cfedb485e5a2c98f5"],
+  "en/prep.html": [10556, "1e029a70929dac4e90d33b5a088ab5bf1830ca5e15be4cf47646a7642b03c797"],
+  "en/smartwatch-guides.html": [8659, "30a130441e984d61e564724bfa4d0d55c326b2e5beaba3ed32d0ca175a1c4bd1"],
+  "en/windows-guides.html": [11027, "1236de619641468684fb881df90a9312ef7efa722a3a6d724dbf3892b3eb3bef"],
+  "file-tools.css": [4924, "dadd355a6a56523b2699c40565178ffb2c9ba4c1407f83c7e2c4bb45bc8c8c1f"],
+  "file-tools.html": [10640, "29887a9a2a6e181c8df3ce1c20dbf04c64fa8b16ce595204e4bcc4cb1d84d19a"],
+  "file-tools.js": [17311, "a4fca407884d6b10def3e80006a393a566d2388da19a5196ae5aa5f13753daed"],
+  "platform-search.js": [2789, "1e9386c8d0f4ee75c1238ddaf7535520ab077bc59691d9217e6c01292d951217"],
+  "port-chooser.js": [1739, "8d70a5f8eaddc7df02b39980bcd49638b433c4e28e654bc8f733ad72cffe37c1"],
+  "prep.html": [13416, "efea7dd0180648db811d3b073c0d59ff2c7d1778771fbc783f458e69d95432f5"],
+  "prep.js": [4166, "8fc11e46d568dd6b6f1722a13a072b3ce93f1b4f05ff266284bb4609c5dab037"],
+  "smartwatch-guides.html": [11858, "158923ffe624280dfde7ba41af875f25c3ff3a61add802ab2b12943a93a09a42"],
+  "windows-guides.html": [15298, "a3b229f943cb3d1040bb377951382bda583dad7daecacbbddc6a2350e5dd776e"]
+};
+// END OPTIONAL OFFLINE REVISIONS
 const PRECACHE_CONCURRENCY = 6;
 const TEMPORARY_STATUSES = new Set([408, 429, 500, 502, 503, 504]);
 const OFFLINE_GUIDE_FILES = [
@@ -113,9 +142,36 @@ function warmVisitedPage(file) {
   return task;
 }
 
+async function carryForwardOptionalPages(names){
+  if(!globalThis.crypto?.subtle)return;
+  const current=Number(CACHE_NAME.slice(CACHE_PREFIX.length+1));
+  const previous=names.map(name=>name.startsWith(CACHE_PREFIX+"v")?Number(name.slice(CACHE_PREFIX.length+1)):0)
+    .filter(version=>Number.isInteger(version)&&version>0&&version<current).sort((a,b)=>b-a)[0];
+  if(!previous)return;
+  const prior=await caches.open(CACHE_PREFIX+"v"+previous),target=await caches.open(CACHE_NAME);
+  const entries=Object.entries(OPTIONAL_OFFLINE_REVISIONS);
+  // Carry forward only byte-identical public files. Never mix updated HTML or
+  // scripts with an older version just because their URL is unchanged.
+  for(let i=0;i<entries.length;i+=4){
+    await Promise.all(entries.slice(i,i+4).map(async([file,[allowedSize,digest]])=>{
+      try{
+        const url=absolute(file);
+        if(await target.match(url))return;
+        const saved=await prior.match(url);
+        if(!saved?.ok)return;
+        const bytes=await saved.clone().arrayBuffer();
+        if(bytes.byteLength!==allowedSize)return;
+        const actual=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
+        if(actual===digest)await target.put(url,saved);
+      }catch(_){ /* A broken or evicted cache must never stop activation. */ }
+    }));
+  }
+}
+
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
+    await carryForwardOptionalPages(names).catch(()=>{});
     await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME && name !== OFFLINE_STARTER_CACHE && name !== PINNED_GUIDE_CACHE)
       .map(name => caches.delete(name)));
     // Refresh legal pages in an existing offline library as well as in the shell.

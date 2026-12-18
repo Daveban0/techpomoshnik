@@ -101,6 +101,7 @@ jobs:
 
       - name: Enforce cold-start payload budgets and test offline resilience
         run: |
+          python scripts/sync_offline_optional_assets.py --check
           node scripts/test_performance_budget.js
           node scripts/test_worker_resilience.js
           CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_worker_failure_browser.js
