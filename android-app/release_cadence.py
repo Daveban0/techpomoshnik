@@ -22,6 +22,20 @@ def is_site_update(path: str) -> bool:
     return path not in EXCLUDED and bool(WEB_PAGE.fullmatch(path) or WEB_ASSET.fullmatch(path))
 
 
+PAIRING_NATIVE = {
+    "android-app/app-shell.css", "android-app/app-shell.js",
+    "android-app/app/build.gradle.kts", "android-app/build.gradle.kts",
+    "android-app/settings.gradle.kts", "android-app/gradle.properties",
+    "android-app/sync_site.py",
+}
+
+
+def changes_packaged_release(path: str) -> bool:
+    # Even cache-only changes alter the package bytes or offline behavior.
+    return (path == "service-worker.js" or is_site_update(path)
+            or path in PAIRING_NATIVE or path.startswith("android-app/app/src/main/"))
+
+
 def count_updates(repository: Path, start: str, head: str) -> int:
     unpack = lambda revision: git(repository, "rev-parse", "--verify", revision + "^{commit}").strip()
     start, head = unpack(start), unpack(head)
@@ -49,8 +63,7 @@ def main() -> None:
     start = "refs/tags/"+args.public_tag if args.public_tag else START
     count = count_updates(repository, start, args.head)
     names = git(repository, "diff", "--name-only", "-z", start, args.head).split("\0")
-    native_paths = {"android-app/app-shell.css","android-app/app-shell.js","android-app/app/build.gradle.kts","android-app/sync_site.py"}
-    drift = [name for name in names if is_site_update(name) or name in native_paths or name.startswith("android-app/app/src/main/")]
+    drift = [name for name in names if changes_packaged_release(name)]
     print("### Android release cadence")
     print()
     print(f"- Website updates this cycle: **{count}** (target: {BATCH}).")

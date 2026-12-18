@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from release_cadence import count_updates, is_site_update
+from release_cadence import changes_packaged_release, count_updates, is_site_update
 
 
 class ReleaseCadenceTest(unittest.TestCase):
@@ -49,6 +49,16 @@ class ReleaseCadenceTest(unittest.TestCase):
             self.assertFalse(is_site_update(path), path)
         for path in ["index.html", "en/guide-05.html", "site.css", "camera-check.js", "site.webmanifest", "favicon.ico", "icons/app-192.png"]:
             self.assertTrue(is_site_update(path), path)
+
+    def test_strict_check_covers_cache_native_and_media_policy(self):
+        for path in ["service-worker.js", "icons/app-512.png", "connection-help.js",
+                     "android-app/gradle.properties", "android-app/app-shell.css",
+                     "android-app/app/src/main/AndroidManifest.xml",
+                     "android-app/app/src/main/java/no/techpomoshnik/app/MediaCapturePolicy.java"]:
+            self.assertTrue(changes_packaged_release(path), path)
+        for path in ["README.md", "sitemap.xml", "robots.txt", "network-signal.txt",
+                     "android-app/qa/check_local_media.mjs", "scripts/test_connection_help.js"]:
+            self.assertFalse(changes_packaged_release(path), path)
 
 
 if __name__ == "__main__":

@@ -28,8 +28,11 @@ TEXT = {
         "source":"Официальная справка",
         "copy":"Скопировать план",
         "journal":"В журнал отмеченные шаги",
+        "answer_back":"Вернуться к симптомам",
         "copy_area":"План для копирования",
         "preference_note":"Хочешь сохранить результат? Это можно сделать вручную в журнале.",
+        "offline_note":"План доступен без сети после загрузки страницы. Для подробных инструкций в браузере заранее сохрани библиотеку; официальная справка открывается с интернетом.",
+        "offline_link":"Настроить офлайн-доступ",
         "back_tools":"Все проверки",
         "back_home":"Главная",
     },
@@ -52,8 +55,11 @@ TEXT = {
         "source":"Official support",
         "copy":"Copy the plan",
         "journal":"Send checked steps to the journal",
+        "answer_back":"Back to symptoms",
         "copy_area":"Plan to copy",
         "preference_note":"To keep what you checked, you can explicitly open a journal draft.",
+        "offline_note":"The plan works offline after the page loads. Download the library to read the full guides offline in your browser. Official support pages need internet.",
+        "offline_link":"Set up offline access",
         "back_tools":"All tools",
         "back_home":"Home",
     },
@@ -96,6 +102,7 @@ def render(lang, data):
 <p class="connection-avoid"><strong>{h(label["avoid"])}:</strong> {h(item_text["avoid"])}</p>
 <p class="connection-card-links">{links} <a href="{h(item["source"])}">{h(label["source"])}</a></p>
 <div class="prep-actions" data-connection-card-actions hidden>
+<button type="button" data-connection-answer-back>{h(label["answer_back"])}</button>
 <button type="button" data-connection-copy>{h(label["copy"])}</button>
 <button type="button" data-connection-journal hidden>{h(label["journal"])}</button>
 </div>
@@ -132,7 +139,7 @@ def render(lang, data):
 <h2 id="connection-results-title" tabindex="-1">{h(label["all_title"])}</h2>
 <div class="connection-card-grid">
 {''.join(cards)}
-</div></section>
+</div><p class="prep-privacy connection-offline-note">{h(label["offline_note"])} <a href="index.html#install-options">{h(label["offline_link"])}</a>.</p></section>
 </main><footer class="prep-wrap prep-footer"><a href="index.html">{h(label["back_home"])}</a> · <a href="tools.html">{h(label["back_tools"])}</a></footer>
 </body></html>
 '''

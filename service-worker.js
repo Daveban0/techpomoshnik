@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 79; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v92`;
+const CACHE_NAME = `${CACHE_PREFIX}v93`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
 function isGuideFile(path) {
@@ -15,7 +15,7 @@ const CORE_FILES = [
   "connection-help.html", "en/connection-help.html", "connection-help.css", "connection-help.js",
   "android-guides.html", "windows-guides.html", "smartwatch-guides.html",
   "en/android-guides.html", "en/windows-guides.html", "en/smartwatch-guides.html",
-  "contact.html", "en/contact.html", "privacy.html", "en/privacy.html",
+  "contact.html", "en/contact.html", "privacy.html", "en/privacy.html", "about.html", "en/about.html",
   "diagnostics.html", "en/diagnostics.html", "devices.html", "en/devices.html", "apps.html", "en/apps.html",
   "site.css", "site-theme.js", "cases.css", "file-tools.css", "file-tools.js", "case-store.js", "case-draft.js", "cases.js", "privacy-controls.js", "privacy-controls.css", "privacy-backup.js", "privacy-backup.css", "motion.js", "site-favorites.js", "smart-search.js", "app-search.js",
   "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "frame-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js", "camera-check.css", "network-check.js", "network-check.css", "diagnostics-progress.js", "diagnostics-search.js", "diagnostic-toolbox.js", "diagnostics-navigation.js", "diagnostics-summary.js", "port-chooser.js", "platform-search.js", "device-compare-link.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",

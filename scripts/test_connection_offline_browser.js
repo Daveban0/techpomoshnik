@@ -1,0 +1,90 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs/promises");
+const https=require("node:https");
+const os=require("node:os");
+const {execFileSync}=require("node:child_process");
+const path=require("node:path");
+const chromium=require("@sparticuz/chromium");
+const puppeteer=require("puppeteer-core");
+const root=path.resolve(__dirname,"..");
+const types={".html":"text/html; charset=utf-8",".js":"application/javascript",".css":"text/css",".png":"image/png",".ico":"image/x-icon",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
+const prefix="/techpomoshnik/";
+async function main(){
+  let disconnected=false, cameOnline=0, disconnectedCalls=0, browser;
+  const tls=await fs.mkdtemp(path.join(os.tmpdir(),"techpomoshnik-test-"));
+  execFileSync("openssl",["req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=localhost",
+    "-addext","subjectAltName=IP:127.0.0.1","-keyout",path.join(tls,"test.key"),"-out",path.join(tls,"test.crt")],
+    {stdio:"ignore"});
+  const [key,cert]=await Promise.all(["test.key","test.crt"].map(f=>fs.readFile(path.join(tls,f))));
+  const server=https.createServer({key,cert},async(req,res)=>{
+    try{
+      const url=new URL(req.url,"http://127.0.0.1");
+      if(!url.pathname.startsWith(prefix)){res.writeHead(404).end();return;}
+      if(disconnected){disconnectedCalls++;res.writeHead(503).end("Test connection unavailable");return;}
+      const relative=decodeURIComponent(url.pathname.slice(prefix.length));
+      const file=path.resolve(root,relative.endsWith("/")?relative+"index.html":relative||"index.html");
+      const type=types[path.extname(file)]||"text/plain";
+      if(!file.startsWith(root+path.sep)){res.writeHead(404).end();return;}
+      cameOnline++;
+      const bytes=await fs.readFile(file);
+      res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store"}).end(bytes);
+    }catch{res.writeHead(404).end();}
+  });
+  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  const base="https://127.0.0.1:"+server.address().port+prefix;
+  try{
+    const chrome=process.env.CHROME_BIN;
+    browser=await puppeteer.launch({
+      executablePath:chrome||await chromium.executablePath(),
+      args:chrome?["--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--ignore-certificate-errors"]:
+        [...chromium.args.filter(a=>a!=="--single-process"),"--disable-dev-shm-usage","--ignore-certificate-errors"]
+    });
+    const page=await browser.newPage();
+    await page.setViewport({width:393,height:850,isMobile:true,hasTouch:true});
+    await page.goto(base+"index.html",{waitUntil:"load"});
+    await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+    assert.ok(cameOnline>10);
+    await page.click(".quick-guides a[href='connection-help.html']");
+    await page.waitForSelector("[data-connection-group=wifi]",{visible:true});
+    assert.equal(page.url(),base+"connection-help.html");
+    await page.goto(base+"index.html",{waitUntil:"load"});
+    await page.select("#offlineLibraryLanguage","all");
+    await page.click("#downloadOfflineGuides");
+    await page.waitForFunction(async()=>{
+      const reg=await navigator.serviceWorker.ready;
+      const cache=await caches.open("techpomoshnik-shell-offline-v1");
+      const saved=await Promise.all(["guide-77.html","guide-78.html","guide-79.html","en/guide-77.html","en/guide-78.html","en/guide-79.html"]
+        .map(target=>cache.match(new URL(target,reg.scope).href)));
+      return saved.every(Boolean)&&!document.getElementById("downloadOfflineGuides").disabled;
+    },{timeout:30000,polling:120});
+    disconnected=true;
+    const served=cameOnline;
+    await page.setOfflineMode(true);
+    for(const [locale,language] of [["","ru"],["en/","en"]]){
+      const r=await page.goto(base+locale+"connection-help.html#wifi",{waitUntil:"load"});
+      assert.equal(r.fromServiceWorker(),true,"Offline navigation was served by the site worker");
+      assert.equal(r.status(),200);
+      assert.equal(await page.$eval("html",el=>el.lang),language);
+      const choice="[data-connection-question=wifi] [data-connection-result=wifi-android]";
+      await page.click(choice);
+      const card="[data-connection-card=wifi-android]";
+      await page.waitForSelector(card,{visible:true});
+      const active=await page.evaluate(()=>document.activeElement?.dataset.connectionTitle);
+      assert.equal(active,"","The visible result receives focus");
+      await page.evaluate(()=>history.back());
+      await page.waitForFunction(s=>document.activeElement===document.querySelector(s),{},choice);
+      await page.evaluate(()=>history.forward());
+      await page.waitForSelector(card,{visible:true});
+      await page.click(card+" a[href='guide-77.html']");
+      await page.waitForSelector('[data-guide-favorite][data-guide-id="77"]');
+      assert.equal(page.url(),base+locale+"guide-77.html");
+      const status=await page.goto(base+locale+"about.html#site-status",{waitUntil:"load"});
+      assert.equal(status.fromServiceWorker(),true);
+      await page.waitForSelector("[data-site-build]",{visible:true});
+    }
+    assert.equal(cameOnline,served,"No origin content was served during offline verification");
+    console.log("Both connection flows, browser Back/Forward, new saved guides and version page work with Chromium's real service worker offline ("+disconnectedCalls+" intercepted fallback attempts).");
+  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));await fs.rm(tls,{recursive:true,force:true});}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

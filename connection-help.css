@@ -27,3 +27,6 @@ html[data-theme="dark"] .connection-page .connection-choice{background:#213657;b
 html[data-theme="dark"] .connection-page .connection-choice:hover{background:#2b466e}
 html[data-theme="dark"] .connection-avoid{background:#342d1e;border-color:#927b50;color:#fce5b5}
 .connection-page .connection-actions button,.connection-page .connection-card-actions button{scroll-margin-block:4.25rem 6rem}
+
+html.app-shell .connection-offline-note{display:none}
+.connection-page .connection-offline-note a{font-weight:700}

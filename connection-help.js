@@ -32,8 +32,70 @@
     manual:"Буфер обмена недоступен. Скопируй выделенный план вручную.",
     draftNote:"Отмеченные шаги из помощника по связи."
   };
-  let group="", result="", showAll=false, visitor=0;
+  const historyKey="techpomoshnikConnection";
+  let group="", result="", showAll=false, visitor=0, depth=0, moving=false, resetPending=false;
   let previous=null;
+  const stateForHash=()=>{
+    const key=window.location.hash.slice(1);
+    return {group:questions.has(key)?key:"",result:"",depth:0};
+  };
+  const buttonFor=(key,id)=>[...(questions.get(key)?.querySelectorAll("[data-connection-result]")||[])]
+    .find(button=>button.dataset.connectionResult===id);
+  function validState(value) {
+    if(!value||!Number.isInteger(value.depth)||value.depth<0||value.depth>2||
+      (value.group!==""&&!questions.has(value.group))||
+      (value.result!==""&&!buttonFor(value.group,value.result)))return null;
+    return value;
+  }
+  function bookmark(state,replace) {
+    try {
+      const current=window.history.state;
+      const next={...(current&&typeof current==="object"?current:{}),[historyKey]:state};
+      if(replace)window.history.replaceState(next,"");
+      else window.history.pushState(next,"");
+      return true;
+    } catch { return false; }
+  }
+  function apply(state,focus) {
+    const priorGroup=group,priorResult=result;
+    group=state.group;result=state.result;depth=state.depth;showAll=false;
+    previous=buttonFor(group,result||(priorGroup===group?priorResult:""))||null;
+    render(focus);
+  }
+  function advance(key,next,focus) {
+    const state={group:key,result:next,depth:Math.min(depth+1,2)};
+    if(!bookmark(state,false))state.depth=0;
+    apply(state,focus);
+  }
+  function returnToStart() {
+    const state={group:"",result:"",depth:0};
+    bookmark(state,true);
+    apply(state,"start");
+  }
+  function popState(event) {
+    const state=validState(event.state?.[historyKey]);
+    if(resetPending) {
+      resetPending=moving=false;
+      returnToStart();
+      return;
+    }
+    const explicitBack=moving;
+    moving=false;
+    if(!state||(!explicitBack&&state.group===group&&state.result===result))return;
+    apply(state,state.result?"result":state.group?"question":"start");
+  }
+  function goBack() {
+    if(moving)return;
+    if(depth>0&&validState(window.history.state?.[historyKey])) {
+      moving=true;
+      window.history.back();
+      return;
+    }
+    if(!result){returnToStart();return;}
+    const state={group,result:"",depth:0};
+    bookmark(state,true);
+    apply(state,"question");
+  }
   const summary=card=>{
     const heading=card.querySelector("[data-connection-title]").textContent;
     const steps=[...card.querySelectorAll("ol li span")].map((el,i)=>(i+1)+". "+el.textContent);
@@ -71,32 +133,30 @@
     if(focus==="group"&&current)current.querySelector("h2").focus();
     if(focus==="all")title.focus();
   }
-  function choose(key,focus){
-    if(!questions.has(key))return;
-    group=key;result="";showAll=false;previous=null;
-    render(focus);
-  }
   function hashEntry(){
-    const key=window.location.hash.slice(1);
-    if(questions.has(key))choose(key,"group");
+    const state=stateForHash();
+    if(!state.group||validState(window.history.state?.[historyKey]))return;
+    bookmark(state,true);
+    apply(state,"group");
   }
   topics.forEach(link=>link.addEventListener("click",event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
-    choose(link.dataset.connectionGroup,"group");
+    if(!moving&&questions.has(link.dataset.connectionGroup))advance(link.dataset.connectionGroup,"","group");
   }));
   for(const [key,panel] of questions){
     for(const button of panel.querySelectorAll("button[data-connection-result]")){
       button.addEventListener("click",()=>{
         const id=button.dataset.connectionResult;
-        if(group!==key||!cards.has(id))return;
-        showAll=false;previous=button;result=id;render("result");
+        if(moving||group!==key||!cards.has(id))return;
+        advance(key,id,"result");
       });
     }
   }
   for(const [id,card] of cards){
     const checks=[...card.querySelectorAll("[data-connection-step]")];
     const journal=get("journal",card),output=get("output",card),copy=get("copy",card);
+    get("answer-back",card)?.addEventListener("click",goBack);
     checks.forEach(check=>check.addEventListener("change",()=>{
       journal.hidden=result!==id||showAll||!checks.some(item=>item.checked)||!window.TechPomoshnikCaseDraft;
     }));
@@ -118,18 +178,20 @@
       }
     });
   }
-  back.addEventListener("click",()=>{
-    if(result){result="";showAll=false;render("question");}
-    else {group="";showAll=false;previous=null;render("start");}
-  });
+  back.addEventListener("click",goBack);
   reset.addEventListener("click",()=>{
-    group=result="";showAll=false;previous=null;
+    if(moving)return;
     for(const check of page.querySelectorAll("[data-connection-step]"))check.checked=false;
-    render("start");
+    if(depth>0&&validState(window.history.state?.[historyKey])) {
+      resetPending=moving=true;
+      window.history.go(-depth);
+    } else returnToStart();
   });
-  all.addEventListener("click",()=>{showAll=!showAll;render(showAll?"all":result?"result":"");});
+  all.addEventListener("click",()=>{if(!moving){showAll=!showAll;render(showAll?"all":result?"result":"");}});
   window.addEventListener("hashchange",hashEntry);
+  window.addEventListener("popstate",popState);
+  const initial=validState(window.history.state?.[historyKey])||stateForHash();
+  bookmark(initial,true);
   wizard.hidden=false;
-  render();
-  if(questions.has(window.location.hash.slice(1)))choose(window.location.hash.slice(1),"");
+  apply(initial,"");
 })();

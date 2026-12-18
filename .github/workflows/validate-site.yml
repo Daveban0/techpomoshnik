@@ -69,6 +69,7 @@ jobs:
         run: |
           python scripts/generate_connection_help.py --check
           node scripts/test_connection_help.js
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_connection_offline_browser.js
           python android-app/test_site_mirror.py
 
       - name: Test filtering of the bilingual tool directory

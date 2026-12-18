@@ -84,7 +84,7 @@ const proof={local:[],media:{}};
 try {
   assert.doesNotMatch(adb("shell","dumpsys","package","no.techpomoshnik.app"),/android\.permission\.INTERNET/,"The installation still cannot send media or make network requests");
   for (const [prefix, lang] of [["","ru"],["en/","en"]]){
-    await move(prefix+"connection-help.html#wifi","!document.querySelector('[data-connection-question=wifi]')?.hidden");
+    await move(prefix+"connection-help.html#wifi","document.querySelector('[data-connection-question=wifi]')?.hidden===false");
     const checklist=await evalWeb(`(()=>{
       const question=document.querySelector('[data-connection-question=wifi]');
       question.querySelector('[data-connection-result=wifi-android]').click();
@@ -99,11 +99,13 @@ try {
         link:p.querySelector('a[href="guide-77.html"]')?.getAttribute("href")};
     })()`);
     assert.deepEqual(checklist,{lang,steps:3,visible:true,hiddenBefore:true,checkedOnly:true,link:"guide-77.html"});
+    await evalWeb("history.back();null");
+    await expectWeb("document.activeElement?.dataset.connectionResult==='wifi-android'","Android WebView back did not restore the chosen symptom");
     proof.local.push(checklist);
     await move(prefix+"guide-77.html","document.querySelector('h1')?.textContent.length>10");
     await move(prefix+"about.html","document.querySelector('[data-app-site-bundle]')?.textContent.includes("+JSON.stringify(shellVersion)+")");
   }
-  await move("diagnostics.html#camera-test","!document.querySelector('[data-camera-controls]')?.hidden");
+  await move("diagnostics.html#camera-test","document.querySelector('[data-camera-controls]')?.hidden===false");
   const before=await evalWeb(`(()=>{
     document.querySelector('[data-camera-start]').click();
     document.querySelector('[data-mic-start]').click();
@@ -131,14 +133,14 @@ try {
   await delay(2300);
   adb("shell","am","start","-W","-n","no.techpomoshnik.app/.MainActivity");
   await expectWeb(cameraClosed,"Leaving the app did not release the camera or the live preview");
-  await move("en/diagnostics.html#mic-test","!document.querySelector('[data-mic-controls]')?.hidden");
+  await move("en/diagnostics.html#mic-test","document.querySelector('[data-mic-controls]')?.hidden===false");
   const micButton="[data-mic-start]";
   await touch(micButton);
   await choosePermission("microphone",false);
   await expectWeb("/Microphone access was not allowed/.test(document.querySelector('[data-mic-status]').textContent)","Microphone denial did not restore the controls");
   await touch(micButton);
   await choosePermission("microphone",true);
-  await expectWeb("!document.querySelector('[data-mic-timer]')?.hidden","The emulated microphone did not start its local meter");
+  await expectWeb("document.querySelector('[data-mic-timer]')?.hidden===false","The emulated microphone did not start its local meter");
   proof.media.microphone={timer:await evalWeb("document.querySelector('[data-mic-timer]').textContent")};
   assert.match(proof.media.microphone.timer,/^(?:1[0-9]|20) s$/);
   await touch("[data-mic-stop]");
