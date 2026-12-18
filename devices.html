@@ -28,6 +28,7 @@ html[data-theme="dark"] .device-compare-table th{background:#223451}
 <meta name="theme-color" content="#10234c">
 <script src="pwa.js" defer></script>
 <script src="motion.js" defer></script>
+<script src="device-compare-link.js"></script>
 <script src="port-chooser.js" defer></script>
 </head><body><a class="skip-link" href="#main-content">Перейти к содержимому</a><header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ TechПомощник</a><a class="lang" href="en/devices.html">English</a></div><h1>База знаний об устройствах</h1><p class="lead">Разбирайся в моделях, характеристиках и совместимости. Выбери тип устройства или найди его по названию.</p></div></header>
 <nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html" aria-current="page">Устройства</a><a href="about.html">О проекте</a></div></nav>
@@ -40,6 +41,9 @@ html[data-theme="dark"] .device-compare-table th{background:#223451}
 </div>
 <button type="button" class="filter device-compare-reset">Очистить сравнение</button>
 <button type="button" class="filter device-compare-swap" disabled>Поменять местами</button>
+<button type="button" class="filter device-compare-copy" disabled>Скопировать ссылку на сравнение</button>
+<div class="device-compare-manual" hidden><label for="deviceCompareLink">Ссылка на сравнение</label><input id="deviceCompareLink" type="text" readonly spellcheck="false"></div>
+<p class="device-compare-copy-status" role="status"></p>
 <p id="deviceCompareStatus" role="status"></p><div id="deviceCompareResults" class="device-compare-results"></div>
 </section>
 <section id="usb-c-check" class="port-chooser" aria-labelledby="port-title">
@@ -65,6 +69,40 @@ deviceCompare.querySelector(".device-compare-reset").addEventListener("click",()
  compareA.value=compareB.value="";renderComparison();compareA.focus();
 });
 const compareSwap=deviceCompare.querySelector(".device-compare-swap");
+const compareCopy=deviceCompare.querySelector(".device-compare-copy");
+const copyBox=deviceCompare.querySelector(".device-compare-manual");
+const copyStatus=deviceCompare.querySelector(".device-compare-copy-status");
+const copyField=document.getElementById("deviceCompareLink");
+const compareIds=devices.map(item=>item.id);
+const compareLink=window.TechPomoshnikCompareLink;
+function getComparisonLink(){
+ const canonical=document.querySelector('link[rel="canonical"]')?.href||location.href;
+ return compareLink?.build(canonical,[compareA.value,compareB.value],compareIds)||"";
+}
+compareCopy.addEventListener("click",async()=>{
+ const url=getComparisonLink();
+ if(!url)return;
+ let copied=false;
+ try{if(window.isSecureContext&&navigator.clipboard){await navigator.clipboard.writeText(url);copied=true;}}catch(_){
+  /* An explicit, read-only copy field is available when clipboard access is blocked. */
+ }
+ if(url!==getComparisonLink())return;
+ copyBox.hidden=copied;
+ if(!copied){copyField.value=url;copyField.focus();copyField.select();}
+ copyStatus.textContent=copied?"Ссылка скопирована.":"Не удалось скопировать автоматически. Скопируй выделенную ссылку.";
+});
+function restoreComparisonLink(){
+ const pair=compareLink?.read(location.hash,compareIds);
+ if(!pair)return;
+ [compareA.value,compareB.value]=pair;
+ renderComparison();
+ window.requestAnimationFrame(()=>{
+  if(compareLink?.read(location.hash,compareIds)?.join(",")!==pair.join(","))return;
+  deviceCompare.scrollIntoView?.({block:"start"});
+ });
+}
+window.addEventListener("hashchange",restoreComparisonLink);
+
 compareSwap.addEventListener("click",()=>{
  const value=compareA.value;
  compareA.value=compareB.value;compareB.value=value;renderComparison();
@@ -74,6 +112,8 @@ const compareLabels=["Сравнение по пунктам", "Что пров�
 function renderComparison(){
  compareResults.replaceChildren();compareStatus.textContent="";
  compareSwap.disabled=!compareA.value||!compareB.value||compareA.value===compareB.value;
+ copyBox.hidden=true;copyStatus.textContent="";
+ compareCopy.disabled=compareSwap.disabled||!compareLink;
  if(!compareA.value||!compareB.value)return;
  if(compareA.value===compareB.value){compareStatus.textContent=compareText.distinct;return;}
  const pair=[compareA.value,compareB.value].map(id=>devices.find(item=>item.id===id));
@@ -128,6 +168,7 @@ function comparisonButton(device){
  return button;
 }
 deviceCompare.hidden=false;
+restoreComparisonLink();
 const search=document.getElementById("deviceSearch"),grid=document.getElementById("deviceGrid"),count=document.getElementById("deviceCount"),empty=document.getElementById("deviceEmpty");let category="Все";const initialParams=new URLSearchParams(window.location.search);search.value=window.localGuideSearch.read(window.location);const initialTopic=initialParams.get("topic"),initialTopicButton=[...document.querySelectorAll(".filters [data-filter]")].find(button=>button.dataset.filter===initialTopic);if(initialTopicButton){category=initialTopic;document.querySelector(".filter.active")?.classList.remove("active");initialTopicButton.classList.add("active");document.querySelectorAll(".filters [data-filter]").forEach(button=>button.setAttribute("aria-pressed",String(button===initialTopicButton)))}function render(){const rawQuery=search.value.trim().slice(0,180),q=rawQuery.toLocaleLowerCase();const shareUrl=new URL(window.location.href);window.localGuideSearch.write(shareUrl,rawQuery);if(category==="Все")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);window.history.replaceState(null,"",shareUrl);const found=devices.filter(d=>(category==="Все"||d.cat===category)&&[d.name,d.cat,d.desc,...d.checks].join(" ").toLocaleLowerCase().includes(q));grid.replaceChildren();found.forEach(d=>{const card=document.createElement("article");card.className="card";const top=document.createElement("div");top.className="card-top";const icon=document.createElement("div");icon.className="ico";icon.textContent=d.icon;const h=document.createElement("h2");h.textContent=d.name;top.append(icon,h);const cat=document.createElement("div");cat.className="category";cat.textContent=d.cat;const p=document.createElement("p");p.textContent=d.desc;const heading=document.createElement("strong");heading.textContent="Что проверить";const list=document.createElement("ul");d.checks.forEach(t=>{const li=document.createElement("li");li.textContent=t;list.append(li)});const a=document.createElement("a");a.className="official";a.href=d.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Официальная поддержка производителя →";card.append(top,cat,p,heading,list,a);card.append(comparisonButton(d));grid.append(card)});const countLastTwo=found.length%100,countLast=found.length%10;const deviceNoun=countLast===1&&countLastTwo!==11?"категория устройств":countLast>=2&&countLast<=4&&(countLastTwo<12||countLastTwo>14)?"категории устройств":"категорий устройств";count.textContent=found.length+" "+deviceNoun;empty.style.display=found.length?"none":"block"}
 document.querySelectorAll(".filters [data-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");document.querySelectorAll(".filters [data-filter]").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));category=b.dataset.filter;render()}));document.getElementById("clearDeviceFilters").addEventListener("click",()=>{search.value="";category="Все";const allButton=[...document.querySelectorAll(".filters [data-filter]")].find(button=>button.dataset.filter==="Все");document.querySelectorAll(".filters [data-filter]").forEach(button=>{const active=button===allButton;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));});render();search.focus();});search.addEventListener("input",render);document.getElementById("deviceSearchForm").addEventListener("submit",e=>{e.preventDefault();render();grid.scrollIntoView({behavior:"smooth",block:"start"})});render();
 </script></body></html>

@@ -104,6 +104,9 @@ jobs:
       - name: Test individually downloaded guides
         run: node scripts/test_pinned_guides.js
 
+      - name: Test privacy-safe device comparison links
+        run: node scripts/test_device_compare_link.js
+
       - name: Test narrow-screen navigation
         run: node scripts/test_mobile_navigation.js
 

@@ -15,7 +15,7 @@ ROOT_FILES = [
     "index.html", "about.html", "apps.html", "contact.html", "devices.html",
     "android-guides.html", "windows-guides.html", "smartwatch-guides.html",
     "diagnostics.html", "privacy.html", "404.html", "offline.html", "site.css", "site-theme.js", "privacy-controls.js", "privacy-controls.css", "privacy-backup.js", "privacy-backup.css", "motion.js",
-    "site-favorites.js", "smart-search.js", "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "frame-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js", "camera-check.css", "network-check.js", "network-check.css", "diagnostics-progress.js", "diagnostics-search.js", "diagnostics-navigation.js", "diagnostics-summary.js", "port-chooser.js", "pwa.js", "service-worker.js",
+    "site-favorites.js", "smart-search.js", "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "frame-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js", "camera-check.css", "network-check.js", "network-check.css", "diagnostics-progress.js", "diagnostics-search.js", "diagnostics-navigation.js", "diagnostics-summary.js", "port-chooser.js", "device-compare-link.js", "pwa.js", "service-worker.js",
     "site.webmanifest", "site-en.webmanifest", "favicon.ico",
 ]
 APP_SHELL_FILES = ["app-shell.css", "app-shell.js"]
