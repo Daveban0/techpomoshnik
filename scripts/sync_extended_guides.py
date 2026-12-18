@@ -125,13 +125,14 @@ def latest_guides(content, entries, lang):
         file = f"guide-{item['id']:02d}.html"
         d = item[lang]
         lines.append(f'  <li><a href="{file}">{escape(d["title"])}</a><p>{escape(d["description"])}</p></li>')
+    teaser = ("Latest: " if lang == "en" else "Последняя: ") + recent[0][lang]["title"] if recent else ""
     section = (start + "\n"
-        + f'<details id="new-guides" class="latest-guide-links"><summary>{summary}</summary>'
+        + f'<details id="new-guides" class="latest-guide-links"><summary>{summary}<span class="latest-guide-teaser">{escape(teaser)}</span></summary>'
         + f'<ul aria-label="{label}">\n' + "\n".join(lines)
         + "\n</ul></details>\n" + end + "\n")
-    target = re.search(r'^ *<div class="guide-query-bar" id="guideQueryControls"', content, re.M)
+    target = re.search(r'^ *<section class="home-resources"', content, re.M)
     if not target:
-        raise ValueError("Missing query-controls marker on home")
+        raise ValueError("Missing home resources section marker")
     position = target.start()
     return content[:position] + section + content[position:]
 

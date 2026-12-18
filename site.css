@@ -985,3 +985,8 @@ html[data-theme="dark"] .site-build{background:#1b2c47;color:#f4f7ff;border-colo
 .home-resources-grid .file-home-link{--pe-bg:#fff6e8;--pe-edge:#cbb183;--pe-ink:#432b0f;--pe-accent:#704200}
 html[data-theme="dark"] .home-resources-grid .file-home-link{--pe-bg:#342719;--pe-edge:#a18a62;--pe-ink:#fff5e3;--pe-accent:#ffe0a4}
 @media(max-width:680px){.home-resources-grid{grid-template-columns:minmax(0,1fr)}}
+
+.site-home .latest-guide-links{margin-block:0 .95rem;scroll-margin-top:5rem}
+.site-home .latest-guide-links summary{min-height:44px;line-height:1.28}
+.site-home .latest-guide-teaser{display:block;margin:.23rem 0 0 1.05em;font-size:.86em;font-weight:510;color:#344a6e;overflow-wrap:anywhere}
+html[data-theme="dark"] .site-home .latest-guide-teaser{color:#c6d6ef}
