@@ -20,11 +20,13 @@
 <h2 id="battery-a-title">Первый замер</h2><div class="battery-fields"><div><label for="battery-a-start">Заряд в начале, %</label><input id="battery-a-start" data-battery-start type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="80"></div>
 <div><label for="battery-a-end">Заряд в конце, %</label><input id="battery-a-end" data-battery-end type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="74"></div>
 <div><label for="battery-a-duration">Длительность, мин</label><input id="battery-a-duration" data-battery-duration type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="60"></div></div>
+<div class="battery-timer prep-actions"><button type="button" data-battery-timer>Засечь время</button><span data-battery-clock aria-live="off">0:00</span></div><p class="battery-timer-note">Таймер считает время по часам устройства. Не закрывай страницу во время замера.</p><p data-battery-timer-status role="status"></p>
 </section>
 <details class="prep-card battery-panel" data-battery-panel="b">
 <summary>Добавить второй замер</summary><div class="battery-fields"><div><label for="battery-b-start">Заряд в начале, %</label><input id="battery-b-start" data-battery-start type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="80"></div>
 <div><label for="battery-b-end">Заряд в конце, %</label><input id="battery-b-end" data-battery-end type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="74"></div>
 <div><label for="battery-b-duration">Длительность, мин</label><input id="battery-b-duration" data-battery-duration type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="60"></div></div>
+<div class="battery-timer prep-actions"><button type="button" data-battery-timer>Засечь время</button><span data-battery-clock aria-live="off">0:00</span></div><p class="battery-timer-note">Таймер считает время по часам устройства. Не закрывай страницу во время замера.</p><p data-battery-timer-status role="status"></p>
 </details>
 </div>
 <div class="prep-actions"><button type="submit">Посчитать</button><button type="reset">Сбросить</button></div>

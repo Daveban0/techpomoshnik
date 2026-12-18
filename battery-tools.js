@@ -48,5 +48,55 @@
   form.addEventListener("input",()=>{result.textContent="";});
   form.addEventListener("reset",()=>{result.textContent="";b.open=false;});
   b.addEventListener("toggle",()=>{result.textContent="";});
+  const timerWords=en?{
+    start:"Time this measurement",stop:"Stop and fill minutes",running:"Timing started.",short:"Less than one minute. No duration was filled.",
+    filled:n=>`Filled in ${n} min.`,bad:"Elapsed time is outside the calculator’s range. Enter the duration manually."
+  }:{
+    start:"Засечь время",stop:"Остановить и заполнить минуты",running:"Отсчёт начался.",short:"Прошло меньше минуты. Время не подставлено.",
+    filled:n=>`Подставлено ${n} мин.`,bad:"Время не подходит для расчёта. Введи длительность вручную."
+  };
+  let timer=null,started=0,tick=0;
+  const timerControls=new Map(panels.map(panel=>[panel,{
+    start:panel.querySelector("[data-battery-timer]"),clock:panel.querySelector("[data-battery-clock]"),status:panel.querySelector("[data-battery-timer-status]")
+  }]));
+  function clockLabel(ms){
+    const sec=Math.max(0,Math.floor(ms/1000));
+    return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+  }
+  function showTimer(){
+    if(timer)timerControls.get(timer).clock.textContent=clockLabel(Date.now()-started);
+  }
+  function finishTimer(save){
+    if(!timer)return;
+    const panel=timer,controls=timerControls.get(panel),elapsed=Date.now()-started;
+    window.clearInterval(tick);timer=null;tick=0;
+    for(const entry of timerControls.values()){entry.start.disabled=false;entry.start.textContent=timerWords.start;}
+    if(!save)return;
+    const whole=Math.floor(elapsed/60000);
+    controls.clock.textContent=clockLabel(elapsed);
+    if(elapsed<0||whole>4320){controls.status.textContent=timerWords.bad;return;}
+    if(whole<1){controls.status.textContent=timerWords.short;return;}
+    panel.querySelector("[data-battery-duration]").value=String(whole);
+    controls.status.textContent=timerWords.filled(whole);
+    result.textContent="";
+  }
+  for(const [panel,controls] of timerControls){
+    controls.start.addEventListener("click",()=>{
+      if(timer===panel){finishTimer(true);return;}
+      if(timer)return;
+      timer=panel;started=Date.now();
+      for(const [other,entry] of timerControls){entry.start.disabled=other!==panel;}
+      controls.start.textContent=timerWords.stop;controls.status.textContent=timerWords.running;
+      showTimer();tick=window.setInterval(showTimer,1000);
+    });
+  }
+  form.addEventListener("reset",()=>{
+    finishTimer(false);
+    for(const entry of timerControls.values()){entry.status.textContent="";entry.clock.textContent="0:00";}
+  });
+  window.addEventListener("pagehide",()=>{
+    finishTimer(false);
+    for(const entry of timerControls.values()){entry.status.textContent="";entry.clock.textContent="0:00";}
+  });
   form.hidden=false;
 })();

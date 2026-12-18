@@ -10,3 +10,9 @@
 .battery-page p.battery-result{padding:.75rem .85rem;border:1px solid var(--prep-stroke);border-radius:.7rem;background:var(--prep-mark);color:var(--prep-ink)!important;white-space:pre-line}
 .battery-result:empty{display:none!important}
 .battery-links{margin-block:1rem}
+
+.battery-timer{align-items:center}
+.battery-timer span{min-width:3.2em;font:650 1em ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.battery-page .battery-timer-note{font-size:.87em;margin-block-start:.45rem}
+.battery-panel [data-battery-timer-status]:empty{display:none!important}
+.battery-timer button[disabled]{opacity:.65;cursor:default}
