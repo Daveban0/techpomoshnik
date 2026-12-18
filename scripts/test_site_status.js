@@ -47,7 +47,8 @@ const step=()=>new Promise(setImmediate);
   assert.equal(d.querySelector("[data-site-build] a").href,"https://github.com/Daveban0/techpomoshnik/releases/latest");
   assert.ok(d.querySelector("[data-site-build] a[href='#whats-new']"));
   assert.deepEqual([...d.querySelectorAll("#whats-new a")].map(e=>e.getAttribute("href")),
-    ["connection-help.html","diagnostics.html#camera-test","diagnostics.html#mic-test","guide-79.html","privacy.html#guide-backup"]);
+    ["index.html#install-options","index.html#first-checks","connection-help.html","diagnostics.html#camera-test","diagnostics.html#mic-test","guide-79.html","privacy.html#guide-backup"]);
+  assert.ok(d.querySelector('#whats-new a[href="index.html#install-options"]').closest('.hero-web-offline'));
   w.close();
  }
  console.log("Site status reads bounded build metadata, never checks automatically and does not reload or touch local storage.");
