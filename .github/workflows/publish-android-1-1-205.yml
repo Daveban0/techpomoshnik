@@ -1,0 +1,116 @@
+name: Verify and publish Android 1.1.205
+on:
+  push:
+    branches:
+      - release/android-v1.1.205
+    paths:
+      - .github/workflows/publish-android-1-1-205.yml
+permissions:
+  contents: read
+concurrency:
+  group: public-android-v1.1.205
+  cancel-in-progress: false
+env:
+  GH_REPO: Daveban0/techpomoshnik
+  SOURCE: 1c3f118f16baf24806dfdb945f0dd9448571b7ce
+  ARTIFACT: "17216363968"
+  ZIP_SHA: f65aa505947cdd61f1a94b71889852e0c219288571768f01f73c9827ff17c49a
+  APK_SHA: 74179e2163e3f453162e544bb30a8a5e203ef91b0d8883e4de8bf5f35aaa453b
+  SIGNER: 0e50fc0b503792b0082e902a1a6f2b0a1bca6093f829a886ab242a606593e4fd
+jobs:
+  verify:
+    name: Verify the exact offline build
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Fetch and verify the exact APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT" --jq .workflow_run.head_sha | grep -Fx "$SOURCE"
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT/zip" > artifact.zip
+          printf '%s  artifact.zip\n' "$ZIP_SHA" | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' "$APK_SHA" | sha256sum --check
+      - name: Verify APK signature and identity
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          TOOLS="$SDK/build-tools/35.0.0"
+          if ! test -x "$TOOLS/apksigner"; then "$SDK/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"; fi
+          "$TOOLS/apksigner" verify --verbose --print-certs TechPomoshnik.apk > signing.txt
+          grep -Fx "Verified using v2 scheme (APK Signature Scheme v2): true" signing.txt
+          grep -Fx "Signer #1 certificate SHA-256 digest: $SIGNER" signing.txt
+          test "$SIGNER" != '7269170cd903576571e1d1294371f3d38644cb7635d20d50a58b054a6f172d33'
+          "$TOOLS/aapt2" dump badging TechPomoshnik.apk > apk-manifest.txt
+          grep -F "package: name='no.techpomoshnik.app' versionCode='205' versionName='1.1.205'" apk-manifest.txt
+      - name: Test browsing and both languages without network on Android 14
+        env:
+          CHECK_GUIDE_BROWSING: "1"
+        run: bash android-app/qa/run_native_readability.sh TechPomoshnik.apk 1.1.205
+      - name: Retain synthetic Android test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-205-offline-proof
+          path: |
+            visual-proof/
+            signing.txt
+            apk-manifest.txt
+          retention-days: 7
+          if-no-files-found: warn
+  publish:
+    name: Publish the verified fresh-install APK
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Confirm live website, recheck APK digest, publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha | grep -Fx "$SOURCE"
+          test "$(gh release view --repo "$GH_REPO" --json tagName --jq .tagName)" = 'android-v1.1.201'
+          while read -r hash path; do
+            ok=0
+            for attempt in 1 2 3; do
+              if curl -fsSL --max-time 12 -H 'Cache-Control: no-cache' "https://daveban0.github.io/techpomoshnik/${path}?verify=$SOURCE-$attempt" > live-file &&
+                printf '%s  live-file\n' "$hash" | sha256sum --check; then ok=1; break; fi
+              sleep 5
+            done
+            test "$ok" = 1
+          done <<'LIVE'
+          185bb8e0c594cd33f89d41400a9130aa35f3860ed16fabe67086638c0227871d ./
+          4f554b4085a4f35890dc7fd199cbf828ffb275b88e48124368e20bedfc0272e2 en/
+          3edfac4443d438c498ba10ffc2a9aa7c1b8c30aedf704700a093f30299c7ce90 smart-search.js
+          92f62d38c805d341a9cf2d61cd1faea7eb3e9aa87bac6f7a5a501d8340c3865b site.css
+          25d777dda6d7357079524cd839886e98b1430701abf310be0034422e45b0e8e8 service-worker.js
+          7917f0f59e9e741feee59f3be426a477314ba5311424d9a7bedc4f8fd118b1f5 windows-errors.js
+          fd238218a54ee8be5a5d5560347f08616cc71775baaea1e786655d0264a7a68f diagnostics.html
+          3457f5c10b17272a7a6a2efbf5029db98abe43a10a2a77d09fbcfa5e499d240e en/diagnostics.html
+          LIVE
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT" --jq .workflow_run.head_sha | grep -Fx "$SOURCE"
+          gh api "repos/$GH_REPO/actions/artifacts/$ARTIFACT/zip" > artifact.zip
+          printf '%s  artifact.zip\n' "$ZIP_SHA" | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' "$APK_SHA" | sha256sum --check
+          cat > notes.md <<'END'
+          Android приведён к опубликованному сайту. В поиске открываются карточки известных кодов Windows Update, в тесте экрана есть подсказки для других проблем. Обе доработки проверены без сети на Android 14 на русском и английском.
+
+          **Новая установка, не обновление поверх 1.1.201.** Подпись отличается. Перед удалением старой версии сохрани резервную копию вне приложения: «Ещё → Резервная копия». Чтобы перенести записи, отметь «Включить журнал проблем». После установки импортируй копию.
+          END
+          printf '\nSHA-256 файла: %s\n' "$APK_SHA" >> notes.md
+          gh release create android-v1.1.205 TechPomoshnik.apk --repo "$GH_REPO" --target "$SOURCE" --title 'Техпомощник 1.1.205 для Android' --notes-file notes.md --latest
+          gh release view android-v1.1.205 --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
