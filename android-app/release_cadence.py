@@ -7,7 +7,7 @@ import re
 import subprocess
 from pathlib import Path
 
-START = "dc36a50ae950dd91edae3adacf4fc18ace4b4120"
+START = "776a2b6034a1b48e29cbff59c94e43ebccf0ddbf"  # Source of verified public APK 1.1.147.
 BATCH = 3
 WEB_PAGE = re.compile(r"(?:en/)?[^/]+\.html\Z")
 WEB_ASSET = re.compile(r"[^/]+\.(?:css|js|webmanifest|ico)\Z|icons/[^/]+\.(?:png|svg|webp)\Z")
@@ -44,8 +44,8 @@ def main() -> None:
     print()
     print(f"- Website updates this cycle: **{count}** (target: {BATCH}).")
     print(f"- Release review: **{'due' if count >= BATCH else 'not yet due'}**.")
-    print("- Public release is paused until a stable signing key and an in-place update are verified.")
-    print("- The build artifact is for testing only.")
+    print("- Publish separately after review. If the certificate differs, label the APK for a fresh installation and warn about local data loss.")
+    print("- A workflow artifact is not a public release.")
 
 
 if __name__ == "__main__":
