@@ -101,16 +101,27 @@ const proof={local:[],media:{}};
 try {
   assert.doesNotMatch(adb("shell","dumpsys","package","no.techpomoshnik.app"),/android\.permission\.INTERNET/,"The installation still cannot send media or make network requests");
   for (const [prefix, lang] of [["","ru"],["en/","en"]]){
-    await move(prefix+"index.html#first-checks","document.querySelectorAll('#first-checks details').length===6");
+    await move(prefix+"index.html#first-checks","document.querySelectorAll('#first-checks details').length===8");
     const localShortcut=await evalWeb(`(()=>{
       const first=document.querySelector('#first-checks details');
       first.querySelector('summary').click();
       const link=first.querySelector('a');
       return {open:first.open, path:link.getAttribute('href'), options:document.querySelectorAll('#first-checks details').length};
     })()`);
-    assert.deepEqual(localShortcut,{open:true,path:"connection-help.html#wifi-android",options:6});
+    assert.deepEqual(localShortcut,{open:true,path:"connection-help.html#wifi-android",options:8});
     await evalWeb("document.querySelector('#first-checks details a').click();null");
     await expectWeb("location.hash==='#wifi-android' && document.querySelector('[data-connection-card=wifi-android]')?.hidden===false && document.querySelectorAll('[data-connection-card]:not([hidden])').length===1","First safe check did not reach the exact local plan");
+    await move(prefix+"index.html#first-checks","document.querySelector('#first-checks details a[href^=guide-06]')");
+    await evalWeb(`(()=>{
+      const a=document.querySelector('#first-checks details a[href="guide-06.html#interpret-result"]');
+      a.closest("details").querySelector("summary").click();
+      a.click();
+    })()`);
+    await expectWeb("location.hash==='#interpret-result' && document.querySelectorAll('#interpret-result li').length===3","Sound instructions were not reachable from the offline home screen");
+    for(const [route,id] of [["diagnostics.html","choose-check"],["devices.html","check-compatibility"],["apps.html","before-install"]]){
+      await move(prefix+route,"document.querySelectorAll('#"+id+" li').length===3");
+      assert.equal(await evalWeb("document.documentElement.lang"),lang);
+    }
     await move(prefix+"connection-help.html#wifi","document.querySelector('[data-connection-question=wifi]')?.hidden===false");
     const checklist=await evalWeb(`(()=>{
       const question=document.querySelector('[data-connection-question=wifi]');

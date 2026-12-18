@@ -79,7 +79,7 @@ async function main(){
         await page.emulateMediaFeatures([{name:"prefers-color-scheme",value:theme},{name:"prefers-reduced-motion",value:"reduce"}]);
         await page.goto(base+locale+"index.html#first-checks",{waitUntil:"load"});
         const area=await page.$eval(".first-checks-grid",grid=>({count:grid.children.length,width:document.documentElement.scrollWidth,viewport:innerWidth}));
-        assert.equal(area.count,6);assert.equal(area.width,area.viewport,"No mobile overflow from the quick start cards");
+        assert.equal(area.count,8);assert.equal(area.width,area.viewport,"No mobile overflow from the quick start cards");
         const item=".first-checks details:first-child";
         await page.click(item+" summary");
         await page.waitForSelector(item+" .first-checks-body",{visible:true});
