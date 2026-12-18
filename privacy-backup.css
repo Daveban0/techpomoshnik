@@ -15,3 +15,9 @@ html[data-theme="dark"] .guide-backup button:focus-visible,html[data-theme="dark
 .guide-backup [data-backup-file]{box-sizing:border-box;max-width:100%;margin-block:4px 8px;display:block;font:inherit}
 .guide-backup [data-backup-file]::file-selector-button{min-height:44px;font:inherit}
 .guide-backup [data-backup-download]{margin-block-start:5px}
+
+.guide-migration{scroll-margin-top:5rem;border-inline-start:3px solid #4774c0;background:#eaf1ff;padding:.8rem 1rem;margin:1.1rem 0;border-radius:6px}
+.guide-migration h3,.guide-migration p:last-child{margin:0}
+.guide-migration ol{padding-inline-start:1.4rem}
+.guide-migration li+li{margin-block-start:.4rem}
+html[data-theme="dark"] .guide-migration{background:#1b2b48;border-color:#94b6ed}
