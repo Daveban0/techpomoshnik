@@ -182,6 +182,7 @@
     39: ["Windows", "deleted-file"], 40: ["watch", "watch-notifications"], 41: ["watch", "watch-transfer"],
     42: ["watch", "watch-battery"], 43: ["watch", "watch-update"], 45: ["watch", "watch-sync"],
     52: ["Windows", "external-display"], 53: ["watch", "watch-charging"],
+    57: ["Windows", "pc-bluetooth-audio"],
     58: ["Android", "android-touch"],
   };
   const diagnostic = diagnosticByGuide[currentId];
