@@ -51,7 +51,7 @@ assert.equal(rank(diagnosticRu, "зарядка", "", "ru")[0]?.id, "charging", 
 assert.equal(rank(diagnosticRu, "второй экран", "", "ru")[0]?.id, "monitor", "display aliases find the external monitor flow");
 assert.equal(rank(diagnosticEn, "wont charge", "", "en")[0]?.id, "charging", "English charging aliases find the new phone charging flow");
 assert.equal(rank(diagnosticEn, "second screen", "", "en")[0]?.id, "monitor", "English display aliases find the external monitor flow");
-const homepageMatch = fs.readFileSync("en/index.html", "utf8").match(/const items=(\[[\s\S]*?\]);\s*const suggestions/);
+const homepageMatch = fs.readFileSync("en/index.html", "utf8").match(/const items=(\[[\s\S]*?\]);\s*window\.guideResumeTitles/);
 assert.ok(homepageMatch, "English homepage guide catalogue exists");
 const homepageGuides = JSON.parse(homepageMatch[1]);
 const exactTitleResults = rank(homepageGuides, "Restore a file from the Windows Recycle Bin", "All", "en");

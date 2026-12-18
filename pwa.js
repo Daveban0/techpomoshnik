@@ -45,6 +45,7 @@
         partial: (cached, total) => `Saved ${cached} of ${total} pages. Reconnect and try again to download the remaining pages.`,
         unavailable: "Offline saving is not available in this browser. Install the site or open pages while online.",
         connection: "Connect to the internet before downloading the offline library.",
+        busy: "An offline pack is downloading in another tab. Finish it there or try again in a moment.",
         failed: "The download could not start. Reload the page and try again.",
         timeout: "The download is taking too long. Check your connection and try again.",
         remove: "Remove selected offline pack",
@@ -63,6 +64,7 @@
         partial: (cached, total) => `Сохранено ${cached} из ${total} страниц. Подключись к интернету и повтори загрузку недостающих страниц.`,
         unavailable: "Этот браузер не поддерживает офлайн-загрузку. Установи сайт или открывай страницы при подключении к интернету.",
         connection: "Для загрузки библиотеки подключись к интернету.",
+        busy: "В другой вкладке загружается офлайн-пакет. Дождись окончания или останови загрузку в той вкладке.",
         failed: "Не удалось начать загрузку. Обнови страницу и попробуй снова.",
         timeout: "Загрузка выполняется слишком долго. Проверь подключение и попробуй снова.",
         remove: "Удалить выбранный офлайн-пакет",
@@ -462,6 +464,7 @@
               : data.failed ? offlineMessages.partial(data.cached, data.total) : offlineMessages.complete(data.cached, data.total);
             finish(message);
           }
+          if (data.type === "offline-guides-busy") finish(offlineMessages.busy);
           if (data.type === "offline-guides-error") finish(offlineMessages.failed);
         };
         worker.postMessage({ type: "CACHE_OFFLINE_GUIDES", language }, [channel.port2]);
@@ -514,6 +517,7 @@
         channel.port1.onmessage = event => {
           const data = event.data || {};
           if (data.type === "offline-guides-cleared") finish(data.removed ? offlineMessages.removed(data.removed) : offlineMessages.none, true);
+          if (data.type === "offline-guides-busy") finish(offlineMessages.busy);
           if (data.type === "offline-guides-error") finish(offlineMessages.clearFailed);
         };
         timeout = window.setTimeout(() => finish(offlineMessages.timeout), 30000);
@@ -559,9 +563,20 @@
     if (manifest) {
       const scope = new URL("./", manifest.href);
       const worker = new URL("service-worker.js", scope);
+      const localFile=location.pathname.startsWith(scope.pathname)?location.pathname.slice(scope.pathname.length):"";
+      let warmed=false;
+      const warmCurrentPage=()=>{
+        const controller=navigator.serviceWorker.controller;
+        if(warmed||!controller||!localFile.endsWith(".html")||navigator.onLine===false)return;
+        warmed=true;
+        // Send only the page's public path. The worker only warms known local pages.
+        controller.postMessage({type:"WARM_VISITED_PAGE",file:localFile});
+      };
       window.addEventListener("load", () => {
+        navigator.serviceWorker.addEventListener?.("controllerchange",warmCurrentPage);
         navigator.serviceWorker.register(worker.href, { scope: scope.href }).then(registration => {
           refreshOfflinePack(registration.active || navigator.serviceWorker.controller);
+          warmCurrentPage();
         }).catch(() => {
           /* Offline caching is optional; keep the online site fully usable. */
         });

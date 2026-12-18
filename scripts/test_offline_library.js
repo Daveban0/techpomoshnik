@@ -39,11 +39,12 @@ async function exerciseWorker(failingPath = "") {
     if (options?.signal?.aborted) throw new Error("cancelled");
     requested.push(String(url));
     if (offline) throw new Error("offline");
-    const failed = Boolean(failingPath) && String(url).endsWith(failingPath);
+    const resource = typeof url === "string" ? url : url.url;
+    const failed = Boolean(failingPath) && resource.endsWith(failingPath);
     const status = responseStatus || (failed ? 404 : 200);
-    return { url: String(url), status, ok: status < 300, type: "basic", clone() { return this; } };
+    return { url: resource, status, ok: status < 300, type: "basic", clone() { return this; } };
   };
-  vm.runInNewContext(source, { self, caches, fetch, URL, Promise, Array, AbortController, Response });
+  vm.runInNewContext(source, { self, caches, fetch, URL, Promise, Array, AbortController, Response, setTimeout, clearTimeout });
   async function navigate(file) {
     let response;
     listeners.fetch({

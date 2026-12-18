@@ -150,6 +150,50 @@ function contextualGuideWeights(query,language){
  });
  return weights;
 }
+// Keep the catalogue index in memory only. Normalizing titles or scanning every
+// word again on each keystroke makes otherwise small searches expensive on phones.
+const indexedCards=new WeakMap();
+const preparedSynonyms=new Map();
+function synonymIndex(language){
+ if(!preparedSynonyms.has(language)){
+  preparedSynonyms.set(language,(synonymGroups[language]||[]).map(group=>({
+   aliases:group.aliases.map(normalize),terms:group.terms.map(normalize),preferred:group.preferred?.map(normalize),weight:group.weight
+  })));
+ }
+ return preparedSynonyms.get(language);
+}
+const containsPhrase=(text,phrase)=>(" "+text+" ").includes(" "+phrase+" ");
+function guideIndex(item){
+ let entry=indexedCards.get(item);
+ if(entry&&entry.originalTitle===item.title&&entry.originalDescription===item.desc&&entry.originalCategory===item.cat)return entry;
+ const title=normalize(item.title),desc=normalize(item.desc),cat=normalize(item.cat),corpus=[title,desc,cat].join(" ");
+ const titleWords=new Set(title.split(" ")),buckets=new Map();
+ for(const word of new Set(corpus.split(" "))){
+  // A misspelling can match only words within one character in length.
+  if(word.length<5)continue;
+  if(!buckets.has(word.length))buckets.set(word.length,[]);
+  buckets.get(word.length).push(word);
+ }
+ entry={originalTitle:item.title,originalDescription:item.desc,originalCategory:item.cat,title,desc,cat,corpus,aliasCorpus:normalize([item.title,item.desc,item.cat].join(" ")),titleWords,buckets,scores:new Map()};
+ indexedCards.set(item,entry);
+ return entry;
+}
+function guideTermScore(entry,term){
+ if(entry.scores.has(term))return entry.scores.get(term);
+ let best=0;
+ if(entry.titleWords.has(term))best=7;
+ else if(entry.title.includes(term))best=5;
+ else if(entry.desc.includes(term))best=3;
+ else if(entry.cat.includes(term))best=2;
+ else if(term.length>=5){
+  for(let length=term.length-1;length<=term.length+1;length++){
+   if(entry.buckets.get(length)?.some(word=>distanceOne(term,word))){best=1;break;}
+  }
+ }
+ if(entry.scores.size>=32)entry.scores.delete(entry.scores.keys().next().value);
+ entry.scores.set(term,best);
+ return best;
+}
 window.rankGuideSearch=function(items,query,category,language){
  const q=normalize(query);
  const ignored=stopWords[language]||new Set();
@@ -157,37 +201,30 @@ window.rankGuideSearch=function(items,query,category,language){
  const inCategory=item=>!category||category==="Все"||category==="All"||item.cat===category;
  if(!q)return items.filter(inCategory);
  if(q.length>=4){
-  const exactTitles=items.filter(item=>inCategory(item)&&normalize(item.title).includes(q));
+  const exactTitles=items.filter(item=>inCategory(item)&&guideIndex(item).title.includes(q));
   if(exactTitles.length)return exactTitles;
  }
- const groups=synonymGroups[language]||[];
- const containsPhrase=(text,phrase)=>(" "+text+" ").includes(" "+normalize(phrase)+" ");
- const exactAliasGroup=groups.find(group=>group.aliases.some(alias=>normalize(alias)===q));
+ const groups=synonymIndex(language);
+ const exactAliasGroup=groups.find(group=>group.aliases.includes(q));
  if(exactAliasGroup&&tokens.length<=1){
-  const aliasMatches=items.filter(item=>inCategory(item)&&exactAliasGroup.aliases.some(alias=>containsPhrase(normalize([item.title,item.desc,item.cat].join(" ")),alias)));
+  const aliasMatches=items.filter(item=>inCategory(item)&&exactAliasGroup.aliases.some(alias=>containsPhrase(guideIndex(item).aliasCorpus,alias)));
   if(aliasMatches.length)return aliasMatches;
  }
  const matches=groups.filter(group=>group.aliases.some(alias=>containsPhrase(q,alias)));
- const terms=[...new Set([...tokens,...matches.flatMap(group=>group.terms.map(normalize))])];
+ const terms=[...new Set([...tokens,...matches.flatMap(group=>group.terms)])];
  const preferred=matches.filter(group=>group.preferred?.length);
  const contexts=contextualGuideWeights(q,language);
  const minimumMatches=tokens.length>=3&&!matches.length?2:1;
  return items.map((item,index)=>{
   if(category&&category!=="Все"&&category!=="All"&&item.cat!==category)return null;
-  const title=normalize(item.title),desc=normalize(item.desc),cat=normalize(item.cat);
-  const corpus=[title,desc,cat].join(" ");
-  const titleWords=title.split(" "),corpusWords=corpus.split(" ");
+  const entry=guideIndex(item);
+  const {title,desc,corpus}=entry;
   const contextBoost=contexts.get(item.url)||0;
   let score=contextBoost+preferred.reduce((max,group)=>group.preferred.some(phrase=>containsPhrase(title,phrase))?Math.max(max,group.weight??12):max,0),matched=0;
   if(q.length>1&&title.includes(q))score+=14;
   else if(q.length>1&&desc.includes(q))score+=7;
   terms.forEach(term=>{
-   let best=0;
-   if(titleWords.includes(term))best=7;
-   else if(title.includes(term))best=5;
-   else if(desc.includes(term))best=3;
-   else if(cat.includes(term))best=2;
-   else if(corpusWords.some(word=>distanceOne(term,word)))best=1;
+   const best=guideTermScore(entry,term);
    if(best){score+=best;matched++;}
   });
   if(tokens.length>1&&tokens.every(token=>corpus.includes(token)))score+=4;

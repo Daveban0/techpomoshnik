@@ -335,9 +335,10 @@ def check_filter_accessibility() -> None:
             fail(f"{path}: dynamic diagnosis filters do not expose selected state")
         if 'focus({preventScroll:true})' not in content:
             fail(f"{path}: keyboard focus is not restored after diagnosis filtering")
-    homepage = read_text("index.html")
-    if '<dialog id="modal" aria-labelledby="mtitle" aria-describedby="mdesc">' not in homepage:
-        fail("index.html: the guide dialog needs an accessible name and description")
+    for relative in ("index.html", "en/index.html"):
+        homepage = read_text(relative)
+        if not all(f'id="{ident}"' in homepage for ident in ("grid", "guideSearchAssist", "guideAssistStatus")):
+            fail(f"{relative}: guide search needs a list and accessible status")
     if len(errors) == error_count:
         passed("Category filters expose selected state and diagnostics restore keyboard focus")
 
@@ -398,7 +399,7 @@ def check_pwa_support() -> None:
     worker = read_text("service-worker.js")
     if not re.search(r"(?m)^const CACHE_NAME = `\$\{CACHE_PREFIX\}v[1-9][0-9]*`;$", worker):
         fail("service-worker.js: missing versioned shell cache name")
-    for marker in ("OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode === \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
+    for marker in ("OFFLINE_CACHE_NAME", "skipWaiting", "clients.claim", "request.mode !== \"navigate\"", "cacheKey", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "OFFLINE_GUIDE_FILES", "CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES", "offline-guides-complete"):
         if marker not in worker:
             fail(f"service-worker.js: missing offline update/cache behavior {marker!r}")
     passed("Installable PWA supports bilingual offline library download, status and cache removal")
@@ -813,7 +814,7 @@ def check_homepages() -> None:
             fail("Russian homepage still contains generic placeholder card descriptions")
 
     en = read_text("en/index.html")
-    match = re.search(r"const items=(\[[\s\S]*?\]);\s*const suggestions=[\s\S]*?const grid", en)
+    match = re.search(r"const items=(\[[\s\S]*?\]);\s*window\.guideResumeTitles", en)
     if not match:
         fail("English homepage items array was not found")
     else:
@@ -836,9 +837,9 @@ def check_homepages() -> None:
         ("en/index.html", 'id="q"', '<form class="search" id="searchForm" role="search" aria-label="Guide search">'),
     ):
         content = read_text(path)
-        if input_id not in content or 'list="guideSuggestions"' not in content or '<datalist id="guideSuggestions">' not in content:
+        if input_id not in content or 'id="guideSearchAssist"' not in content or 'id="guideAssistList"' not in content:
             fail(f"{path}: search field is missing its guide suggestion list")
-        if 'getElementById("guideSuggestions")' not in content or "option.label" not in content:
+        if 'createGuideSearchAssist' not in content:
             fail(f"{path}: guide suggestions are not populated with titles and categories")
         if search_form not in content or 'type="submit"' not in content:
             fail(f"{path}: search control is not a semantic, working submit form")

@@ -99,6 +99,13 @@ jobs:
       - name: Check that public pages do not embed trackers or submit external forms
         run: python scripts/audit_privacy_surface.py
 
+      - name: Enforce cold-start payload budgets and test offline resilience
+        run: |
+          node scripts/test_performance_budget.js
+          node scripts/test_worker_resilience.js
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_worker_failure_browser.js
+          node scripts/benchmark_static_loopback.js
+
       - name: Test local backup JSON files
         run: node scripts/test_privacy_backup_file.js
 

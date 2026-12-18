@@ -98,7 +98,7 @@ def catalog_changes(entries):
     for item in entries:
         d=item["ru"]
         cat=STEMS[item["platform"]][0]
-        cards.append('{cat:'+q(cat)+',icon:'+q(item["icon"])+',title:'+q(d["title"])+',desc:'+q(d["description"])+',steps:'+q([title for title,_ in d["steps"]])+'}')
+        cards.append('{cat:'+q(cat)+',icon:'+q(item["icon"])+',title:'+q(d["title"])+',desc:'+q(d["description"])+'}')
     ru=ru[:a]+original+",\n"+START_MARKER+"\n"+",\n".join(cards)+"\n"+END_MARKER+ru[b:]
 
     en=text("en/index.html")
