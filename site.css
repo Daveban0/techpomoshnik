@@ -965,3 +965,10 @@ html[data-theme="dark"] .prep-home-entry{--pe-bg:#182b4b;--pe-edge:#6985b1;--pe-
 html[data-theme="dark"] .tools-home-entry{--pe-bg:#152f33;--pe-edge:#64928f;--pe-ink:#edf9f7;--pe-accent:#b9efe4}
 .tool-directory-link{margin-block:.35rem .65rem}
 .tool-directory-link a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
+
+.site-build{box-sizing:border-box;margin:1.1rem 0;padding:.85rem 1rem;border:1px solid #91a6c8;border-radius:.9rem;background:#eef4ff;color:#172840;scroll-margin-top:5rem}
+html[data-theme="dark"] .site-build{background:#1b2c47;color:#f4f7ff;border-color:#7994ba}
+.site-build h2,.site-build p{color:inherit!important}
+.site-build h2{margin-block:0 .45rem;font-size:1.16rem}
+.site-build [data-site-build-result]:empty{display:none}
+.site-build .action{min-height:44px}

@@ -11,7 +11,7 @@ function isGuideFile(path) {
 }
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
-  "index.html", "en/index.html", "prep.html", "en/prep.html", "prep.css", "prep.js", "windows-errors.html", "en/windows-errors.html", "windows-errors.css", "windows-errors.js", "battery-tools.html", "en/battery-tools.html", "battery-tools.css", "battery-tools.js", "tools.html", "en/tools.html", "tools-directory.css", "tools-directory.js", "cases.html", "en/cases.html", "file-tools.html", "en/file-tools.html", "offline.html", "en/offline.html", "offline-recovery.css", "offline-recovery.js",
+  "index.html", "en/index.html", "prep.html", "en/prep.html", "prep.css", "prep.js", "windows-errors.html", "en/windows-errors.html", "windows-errors.css", "windows-errors.js", "battery-tools.html", "en/battery-tools.html", "battery-tools.css", "battery-tools.js", "tools.html", "en/tools.html", "tools-directory.css", "tools-directory.js", "cases.html", "en/cases.html", "file-tools.html", "en/file-tools.html", "offline.html", "en/offline.html", "offline-recovery.css", "offline-recovery.js", "site-status.js",
   "android-guides.html", "windows-guides.html", "smartwatch-guides.html",
   "en/android-guides.html", "en/windows-guides.html", "en/smartwatch-guides.html",
   "contact.html", "en/contact.html", "privacy.html", "en/privacy.html",
@@ -164,6 +164,10 @@ async function managePinnedGuide(type, file, port) {
 self.addEventListener("message", event => {
   const type = event.data?.type;
   const port = event.ports && event.ports[0];
+  if(type==="GET_SITE_BUILD"){
+    port?.postMessage({type:"site-build",shell:Number(CACHE_NAME.slice(CACHE_PREFIX.length+1)),guides:GUIDE_TOTAL});
+    return;
+  }
   if (["GET_PINNED_GUIDE", "SAVE_PINNED_GUIDE", "REMOVE_PINNED_GUIDE", "LIST_PINNED_GUIDES"].includes(type)) {
     event.waitUntil(managePinnedGuide(type, event.data?.file, port));
     return;
