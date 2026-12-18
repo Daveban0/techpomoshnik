@@ -24,12 +24,12 @@ jobs:
           for attempt in $(seq 1 36); do
             head="$(gh api repos/Daveban0/techpomoshnik/git/ref/heads/main --jq .object.sha)"
             if [ "$head" = "e2e0f715e6eb9c83377d102c6ecdfcd2a5f6d373" ] &&
-               curl -fsSL --max-time 10 -H 'Cache-Control: no-cache' "https://daveban0.github.io/techpomoshnik/service-worker.js?check=242-$attempt" -o worker-live.js &&
-               grep -q '^const CACHE_NAME =.*v104' worker-live.js; then break; fi
+               curl -fsSL --max-time 10 -H 'Cache-Control: no-cache' "https://daveban0.github.io/techpomoshnik/service-worker.js?check=242-$attempt" -o "$RUNNER_TEMP/worker-live.js" &&
+               grep -q '^const CACHE_NAME =.*v104' "$RUNNER_TEMP/worker-live.js"; then break; fi
             sleep 10
           done
           test "$head" = "e2e0f715e6eb9c83377d102c6ecdfcd2a5f6d373"
-          grep -q '^const CACHE_NAME =.*v104' worker-live.js
+          grep -q '^const CACHE_NAME =.*v104' "$RUNNER_TEMP/worker-live.js"
           expected="$(gh api repos/Daveban0/techpomoshnik/releases/latest --jq 'select(.tag_name=="android-v1.1.242").assets[] | select(.name=="TechPomoshnik.apk") | .digest')"
           digest="${expected#sha256:}"
           test "$digest" = "aa83cdb8bfa36f0b3821e82e152496a67fc5a49ae52161b80d0001ea2f6aba79"
