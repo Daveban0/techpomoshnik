@@ -77,7 +77,7 @@ jobs:
             if curl -fsSL --max-time 4 http://127.0.0.1:9225/json/list -o visual-proof/webview-target.json; then break; fi
             sleep 2
           done
-          node --input-type=module <<'JS'
+          cat >"$RUNNER_TEMP/verify-webview.mjs" <<'JS'
           import fs from "node:fs";
           import assert from "node:assert/strict";
           const target = JSON.parse(fs.readFileSync("visual-proof/webview-target.json","utf8")).find(t => t.url.startsWith("https://appassets.androidplatform.net/") && t.url.endsWith("/index.html"));
@@ -107,23 +107,24 @@ jobs:
               return {label:e.innerText,fg:getComputedStyle(e).color,bg:n&&getComputedStyle(n).backgroundColor,height:e.getBoundingClientRect().height,link:e.tagName==="A"};
             })
           })`);
-          assert.equal(data.theme,"light");
+          assert.equal(data.theme,process.argv[2]);
           assert.equal(data.native,true);
           assert.equal(data.width,data.scrollWidth);
           assert.ok(data.bar>=44);
           assert.equal(data.nodes.length,6);
-          const L=value => value.match(/\\d+/g).slice(0,3).map(Number).map(v=>{const x=v/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);
+          const L=value => value.match(/[0-9]+/g).slice(0,3).map(Number).map(v=>{const x=v/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);
           for(const item of data.nodes){
             const a=L(item.fg),b=L(item.bg);
             item.ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
             assert.ok(item.ratio>=4.5, item.label);
             if(item.link) assert.ok(item.height>=44, item.label);
           }
-          fs.writeFileSync("visual-proof/native-contrast.json",JSON.stringify(data,null,2));
+          fs.writeFileSync("visual-proof/native-contrast-"+process.argv[2]+".json",JSON.stringify(data,null,2));
           console.log(JSON.stringify(data));
           await evalWeb('document.querySelector(".case-entry-point").scrollIntoView({block:"center"})');
           socket.close();
           JS
+          node "$RUNNER_TEMP/verify-webview.mjs" light
           sleep 1
           adb exec-out screencap -p >visual-proof/light-journal.png
           adb shell am force-stop no.techpomoshnik.app
@@ -131,6 +132,11 @@ jobs:
           adb shell am start -W -n no.techpomoshnik.app/.MainActivity
           sleep 6
           adb exec-out screencap -p >visual-proof/dark-top.png
+          adb forward --remove tcp:9225
+          adb forward tcp:9225 "localabstract:webview_devtools_remote_$(adb shell pidof no.techpomoshnik.app | tr -d '\r')"
+          curl -fsSL --retry 3 --retry-all-errors --max-time 5 http://127.0.0.1:9225/json/list -o visual-proof/webview-target.json
+          node "$RUNNER_TEMP/verify-webview.mjs" dark
+          rm -f visual-proof/webview-target.json
       - name: Store synthetic emulator verification
         if: always()
         uses: actions/upload-artifact@v4
