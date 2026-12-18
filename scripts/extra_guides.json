@@ -4,7 +4,7 @@
     "platform": "android",
     "icon": "🔌",
     "source": "https://support.google.com/android/answer/9064445",
-    "diagnostic": "devices.html#usb-c-data",
+    "diagnostic": "connection-help.html#usb-android",
     "related": [
       22,
       4,
@@ -94,7 +94,7 @@
     "platform": "windows",
     "icon": "🖥️",
     "source": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/how-to-use-multiple-monitors-in-windows",
-    "diagnostic": "diagnostics.html?device=Windows&issue=external-display",
+    "diagnostic": "connection-help.html#usb-monitor",
     "related": [
       18,
       38,
@@ -274,7 +274,7 @@
     "platform": "windows",
     "icon": "💾",
     "source": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/troubleshooting-disk-management",
-    "diagnostic": "devices.html#usb-c-data",
+    "diagnostic": "connection-help.html#usb-drive",
     "related": [
       37,
       31,

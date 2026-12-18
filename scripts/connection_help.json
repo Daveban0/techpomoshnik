@@ -46,6 +46,21 @@
         "bt-watch-drops",
         "bt-drops"
       ]
+    },
+    {
+      "id": "usb",
+      "ru": "USB и кабели",
+      "en": "USB and cables",
+      "prompt": {
+        "ru": "Что подключено по кабелю?",
+        "en": "What did you connect by cable?"
+      },
+      "ids": [
+        "usb-android",
+        "usb-drive",
+        "usb-monitor",
+        "usb-drops"
+      ]
     }
   ],
   "items": [
@@ -449,6 +464,130 @@
           "Try the same pair somewhere else or the same accessory on another known device. Note which change affected the dropouts."
         ],
         "avoid": "Try a comparison before resetting all Bluetooth settings."
+      }
+    },
+    {
+      "id": "usb-android",
+      "device": "android",
+      "links": [
+        "guide-51.html",
+        "guide-22.html"
+      ],
+      "source": "https://support.google.com/android/answer/9064445",
+      "ru": {
+        "label": "Телефон только заряжается",
+        "title": "Разреши передачу файлов и проверь кабель",
+        "reason": "Зарядка не доказывает, что кабель передаёт данные. На Android отдельное разрешение USB может быть скрыто, пока экран заблокирован.",
+        "steps": [
+          "Разблокируй телефон и подключи к своему компьютеру напрямую известным кабелем передачи данных, не через хаб.",
+          "На телефоне открой уведомление USB и выбери «Передача файлов». Если уведомления нет, проверь другой порт и другой кабель передачи данных.",
+          "Если появился список папок, скопируй один небольшой файл и открой копию на компьютере. Оригинал пока не удаляй."
+        ],
+        "avoid": "Не включай отладку по USB ради обычного копирования и не разрешай доступ чужому компьютеру."
+      },
+      "en": {
+        "label": "The phone only charges",
+        "title": "Allow file transfer and check the cable",
+        "reason": "Power does not prove that the cable carries data. Android’s USB choice may be unavailable while the screen is locked.",
+        "steps": [
+          "Unlock the phone and connect it straight to your own computer with a known data cable, without a hub.",
+          "Open the USB notification on Android and choose File transfer. If no notification appears, try another port and a known data cable.",
+          "If your folders appear, copy one small file and open the copy on the computer before deleting anything."
+        ],
+        "avoid": "Do not turn on USB debugging for ordinary copies or grant access to someone else’s computer."
+      }
+    },
+    {
+      "id": "usb-drive",
+      "device": "windows",
+      "links": [
+        "guide-54.html",
+        "guide-37.html"
+      ],
+      "source": "https://learn.microsoft.com/windows-server/storage/disk-management/troubleshooting-disk-management",
+      "ru": {
+        "label": "Флешки нет или Windows просит форматирование",
+        "title": "Посмотри, видит ли Windows накопитель, не записывая на него",
+        "reason": "Если Windows пишет RAW или просит форматирование, это не означает, что накопитель пуст. Сначала очень важно не менять его содержимое.",
+        "steps": [
+          "Отмени приглашение отформатировать или инициализировать накопитель. Не запускай исправление, если на нём единственная копия важных файлов.",
+          "Открой «Управление дисками» и сравни список до и после подключения исправного накопителя. Для проблемного диска запиши только его размер и статус, не подтверждая предлагаемые действия.",
+          "Если порт и кабель исправны, диск всё равно не читается, а данные важны, остановись и выбери помощь по восстановлению. Если диск издаёт необычные звуки, не подключай его снова для этой проверки."
+        ],
+        "avoid": "Не меняй разделы, не форматируй и не записывай восстановленные файлы на исходный носитель."
+      },
+      "en": {
+        "label": "A drive is missing or asks to be formatted",
+        "title": "See whether Windows detects the drive without writing to it",
+        "reason": "If Windows says RAW or offers to format a drive, that does not mean it is empty. Preserve what is already on it.",
+        "steps": [
+          "Cancel any prompt to format or initialize. Do not start a repair if this is the only copy of important files.",
+          "Use Disk Management to identify a known good drive as it is connected. For the problematic drive, note its capacity and status without accepting any proposed operation.",
+          "If the port and cable work but the files still cannot be read, stop and get recovery help if they matter. If the drive makes unusual noises, do not reconnect it for this test."
+        ],
+        "avoid": "Do not change partitions, format the drive, or write recovered files back to the original."
+      }
+    },
+    {
+      "id": "usb-monitor",
+      "device": "windows",
+      "links": [
+        "guide-52.html",
+        "guide-18.html"
+      ],
+      "source": "https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows",
+      "ru": {
+        "label": "Монитор через USB-C без изображения",
+        "title": "Сверь возможности порта, кабеля и монитора",
+        "reason": "Два одинаковых разъёма USB-C не обязательно передают видео. Зарядка от монитора или работа устройств в доке ещё не доказывает поддержку видеовыхода.",
+        "steps": [
+          "На мониторе проверь питание и выбери вход, к которому подключён кабель. Если есть рабочий прямой видеокабель, сначала исключи док.",
+          "По документации ноутбука, монитора и кабеля проверь поддержку нужного видеорежима для выбранного разъёма.",
+          "Если подключение поддерживается, попробуй заведомо подходящий кабель и в Windows проверь «Параметры → Система → Дисплей». Если доступен рабочий HDMI, сравни с ним."
+        ],
+        "avoid": "Не покупай новый переходник, пока не знаешь, умеет ли выбранный USB-C порт выводить видео."
+      },
+      "en": {
+        "label": "A USB-C monitor shows no picture",
+        "title": "Check video support on the port, cable and display",
+        "reason": "Matching USB-C connectors do not guarantee video support. Charging or working USB accessories at a dock does not prove video output works.",
+        "steps": [
+          "Check monitor power and select the input you actually plugged into. If you have a known good direct video connection, rule out the dock.",
+          "Check the manufacturer’s documentation for the required video mode on that port, cable and display.",
+          "If the connection is supported, try a suitable known good cable and check Settings → System → Display. Compare with a known good HDMI connection if one is available."
+        ],
+        "avoid": "Do not buy an adapter until you know whether the selected USB-C port supports video."
+      }
+    },
+    {
+      "id": "usb-drops",
+      "device": "windows",
+      "links": [
+        "guide-51.html",
+        "guide-54.html"
+      ],
+      "source": "https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows",
+      "ru": {
+        "label": "USB подключается и сразу пропадает",
+        "title": "Меняй по одной части, не рискуя файлами",
+        "reason": "Повторный звук подключения может указывать на кабель, разъём, питание хаба или устройство. По одному звуку причину определить нельзя.",
+        "steps": [
+          "Заверши перенос файлов и извлеки съёмный накопитель, если Windows позволяет. Не расшатывай штекер во время записи.",
+          "Подключи устройство напрямую, без удлинителя и хаба. С тем же устройством поменяй только порт, затем только кабель, и сравни, удерживается ли подключение.",
+          "Если проблема повторяется только с одним устройством, запиши модель и сообщение Windows. При нагреве, повреждении или запахе отключи питание и прекрати проверку."
+        ],
+        "avoid": "Не меняй драйверы пакетами и не повторяй перенос важных файлов через соединение, которое обрывается."
+      },
+      "en": {
+        "label": "USB connects and keeps dropping",
+        "title": "Change one part at a time without risking files",
+        "reason": "Repeated connection sounds can come from the cable, port, hub power or device. A sound alone does not identify the cause.",
+        "steps": [
+          "Stop file transfers and eject removable storage if Windows offers that option. Do not wiggle a connector during a write.",
+          "Connect directly without a hub or extension. With the same device, try changing only the port and then only the cable. Compare whether it stays connected.",
+          "If only one device behaves this way, record its model and any Windows message. If there is damage, unusual heat or a smell, unplug and stop."
+        ],
+        "avoid": "Do not install bulk driver packs or repeatedly transfer important files through an unstable link."
       }
     }
   ]

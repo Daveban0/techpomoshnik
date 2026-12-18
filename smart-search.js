@@ -265,6 +265,14 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"connection-help.html#usb",
+  ru:{title:"Проверка USB и кабелей",desc:"Начни с безопасной проверки телефона, флешки или USB-C монитора.",
+      terms:/^(?:usb|юсб|кабел[а-я]*|провод[а-я]*)$/u,
+      require:/^(?:диагност[а-я]*|помощник[а-я]*|провер[а-я]*)$/u,
+      skip:/^(?:arduino|esp32|esp8266|ардуин[а-я]*|скорост[а-я]*|врем[а-я]*|sha256)$/u},
+  en:{title:"USB and cable checks",desc:"Start with safe checks for a phone, drive or USB-C display.",
+      terms:/^(?:usb|cables?|wired)$/u,require:/^(?:diagnose|diagnostic|helper|test|checks?)$/u,
+      skip:/^(?:arduino|esp32|esp8266|speed|time|sha256)$/u}},
  {url:"board-help.html",
   ru:{title:"Разбор ошибки Arduino или ESP",desc:"Определи, где остановилась загрузка: сборка, COM-порт, модель платы или передача.",
       terms:/^(?:arduino|arduina|\u0430\u0440\u0434\u0443\u0438\u043d[а-я]*|esp(?:32|8266)|esptool)$/u,
