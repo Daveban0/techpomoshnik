@@ -95,3 +95,28 @@ for (const [locale, catalog, queries] of [
 assert.equal(rank(homepageGuides, "filter bubble", "All", "en").length, 0,
   "An LTE alias cannot match part of an unrelated word");
 console.log("Real homepage queries rank the intended guides for typos, natural wording, and contractions.");
+
+const contextualQueries = {
+ ru: [
+  ["windows не работает звук", "06"], ["на ноуте не работает вай фай", "56"],
+  ["наушники виндовс подключились но звука нет", "57"], ["не хватает места на пк", "34"],
+  ["экран телефона не слушается", "58"], ["на часах пропали уведомления", "08"],
+  ["не грузится плеймаркет", "61"], ["по кабелю телефон только заряжается", "51"]
+ ],
+ en: [
+  ["windows no audio output", "06"], ["laptop wifi vanished", "56"],
+  ["windows sees my bluetooth headphones but no sound", "57"], ["windows low disk space", "34"],
+  ["phone touchscreen is unresponsive", "58"], ["my watch stopped getting notifications", "08"],
+  ["play store spinning forever", "61"], ["phone connects to PC only to charge", "51"]
+ ]
+};
+for (const [locale, catalog, other] of [["ru",ruCatalog,"Безопасность"],["en",homepageGuides,"Safety"]]) {
+ for (const [query, id] of contextualQueries[locale]) {
+  const expected="guide-"+id+".html";
+  assert.equal(rank(catalog,query,"",locale)[0]?.url,expected,query);
+  assert.ok(!rank(catalog,query,other,locale).some(item=>item.url===expected),"Still respect a selected category");
+ }
+}
+assert.equal(rank(homepageGuides,"watch notifications text is too small","All","en")[0]?.url,"guide-73.html");
+assert.equal(rank(ruCatalog,"на часах трудно читать уведомления","Все","ru")[0]?.url,"guide-73.html");
+console.log("Sixteen natural queries prioritize the right device and symptom in both languages.");

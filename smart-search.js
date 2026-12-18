@@ -111,6 +111,33 @@ function distanceOne(a,b){
  }
  return edits+(i<a.length||j<b.length?1:0)<=1;
 }
+// Promote a precise guide only when the query includes both sides of a
+// common symptom (for example: a Windows device AND missing audio).
+const guideIntents=[
+ ["57", [/(?:^| )(?:наушник|гарнитур)[а-я]*(?: |$)/u, /\b(?:windows|bluetooth)\b|(?:винд|блюту)[а-я]*/u, /звук[а-я]*|тишин[а-я]*/u, /подключ[а-я]*|сопряж[а-я]*/u],
+        [/\b(?:headphones|headset|earbuds)\b/u,/\b(?:windows|bluetooth)\b/u,/\b(?:sound|audio|silent)\b/u,/\b(?:connect\w*|pair\w*|sees)\b/u]],
+ ["51", [/телефон[а-я]*|\bandroid\b/u, /(?:\busb\b|кабел[а-я]*|компьютер[а-я]*|(?:^| )пк(?: |$))/u, /только заряжа[а-я]*|передач[а-я]* файлов|не видит/u],
+        [/\b(?:android|phone)\b/u,/\b(?:usb|cable|pc|computer)\b/u,/\b(?:only (?:to )?charg\w*|file transfer|doesnt see|wont recognize)\b/u]],
+ ["06", [/(?:^| )(?:windows|винд[а-я]*|пк|ноут[а-я]*|комп(?:ьютер)?[а-я]*)(?: |$)/u,/звук[а-я]*|аудио/u,/не работа[а-я]*|нет|пропал[а-я]*|не слыш[а-я]*/u],
+        [/\b(?:windows|pc|computer|laptop)\b/u,/\b(?:audio|sound)\b/u,/\b(?:no|missing|gone|wont|not|doesnt)\b/u]],
+ ["56", [/(?:^| )(?:ноут[а-я]*|комп(?:ьютер)?[а-я]*|пк|винд[а-я]*|windows)(?: |$)/u,/(?:^| )(?:wifi|вайфай|беспровод[а-я]*)(?: |$)/u,/не |нет|пропал[а-я]*|отвалил[а-я]*/u],
+        [/\b(?:laptop|computer|pc|windows)\b/u,/\b(?:wifi|wireless)\b/u,/\b(?:no|missing|vanished|gone|wont|not|doesnt|drops?)\b/u]],
+ ["34", [/(?:^| )(?:windows|винд[а-я]*|пк|ноут[а-я]*|комп(?:ьютер)?[а-я]*)(?: |$)/u,/мало места|не хватает места|память заполнен[а-я]*|диск[а-я]* заполнен[а-я]*/u],
+        [/\b(?:windows|pc|computer|laptop)\b/u,/\b(?:low disk space|out of space|storage is full|disk is full|not enough space)\b/u]],
+ ["08", [/^(?!.*(?:шрифт|мелк|отключить|настроить)).*$/u, /(?:^| )час(?:ах|ы|ов|ам)(?: |$)|\bwear os\b/u,/уведомлен[а-я]*|оповещен[а-я]*|пуш[а-я]*/u,/пропал[а-я]*|не приход[а-я]*|перестал[а-я]*|нет/u],
+        [/^(?!.*\b(?:font|text|small|size|configure|disable)\b).*$/u,/\b(?:watch|smartwatch|wear os)\b/u,/\b(?:notifications|alerts)\b/u,/\b(?:missing|no|stopped|wont|not|dont|arent)\b/u]],
+ ["61", [/плей ?маркет|\bgoogle play\b/u,/груз[а-я]*|кач[а-я]*|ожида[а-я]*|завис[а-я]*/u],
+        [/\b(?:play store|google play)\b/u,/\b(?:pend\w*|load\w*|spin\w*|download\w*|stuck)\b/u]],
+ ["58", [/экран[а-я]*|тачскрин[а-я]*|сенсор[а-я]*/u, /(?:телефон[а-я]*|смартфон[а-я]*|андроид[а-я]*|android)/u,/не слуша[а-я]*|не реагиру[а-я]*|сам нажима[а-я]*|фантомн[а-я]*/u],
+        [/\b(?:screen|touchscreen|touch)\b/u,/\b(?:android|phone)\b/u,/\b(?:unresponsive|doesnt respond|ghost touches|misses taps)\b/u]]
+];
+function contextualGuideWeights(query,language){
+ const slot=language==="en"?1:0, weights=new Map();
+ guideIntents.forEach(([id,...sets],index)=>{
+  if(sets[slot].every(condition=>condition.test(query)))weights.set("guide-"+id+".html",80-index*3);
+ });
+ return weights;
+}
 window.rankGuideSearch=function(items,query,category,language){
  const q=normalize(query);
  const ignored=stopWords[language]||new Set();
@@ -131,13 +158,15 @@ window.rankGuideSearch=function(items,query,category,language){
  const matches=groups.filter(group=>group.aliases.some(alias=>containsPhrase(q,alias)));
  const terms=[...new Set([...tokens,...matches.flatMap(group=>group.terms.map(normalize))])];
  const preferred=matches.filter(group=>group.preferred?.length);
+ const contexts=contextualGuideWeights(q,language);
  const minimumMatches=tokens.length>=3&&!matches.length?2:1;
  return items.map((item,index)=>{
   if(category&&category!=="Все"&&category!=="All"&&item.cat!==category)return null;
   const title=normalize(item.title),desc=normalize(item.desc),cat=normalize(item.cat);
   const corpus=[title,desc,cat].join(" ");
   const titleWords=title.split(" "),corpusWords=corpus.split(" ");
-  let score=preferred.reduce((max,group)=>group.preferred.some(phrase=>containsPhrase(title,phrase))?Math.max(max,group.weight??12):max,0),matched=0;
+  const contextBoost=contexts.get(item.url)||0;
+  let score=contextBoost+preferred.reduce((max,group)=>group.preferred.some(phrase=>containsPhrase(title,phrase))?Math.max(max,group.weight??12):max,0),matched=0;
   if(q.length>1&&title.includes(q))score+=14;
   else if(q.length>1&&desc.includes(q))score+=7;
   terms.forEach(term=>{
@@ -150,8 +179,8 @@ window.rankGuideSearch=function(items,query,category,language){
    if(best){score+=best;matched++;}
   });
   if(tokens.length>1&&tokens.every(token=>corpus.includes(token)))score+=4;
-  return score?{item,index,score,matched}:null;
- }).filter(result=>result&&result.matched>=minimumMatches).sort((a,b)=>b.score-a.score||b.matched-a.matched||a.index-b.index).map(result=>result.item);
+  return score?{item,index,score,matched,contextBoost}:null;
+ }).filter(result=>result&&(result.contextBoost||result.matched>=minimumMatches)).sort((a,b)=>b.score-a.score||b.matched-a.matched||a.index-b.index).map(result=>result.item);
 };
 const latinKeys="qwertyuiop[]asdfghjkl;'zxcvbnm,.`";
 const cyrillicKeys="йцукенгшщзхъфывапролджэячсмитьбюё";
@@ -367,7 +396,12 @@ window.createGuideSearchAssist=function({input,items,language,apply}){
   if(tools.length||matches.length){
    panel.hidden=false;
    announce(en?"Quick results":"Быстрые результаты");
-   for(const guide of [...tools.slice(0,2),...matches].slice(0,3)){
+   const lead=matches[0], context=lead&&contextualGuideWeights(normalize(query),language).has(lead.url);
+   const asksForTest=/(?:^| )(?:тест[а-я]*|провер[а-я]*|tests?|check)(?: |$)/u.test(normalize(query));
+   const quick=context&&!asksForTest
+    ? [lead,...tools.slice(0,2),...matches.slice(1)]
+    : [...tools.slice(0,2),...matches];
+   for(const guide of quick.slice(0,3)){
     const row=document.createElement("li"),link=document.createElement("a");
     link.href=guide.url;
     link.textContent=guide.title;
