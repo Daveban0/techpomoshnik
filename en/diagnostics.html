@@ -97,7 +97,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <nav class="diagnostic-tools" id="quick-checks" aria-labelledby="quick-checks-title">
   <h2 id="quick-checks-title">Quick checks</h2>
   <div class="diagnostic-jumps">
-    <a href="#screen-test">Display</a>
+    <a href="#screen-test">Display</a><a href="#frame-test">Motion</a>
     <a href="#input-test">Touchscreen and mouse</a>
     <a href="#mic-test">Microphone</a>
     <a href="#camera-test">Camera</a>
@@ -185,6 +185,23 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <p class="count" id="done-copy-status" role="status"></p></div>
 <div id="done-manual" hidden><label for="done-text">Result for manual copying</label><textarea id="done-text" rows="6" readonly spellcheck="false"></textarea></div>
 <div class="actions diagnostic-resolution-actions"><button class="action primary" id="done-restart" type="button">Start over</button><button class="action" id="done-back" type="button">Return to the checks</button></div></div></section>
+</section>
+<section class="panel frame-check" id="frame-test" data-frame-check aria-labelledby="frame-test-title">
+<h2 id="frame-test-title">Browser motion check</h2><p>See how evenly the browser schedules frames over three seconds. This does not measure screen refresh rate or diagnose hardware faults: browser settings, energy use and other work can change the result.</p>
+<p data-frame-unavailable>This check needs a browser with animation frame support.</p>
+<div data-frame-controls hidden>
+<span class="frame-controls"><button class="action primary" data-frame-start type="button">Start measurement</button>
+<button class="action" data-frame-stop type="button" hidden>Stop</button>
+<label class="frame-motion"><input type="checkbox" data-frame-motion checked> Show motion during the measurement</label></span>
+<div class="frame-track" data-frame-track aria-hidden="true" hidden>
+  <div class="frame-track-guides"></div><div class="frame-lane" data-frame-lane><i class="frame-light"></i></div>
+</div>
+<p class="count" data-frame-status role="status"></p>
+<dl class="frame-metrics" data-frame-metrics hidden>
+ <div><dt>Approx. frames per second</dt><dd data-frame-fps>—</dd></div><div><dt>Typical interval, ms</dt><dd data-frame-median>—</dd></div>
+ <div><dt>Longest interval, ms</dt><dd data-frame-longest>—</dd></div><div><dt data-frame-threshold>Long intervals</dt><dd data-frame-slow>—</dd></div>
+</dl>
+</div><p>For a comparison, run it again on the same device with other tabs closed. Results are not sent anywhere.</p>
 </section>
 <section class="panel mic-check" id="mic-test" data-mic-check aria-labelledby="mic-test-title">
   <h2 id="mic-test-title">Microphone test</h2>
@@ -518,5 +535,6 @@ if(focusRestored)window.addEventListener("load",()=>{
 },{once:true});
 </script>
 <script src="../screen-check.js" defer></script>
+<script src="../frame-check.js" defer></script>
 <script src="../input-check.js" defer></script>
 </body></html>

@@ -126,6 +126,12 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"diagnostics.html#frame-test",
+  ru:{title:"Проверка плавности в браузере",desc:"Сравни частоту и интервалы кадров браузера, без замера частоты самого экрана.",
+      terms:/^(?:fps|фпс|герцовк[а-я]*|плавност[а-я]*|кадр[а-я]*)$/u,
+      skip:/^(?:видео|съемк[а-я]*|запис[а-я]*|игр[а-я]*|монт[а-я]*|редактир[а-я]*)$/u},
+  en:{title:"Browser motion check",desc:"Compare browser frame timing; this does not measure display refresh rate.",
+      terms:/^(?:fps|stutter(?:ing)?|smoothness)$/u,skip:/^(?:games?|gaming|videos?|record\w*|edit\w*)$/u}},
  {url:"diagnostics.html?device=Windows&issue=external-display",
   ru:{title:"Диагностика внешнего монитора",desc:"Проверь вход, кабель и настройки второго экрана.",
       terms:/^монитор[а-я]*$/u,require:/^(?:внешн|втор|черн|показыв|изображ|подключ)[а-я]*$/u},

@@ -59,7 +59,8 @@ for (const locale of ["", "en/"]) {
     [en ? "keyboard test" : "проверить клавиатуру", "guide-38.html#keyboard-test"],
     [en ? "speaker test" : "нет звука", "guide-06.html#sound-check"],
     [en ? "test webcam" : "проверка камеры", "diagnostics.html#camera-test"],
-    [en ? "Wi-Fi connection" : "не работает вайфай", "diagnostics.html#network-test"]
+    [en ? "Wi-Fi connection" : "не работает вайфай", "diagnostics.html#network-test"],
+    [en ? "browser FPS" : "проверка фпс", "diagnostics.html#frame-test"]
   ];
   for (const [query, href] of checks) {
     type(query);
@@ -95,7 +96,7 @@ for (const locale of ["", "en/"]) {
   }
   type("zznotfoundzz");
   assert.equal(doc.getElementById("empty").style.display, "block");
-  const [query, href] = checks[0];
+  const [query, href] = checks.find(([,link])=>link.includes("mic-test"));
   type(query);
   const filter = [...doc.querySelectorAll(".filters button")].at(-1);
   filter.click();

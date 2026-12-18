@@ -62,6 +62,9 @@ jobs:
       - name: Test diagnostic outcome and private copy
         run: node scripts/test_diagnostics_resolution.js
 
+      - name: Test browser frame timing
+        run: node scripts/test_frame_check.js
+
       - name: Test display colors and grayscale patterns
         run: node scripts/test_screen_check.js
 

@@ -97,7 +97,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <nav class="diagnostic-tools" id="quick-checks" aria-labelledby="quick-checks-title">
   <h2 id="quick-checks-title">Быстрые проверки</h2>
   <div class="diagnostic-jumps">
-    <a href="#screen-test">Экран</a>
+    <a href="#screen-test">Экран</a><a href="#frame-test">Плавность</a>
     <a href="#input-test">Тачскрин и мышь</a>
     <a href="#mic-test">Микрофон</a>
     <a href="#camera-test">Камера</a>
@@ -185,6 +185,23 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <p class="count" id="done-copy-status" role="status"></p></div>
 <div id="done-manual" hidden><label for="done-text">Итог для ручного копирования</label><textarea id="done-text" rows="6" readonly spellcheck="false"></textarea></div>
 <div class="actions diagnostic-resolution-actions"><button class="action primary" id="done-restart" type="button">Начать заново</button><button class="action" id="done-back" type="button">Снова открыть проверки</button></div></div></section>
+</section>
+<section class="panel frame-check" id="frame-test" data-frame-check aria-labelledby="frame-test-title">
+<h2 id="frame-test-title">Проверка плавности в браузере</h2><p>Оцени, насколько ровно браузер обновляет кадры за три секунды. Это не измерение частоты экрана и не диагностика поломок: результат зависит от нагрузки, энергосбережения и настроек браузера.</p>
+<p data-frame-unavailable>Нужен браузер с поддержкой анимационных кадров.</p>
+<div data-frame-controls hidden>
+<span class="frame-controls"><button class="action primary" data-frame-start type="button">Начать замер</button>
+<button class="action" data-frame-stop type="button" hidden>Остановить</button>
+<label class="frame-motion"><input type="checkbox" data-frame-motion checked> Показать движение во время замера</label></span>
+<div class="frame-track" data-frame-track aria-hidden="true" hidden>
+  <div class="frame-track-guides"></div><div class="frame-lane" data-frame-lane><i class="frame-light"></i></div>
+</div>
+<p class="count" data-frame-status role="status"></p>
+<dl class="frame-metrics" data-frame-metrics hidden>
+ <div><dt>Кадров в секунду, примерно</dt><dd data-frame-fps>—</dd></div><div><dt>Типичный интервал, мс</dt><dd data-frame-median>—</dd></div>
+ <div><dt>Самый длинный интервал, мс</dt><dd data-frame-longest>—</dd></div><div><dt data-frame-threshold>Длинные интервалы</dt><dd data-frame-slow>—</dd></div>
+</dl>
+</div><p>Для сравнения повтори замер на том же устройстве после закрытия других вкладок. Результат никуда не отправляется.</p>
 </section>
 <section class="panel mic-check" id="mic-test" data-mic-check aria-labelledby="mic-test-title">
   <h2 id="mic-test-title">Проверка микрофона</h2>
@@ -518,5 +535,6 @@ if(focusRestored)window.addEventListener("load",()=>{
 },{once:true});
 </script>
 <script src="screen-check.js" defer></script>
+<script src="frame-check.js" defer></script>
 <script src="input-check.js" defer></script>
 </body></html>
