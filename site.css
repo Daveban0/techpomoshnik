@@ -1120,3 +1120,15 @@ html[data-theme="dark"] .first-checks{--check-line:#566b8d;--check-panel:#182338
 .guide-resume-shortcut span:first-child{min-width:0;overflow-wrap:anywhere}
 
 .guide-resume-shortcut{scroll-margin-top:6rem}
+
+/* Keep guide links easy to tap on the narrow homepage, including Android WebView. */
+@media(max-width:700px){
+  #topics~#grid .card>a,
+  #new-guides li>a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    min-width:44px;
+    box-sizing:border-box;
+  }
+}

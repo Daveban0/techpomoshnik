@@ -169,6 +169,13 @@ async function auditPage(page, url, name, platform, mobile) {
   }
   if (mobile && name === "index.html") {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), await page.evaluate(() => innerWidth));
+    for (const selector of ["#grid .card > a","#new-guides li > a"]) {
+      if (selector.startsWith("#new-guides")) await page.$eval("#new-guides", details=>{details.open=true;});
+      const targets=await page.$$eval(selector, nodes=>nodes.map(e=>{const r=e.getBoundingClientRect();return Math.min(r.width,r.height);}));
+      assert.ok(targets.length&&targets.every(n=>n>=44), selector+" should provide a 44px touch target");
+      if (selector.startsWith("#new-guides")) await page.$eval("#new-guides", details=>{details.open=false;});
+    }
+
     if (platform === "apk") {
       await assertAndroidHomePairs(page);
       await page.keyboard.press("Tab");
