@@ -53,3 +53,11 @@ html[data-theme="dark"] .case-page :is(button,input,select,textarea,a):focus-vis
 .case-filter .case-search-field{grid-column:1/-1}
 .case-filter .case-filter-count{grid-column:1/-1;margin:0;font-size:.92em}
 .case-filter [data-case-filter-clear]{justify-self:start}
+
+.case-summary-options{display:grid;gap:.45rem;margin-block:.6rem 1rem}
+.case-summary-options label{display:flex;align-items:flex-start;gap:.55rem;min-height:44px;margin:0;padding:.6rem .45rem;border-radius:.45rem}
+.case-summary-options input{flex:0 0 auto;inline-size:1.16rem;block-size:1.16rem;min-height:0;margin:.12rem 0 0}
+.case-summary label[for="case-summary-text"]{display:block}
+.case-summary textarea{display:block;box-sizing:border-box;width:100%;margin:.45rem 0 0}
+.case-summary [data-case-summary-status]:empty{display:none}
+.case-summary{scroll-margin-top:5rem}

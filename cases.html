@@ -26,6 +26,15 @@
 <noscript><p>Для журнала нужен включённый JavaScript. Без него по-прежнему можно пользоваться инструкциями.</p></noscript>
 <div data-case-workspace hidden>
 <p data-case-status role="status" aria-live="polite" aria-atomic="true"></p>
+<section data-case-summary class="case-surface case-summary" aria-labelledby="case-summary-title" hidden>
+<h2 id="case-summary-title">Черновик для поддержки</h2><p id="case-summary-help">Сам сайт не отправляет этот текст. Название и заметки не включаются, пока ты их не выберешь. Перед копированием убери пароли, коды и личные данные.</p>
+<div class="case-summary-options"><label><input type="checkbox" data-case-summary-title> Включить название случая</label>
+<label><input type="checkbox" data-case-summary-details> Включить описания и проверенные шаги</label></div>
+<label for="case-summary-text">Текст сводки</label>
+<textarea id="case-summary-text" data-case-summary-text rows="7" maxlength="1600" spellcheck="false" autocomplete="off" aria-describedby="case-summary-help"></textarea>
+<div class="case-actions"><button type="button" class="case-primary" data-case-summary-copy>Скопировать текст</button><button type="button" data-case-summary-close>Закрыть черновик</button></div>
+<p data-case-summary-status role="status"></p>
+</section>
 <section data-case-editor class="case-surface" id="case-editor" aria-labelledby="case-editor-title" hidden>
 <h2 id="case-editor-title">Запись о проблеме</h2>
 <form action="#case-editor" method="get" data-case-form>

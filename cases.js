@@ -9,6 +9,7 @@
   const en = document.documentElement.lang === "en";
   const T = en ? {
     names:["Android","Windows","Smartwatch","Other"], statuses:["Not started","Checking","Solved"],
+    preview:"Draft for support", draftDevice:"Device", draftState:"Status", copied:"Draft copied.", manualCopy:"Text selected. Copy it using your browser or device.",
     noCases:"No cases yet. Add your first one to remember what you tried.", noMatch:"No cases match these filters.", shown:(visible,total)=>`Showing ${visible} of ${total} cases.`,
     edit:"Edit", deletion:"Delete", no:"Keep the case", confirm:"Delete this case for good?",
     result:"Result so far", issue:"What is happening", steps:"What you tried", added:"Case saved.", removed:"Case deleted.",
@@ -19,6 +20,7 @@
     closeDraft:"Discard unsaved edits", keepDraft:"Continue editing", discard:"Leave without saving?", unsaved:"Unsaved edits were discarded."
   } : {
     names:["Android","Windows","Умные часы","Другое"], statuses:["Не начато","Проверяю","Решено"],
+    preview:"Черновик для поддержки", draftDevice:"Устройство", draftState:"Статус", copied:"Черновик скопирован.", manualCopy:"Текст выделен. Скопируй его средствами браузера или устройства.",
     noCases:"Пока нет записей. Добавь первый случай, чтобы запомнить результаты.", noMatch:"Нет случаев с такими условиями.", shown:(visible,total)=>`Показано: ${visible} из ${total}.`,
     edit:"Изменить", deletion:"Удалить", no:"Оставить случай", confirm:"Удалить этот случай без восстановления?",
     result:"Текущий результат", issue:"Что происходит", steps:"Что уже пробовал", added:"Случай сохранён.", removed:"Случай удалён.",
@@ -41,6 +43,10 @@
   const input = Object.fromEntries(fields.map(key => [key,q(`[data-case-field="${key}"]`)]));
   const draftDefaults = {title:"",device:"other",state:"todo",observation:"",attempts:""};
   const date = new Intl.DateTimeFormat(en?"en":"ru",{year:"numeric",month:"short",day:"numeric"});
+  const preview=q("[data-case-summary]"), previewText=q("[data-case-summary-text]");
+  const previewTitle=q("[data-case-summary-title]"),previewDetails=q("[data-case-summary-details]");
+  const previewStatus=q("[data-case-summary-status]");
+  let previewEntry=null,previewOrigin=null,previewGeneration=0;
   let active = null;
   let from = add;
   let records = [];
@@ -61,6 +67,64 @@
   }
   function snapshot(record) { return JSON.stringify(record || null); }
   function currentFields() {return Object.fromEntries(fields.map(key=>[key,input[key].value.trim()]));}
+  function paintPreview(){
+    if(!previewEntry)return;
+    const entry=previewEntry;
+    const lines=[
+      T.draftDevice+": "+T.names[devices.indexOf(entry.device)],
+      T.draftState+": "+T.statuses[states.indexOf(entry.state)]
+    ];
+    if(previewTitle.checked)lines.unshift(entry.title);
+    if(previewDetails.checked){
+      if(entry.observation)lines.push("",T.issue+": "+entry.observation);
+      if(entry.attempts)lines.push("",T.steps+": "+entry.attempts);
+    }
+    previewText.value=lines.join("\n");
+    previewStatus.textContent="";
+    preview.dispatchEvent(new Event("case-summary-updated"));
+  }
+  function closePreview(moveFocus=true){
+    if(preview.hidden)return;
+    previewGeneration++;preview.hidden=true;
+    previewEntry=null;previewText.value="";previewStatus.textContent="";
+    previewTitle.checked=false;previewDetails.checked=false;
+    if(moveFocus){
+      if(previewOrigin?.isConnected)previewOrigin.focus();
+      else q("#case-list-title").focus();
+    }
+    previewOrigin=null;
+  }
+  function openPreview(entry,origin){
+    if(!editor.hidden){input.title.focus();return;}
+    const current=readFresh()?.find(item=>item.id===entry.id);
+    if(!current||snapshot(current)!==snapshot(entry)){
+      if(ready){render();status.textContent=T.stale;}
+      focusReport();
+      return;
+    }
+    closePreview(false);
+    previewOrigin=origin;previewEntry=current;
+    preview.hidden=false;paintPreview();previewText.focus();
+  }
+  previewTitle.addEventListener("change",paintPreview);
+  previewDetails.addEventListener("change",paintPreview);
+  q("[data-case-summary-close]").addEventListener("click",()=>closePreview());
+  preview.addEventListener("keydown",event=>{
+    if(event.key!=="Escape")return;
+    event.preventDefault();closePreview();
+  });
+  q("[data-case-summary-copy]").addEventListener("click",async()=>{
+    if(preview.hidden||!previewText.value.trim())return;
+    const generation=previewGeneration,value=previewText.value;
+    try{
+      if(typeof navigator.clipboard?.writeText!=="function")throw Error("clipboard unavailable");
+      await navigator.clipboard.writeText(value);
+      if(!preview.hidden&&generation===previewGeneration&&previewText.value===value)previewStatus.textContent=T.copied;
+    }catch(_){
+      if(preview.hidden||generation!==previewGeneration||previewText.value!==value)return;
+      previewText.focus();previewText.select();previewStatus.textContent=T.manualCopy;
+    }
+  });
   function render() {
     const expanded=new Set([...list.querySelectorAll("details[open]")].map(x=>x.dataset.caseEntry));
     list.replaceChildren();
@@ -92,7 +156,10 @@
       edit.setAttribute("aria-label",T.edit+": "+entry.title);
       erase.setAttribute("aria-label",T.deletion+": "+entry.title);
       confirm.append(node("p",T.confirm),keep,remove);
-      actions.append(edit,erase);
+      const share=button(T.preview,event=>openPreview(entry,event.currentTarget));
+      share.setAttribute("aria-label",T.preview+": "+entry.title);
+      share.dataset.caseSummaryOpen="";
+      actions.append(edit,erase,share);
       detail.append(actions,confirm);li.append(detail);list.append(li);
     }
     empty.hidden=list.children.length>0;
@@ -105,6 +172,7 @@
   function open(entry,origin) {
     if(!ready || (!entry&&records.length>=LIMIT)) return;
     if(!editor.hidden) {input.title.focus();return;}
+    closePreview(false);
     from=origin;
     cancelConfirm.hidden=true;
     active=entry?{id:entry.id,hash:snapshot(entry)}:{id:null,hash:null};
@@ -126,6 +194,7 @@
       render();status.textContent=T.stale;focusReport();return;
     }
     try {
+      if(previewEntry?.id===entry.id)closePreview(false);
       write(items.filter(i=>i.id!==entry.id));readFresh();render();status.textContent=T.removed;
       q("#case-list-title").focus();
     }catch(_){status.textContent=T.unavailable;focusReport();}

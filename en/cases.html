@@ -26,6 +26,15 @@
 <noscript><p>The journal needs JavaScript. You can still use the instructions without it.</p></noscript>
 <div data-case-workspace hidden>
 <p data-case-status role="status" aria-live="polite" aria-atomic="true"></p>
+<section data-case-summary class="case-surface case-summary" aria-labelledby="case-summary-title" hidden>
+<h2 id="case-summary-title">Draft for support</h2><p id="case-summary-help">This site does not send the draft. The title and notes are excluded until you select them. Remove passwords, codes and personal details before copying.</p>
+<div class="case-summary-options"><label><input type="checkbox" data-case-summary-title> Include the case title</label>
+<label><input type="checkbox" data-case-summary-details> Include observations and checks</label></div>
+<label for="case-summary-text">Summary text</label>
+<textarea id="case-summary-text" data-case-summary-text rows="7" maxlength="1600" spellcheck="false" autocomplete="off" aria-describedby="case-summary-help"></textarea>
+<div class="case-actions"><button type="button" class="case-primary" data-case-summary-copy>Copy text</button><button type="button" data-case-summary-close>Close draft</button></div>
+<p data-case-summary-status role="status"></p>
+</section>
 <section data-case-editor class="case-surface" id="case-editor" aria-labelledby="case-editor-title" hidden>
 <h2 id="case-editor-title">Case details</h2>
 <form action="#case-editor" method="get" data-case-form>
