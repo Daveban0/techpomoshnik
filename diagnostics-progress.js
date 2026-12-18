@@ -52,6 +52,16 @@
     }
   }
 
+  function restoreInitial(data, language, href) {
+    const saved = restore(data, language);
+    const shared = restoreFromURL(data, href);
+    if (!shared) return saved;
+    if (saved?.device === shared.device && saved.issueId === shared.issueId) {
+      return { ...shared, checked: saved.checked, filter: saved.filter, query: saved.query };
+    }
+    return shared;
+  }
+
   function createShareURL(href, state) {
     try {
       if (!state || !state.device || !state.issue) return "";
@@ -98,5 +108,5 @@
     }
   }
 
-  window.TechPomoshnikDiagnosticsProgress = { restore, restoreFromURL, createShareURL, createLanguageSwitchURL, save };
+  window.TechPomoshnikDiagnosticsProgress = { restore, restoreFromURL, restoreInitial, createShareURL, createLanguageSwitchURL, save };
 })();

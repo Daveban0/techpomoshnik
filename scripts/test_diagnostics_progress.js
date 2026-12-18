@@ -36,6 +36,13 @@ assert.deepEqual(Array.from(afterReload.checked), [0, 2]);
 assert.equal(loadHelper().restore(data, "en"), null, "languages use isolated tab state");
 const shared = ru.restoreFromURL(data, "https://example.test/techpomoshnik/diagnostics.html?device=Android&issue=wifi&keep=1");
 assert.equal(shared.issue.id, "wifi");
+const matchingLink = ru.restoreInitial(data, "ru", "https://example.test/diagnostics.html?device=Android&issue=wifi");
+assert.deepEqual(Array.from(matchingLink.checked), [0, 2], "opening the same scenario via its URL preserves the current tab's progress");
+const differentLink = ru.restoreInitial(data, "ru", "https://example.test/diagnostics.html?device=Android&issue=battery");
+assert.deepEqual(Array.from(differentLink.checked), [], "unrelated scenarios do not inherit checkmarks");
+assert.equal(ru.restoreInitial(data, "ru", "https://example.test/diagnostics.html?device=Android&issue=wrong").issueId,
+  "wifi", "invalid shortcuts leave current progress unchanged");
+
 assert.equal(new URL(shared.cleanUrl).searchParams.get("device"), null, "consumed deep links return a clean URL");
 assert.equal(new URL(shared.cleanUrl).searchParams.get("keep"), "1", "unrelated query parameters are preserved");
 assert.equal(ru.restoreFromURL(data, "https://example.test/diagnostics.html?device=Android&issue=missing"), null);

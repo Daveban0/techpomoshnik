@@ -294,9 +294,8 @@ const data={"Android":[{"id":"performance","category":"Performance","name":"Phon
 const devices=[{"id":"Android","icon":"📱","name":"Android","desc":"Phone, apps, network, camera and battery."},{"id":"Windows","icon":"💻","name":"Windows","desc":"PC, internet, audio, files and devices."},{"id":"Smartwatches","icon":"⌚","name":"Smartwatches","desc":"Pairing, alerts, Wear OS and syncing."}];
 const ui={"title":"Device troubleshooting","description":"Step-by-step troubleshooting for Android, Windows and smartwatches: find an issue, try safe checks and open relevant guides.","brand":"Tech Helper","switch":"Русская версия","switchHref":"../diagnostics.html","home":"Home","crumb":"Diagnostics","lead":"Choose a device and describe what is happening. Your progress is saved in this tab in case you need to reload the page.","deviceTitle":"Which device has a problem?","deviceHint":"Choose a device type. On the next step you can search for the issue by name.","issueHint":"Use search or a category filter to find the closest matching issue.","searchLabel":"Search issues","searchPlaceholder":"For example: Wi-Fi, sound, notifications…","all":"All","noResults":"No matching issues. Try another word or choose a different category.","back":"Back","restart":"Start over","stepDevice":"Device","stepIssue":"Issue","stepCheck":"Checks","checks":"Safe first checks","completed":"completed","more":"If the first checks did not help","moreHide":"Hide additional steps","stopTitle":"When to stop","safeTitle":"Safety","related":"Related guides","solved":"It is fixed","notSolved":"The checks did not help","nextTitle":"What to try next","routine":"Routine checks","caution":"Use caution","service":"Contact a service centre","doneTitle":"Glad it worked!","doneText":"Progress is saved only in this tab and is never sent to a server. Use “Start over” to clear it.","emptySearch":"No matches for this search.","footer":"This tool suggests first steps; it is not a professional diagnosis. Menu names vary by model and system version.","shareMessage":"Open this troubleshooting flow and tick off the checks you tried.","shareSent":"The link is ready in your share menu.","shareCopied":"Link copied.","shareCancelled":"Sharing cancelled.","shareManual":"Copy this link manually:","shareSummarySent":"The summary is ready in your share menu.","shareSummaryCopied":"Summary and link copied.","shareSummaryCancelled":"Summary sharing cancelled.","shareSummaryManual":"Automatic sharing is unavailable. The summary and link are shown below for you to copy.","summaryTitle":"Troubleshooting summary","summaryChecks":"First checks","summaryChecked":"Checked","summaryNotChecked":"Not checked","summaryFollowUp":"Next steps","summaryCopied":"Summary copied. It only contains the issue and check marks.","summaryManual":"Could not copy automatically. The summary is shown below; select and copy it manually.","levelTime":"Typical time",};
 function localizedCount(count,ruForms,enForms){if(document.documentElement.lang.toLowerCase().startsWith("en"))return count+" "+(count===1?enForms[0]:enForms[1]);const lastTwo=count%100,last=count%10,index=lastTwo>10&&lastTwo<20?2:last===1?0:last>=2&&last<=4?1:2;return count+" "+ruForms[index];}
-const sharedProgress=window.TechPomoshnikDiagnosticsProgress.restoreFromURL(data,window.location.href);
-if(sharedProgress&&window.history&&typeof window.history.replaceState==="function")window.history.replaceState(null,"",sharedProgress.cleanUrl);
-const savedProgress=sharedProgress||window.TechPomoshnikDiagnosticsProgress.restore(data,document.documentElement.lang);
+const savedProgress=window.TechPomoshnikDiagnosticsProgress.restoreInitial(data,document.documentElement.lang,window.location.href);
+if(savedProgress?.cleanUrl&&window.history&&typeof window.history.replaceState==="function")window.history.replaceState(null,"",savedProgress.cleanUrl);
 const state={device:savedProgress?.device||null,issue:savedProgress?.issue||null,filter:savedProgress?.filter||"",query:savedProgress?.query||"",checked:new Set(savedProgress?.checked||[])};
 const screens={device:document.getElementById("device-screen"),issues:document.getElementById("issues-screen"),detail:document.getElementById("detail-screen"),done:document.getElementById("done-screen")};
 const stageLabel=document.getElementById("stage-label"),stageCount=document.getElementById("stage-count"),progress=document.getElementById("progress"),bar=document.getElementById("bar");
@@ -321,7 +320,7 @@ function renderIssues(){
  if(!found.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=ui.emptySearch;grid.append(empty);return;}
  found.forEach(issue=>{const b=makeButton("issue-card","",()=>openIssue(issue));const title=document.createElement("strong");title.textContent=issue.name;const desc=document.createElement("span");desc.textContent=issue.desc;const meta=document.createElement("div");meta.className="issue-meta";const category=document.createElement("span");category.className="pill";category.textContent=issue.category;const time=document.createElement("span");time.className="pill";time.textContent=ui.levelTime+": "+issue.time;meta.append(category,time);b.append(title,desc,meta);grid.append(b);});
 }
-function openIssue(issue){state.issue=issue;state.checked.clear();renderDetail();transitionScreen("detail",true);}
+function openIssue(issue){if(state.issue?.id!==issue.id)state.checked.clear();state.issue=issue;renderDetail();transitionScreen("detail",true);}
 function renderDetail(){
  const issue=state.issue;
  document.getElementById("diagnostic-summary-status").hidden=true;
@@ -409,14 +408,18 @@ document.querySelectorAll("[data-quick-issue]").forEach(button=>button.addEventL
  const device=button.dataset.quickDevice;
  const issue=data[device]?.find(item=>item.id===button.dataset.quickIssue);
  if(!issue)return;
- selectDevice(device);
+ if(state.device!==device||state.issue?.id!==issue.id)selectDevice(device);
  openIssue(issue);
 }));
 renderDevices();
 let restoredScreen="device";
 if(savedProgress){
  document.getElementById("issue-search").value=state.query;
- if(state.device)renderIssues();
+ if(state.device){
+  document.getElementById("issues-title").textContent=devices.find(d=>d.id===state.device).name;
+  document.getElementById("issues-hint").textContent=ui.issueHint;
+  renderIssues();
+ }
  if(state.issue)renderDetail();
  restoredScreen=savedProgress.screen==="device"?"device":(state.issue&&savedProgress.screen==="done"?"done":(state.issue&&savedProgress.screen==="detail"?"detail":"issues"));
 }
@@ -425,8 +428,8 @@ navigation=window.TechPomoshnikDiagnosticsNavigation.create(restoredScreen,name=
  if(name==="detail"&&state.issue)renderDetail();
  showScreen(name,true);
 });
-showScreen(restoredScreen, Boolean(sharedProgress));
-if(sharedProgress)window.addEventListener("load",()=>{
+showScreen(restoredScreen, Boolean(savedProgress?.cleanUrl));
+if(savedProgress?.cleanUrl)window.addEventListener("load",()=>{
  window.requestAnimationFrame(()=>{
   const heading=document.getElementById("detail-title");
   if(document.activeElement===heading)heading.scrollIntoView?.({block:"start"});

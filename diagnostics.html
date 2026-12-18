@@ -294,9 +294,8 @@ const data={"Android":[{"id":"performance","category":"Скорость рабо
 const devices=[{"id":"Android","icon":"📱","name":"Android","desc":"Телефон, приложения, сеть, камера и батарея."},{"id":"Windows","icon":"💻","name":"Windows","desc":"Компьютер, интернет, звук, файлы и устройства."},{"id":"Умные часы","icon":"⌚","name":"Умные часы","desc":"Подключение, уведомления, Wear OS и синхронизация."}];
 const ui={"title":"Диагностика техники","description":"Пошаговая диагностика Android, Windows и умных часов: поиск проблемы, безопасные проверки и подходящие инструкции.","brand":"TechПомощник","switch":"English","switchHref":"en/diagnostics.html","home":"Главная","crumb":"Диагностика","lead":"Выбери устройство и опиши, что происходит. Выполненные проверки сохраняются в этой вкладке, если страницу придётся обновить.","deviceTitle":"С чем возникла проблема?","deviceHint":"Выбери тип устройства. На следующем шаге можно найти проблему по названию.","issueHint":"Используй поиск или фильтр, чтобы быстрее найти подходящий сценарий.","searchLabel":"Поиск проблемы","searchPlaceholder":"Например: Wi-Fi, звук, уведомления…","all":"Все","noResults":"Ничего не найдено. Попробуй другое слово или выбери другую категорию.","back":"Назад","restart":"Начать заново","stepDevice":"Устройство","stepIssue":"Проблема","stepCheck":"Проверка","checks":"Первые безопасные проверки","completed":"выполнено","more":"Если первые проверки не помогли","moreHide":"Свернуть дополнительные шаги","stopTitle":"Когда нужно остановиться","safeTitle":"Безопасность","related":"Подходящие инструкции","solved":"Проблема решена","notSolved":"Проверки не помогли","nextTitle":"Что попробовать дальше","routine":"Обычная проверка","caution":"Нужна осторожность","service":"Лучше обратиться в сервис","doneTitle":"Хорошо, что получилось!","doneText":"Прогресс хранится только в этой вкладке и не отправляется на сервер. Его можно сбросить кнопкой «Начать заново».","emptySearch":"Нет совпадений по запросу.","footer":"Диагностика предлагает первые шаги и не заменяет проверку специалистом. Названия пунктов зависят от модели и версии системы.","shareMessage":"Открой эту диагностику и отметь выполненные шаги.","shareSent":"Ссылка открыта в меню отправки.","shareCopied":"Ссылка скопирована.","shareCancelled":"Отправка отменена.","shareManual":"Скопируй ссылку вручную:","shareSummarySent":"Сводка открыта в меню отправки.","shareSummaryCopied":"Сводка и ссылка скопированы.","shareSummaryCancelled":"Отправка сводки отменена.","shareSummaryManual":"Не удалось отправить автоматически. Сводка со ссылкой показана ниже — выдели и скопируй.","summaryTitle":"Сводка диагностики","summaryChecks":"Первые проверки","summaryChecked":"Проверено","summaryNotChecked":"Не отмечено","summaryFollowUp":"Дальнейшие шаги","summaryCopied":"Сводка скопирована. Она содержит только сценарий и отметки проверок.","summaryManual":"Не удалось скопировать автоматически. Сводка показана ниже — выдели её и скопируй вручную.","levelTime":"Обычно занимает",};
 function localizedCount(count,ruForms,enForms){if(document.documentElement.lang.toLowerCase().startsWith("en"))return count+" "+(count===1?enForms[0]:enForms[1]);const lastTwo=count%100,last=count%10,index=lastTwo>10&&lastTwo<20?2:last===1?0:last>=2&&last<=4?1:2;return count+" "+ruForms[index];}
-const sharedProgress=window.TechPomoshnikDiagnosticsProgress.restoreFromURL(data,window.location.href);
-if(sharedProgress&&window.history&&typeof window.history.replaceState==="function")window.history.replaceState(null,"",sharedProgress.cleanUrl);
-const savedProgress=sharedProgress||window.TechPomoshnikDiagnosticsProgress.restore(data,document.documentElement.lang);
+const savedProgress=window.TechPomoshnikDiagnosticsProgress.restoreInitial(data,document.documentElement.lang,window.location.href);
+if(savedProgress?.cleanUrl&&window.history&&typeof window.history.replaceState==="function")window.history.replaceState(null,"",savedProgress.cleanUrl);
 const state={device:savedProgress?.device||null,issue:savedProgress?.issue||null,filter:savedProgress?.filter||"",query:savedProgress?.query||"",checked:new Set(savedProgress?.checked||[])};
 const screens={device:document.getElementById("device-screen"),issues:document.getElementById("issues-screen"),detail:document.getElementById("detail-screen"),done:document.getElementById("done-screen")};
 const stageLabel=document.getElementById("stage-label"),stageCount=document.getElementById("stage-count"),progress=document.getElementById("progress"),bar=document.getElementById("bar");
@@ -321,7 +320,7 @@ function renderIssues(){
  if(!found.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=ui.emptySearch;grid.append(empty);return;}
  found.forEach(issue=>{const b=makeButton("issue-card","",()=>openIssue(issue));const title=document.createElement("strong");title.textContent=issue.name;const desc=document.createElement("span");desc.textContent=issue.desc;const meta=document.createElement("div");meta.className="issue-meta";const category=document.createElement("span");category.className="pill";category.textContent=issue.category;const time=document.createElement("span");time.className="pill";time.textContent=ui.levelTime+": "+issue.time;meta.append(category,time);b.append(title,desc,meta);grid.append(b);});
 }
-function openIssue(issue){state.issue=issue;state.checked.clear();renderDetail();transitionScreen("detail",true);}
+function openIssue(issue){if(state.issue?.id!==issue.id)state.checked.clear();state.issue=issue;renderDetail();transitionScreen("detail",true);}
 function renderDetail(){
  const issue=state.issue;
  document.getElementById("diagnostic-summary-status").hidden=true;
@@ -409,14 +408,18 @@ document.querySelectorAll("[data-quick-issue]").forEach(button=>button.addEventL
  const device=button.dataset.quickDevice;
  const issue=data[device]?.find(item=>item.id===button.dataset.quickIssue);
  if(!issue)return;
- selectDevice(device);
+ if(state.device!==device||state.issue?.id!==issue.id)selectDevice(device);
  openIssue(issue);
 }));
 renderDevices();
 let restoredScreen="device";
 if(savedProgress){
  document.getElementById("issue-search").value=state.query;
- if(state.device)renderIssues();
+ if(state.device){
+  document.getElementById("issues-title").textContent=devices.find(d=>d.id===state.device).name;
+  document.getElementById("issues-hint").textContent=ui.issueHint;
+  renderIssues();
+ }
  if(state.issue)renderDetail();
  restoredScreen=savedProgress.screen==="device"?"device":(state.issue&&savedProgress.screen==="done"?"done":(state.issue&&savedProgress.screen==="detail"?"detail":"issues"));
 }
@@ -425,8 +428,8 @@ navigation=window.TechPomoshnikDiagnosticsNavigation.create(restoredScreen,name=
  if(name==="detail"&&state.issue)renderDetail();
  showScreen(name,true);
 });
-showScreen(restoredScreen, Boolean(sharedProgress));
-if(sharedProgress)window.addEventListener("load",()=>{
+showScreen(restoredScreen, Boolean(savedProgress?.cleanUrl));
+if(savedProgress?.cleanUrl)window.addEventListener("load",()=>{
  window.requestAnimationFrame(()=>{
   const heading=document.getElementById("detail-title");
   if(document.activeElement===heading)heading.scrollIntoView?.({block:"start"});
