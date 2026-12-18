@@ -117,6 +117,18 @@ async function auditPage(page, url, name, platform, mobile) {
         assert.fail("Back must restore focus to the selected answer: "+JSON.stringify(state));
       });
   }
+  if (mobile && /^guide-\d{2}\.html$/.test(name)) {
+    const view=await page.evaluate(()=>{
+      const heading=document.querySelector("main article h1");
+      const steps=document.querySelector("main article .guide-step-progress");
+      const notes=document.getElementById("guide-notes");
+      return { title:heading?.getBoundingClientRect().bottom,viewport:innerHeight,
+        notesAfterSteps:!!(steps?.compareDocumentPosition(notes)&Node.DOCUMENT_POSITION_FOLLOWING),
+        notesLink:!!document.querySelector(".guide-quick-jumps a[href='#guide-notes']") };
+    });
+    assert.ok(view.title>0&&view.title<view.viewport,"Guide title should appear on the first screen");
+    assert.ok(view.notesAfterSteps&&view.notesLink,"Private notes follow the instructions and remain directly reachable");
+  }
   if (name === "diagnostics.html") {
     const details = "#screen-help";
     const summary = details+" summary";

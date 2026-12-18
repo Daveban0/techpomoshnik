@@ -54,13 +54,26 @@ async function move(path,expression){
   await expectWeb("location.href==="+JSON.stringify(base+path)+" && ("+expression+")","Offline page did not open: "+path);
 }
 async function touch(selector){
-  await evalWeb("document.querySelector("+JSON.stringify(selector)+").scrollIntoView({block:'center',behavior:'instant'});null");
-  await delay(200);
-  const point=await evalWeb(`(()=>{
-    const el=document.querySelector(${JSON.stringify(selector)}),r=el.getBoundingClientRect();
-    const x=r.left+r.width/2,y=r.top+r.height/2;
-    return {x,y,target:el.contains(document.elementFromPoint(x,y)),width:r.width,height:r.height,viewport:innerHeight};
-  })()`);
+  let point;
+  for(let i=0;i<8;i++){
+    await evalWeb(`(()=>{
+      const el=document.querySelector(${JSON.stringify(selector)});
+      if(!el)return;
+      el.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+      const r=el.getBoundingClientRect();
+      if(r.top<70||r.bottom>innerHeight-90){
+        window.scrollBy({top:r.top+r.height/2-innerHeight/2,behavior:"instant"});
+      }
+    })()`);
+    await delay(350);
+    point=await evalWeb(`(()=>{
+      const el=document.querySelector(${JSON.stringify(selector)}),r=el.getBoundingClientRect();
+      const x=r.left+r.width/2,y=r.top+r.height/2;
+      return {x,y,target:el.contains(document.elementFromPoint(x,y)),width:r.width,height:r.height,viewport:innerHeight,
+        scroll:scrollY,body:document.body.scrollTop,main:document.querySelector("main")?.scrollTop};
+    })()`);
+    if(point.target&&point.y>=0&&point.y<point.viewport-64) break;
+  }
   assert.ok(point.target&&point.width>=44&&point.height>=36 && point.y<point.viewport-64,selector+" is not a reachable foreground button: "+JSON.stringify(point));
   await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:point.x,y:point.y}]});
   await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});

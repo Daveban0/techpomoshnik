@@ -75,6 +75,11 @@ html[data-theme="dark"] .guide-step-reset{background:#1b2a3e;border-color:#47556
 @media(max-width:520px){.guide-step-progress{grid-template-columns:minmax(0,1fr);gap:8px}.guide-step-progress strong,.guide-step-meter,.guide-step-status,.guide-step-reset{grid-column:1}.guide-step-reset{width:100%}}
 
 /* Private per-guide notes for device details and troubleshooting observations. */
+.guide-quick-jumps{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 12px}
+.guide-quick-jumps a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#1d4ed8;text-underline-offset:.18em}
+html[data-theme="dark"] .guide-quick-jumps a{color:#b4d2ff}
+.guide-quick-jumps a:focus-visible,.guide-notes:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.guide-notes{scroll-margin-block:1.75rem 6rem}
 .guide-notes{margin:18px 0;padding:16px;border:1px solid #d8e3f2;border-radius:14px;background:#f8fbff;color:#27364b}
 .guide-notes h2{margin:0 0 10px;font-size:1.08rem}
 .guide-notes label{display:block;margin:0 0 6px;font-size:.92rem;font-weight:700}
@@ -130,7 +135,7 @@ html[data-theme="dark"] .guide-audio-button.secondary{background:#1b2a3e;color:#
   @page{margin:16mm}
   html,body{background:#fff!important;color:#111!important;font-size:11pt!important}
   body{min-height:0!important}
-  header,nav,footer,.reading-progress,.skip-link,.guide-feedback,.guide-share,.guide-audio,.guide-notes,.guide-step-progress,.guide-step-checkbox,.related-guides,
+  header,nav,footer,.reading-progress,.skip-link,.guide-feedback,.guide-share,.guide-audio,.guide-notes,.guide-quick-jumps,.guide-step-progress,.guide-step-checkbox,.related-guides,
   .top,.breadcrumb,.back-link,.cookie-notice,.print-hide{display:none!important}
   main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
   main article{width:100%!important;max-width:none!important;overflow:visible!important}

@@ -268,3 +268,8 @@ html.app-shell body.app-home-compact main>.empty{margin-inline:0!important}
 html.app-shell body.app-home-compact .app-more-panel{border-radius:16px}
 html.app-shell.native-bottom-nav body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
 html.app-shell.native-bottom-nav .app-more-panel{bottom:calc(74px + env(safe-area-inset-bottom))}
+
+/* Guide content should arrive before the first scroll, even on a short phone. */
+html.app-shell body.app-guide>header{padding:5px 0!important;border-radius:0 0 16px 16px}
+html.app-shell body.app-guide .app-topbar{min-height:52px;padding:8px 5vw 6px}
+html.app-shell body.app-guide main.wrap{padding-top:17px!important}

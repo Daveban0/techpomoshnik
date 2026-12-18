@@ -440,8 +440,15 @@
   const noteCopy = isEnglish
     ? { title: "My notes for this guide", label: "Private notes", hint: "Add device details or what you tried. Do not enter passwords, verification codes or sensitive personal information.", copy: "Copy note", copied: "Note copied to clipboard.", copyFailed: "Could not copy automatically. Select and copy the note manually.", clear: "Clear note", empty: "Notes stay in this browser only.", saved: "Note saved on this device.", cleared: "Note cleared.", changed: "Note updated in another tab.", failed: "Could not save the note in this browser." }
     : { title: "Мои заметки к инструкции", label: "Личные заметки", hint: "Запиши модель устройства или что уже пробовал. Не указывай пароли, коды подтверждения и конфиденциальные данные.", copy: "Скопировать заметку", copied: "Заметка скопирована в буфер обмена.", copyFailed: "Не удалось скопировать автоматически. Выдели и скопируй заметку вручную.", clear: "Очистить заметку", empty: "Заметка хранится только в этом браузере.", saved: "Заметка сохранена на этом устройстве.", cleared: "Заметка удалена.", changed: "Заметка обновлена в другой вкладке.", failed: "Не удалось сохранить заметку в этом браузере." };
+  const androidNotes = !!document.querySelector('meta[name="techpomoshnik-native-app"][content="true"]');
+  if (androidNotes) {
+    noteCopy.empty = isEnglish ? "Notes stay on this device inside the app." : "Заметка хранится в приложении на этом устройстве.";
+    noteCopy.failed = isEnglish ? "Could not save the note in this app." : "Не удалось сохранить заметку в приложении.";
+  }
   const noteSection = document.createElement("section");
   noteSection.className = "guide-notes";
+  noteSection.id = "guide-notes";
+  noteSection.tabIndex = -1;
   noteSection.setAttribute("aria-labelledby", "guide-notes-title");
   const noteTitle = document.createElement("h2");
   noteTitle.id = "guide-notes-title";
@@ -544,8 +551,32 @@
   });
   noteActions.append(copyNoteButton, clearNote);
   noteSection.append(noteTitle, noteLabel, noteField, noteHint, noteCount, noteActions, noteStatus);
-  if (stepItems.length) stepItems[0].parentElement.insertAdjacentElement("beforebegin", noteSection);
-  else article.append(noteSection);
+  // Keep the title and the actual instructions before the optional note editor.
+  article.append(noteSection);
+  if (lead) {
+    const jumps = document.createElement("nav");
+    jumps.className = "guide-quick-jumps";
+    jumps.setAttribute("aria-label", isEnglish ? "Guide shortcuts" : "Быстрые переходы по инструкции");
+    const addJump = (href, text) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = text;
+      jumps.append(link);
+    };
+    if (stepItems.length) addJump("#guide-checklist", isEnglish ? "Go to steps" : "К шагам");
+    addJump("#guide-notes", isEnglish ? "My notes" : "Мои заметки");
+    lead.after(jumps);
+  }
+  function followNotesLink() {
+    if (window.location.hash !== "#guide-notes") return;
+    window.requestAnimationFrame(() => {
+      if (window.location.hash !== "#guide-notes") return;
+      noteSection.focus({preventScroll:true});
+      noteSection.scrollIntoView?.({behavior:"instant",block:"start"});
+    });
+  }
+  followNotesLink();
+  window.addEventListener("hashchange", followNotesLink);
   const progressTrack = document.createElement("div");
   progressTrack.className = "reading-progress";
   progressTrack.setAttribute("role", "progressbar");

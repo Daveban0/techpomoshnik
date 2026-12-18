@@ -14,6 +14,7 @@
   if (nativeBottomNavigation) root.classList.add("native-bottom-nav");
   const isHomePage = path.endsWith("/index.html") || path.endsWith("/");
   if (isHomePage && doc.body) doc.body.classList.add("app-home");
+  if (/\/guide-\d{2}\.html$/i.test(path)) doc.body?.classList.add("app-guide");
   const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : { matches: true };
   let savedTheme = null;
   try {

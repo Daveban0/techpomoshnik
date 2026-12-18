@@ -6,8 +6,8 @@ const vm = require("node:vm");
 const { JSDOM } = require("jsdom");
 const source = fs.readFileSync("related-guides.js", "utf8");
 
-function boot({ language = "ru", id = 5, blocked = false, initialNote = null } = {}) {
-  const dom = new JSDOM(`<!doctype html><html lang="${language}"><head><title>Guide test</title></head><body><main><article><h1>Guide ${id}</h1><p>Intro text</p><h2>Steps</h2><ol><li>First step.</li><li>Second step.</li></ol></article></main></body></html>`, {
+function boot({ language = "ru", id = 5, blocked = false, initialNote = null, native = false } = {}) {
+  const dom = new JSDOM(`<!doctype html><html lang="${language}"><head><title>Guide test</title>${native?'<meta name="techpomoshnik-native-app" content="true">':""}</head><body><main><article><h1>Guide ${id}</h1><p class="lead">Intro text</p><h2>Steps</h2><ol><li>First step.</li><li>Second step.</li></ol></article></main></body></html>`, {
     url: `https://example.test/techpomoshnik/guide-${String(id).padStart(2, "0")}.html`,
     pretendToBeVisual: true
   });
@@ -30,6 +30,13 @@ function boot({ language = "ru", id = 5, blocked = false, initialNote = null } =
 (async () => {
   const ru = boot();
   assert.ok(ru.section, "guide pages show a private notes section");
+  const doc = ru.window.document;
+  assert.equal(ru.section.parentElement,doc.querySelector("main article"));
+  assert.ok(doc.querySelector("main article ol").compareDocumentPosition(ru.section) & ru.window.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.equal(doc.querySelector(".guide-quick-jumps a[href='#guide-notes']").textContent,"Мои заметки");
+  doc.querySelector(".guide-quick-jumps a[href='#guide-notes']").click();
+  await new Promise(resolve=>ru.window.setTimeout(resolve,80));
+  assert.equal(doc.activeElement,ru.section,"Notes shortcut focuses the section without opening a mobile keyboard");
   assert.equal(ru.section.querySelector("h2").textContent, "Мои заметки к инструкции");
   assert.equal(ru.section.querySelector("label").textContent, "Личные заметки");
   assert.equal(ru.section.querySelector("label").htmlFor, ru.field.id, "notes field has a programmatic label");
@@ -91,6 +98,10 @@ function boot({ language = "ru", id = 5, blocked = false, initialNote = null } =
   }));
   assert.equal(english.field.value, externalValue, "unrelated storage changes are ignored");
   english.dom.window.close();
+
+  const android = boot({ native:true });
+  assert.equal(android.section.querySelector("[role=status]").textContent,"Заметка хранится в приложении на этом устройстве.");
+  android.dom.window.close();
 
   const blocked = boot({ blocked: true });
   assert.equal(blocked.section.querySelector("[role=status]").textContent, "Не удалось сохранить заметку в этом браузере.");
