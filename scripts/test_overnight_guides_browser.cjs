@@ -73,6 +73,31 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
         assert.equal(await p.$$eval("article .step",es=>es.length),4);
         await p.setOfflineMode(false);
       }
+      // Open the real device page from a home result while offline.
+      await go(p,home+"devices.html");
+      await p.waitForFunction(async()=>!!await caches.match(location.href),{timeout:10000});
+      await p.setOfflineMode(true);
+      await go(p,home);
+      const dockQuery=lang==="ru"?"док-станция USB-C для ноутбука":"USB-C dock laptop monitor";
+      const dockResult='#toolSearchList a[href="devices.html#usb-c-dock"]';
+      await p.$eval("#searchForm input",(node,value)=>{
+        node.value=value;node.dispatchEvent(new Event("input",{bubbles:true}));
+      },dockQuery);
+      await p.waitForSelector(dockResult,{visible:true});
+      await p.$eval(dockResult,a=>a.scrollIntoView({block:"center",behavior:"instant"}));
+      await Promise.all([p.waitForNavigation({waitUntil:"load"}),p.click(dockResult)]);
+      assert.equal(new URL(p.url()).hash,"#usb-c-dock");
+      assert.equal(await p.$eval("#usb-c-dock",e=>e.hidden),false);
+      assert.equal(await p.$eval('[data-port-task="usb-c-dock"]',e=>e.getAttribute("aria-current")),"location");
+      assert.equal(await p.$eval("#usb-c-dock ol",e=>e.children.length),3);
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),await p.evaluate(()=>innerWidth));
+      const dockTip=await p.$("#usb-c-dock .port-related a");
+      assert.ok(dockTip);
+      await p.$eval("#usb-c-dock .port-related a",a=>a.scrollIntoView({block:"center",behavior:"instant"}));
+      await Promise.all([p.waitForNavigation({waitUntil:"load"}),dockTip.click()]);
+      assert.equal(new URL(p.url()).hash,"#usb-drops");
+      await p.waitForSelector('[data-connection-card=usb-drops]',{visible:true});
+      await p.setOfflineMode(false);
       const staticPage=await ctx.newPage();
       await staticPage.setViewport({width,height:760,isMobile:width<600,hasTouch:width<600});
       await staticPage.setJavaScriptEnabled(false);

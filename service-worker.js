@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 93; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v117`;
+const CACHE_NAME = `${CACHE_PREFIX}v118`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
@@ -65,12 +65,12 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "board-help.html": [12565, "022df4cb1f28be1fd5489689cb3506f75a7b768b634dbc7fee102802139710ef"],
   "board-help.js": [4374, "f6a122bb8ab1a1e8ecbfd90e54cf9ece929677f5e563aa50423adb88fd24a769"],
   "device-compare-link.js": [820, "3a89adee9d423a4f7032ac1b4caca37987f1428d359ec3b88a5eb305d7f33882"],
-  "devices.html": [38760, "f794cb0c9cad7cb0b780b4a33fe5d4728bbf92de2bd2a7fcc9a428e02865c5ba"],
+  "devices.html": [42066, "4b274e551814905f86ddb8365054df0c4148a41c74c2d17cec1ca53c78b33613"],
   "en/android-guides.html": [11978, "56db70c0a76005a6521f13473bcf132af1d221ca13b41f32bb82c8e9bed2eecf"],
   "en/apps.html": [24917, "169d60d4d735d6cad07c3ad40bc92bc65d74dfcfa6fd3d7d7e210d9c63a03d31"],
   "en/battery-tools.html": [5947, "278a79726cee7e590f7913e64ccf1c199f275d6aabd50979f31d611c84e8e53f"],
   "en/board-help.html": [9536, "f878abec832d443c05931311de58e08aa8896a8a1ce01803d96e1977aacf9d0d"],
-  "en/devices.html": [29382, "448df044123351cbd2c6cf25a9140c7999faa0b0f70662c3d797fe55da8b9b1e"],
+  "en/devices.html": [31617, "bde717c0fb40928bc36d53743cc43d5ec30c14deec98c2358f6b96a68dc6775c"],
   "en/file-tools.html": [15025, "0f636aa918b2a54376cbb033e4782bb98a93cfc68886be23651790f354bef429"],
   "en/prep.html": [10556, "1e029a70929dac4e90d33b5a088ab5bf1830ca5e15be4cf47646a7642b03c797"],
   "en/smartwatch-guides.html": [9037, "b645db53a5262235596006731b0a471cd07d03b301d4c496cc15298145e2f7f7"],

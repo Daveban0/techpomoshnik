@@ -171,6 +171,15 @@ try {
       await expectWeb("location.pathname.endsWith('/"+dest+"') && document.querySelectorAll('article .step').length===4",
         "New guide was not searchable and accessible offline: "+dest);
     }
+    await move(prefix+"index.html","document.readyState==='complete' && document.querySelector('#searchForm input')");
+    const dockQuery=lang==="ru"?"док-станция USB-C для ноутбука":"USB-C dock laptop monitor";
+    await evalWeb(`(()=>{const f=document.querySelector('#searchForm input');f.value=${JSON.stringify(dockQuery)};f.dispatchEvent(new Event('input',{bubbles:true}));return null})()`);
+    await expectWeb(`!!document.querySelector('#toolSearchList a[href="devices.html#usb-c-dock"]')`,"The dock chooser must be searchable from the bundled homepage");
+    await evalWeb(`document.querySelector('#toolSearchList a[href="devices.html#usb-c-dock"]').click();null`);
+    await expectWeb("location.hash==='#usb-c-dock' && document.querySelector('#usb-c-dock')?.hidden===false && document.querySelector('#usb-c-dock ol')?.children.length===3","The matching dock checklist must open offline");
+    await evalWeb("document.querySelector('#usb-c-dock .port-related a').click();null");
+    await expectWeb("location.hash==='#usb-drops' && document.querySelector('[data-connection-card=usb-drops]')?.hidden===false","The offline dock checklist must link to the USB disconnection checks");
+    proof.local.push(lang+"-usb-dock-capabilities-offline");
     await move(prefix+"tools.html#tools-utility","document.querySelector('a[href=\"board-help.html\"]')");
     await evalWeb("document.querySelector('a[href=\"board-help.html\"]').click();null");
     await expectWeb("location.pathname.endsWith('/board-help.html') && document.querySelector('[data-board-input]')?.hidden===false",

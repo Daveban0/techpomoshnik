@@ -305,6 +305,10 @@ for(const locale of ["","en/"]){
   type(en?"phone only charges":"по кабелю телефон только заряжается");
   assert.equal(doc.querySelector("#grid .card a")?.getAttribute("href"),"guide-51.html");
   assert.ok(!route().includes("connection-help.html#usb"),"Do not replace an exact symptom with a general tool");
+  type(en?"USB-C dock laptop monitor":"док-станция USB-C для ноутбука");
+  assert.ok(route().includes("devices.html#usb-c-dock"),"The dock-specific capability checklist is searchable");
+  type(en?"Android USB cable file transfer":"передача файлов USB с телефона");
+  assert.ok(!route().includes("devices.html#usb-c-dock"),"A plain file transfer does not trigger the dock checklist");
   type(en?"Arduino USB diagnostic":"диагностика USB Arduino");
   assert.ok(route().includes("board-help.html"));assert.ok(!route().includes("connection-help.html#usb"));
   window.close();

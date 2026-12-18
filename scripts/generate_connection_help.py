@@ -34,6 +34,7 @@ TEXT = {
         "preference_note":"Хочешь сохранить результат? Это можно сделать вручную в журнале.",
         "offline_note":"План доступен без сети после загрузки страницы. Для подробных инструкций в браузере заранее сохрани библиотеку; официальная справка открывается с интернетом.",
         "offline_link":"Настроить офлайн-доступ",
+        "usb_capabilities":"Не уверен, что поддерживают порт и кабель? Подобрать подключение USB-C",
         "back_tools":"Все проверки",
         "back_home":"Главная",
     },
@@ -62,6 +63,7 @@ TEXT = {
         "preference_note":"To keep what you checked, you can explicitly open a journal draft.",
         "offline_note":"The plan works offline after the page loads. Download the library to read the full guides offline in your browser. Official support pages need internet.",
         "offline_link":"Set up offline access",
+        "usb_capabilities":"Not sure what the port and cable support? Choose a USB-C connection",
         "back_tools":"All tools",
         "back_home":"Home",
     },
@@ -107,6 +109,7 @@ def render(lang, data):
         groups.append(f'<a href="#{key}" data-connection-group="{key}" class="connection-choice"><span aria-hidden="true">0{group_index}</span>{h(group[lang])}<b aria-hidden="true">→</b></a>')
         buttons = ''.join(f'<li><button type="button" class="connection-choice" data-connection-result="{id_}">{h(heads[id_][lang]["label"])} <b aria-hidden="true">→</b></button></li>' for id_ in group["ids"])
         sections.append(f'<section id="{key}" data-connection-question="{key}" aria-labelledby="question-{key}" hidden><h2 tabindex="-1" id="question-{key}">{h(group["prompt"][lang])}</h2><ul class="connection-answers">{buttons}</ul></section>')
+    usb_shortcut = f'<p class="connection-usb-shortcut"><a href="devices.html#usb-c-check">{h(label["usb_capabilities"])} →</a></p>'
     cards = []
     for item in data["items"]:
         id_ = item["id"]
@@ -152,6 +155,7 @@ def render(lang, data):
 {nav}
 <main class="prep-wrap" id="main-content" tabindex="-1" data-connection-help>
 <p class="prep-privacy">{h(label["privacy"])}</p>
+{usb_shortcut}
 <section class="prep-card connection-wizard" data-connection-wizard hidden aria-labelledby="connection-choose">
 <div data-connection-start><h2 id="connection-choose" tabindex="-1">{h(label["choose"])}</h2><div class="connection-type-grid">{''.join(groups)}</div></div>
 {''.join(sections)}

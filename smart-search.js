@@ -273,6 +273,13 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"devices.html#usb-c-dock",
+  ru:{title:"Подключение док-станции USB‑C",desc:"Сверь питание, видео и данные отдельно, а затем сравни с прямым подключением.",
+      terms:/^(?:usb|юсб|type)$/u,require:/^(?:док|докстанци[а-я]*|станци[а-я]*|хаб[а-я]*)$/u,
+      skip:/^(?:arduino|esp32|esp8266|ардуин[а-я]*|sha256|документ[а-я]*|уязвим[а-я]*)$/u},
+  en:{title:"USB-C dock or hub checks",desc:"Check power, video and data separately and compare with a direct connection.",
+      terms:/^(?:usb|type)$/u,require:/^(?:dock|docks|docking|hub|hubs)$/u,
+      skip:/^(?:arduino|esp32|esp8266|sha256|exploit|vulnerability)$/u}},
  {url:"connection-help.html#usb",
   ru:{title:"Проверка USB и кабелей",desc:"Начни с безопасной проверки телефона, флешки или USB-C монитора.",
       terms:/^(?:usb|юсб|кабел[а-я]*|провод[а-я]*)$/u,
