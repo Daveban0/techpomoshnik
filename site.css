@@ -990,3 +990,11 @@ html[data-theme="dark"] .home-resources-grid .file-home-link{--pe-bg:#342719;--p
 .site-home .latest-guide-links summary{min-height:44px;line-height:1.28}
 .site-home .latest-guide-teaser{display:block;margin:.23rem 0 0 1.05em;font-size:.86em;font-weight:510;color:#344a6e;overflow-wrap:anywhere}
 html[data-theme="dark"] .site-home .latest-guide-teaser{color:#c6d6ef}
+
+.home-offline-links{display:flex;flex-wrap:wrap;gap:.22rem .85rem;margin:.5rem 0 0}
+.home-offline-links p{width:100%;margin:0;font-size:.91em;line-height:1.4}
+.home-offline-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:690;text-underline-offset:.2em}
+.home-offline-links a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:.2rem}
+.home-resources-grid .case-entry-point>a{background:transparent!important;color:#163d8b!important;text-decoration:underline}
+html[data-theme="dark"] .home-resources-grid .case-entry-point>a{color:#bfd7ff!important}
+.home-resources-grid .case-entry-point>a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
