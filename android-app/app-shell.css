@@ -185,6 +185,16 @@ html.app-shell body.app-home-compact>header .search input{
   font-size:1rem!important;box-shadow:none!important
 }
 html.app-shell body.app-home-compact>header .search input::placeholder{color:var(--home-muted)!important}
+html.app-shell body.app-home-compact>header .search :is(input,button):focus-visible{
+  outline:3px solid var(--home-focus)!important;outline-offset:2px
+}
+html.app-shell :is(.app-search-open,.app-search-box button):focus-visible{
+  outline:2px solid var(--home-focus);outline-offset:3px
+}
+@media(forced-colors:active){
+  html.app-shell body.app-home-compact>header .search :is(input,button):focus-visible{outline-color:Highlight!important}
+  html.app-shell :is(.app-search-open,.app-search-box button):focus-visible{outline-color:Highlight}
+}
 html.app-shell body.app-home-compact>header .search button{
   display:inline-flex!important;flex:0 0 auto;width:auto!important;align-items:center;justify-content:center;padding:0 .85em;min-height:46px;
   border-radius:12px;background:var(--home-btn)!important;color:var(--home-on-btn)!important;font-size:.9rem
