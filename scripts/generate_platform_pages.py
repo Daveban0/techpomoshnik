@@ -170,6 +170,7 @@ def render(slug, lang):
 <link rel="stylesheet" href="{prefix}site.css">
 <script src="{prefix}site-theme.js"></script>
 <script src="{prefix}pwa.js" defer></script>
+<script src="{prefix}platform-search.js" defer></script>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False,separators=(',',':'))}</script>
 </head>
 <body class="platform-library">
@@ -181,6 +182,12 @@ def render(slug, lang):
 {nav[0]}
 <main class="library-wrap" id="main-content">
 <section class="library-quick" aria-labelledby="library-quick-title"><h2 id="library-quick-title">{quick_label}</h2><div class="library-shortcuts">{"".join(quick)}</div></section>
+<div class="library-search" data-platform-search role="search" aria-label="{'Find a platform guide' if english else 'Поиск по инструкциям для платформы'}" hidden>
+<label for="platform-guide-query">{'Find an instruction in this section' if english else 'Найти инструкцию в этом разделе'}</label>
+<div class="library-search-row"><input id="platform-guide-query" type="search" maxlength="120" spellcheck="false" autocomplete="off" placeholder="{'For example: Bluetooth' if english else 'Например, Bluetooth'}"><button type="button" hidden>{'Clear' if english else 'Очистить'}</button></div>
+<p role="status" data-platform-status></p>
+<p data-platform-empty hidden>{'Try a shorter query or look for a quick check above.' if english else 'Попробуй более короткий запрос или выбери быструю проверку выше.'}</p>
+</div>
 <div class="library-grid">{''.join(articles)}</div>
 <nav class="library-related" aria-label="{label}"><strong>{cat_label}</strong><div class="library-shortcuts">{related}</div></nav>
 </main>

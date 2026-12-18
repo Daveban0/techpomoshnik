@@ -807,3 +807,14 @@ html[data-theme="dark"] .guide-find :is(li,button){border-color:#526987;backgrou
 .guide-share-manual{padding:9px 10px;margin-block-start:5px;border:1px solid #7990b3;border-radius:8px}
 .guide-share-manual label{font-weight:700}
 .guide-share-manual input{display:block;box-sizing:border-box;inline-size:100%;min-block-size:44px;margin-block-start:5px;border:1px solid #6d85a7;border-radius:8px;padding:5px 8px;background:#fff;color:#15233d}
+
+.library-search{margin:1rem 0 1.15rem;border:1px solid #bfcee4;background:#f8fbff;color:#203048;border-radius:12px;padding:1rem;min-width:0}
+.library-search label{display:block;font-weight:700;margin-bottom:.5rem}
+.library-search-row{display:flex;flex-wrap:wrap;gap:.45rem}
+.library-search input{flex:1 1 11rem;min-width:0;min-height:44px;padding:.5rem .75rem;border-radius:8px;border:1px solid #667ca1;background:#fff;color:#152840;font:inherit}
+.library-search button{min-height:44px;background:#1f49b5;color:#fff;border:1px solid transparent;border-radius:8px;padding:.5rem .75rem;font:inherit;font-weight:650;cursor:pointer}
+.library-search p{margin:.5rem 0 0}
+html[data-theme="dark"] .library-search{background:#152139;color:#e5edfc;border-color:#587194}
+html[data-theme="dark"] .library-search input{background:#0d192c;color:#e5edfc;border-color:#8098bd}
+html[data-theme="dark"] .library-search input::placeholder{color:#abbbd3}
+html[data-theme="dark"] .library-search button{background:#afcbff;color:#112348}

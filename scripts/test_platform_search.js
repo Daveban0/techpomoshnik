@@ -1,0 +1,35 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path"),{JSDOM}=require("jsdom");
+const root=path.join(__dirname,"..");
+const code=fs.readFileSync(path.join(root,"platform-search.js"),"utf8");
+for (const prefix of ["","en/"]) for(const platform of ["windows","android","smartwatch"]) {
+ const file=prefix + platform + "-guides.html";
+ const {window:w}=new JSDOM(fs.readFileSync(path.join(root,file),"utf8"),{url:"https://test.invalid/"+file,runScripts:"outside-only"});
+ const d=w.document,input=d.querySelector("#platform-guide-query"),status=d.querySelector("[data-platform-status]");
+ const visible=()=>[...d.querySelectorAll(".library-group li:not([hidden]) a")].map(a=>a.getAttribute("href"));
+ assert.ok(d.querySelector("[data-platform-search]").hidden);
+ const total=visible().length;
+ const traffic=[];
+ w.fetch=(...args)=>{traffic.push(args);throw Error("Offline");};
+ w.eval(code);
+ assert.ok(!d.querySelector("[data-platform-search]").hidden);
+ assert.ok(total>9);
+ assert.match(status.textContent,new RegExp(total+"$"));
+ const query=text=>{input.value=text;input.dispatchEvent(new w.Event("input"));};
+ query(platform==="smartwatch"?(prefix?"bluetooth":"блютуз"):(prefix?"wifi":"вай-фай"));
+ assert.ok(visible().length>0 && visible().length<total, file + " has " + visible().length + " matches for " + input.value);
+ if(platform==="windows") assert.ok(visible().includes("guide-56.html"));
+ assert.equal(d.querySelector("[data-platform-empty]").hidden,true);
+ query("<script>not a device<\/script>");
+ assert.equal(visible().length,0);
+ assert.equal(d.querySelector("[data-platform-empty]").hidden,false);
+ input.dispatchEvent(new w.KeyboardEvent("keydown",{key:"Escape"}));
+ assert.equal(visible().length,total);
+ assert.equal(d.activeElement,input);
+ assert.equal(w.location.search,"");
+ assert.equal(w.localStorage.length,0);
+ assert.deepEqual(traffic,[]);
+ w.close();
+}
+console.log("Six platform searches work without any network, URL data or storage writes.");

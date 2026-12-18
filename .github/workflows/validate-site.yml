@@ -44,6 +44,9 @@ jobs:
       - name: Verify static platform libraries match their guides
         run: python scripts/generate_platform_pages.py --check
 
+      - name: Test quick filtering of platform guides
+        run: node scripts/test_platform_search.js
+
       - name: Check inline JavaScript syntax
         run: python scripts/check_inline_js.py
 
