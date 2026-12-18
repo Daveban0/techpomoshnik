@@ -203,6 +203,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <div class="frame-track" data-frame-track aria-hidden="true" hidden>
   <div class="frame-track-guides"></div><div class="frame-lane" data-frame-lane><i class="frame-light"></i></div>
 </div>
+<button class="action" data-frame-journal type="button" hidden>Перенести результат в журнал</button>
 <p class="count" data-frame-status role="status"></p>
 <dl class="frame-metrics" data-frame-metrics hidden>
  <div><dt>Кадров в секунду, примерно</dt><dd data-frame-fps>—</dd></div><div><dt>Типичный интервал, мс</dt><dd data-frame-median>—</dd></div>
@@ -257,7 +258,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
   <p data-network-unavailable>Проверка доступна в браузере. В приложении открой эту страницу на сайте.</p>
   <div data-network-controls hidden>
     <button class="action primary" data-network-start type="button">Проверить подключение</button>
-    <p class="network-status" data-network-status role="status"></p>
+    <button class="action" data-network-journal type="button" hidden>Перенести результат в журнал</button>
+<p class="network-status" data-network-status role="status"></p>
   </div>
   <details class="network-help"><summary>Что проверить, если ответа нет</summary>
     <ul><li>Открой другой сайт: если он работает, проблема может быть только у «Техпомощника».</li><li>Если не открывается ничего, проверь Wi‑Fi или мобильные данные. На публичном Wi‑Fi иногда нужно сначала войти в сеть.</li><li><a href="guide-36.html">Почему сайт не открывается</a> · <a href="guide-03.html">Почему не подключается Wi‑Fi</a></li></ul>
@@ -309,7 +311,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
         </div>
       </div>
     </div>
-    <button class="action" data-input-reset type="button">Сбросить результаты</button>
+    <button class="action" data-input-journal type="button" hidden>Перенести результат в журнал</button>
+<button class="action" data-input-reset type="button">Сбросить результаты</button>
   </div>
     <details class="input-test-help"><summary>Что делать, если проверка выявила сбой</summary>
     <ul>
@@ -324,6 +327,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <footer><div class="wrap">Диагностика предлагает первые шаги и не заменяет проверку специалистом. Названия пунктов зависят от модели и версии системы. · <a href="about.html">О проекте</a> · <a href="contact.html">Контакты</a></div></footer>
 <script src="diagnostics-progress.js"></script>
 <script src="diagnostics-navigation.js"></script>
+<script src="case-draft.js"></script>
 <script src="diagnostics-summary.js"></script>
 <script src="smart-search.js"></script>
 <script src="diagnostics-search.js"></script>
@@ -498,10 +502,7 @@ document.getElementById("journal-diagnostic").addEventListener("click",()=>{
  if(!state.issue)return;
  const device=state.device==="Android"?"android":state.device==="Windows"?"windows":"watch";
  const chosen=state.issue.steps.filter((_,i)=>state.checked.has(i)).map(step=>"• "+step.title);
- const draft={title:state.issue.name.slice(0,72),device,state:chosen.length?"doing":"todo",
-   observation:"",attempts:chosen.join("\n").slice(0,650)};
- try {window.sessionStorage.setItem("techpomoshnik-case-draft-v1",JSON.stringify(draft));}catch(_){}
- window.location.href="cases.html#add-case";
+ window.TechPomoshnikCaseDraft?.open(state.issue.name,device,chosen.length?"doing":"todo",chosen.join("\n"));
 });
 document.getElementById("issue-search").addEventListener("input",e=>{state.query=e.target.value;renderIssues();window.TechPomoshnikDiagnosticsProgress.save(state,"issues",document.documentElement.lang);});
 document.getElementById("back-device").addEventListener("click",()=>navigation.back("device"));

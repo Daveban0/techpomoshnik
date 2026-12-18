@@ -11,14 +11,32 @@
     .map(node => [node.dataset.inputCount, {node, total: 0}]));
   const marked = new Set();
   const starts = new Map();
+  const journal = test.querySelector("[data-input-journal]");
+  const en = document.documentElement.lang === "en";
+  let peak = 0;
+  const hasResult = () => marked.size > 0 || peak > 0 || [...counts.values()].some(count => count.total > 0);
+  const refreshJournal = () => { if(journal) journal.hidden = !hasResult() || !window.TechPomoshnikCaseDraft; };
+  journal?.addEventListener("click", () => {
+    if(!hasResult())return;
+    const labels=en?{left:"left clicks",middle:"middle clicks",right:"right clicks",up:"wheel up",down:"wheel down"}
+      :{left:"левые клики",middle:"средние клики",right:"правые клики",up:"прокрутка вверх",down:"прокрутка вниз"};
+    const digits=[...counts].filter(([,value])=>value.total>0).map(([key,value])=>labels[key]+": "+value.total);
+    const parts=en?[`Grid zones recognized: ${marked.size} of ${zones.length}.`,`Simultaneous touch contacts seen: ${peak}.`]
+      :[`Распознано зон в сетке: ${marked.size} из ${zones.length}.`,`Одновременных касаний: ${peak}.`];
+    if(digits.length)parts.push(digits.join("; ")+".");
+    parts.push(en?"Only events received by this browser were counted.":"Учтены только события, полученные этим браузером.");
+    window.TechPomoshnikCaseDraft?.open(en?"Touch and mouse check":"Проверка тачскрина и мыши","other","doing",parts.join("\n"));
+  });
 
   function renderMarked() {
     output.textContent = marked.size + " / " + zones.length;
+    refreshJournal();
   }
 
   function record(key) {
     const count = counts.get(key);
     if (count) count.node.textContent = String(++count.total);
+    refreshJournal();
   }
 
   grid.addEventListener("pointerdown", event => {
@@ -61,12 +79,12 @@
   const currentTouches = test.querySelector("[data-input-touch-now]");
   const peakTouches = test.querySelector("[data-input-touch-peak]");
   const contacts = new Set();
-  let peak = 0;
 
   function renderTouches() {
     currentTouches.textContent = String(contacts.size);
     peakTouches.textContent = String(peak);
     pad.classList.toggle("has-contact", contacts.size > 0);
+    refreshJournal();
   }
   function releaseTouch(event) {
     if (contacts.delete(event.pointerId)) renderTouches();
@@ -107,6 +125,7 @@
       zone.querySelector(".input-test-tick").hidden = true;
     });
     counts.forEach(count => { count.total = 0; count.node.textContent = "0"; });
+    refreshJournal();
   });
   test.querySelector("[data-input-unavailable]").hidden = true;
   test.querySelector("[data-input-controls]").hidden = false;

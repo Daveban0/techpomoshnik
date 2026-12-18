@@ -43,10 +43,19 @@
   const status = host.querySelector("[data-frame-status]");
   const metrics = host.querySelector("[data-frame-metrics]");
   const oldNotice = host.querySelector("[data-frame-unavailable]");
+  const journal = host.querySelector("[data-frame-journal]");
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)");
   const format = (v, max=0)=>new Intl.NumberFormat(en?"en":"ru",{maximumFractionDigits:max}).format(v);
   const duration = 3000, warmup = 180;
   let active = false, callback = 0, timer = 0, first = null, previous = null, samples = [];
+  let lastResult = null;
+  journal?.addEventListener("click",()=>{
+    if(!lastResult)return;
+    const fps=format(lastResult.fps,1), median=format(lastResult.median,1), slow=format(lastResult.slow);
+    const text=en?`Browser sample: about ${fps} frames/s; typical interval ${median} ms; long intervals ${slow}. This does not measure the display refresh rate.`
+      :`Замер в браузере: около ${fps} кадров/с, типичный интервал ${median} мс, длинных интервалов ${slow}. Это не измерение частоты экрана.`;
+    window.TechPomoshnikCaseDraft?.open(en?"Browser frame timing":"Плавность в браузере","other","doing",text);
+  });
   function trackVisibility() {
     track.hidden = !motion.checked || Boolean(reduce?.matches);
     if (track.hidden) lane.style.transform = "";
@@ -62,7 +71,9 @@
     if (refocus && reason !== "hidden") start.focus({preventScroll:true});
     lane.style.transform = "";
     const result = reason === "done" ? summarize(samples) : null;
+    lastResult=result;
     metrics.hidden = !result;
+    if(journal)journal.hidden=!result||!window.TechPomoshnikCaseDraft;
     if (!result) { status.textContent = copy[reason==="done"?"unavailable":reason]; return; }
     host.querySelector("[data-frame-fps]").textContent = format(result.fps,1);
     host.querySelector("[data-frame-median]").textContent = format(result.median,1);
@@ -96,6 +107,8 @@
     start.disabled = true;
     stop.hidden = false;
     metrics.hidden = true;
+    lastResult=null;
+    if(journal)journal.hidden=true;
     status.textContent = copy.running;
     if (moveFocus) stop.focus({preventScroll:true});
     callback = window.requestAnimationFrame(onFrame);

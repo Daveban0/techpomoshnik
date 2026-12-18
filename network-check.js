@@ -6,7 +6,7 @@
   if (typeof window.fetch !== "function" || !window.AbortController ||
       document.querySelector('meta[name="techpomoshnik-native-app"]')) return;
 
-  const start = get("start"), status = get("status");
+  const start = get("start"), status = get("status"), journal=get("journal");
   const en = document.documentElement.lang === "en";
   const texts = en ? {
     waiting: "Waiting for a fresh response from Tech Helper…",
@@ -31,6 +31,7 @@
   function show(key) {
     status.dataset.result = key;
     status.textContent = texts[key];
+    if(journal) journal.hidden = key==="waiting"||!window.TechPomoshnikCaseDraft;
   }
   function finish(run, key) {
     if (active !== run) return;
@@ -40,6 +41,11 @@
     show(key);
   }
 
+  journal?.addEventListener("click",()=>{
+    const key=status.dataset.result;
+    if(!key || key==="waiting" || !Object.hasOwn(texts,key))return;
+    window.TechPomoshnikCaseDraft?.open(en?"Connection check":"Проверка подключения","other","doing",texts[key]);
+  });
   get("unavailable").hidden = true;
   get("controls").hidden = false;
   start.addEventListener("click", async () => {

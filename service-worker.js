@@ -16,7 +16,7 @@ const CORE_FILES = [
   "en/android-guides.html", "en/windows-guides.html", "en/smartwatch-guides.html",
   "contact.html", "en/contact.html", "privacy.html", "en/privacy.html",
   "diagnostics.html", "en/diagnostics.html", "devices.html", "en/devices.html", "apps.html", "en/apps.html",
-  "site.css", "site-theme.js", "cases.css", "case-store.js", "cases.js", "privacy-controls.js", "privacy-controls.css", "privacy-backup.js", "privacy-backup.css", "motion.js", "site-favorites.js", "smart-search.js", "app-search.js",
+  "site.css", "site-theme.js", "cases.css", "case-store.js", "case-draft.js", "cases.js", "privacy-controls.js", "privacy-controls.css", "privacy-backup.js", "privacy-backup.css", "motion.js", "site-favorites.js", "smart-search.js", "app-search.js",
   "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "frame-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js", "camera-check.css", "network-check.js", "network-check.css", "diagnostics-progress.js", "diagnostics-search.js", "diagnostic-toolbox.js", "diagnostics-navigation.js", "diagnostics-summary.js", "port-chooser.js", "platform-search.js", "device-compare-link.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
   "icons/app-192.png", "icons/app-512.png", "icons/app-maskable-512.png"
 ];
