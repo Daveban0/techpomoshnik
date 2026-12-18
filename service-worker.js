@@ -1,7 +1,7 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v50`;
+const CACHE_NAME = `${CACHE_PREFIX}v51`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
 const PINNED_GUIDE_FILE = /^(?:en\/)?guide-(?:0[1-9]|[1-4]\d|50)\.html$/;
@@ -11,7 +11,7 @@ const CORE_FILES = [
   "contact.html", "en/contact.html", "privacy.html", "en/privacy.html",
   "diagnostics.html", "en/diagnostics.html", "devices.html", "en/devices.html", "apps.html", "en/apps.html",
   "site.css", "site-theme.js", "privacy-controls.js", "privacy-controls.css", "privacy-backup.js", "privacy-backup.css", "motion.js", "site-favorites.js", "smart-search.js",
-  "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js", "camera-check.css", "network-check.js", "network-check.css", "diagnostics-progress.js", "diagnostics-navigation.js", "diagnostics-summary.js", "port-chooser.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
+  "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js", "camera-check.css", "network-check.js", "network-check.css", "diagnostics-progress.js", "diagnostics-search.js", "diagnostics-navigation.js", "diagnostics-summary.js", "port-chooser.js", "pwa.js", "site.webmanifest", "site-en.webmanifest",
   "icons/app-192.png", "icons/app-512.png", "icons/app-maskable-512.png"
 ];
 const OFFLINE_GUIDE_FILES = [

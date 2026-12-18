@@ -56,6 +56,9 @@ jobs:
       - name: Test diagnostic progress recovery
         run: node scripts/test_diagnostics_progress.js
 
+      - name: Test searching all diagnostic scenarios
+        run: node scripts/test_diagnostics_global_search.js
+
       - name: Test diagnostic outcome and private copy
         run: node scripts/test_diagnostics_resolution.js
 

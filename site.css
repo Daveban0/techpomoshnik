@@ -695,3 +695,19 @@ html[data-theme="dark"] #done-screen .success p{color:#bac9dc!important}
 .offline-library-language{min-inline-size:0;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-inline-size:100%;font-size:.875rem;font-weight:650;color:#fff}
 .offline-library-language[hidden]{display:none}
 .offline-library-language select{inline-size:auto;max-inline-size:100%;min-block-size:44px;background:#fff;color:#15233d;border:1px solid #99afd7;border-radius:8px;padding:4px 8px}
+
+.diagnostic-quick-search{margin:0 0 16px;padding:12px;border:1px solid #aebfe0;border-radius:13px;background:#eff5ff;color:#203a60}
+.diagnostic-quick-search label{display:block;font-weight:750;margin:0 0 4px}
+.diagnostic-quick-search p{margin:0 0 8px;color:#395372}
+.diagnostic-quick-fields{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch}
+.diagnostic-quick-fields input{min-block-size:44px;min-inline-size:0;flex:1 1 11rem;background:#fff;color:#15233d;border:1px solid #71829f;border-radius:9px;padding:.5rem .68rem}
+.diagnostic-quick-fields button,.diagnostic-quick-search li button{min-block-size:44px}
+.diagnostic-quick-search p[role=status]{margin-block:.45rem 0}
+.diagnostic-quick-search ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:7px;margin:9px 0 0;padding:0;list-style:none}
+.diagnostic-quick-search li button{display:grid;gap:3px;inline-size:100%;text-align:start;border:1px solid #9db3d6;border-radius:9px;background:#fff;color:#142d53;padding:.5rem .65rem;overflow-wrap:anywhere}
+.diagnostic-quick-search li button:hover{border-color:#426bac;background:#f6f9ff}
+.diagnostic-quick-search li small{color:#405977}
+html[data-theme="dark"] .diagnostic-quick-search{background:#1b3050;color:#e3efff;border-color:#7896c6}
+html[data-theme="dark"] .diagnostic-quick-search p,html[data-theme="dark"] .diagnostic-quick-search li small{color:#c3d6f1}
+html[data-theme="dark"] .diagnostic-quick-search li button{background:#14263f;color:#e5efff;border-color:#7896c6}
+html[data-theme="dark"] .diagnostic-quick-search li button:hover{background:#253d61}
