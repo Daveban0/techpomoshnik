@@ -130,6 +130,11 @@ self.addEventListener("message", event => {
 
 function cacheKey(url) {
   const clean = new URL(url);
+  // Installed versions launch at the language's directory URL, but the
+  // precache stores index.html. Use the same key even on a first offline launch.
+  if (clean.pathname === SCOPE_URL.pathname) return absolute("index.html");
+  if (clean.pathname === new URL("en/", SCOPE_URL).pathname ||
+      clean.pathname === new URL("en", SCOPE_URL).pathname) return absolute("en/index.html");
   clean.search = "";
   clean.hash = "";
   return clean.href;

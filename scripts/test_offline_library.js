@@ -63,10 +63,24 @@ async function exerciseWorker(failingPath = "") {
     await task;
     return messages;
   }
-  return { stored, requested, send, navigate, shellName, setOffline(value) { offline = value; } };
+  async function install(){
+    let task;
+    listeners.install({ waitUntil(promise) { task=promise; } });
+    await task;
+  }
+  return { stored, requested, send, navigate, install, shellName, setOffline(value) { offline = value; } };
 }
 
 (async () => {
+  const freshInstall = await exerciseWorker();
+  await freshInstall.install();
+  freshInstall.setOffline(true);
+  for (const [url, expected] of [["", "index.html"], ["en/", "en/index.html"], ["en", "en/index.html"],
+      ["en/?old=1", "en/index.html"]]) {
+    const response = await freshInstall.navigate(url);
+    assert.equal(response.url, "https://example.test/techpomoshnik/" + expected,
+      "the cached home opens from its public launch URL before any controlled online visit");
+  }
   const result = await exerciseWorker();
   const downloadMessages = await result.send("CACHE_OFFLINE_GUIDES");
   const complete = downloadMessages.find(message => message.type === "offline-guides-complete");
