@@ -40,6 +40,7 @@
       panel.querySelector("[data-prep-count]").textContent=en?`Checked: ${n} of ${ids.length}`:`Отмечено: ${n} из ${ids.length}`;
       const reset=panel.querySelector("[data-prep-reset]");
       reset.hidden=n===0;
+      panel.querySelector("[data-prep-draft]").hidden=n===0||!window.TechPomoshnikCaseDraft;
       if(n===0&&!panel.querySelector("[data-prep-confirm]").hidden){
         panel.querySelector("[data-prep-confirm]").hidden=true;
         reset.disabled=false;
@@ -56,6 +57,14 @@
     clear.addEventListener("click",()=>{
       confirmation.hidden=true;reset.disabled=false;
       update(boxes.map(box=>box.dataset.prepStep),false);boxes[0].focus();
+    });
+    panel.querySelector("[data-prep-draft]").addEventListener("click",()=>{
+      const selected=boxes.filter(box=>selection.has(box.dataset.prepStep));
+      if(!selected.length||!window.TechPomoshnikCaseDraft)return;
+      const title=panel.querySelector("h2").textContent;
+      const lines=selected.map(box=>"• "+box.closest("label").querySelector("strong").textContent);
+      const note=en?"Steps checked in the preparation checklist.":"Отмеченные шаги из чек-листа подготовки.";
+      window.TechPomoshnikCaseDraft.open(title,panel.dataset.prepList==="transfer"?"android":"other","doing",note+"\n"+lines.join("\n"));
     });
     panel.querySelector("[data-prep-progress]").hidden=false;
   });
