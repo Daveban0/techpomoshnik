@@ -137,7 +137,13 @@
       get("journal",entry).hidden=!active||!marked||!window.TechPomoshnikCaseDraft;
     }
     status.textContent=showAll?messages.all:card?messages.plan:current?messages.next:messages.first;
-    if(focus==="result"&&card)get("title",card).focus();
+    if(focus==="result"&&card){
+      get("title",card).focus();
+      const view=visitor;
+      window.requestAnimationFrame?.(()=>{
+        if(view===visitor&&!card.hidden)card.scrollIntoView?.({block:"start",behavior:"instant"});
+      });
+    }
     if(focus==="question"&&current)(previous?.isConnected ? previous : current.querySelector("h2")).focus();
     if(focus==="start")start.querySelector("h2").focus();
     if(focus==="group"&&current)current.querySelector("h2").focus();

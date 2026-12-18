@@ -1,5 +1,5 @@
 "use strict";
-const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{JSDOM}=require("jsdom");
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{JSDOM, VirtualConsole}=require("jsdom");
 const root=path.join(__dirname,".."),read=f=>fs.readFileSync(path.join(root,f),"utf8");
 const catalogue=JSON.parse(read("scripts/connection_help.json"));
 const tick=()=>new Promise(setImmediate);
@@ -15,7 +15,10 @@ const until=async (check,message)=>{
  for(const locale of ["","en/"]){
   const en=!!locale,language=en?"en":"ru";
   for(const native of [false,true]){
-   const {window:w}=new JSDOM(read(locale+"connection-help.html"),{url:"https://example.test/techpomoshnik/"+locale+"connection-help.html",runScripts:"outside-only"});
+   const scriptErrors=[];
+   const virtualConsole=new VirtualConsole();
+   virtualConsole.on("jsdomError",error=>scriptErrors.push(error.message));
+   const {window:w}=new JSDOM(read(locale+"connection-help.html"),{url:"https://example.test/techpomoshnik/"+locale+"connection-help.html",runScripts:"outside-only",pretendToBeVisual:true,virtualConsole});
    const d=w.document,q=s=>d.querySelector(s),get=k=>q("[data-connection-"+k+"]");
    if(native){const meta=d.createElement("meta");meta.name="techpomoshnik-native-app";d.head.append(meta);}
    const seen=[],copied=[],drafts=[];
@@ -77,6 +80,7 @@ const until=async (check,message)=>{
    await until(()=>!q('[data-connection-question="bluetooth"]').hidden,"A new symptom hash enters the chosen group");
    assert.equal(q('[data-connection-question="bluetooth"]').hidden,false);
    assert.deepEqual(seen,[]);assert.equal(w.location.search,"");assert.equal(w.localStorage.length,0);assert.equal(w.sessionStorage.length,0);
+   assert.deepEqual(scriptErrors,[],"No exceptions inside the connection controls");
    w.close();
   }
  }

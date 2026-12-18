@@ -83,6 +83,7 @@ async function auditPage(page, url, name, platform, mobile) {
   assert.equal(result.status(), 200, name);
   await auditVisible(page, name);
   if (name === "connection-help.html") {
+    assert.match(await page.$eval("body",el=>getComputedStyle(el).fontFamily),/system-ui/,"Tools use the same readable type as the guides");
     const group='[data-connection-group="wifi"]';
     const result='[data-connection-question="wifi"] [data-connection-result="wifi-android"]';
     const current='[data-connection-card="wifi-android"]';
@@ -124,10 +125,13 @@ async function auditPage(page, url, name, platform, mobile) {
       const notes=document.getElementById("guide-notes");
       return { title:heading?.getBoundingClientRect().bottom,viewport:innerHeight,
         notesAfterSteps:!!(steps?.compareDocumentPosition(notes)&Node.DOCUMENT_POSITION_FOLLOWING),
-        notesLink:!!document.querySelector(".guide-quick-jumps a[href='#guide-notes']") };
+        notesLink:!!document.querySelector(".guide-quick-jumps a[href='#guide-notes']"),
+        lightVersionInDark:document.documentElement.dataset.theme==="dark" &&
+          getComputedStyle(document.querySelector(".version-note")||heading).backgroundColor==="rgb(243, 247, 255)" };
     });
     assert.ok(view.title>0&&view.title<view.viewport,"Guide title should appear on the first screen");
     assert.ok(view.notesAfterSteps&&view.notesLink,"Private notes follow the instructions and remain directly reachable");
+    assert.equal(view.lightVersionInDark,false,"Version notes do not flash a light surface in dark mode");
   }
   if (name === "diagnostics.html") {
     const details = "#screen-help";

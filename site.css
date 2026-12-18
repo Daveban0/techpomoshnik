@@ -189,6 +189,9 @@ html[data-theme="dark"] .guide-audio-button.secondary{background:#1b2a3e;color:#
 /* Honest compatibility guidance on every troubleshooting article. */
 .version-note{margin:16px 0 22px;padding:13px 15px;border:1px solid #cbdcff;border-left:4px solid #2563eb;border-radius:11px;background:#f3f7ff;color:#334155;font-size:.93rem;line-height:1.55}
 .version-note strong{color:#173b83}
+html[data-theme="dark"] .version-note{background:#192c49;border-color:#58749e;border-left-color:#8ab4ff;color:#e0eaff}
+html[data-theme="dark"] .version-note strong{color:#b9d3ff}
+
 
 /* Compact, accessible guide search available from every page. */
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
