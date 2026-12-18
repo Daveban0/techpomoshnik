@@ -146,6 +146,8 @@ try {
     await expectWeb("location.hash==='#file-capacity' && document.querySelector('[data-file-capacity-form]')?.hidden===false",
       "Storage calculator was not reachable offline from the tools directory");
     await touch("[data-capacity-example]");
+    await expectWeb("document.querySelector('[data-capacity-summary]')?.dataset.result==='match'",
+      "The calculator did not produce its result after the Android sample button was tapped");
     const storage=await evalWeb(`(()=>{
       const val=k=>document.querySelector('[data-capacity-'+k+']');
       const run=()=>document.querySelector('[data-file-capacity-form] button[type=submit]').click();
