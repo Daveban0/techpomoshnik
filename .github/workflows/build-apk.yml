@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - qa/preflight-release
       - arena/68403caf-techpomoshnik
   pull_request:
     paths:
@@ -82,3 +83,30 @@ jobs:
           path: TechPomoshnik.apk
           if-no-files-found: error
           retention-days: 30
+
+
+  native-readability:
+    name: Install and test contrast on Android 14
+    needs: build
+    if: github.ref_name == 'qa/preflight-release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: TechPomoshnik-APK
+          path: android-candidate
+      - name: Exercise the exact offline APK in both themes
+        run: bash android-app/qa/run_native_readability.sh android-candidate/TechPomoshnik.apk "1.1.$GITHUB_RUN_NUMBER"
+      - name: Retain synthetic Android screenshots and contrast results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-readability-proof
+          path: visual-proof/
+          retention-days: 3
+          if-no-files-found: ignore
