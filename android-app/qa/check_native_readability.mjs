@@ -33,16 +33,24 @@ const evalWeb = expression => new Promise((resolve,reject)=>{
     if(message.error || message.result.exceptionDetails) reject(Error(JSON.stringify(message.error || message.result.exceptionDetails)));
     else resolve(message.result.result.value);
   };
-  const timer=setTimeout(()=>{socket.removeEventListener("message",onMessage);reject(Error("WebView evaluation timed out"));},6500);
+  const timer=setTimeout(()=>{socket.removeEventListener("message",onMessage);reject(Error("WebView evaluation timed out"));},16000);
   socket.addEventListener("message",onMessage);
   socket.send(JSON.stringify({id:current,method:"Runtime.evaluate",params:{expression,returnByValue:true}}));
 });
 try {
-  for (let i=0; i<30; i++){
-    const ready=await evalWeb(`document.documentElement.dataset.theme===${JSON.stringify(expected)} && document.querySelector(".case-entry-point>a")?.offsetHeight>0`);
-    if(ready) break;
-    await new Promise(resolve=>setTimeout(resolve,350));
+  let readiness;
+  for (let i=0; i<60; i++){
+    try {
+      readiness=await evalWeb(`({ready:document.readyState,theme:document.documentElement.dataset.theme,
+        native:document.documentElement.classList.contains("native-bottom-nav"),header:!!document.querySelector(".app-topbar"),
+        journal:document.querySelector(".case-entry-point>a")?.offsetHeight>0})`);
+      if(readiness?.ready==="complete"&&readiness.theme===expected&&readiness.native&&readiness.header&&readiness.journal) break;
+    } catch { /* Android can expose the DevTools socket before the first page finishes loading. */ }
+    await new Promise(resolve=>setTimeout(resolve,500));
   }
+  console.log("Finished startup status: "+JSON.stringify(readiness));
+  assert.ok(readiness?.ready==="complete" && readiness.native && readiness.header && readiness.journal,
+    "The bundled document completed its native shell startup");
   const data=await evalWeb(`({
       theme:document.documentElement.dataset.theme,
       device:window.TechPomoshnikAndroid.systemTheme(),

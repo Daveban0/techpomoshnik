@@ -24,7 +24,7 @@ hw.cpu.ncore=2
 hw.lcd.width=590
 hw.lcd.height=1280
 hw.lcd.density=240
-hw.ramSize=2048
+hw.ramSize=3072
 hw.gpu.enabled=yes
 hw.keyboard=yes
 image.sysdir.1=system-images/android-$api/$image/x86_64/
@@ -75,11 +75,14 @@ adb shell svc wifi disable
 adb shell svc data disable
 if [ "${CHECK_HOST_AUDIO_FIXTURE:-0}" = "1" ]; then adb emu avd hostmicon; fi
 adb shell cmd uimode night no
+adb shell settings put global animator_duration_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global window_animation_scale 0
 adb install "$apk"
 adb shell dumpsys package no.techpomoshnik.app >"$proof/app-version.txt"
 grep -F "versionName=$version" "$proof/app-version.txt"
 adb shell am start -W -n no.techpomoshnik.app/.MainActivity
-sleep 6
+sleep 12
 pid="$(adb shell pidof no.techpomoshnik.app | tr -d '\r')"
 case "$pid" in ""|*[!0-9]*) echo "Android app PID was not found"; exit 1;; esac
 adb forward tcp:9225 "localabstract:webview_devtools_remote_$pid"

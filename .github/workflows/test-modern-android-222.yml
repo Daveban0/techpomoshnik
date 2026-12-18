@@ -5,6 +5,7 @@ on:
       - qa/modern-android-222
     paths:
       - .github/workflows/test-modern-android-222.yml
+      - android-app/qa/check_native_readability.mjs
 permissions:
   actions: read
   contents: read
