@@ -10,7 +10,7 @@ async function exerciseWorker(failingPath = "") {
   const listeners = {};
   const stored = new Map();
   const requested = [];
-  let offline = false;
+  let offline = false, responseStatus = 0, rejectCacheWrites = false;
   const shellName = source.match(/CACHE_PREFIX\}v(\d+)/)?.[1];
   assert.ok(shellName);
   const self = {
@@ -22,7 +22,10 @@ async function exerciseWorker(failingPath = "") {
   const caches = {
     async open(name) {
       return {
-        async put(key, response) { stored.set(`${name}:${key}`, response); },
+        async put(key, response) {
+          if (rejectCacheWrites) throw new Error("quota");
+          stored.set(`${name}:${key}`, response);
+        },
         async match(key) { return stored.get(`${name}:${key}`); },
         async delete(key) { return stored.delete(`${name}:${key}`); }
       };
@@ -35,7 +38,8 @@ async function exerciseWorker(failingPath = "") {
     requested.push(String(url));
     if (offline) throw new Error("offline");
     const failed = Boolean(failingPath) && String(url).endsWith(failingPath);
-    return { url: String(url), ok: !failed, type: "basic", clone() { return this; } };
+    const status = responseStatus || (failed ? 404 : 200);
+    return { url: String(url), status, ok: status < 300, type: "basic", clone() { return this; } };
   };
   vm.runInNewContext(source, { self, caches, fetch, URL, Promise, Array, AbortController, Response });
   async function navigate(file) {
@@ -68,7 +72,8 @@ async function exerciseWorker(failingPath = "") {
     listeners.install({ waitUntil(promise) { task=promise; } });
     await task;
   }
-  return { stored, requested, send, navigate, install, shellName, setOffline(value) { offline = value; } };
+  return { stored, requested, send, navigate, install, shellName, setOffline(value) { offline = value; },
+    setResponseStatus(value) { responseStatus = value; }, stopCacheWrites() { rejectCacheWrites = true; } };
 }
 
 (async () => {
@@ -81,6 +86,17 @@ async function exerciseWorker(failingPath = "") {
     assert.equal(response.url, "https://example.test/techpomoshnik/" + expected,
       "the cached home opens from its public launch URL before any controlled online visit");
   }
+  const outage = await exerciseWorker();
+  await outage.install();
+  outage.setResponseStatus(503);
+  assert.equal((await outage.navigate("")).status, 200, "a temporarily unavailable gateway can still serve the cached home");
+  assert.equal((await outage.navigate("unknown.html")).status, 503, "an unsaved transient error retains its HTTP status");
+  outage.setResponseStatus(404);
+  assert.equal((await outage.navigate("")).status, 404, "a genuine 404 never shows a cached version as if it still existed");
+  outage.setResponseStatus(200);
+  outage.stopCacheWrites();
+  assert.equal((await outage.navigate("uncached.html")).status, 200, "a successful online response is not lost when the cache is full");
+
   const result = await exerciseWorker();
   const downloadMessages = await result.send("CACHE_OFFLINE_GUIDES");
   const complete = downloadMessages.find(message => message.type === "offline-guides-complete");

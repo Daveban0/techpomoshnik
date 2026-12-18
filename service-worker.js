@@ -1,7 +1,7 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v47`;
+const CACHE_NAME = `${CACHE_PREFIX}v48`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const SCOPE_URL = new URL(self.registration.scope);
 const CORE_FILES = [
@@ -152,23 +152,28 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
+      let gatewayError;
       try {
         const response = await fetch(request);
-        if (response.ok && response.type === "basic") await cache.put(key, response.clone());
-        return response;
-      } catch (_) {
-        const saved = await cache.match(key);
-        if (saved) return saved;
-        const offlineLibrary = await caches.open(OFFLINE_CACHE_NAME);
-        const libraryPage = await offlineLibrary.match(key);
-        if (libraryPage) return libraryPage;
-        const english = /\/en(?:\/|$)/.test(url.pathname);
-        const fallback = await cache.match(absolute(english ? "en/offline.html" : "offline.html"));
-        if (fallback) return fallback;
-        return new Response("Offline — reconnect to open this page.", {
-          status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
-        });
-      }
+        if (response.ok && response.type === "basic") {
+          // A full cache must not stop successful online navigation.
+          await cache.put(key, response.clone()).catch(() => {});
+        }
+        if (![502, 503, 504].includes(response.status)) return response;
+        gatewayError = response;
+      } catch (_) { /* Continue with a previously saved copy. */ }
+      const saved = await cache.match(key);
+      if (saved) return saved;
+      const offlineLibrary = await caches.open(OFFLINE_CACHE_NAME);
+      const libraryPage = await offlineLibrary.match(key);
+      if (libraryPage) return libraryPage;
+      if (gatewayError) return gatewayError; // Do not turn an unsaved outage into a successful page.
+      const english = /\/en(?:\/|$)/.test(url.pathname);
+      const fallback = await cache.match(absolute(english ? "en/offline.html" : "offline.html"));
+      if (fallback) return fallback;
+      return new Response("Offline — reconnect to open this page.", {
+        status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
+      });
     })());
     return;
   }
@@ -179,7 +184,7 @@ self.addEventListener("fetch", event => {
     if (saved) return saved;
     try {
       const response = await fetch(request);
-      if (response.ok && response.type === "basic") await cache.put(key, response.clone());
+      if (response.ok && response.type === "basic") await cache.put(key, response.clone()).catch(() => {});
       return response;
     } catch (error) {
       if (saved) return saved;
