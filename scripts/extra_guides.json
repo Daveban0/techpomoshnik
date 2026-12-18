@@ -1978,5 +1978,95 @@
       ],
       "safe": "Change one setting at a time and record its earlier value. Try built-in controls before installing a font utility or adjusting graphics drivers."
     }
+  },
+  {
+    "id": 73,
+    "platform": "smartwatch",
+    "icon": "⌚",
+    "source": "https://support.google.com/wearos/answer/7313945",
+    "diagnostic": "diagnostics.html#screen-test",
+    "related": [
+      65,
+      26,
+      40
+    ],
+    "ru": {
+      "title": "Мелкий текст на Wear OS: как сделать уведомления читаемыми",
+      "description": "Сравни шрифт уведомлений, циферблат и яркость. Измени параметр, который мешает читать.",
+      "intro": "Проверь одно и то же уведомление, меню часов и циферблат. Если мелкие только цифры циферблата, не нужно менять размер текста во всех меню.",
+      "version": "Для Wear OS 3 и новее Google описывает путь «Настройки → Специальные возможности → Настройки экрана → Размер шрифта». На некоторых моделях размер шрифта находится в разделе «Экран».",
+      "steps": [
+        [
+          "Определи, что именно трудно прочитать",
+          "Открой меню настроек, обычное уведомление и циферблат. Сравни в одном освещении: так блики или автоматическая яркость не исказят результат."
+        ],
+        [
+          "Если мелкие уведомления, увеличь шрифт на шаг",
+          "Открой «Размер шрифта» на часах. Проверь уведомление после смены размера и убедись, что его можно полностью прочитать прокруткой. Запомни исходный размер."
+        ],
+        [
+          "Если плохо видны только часы, смени циферблат",
+          "Для сравнения выбери простой встроенный циферблат с крупными цифрами и контрастным фоном. Проверь его в обычном состоянии и в режиме постоянно включённого экрана, если им пользуешься."
+        ],
+        [
+          "Если мешают блики, проверь яркость отдельно",
+          "Сравни в тени и под обычным освещением. Проверь параметры яркости на часах и, если есть, адаптивную яркость. Не оставляй максимальную яркость только ради краткой проверки."
+        ]
+      ],
+      "checks": [
+        [
+          "Строки теперь переносятся или обрезаются",
+          "Попробуй промежуточный размер или открой полное уведомление прокруткой. Некоторые циферблаты игнорируют системный размер текста."
+        ],
+        [
+          "Трудно прочитать разовый экран",
+          "Если модель поддерживает увеличение, включай его только на время задачи. Сначала посмотри, как выйти из него, чтобы не застрять в увеличенном режиме."
+        ],
+        [
+          "Пятно или линия остаётся в каждом меню",
+          "Не дави на экран. Если дефект виден и в системных меню при обычной яркости, сравни с чистым фоном и сверяйся со справкой производителя."
+        ]
+      ],
+      "safe": "Не отвлекайся на настройки часов на дороге или во время тренировки. Меняй шрифт и яркость в спокойных безопасных условиях."
+    },
+    "en": {
+      "title": "Small Wear OS text: make watch notifications readable",
+      "description": "Compare notification text, your watch face and display brightness. Change the setting that actually helps.",
+      "intro": "Check Settings, a notification and the watch face in the same lighting. If only the clock digits look tiny, start with the watch face instead of making every menu larger.",
+      "version": "Settings can vary. For Wear OS 3 and later, Google lists Settings → Accessibility → Display settings → Font size. Some watches place Font size under Display.",
+      "steps": [
+        [
+          "Work out what is hard to read",
+          "Open Settings, a normal notification and the watch face. Compare all three in the same lighting to avoid confusing glare with low contrast."
+        ],
+        [
+          "Increase notification text one step",
+          "Find Font size on the watch. Reopen a notification afterward and confirm that you can scroll to the end. Note the previous size so you can undo it."
+        ],
+        [
+          "Try another face if only the clock is hard to read",
+          "Use a plain built-in face with larger digits and a clear background. Check the active view and the always-on view separately if you use always-on display."
+        ],
+        [
+          "Check brightness separately for glare",
+          "Compare in shade and your usual lighting. Check brightness and adaptive brightness if available. Avoid leaving maximum brightness on just for a brief test."
+        ]
+      ],
+      "checks": [
+        [
+          "Lines wrap or clip now",
+          "Try an intermediate size or scroll within the full notification. A watch face may not use the system font size."
+        ],
+        [
+          "Only one screen needs a closer look",
+          "If magnification is available, check how to exit it before using it temporarily."
+        ],
+        [
+          "A mark or line appears in every menu",
+          "Do not press the glass. If it persists at ordinary brightness in system menus, compare on a plain background and check the manufacturer’s support material."
+        ]
+      ],
+      "safe": "Adjust brightness or fonts when stopped and safe, not while navigating traffic or in the middle of a workout."
+    }
   }
 ]

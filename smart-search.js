@@ -9,6 +9,7 @@ const synonymGroups={
   // BEGIN READABILITY GUIDES ru
   {"aliases":["увеличить шрифт на телефоне","текст мелкий на андроиде","мелкие кнопки на андроид","размер шрифта android"],"terms":["шрифт","текст","android"],"preferred":["мелкий текст на android"],"weight":24},
   {"aliases":["увеличить текст на компьютере","масштаб дисплея windows","мелкие буквы в виндовс","размер текста windows"],"terms":["текст","масштаб","windows"],"preferred":["мелкий текст в windows 11"],"weight":24},
+  {"aliases":["мелкие надписи на умных часах","увеличить шрифт на часах","на часах трудно читать уведомления","мелкий шрифт wear os"],"terms":["шрифт","текст","wear os"],"preferred":["мелкий текст на wear os"],"weight":24},
   // END READABILITY GUIDES ru
   {"aliases":["часы показывают неправильное время","неверный часовой пояс на часах","часы отстают на час","wear os сбилось время"],"terms":["время","часовой пояс","wear os"],"preferred":["wear os показывают не то время","wear os показывают неправильное время"]},
   {"aliases":["не реагирует тачпад ноутбука","тачпад не работает","не работает сенсорная панель","курсор не двигается тачпад"],"terms":["тачпад","курсор","windows"],"preferred":["тачпад windows не двигает","тачпад ноутбука windows не двигает"]},
@@ -53,6 +54,7 @@ const synonymGroups={
   // BEGIN READABILITY GUIDES en
   {"aliases":["increase phone font","android text too small","make android buttons bigger","android display too small"],"terms":["font","text","android"],"preferred":["small android text"],"weight":24},
   {"aliases":["increase pc text","windows display scale","windows text too small","bigger windows 11 text"],"terms":["text","display","windows"],"preferred":["small windows 11 text"],"weight":24},
+  {"aliases":["watch text too small","larger watch font","increase wear os font","wear os notifications too small"],"terms":["watch","text","wear os"],"preferred":["small wear os text"],"weight":24},
   // END READABILITY GUIDES en
   {"aliases":["watch wrong time","wear os time zone wrong","wear os watch wrong time","watch off by one hour"],"terms":["watch","time zone","wear os"],"preferred":["wear os watch shows the wrong time"]},
   {"aliases":["windows touchpad does not move","trackpad not clicking","laptop touchpad not working","touchpad pointer frozen"],"terms":["touchpad","pointer","windows"],"preferred":["windows touchpad does not move","windows laptop touchpad does not move"]},
