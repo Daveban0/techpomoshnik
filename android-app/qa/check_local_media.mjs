@@ -85,7 +85,11 @@ async function choosePermission(resource,allow){
     const page=adb("shell","cat","/sdcard/techpomoshnik-permission.xml");
     return page.includes(button)&&page;
   },"No visible system permission dialog for "+resource,6);
-  assert.match(xml,new RegExp(resource,"i"),"Android asked for the intended resource");
+  const description=xml.match(/text="([^"]*)" resource-id="[^"]+\/permission_message"/)?.[1]||"";
+  const intended=resource==="camera"?/camera|take pictures(?: and record video)?/i:/microphone|record audio/i;
+  const other=resource==="camera"?/record audio|microphone/i:/record video|take pictures|camera/i;
+  assert.match(description,intended,"Android asked for the intended resource");
+  assert.doesNotMatch(description,other,"The other sensor was not requested");
   const node=xml.match(new RegExp('<node [^>]+resource-id="[^"]+/'+button+'"[^>]+>'))?.[0]||
     xml.match(new RegExp('<node [^>]+resource-id="[^"]+/'+button+'"[^>]+/>'))?.[0];
   const bounds=node?.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
