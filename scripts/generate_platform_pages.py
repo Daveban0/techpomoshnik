@@ -30,7 +30,8 @@ CATALOGS = {
             ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,77,14,80,20,24,16,51]),
             ("Приложения и уведомления", "Apps and notifications", [1,15,11,12,13,21,17,55,58,61]),
             ("Экран телефона", "Phone display", [71,74,85]),
-            ("Батарея, память и обновления", "Battery, storage and updates", [2,4,22,25,23,63,67,68]),
+            ("Включение и перезапуски", "Startup and restarts", [87,63]),
+            ("Батарея, память и обновления", "Battery, storage and updates", [2,4,22,25,23,67,68]),
             ("Безопасность телефона и аккаунта", "Phone and account safety", [10,29,47,48,50])
         ]
     },
@@ -57,6 +58,7 @@ CATALOGS = {
             ("Скорость, место и обновления", "Speed, storage and updates", [5,18,81,34,7,33]),
             ("Звук, печать и подключение", "Sound, printing and connectivity", [6,19,20,36,38,52,55,56,57,78,62,64,66,69]),
             ("Экран и спящий режим", "Display and sleep", [72,75]),
+            ("Запуск и восстановление", "Startup and recovery", [88,89]),
             ("Файлы и накопители", "Files and drives", [31,37,39,54,60]),
             ("Платы и COM-порты", "Boards and COM ports", [83,84]),
             ("Безопасность и поддержка", "Security and support", [35,32,30,49,50])

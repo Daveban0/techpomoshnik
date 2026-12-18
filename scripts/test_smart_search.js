@@ -149,3 +149,11 @@ for(const [locale, catalog, queries] of [
   }
 }
 console.log("COM-port vs chip mismatch, auto-rotate and watch Wi-Fi intents, on both languages, with unrelated nearby queries.");
+
+for (const [locale,catalog,tests] of [
+ ["ru",ruCatalog,[["телефон завис на логотипе","87"],["андроид постоянно перезагружается","87"],["windows 11 не загружается","88"],["автоматическое восстановление","88"],["виндовс просит ключ битлокер","89"]]],
+ ["en",homepageGuides,[["android stuck on its boot logo","87"],["phone keeps restarting","87"],["windows 11 wont boot","88"],["automatic repair","88"],["windows bitlocker recovery key","89"]]]
+]) {
+  for(const [query,id] of tests) assert.equal(rank(catalog,query,"",locale)[0]?.url,"guide-"+id+".html",query);
+}
+console.log("Search distinguishes a restarting Android phone, Windows Startup Repair and BitLocker recovery.");

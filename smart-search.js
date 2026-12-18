@@ -159,7 +159,13 @@ const guideIntents=[
  ["61", [/плей ?маркет|\bgoogle play\b/u,/груз[а-я]*|кач[а-я]*|ожида[а-я]*|завис[а-я]*/u],
         [/\b(?:play store|google play)\b/u,/\b(?:pend\w*|load\w*|spin\w*|download\w*|stuck)\b/u]],
  ["58", [/экран[а-я]*|тачскрин[а-я]*|сенсор[а-я]*/u, /(?:телефон[а-я]*|смартфон[а-я]*|андроид[а-я]*|android)/u,/не слуша[а-я]*|не реагиру[а-я]*|сам нажима[а-я]*|фантомн[а-я]*/u],
-        [/\b(?:screen|touchscreen|touch)\b/u,/\b(?:android|phone)\b/u,/\b(?:unresponsive|doesnt respond|ghost touches|misses taps)\b/u]]
+        [/\b(?:screen|touchscreen|touch)\b/u,/\b(?:android|phone)\b/u,/\b(?:unresponsive|doesnt respond|ghost touches|misses taps)\b/u]],
+ ["89", [/bitlocker|битлок[еэ]р/u,/ключ|код восстановления|запрашива[а-я]*|прос[а-я]*|recovery/u,/^(?!.*(?:отключить|обход|удалить|взломать)).*$/u],
+        [/\bbitlocker\b/u,/\b(?:recovery|key|48 digit|asking|asks|prompt)\b/u,/^(?!.*\b(?:disable|bypass|crack|remove)\b).*$/u]],
+ ["88", [/автоматическ[а-я]* восстанов[а-я]*|восстанов[а-я]* при загруз[а-я]*|(?:windows|винд[а-я]*).*не (?:груз[а-я]*|загружа[а-я]*|запуска[а-я]*)/u,/^(?!.*(?:установ[а-я]* обнов|не запуска[а-я]* обнов|не запуска[а-я]* прилож|нет сигнал|не включа[а-я]* пк)).*$/u],
+        [/\b(?:automatic repair|startup repair|windows(?: 11)? (?:wont|cant|will not|doesnt) (?:start|boot))\b/u,/^(?!.*\b(?:app|update|password|no power)\b).*$/u]],
+ ["87", [/(?:android|андроид|телефон|смартфон)/u,/перезагружа[а-я]*|перезапуска[а-я]*|(?:завис|застрял)[а-я]* на логотип[а-я]*|циклич[а-я]* загруз[а-я]*/u,/^(?!.*(?:как перезагрузить|по расписанию|айфон|iphone|wi ?fi|вайфай)).*$/u],
+        [/\b(?:android|phone|smartphone)\b/u,/\b(?:keeps? (?:restarting|rebooting)|boot ?loop|stuck on (?:the |its )?(?:boot )?logo|restarts? itself)\b/u,/^(?!.*\b(?:iphone|ipad|simulator|how to restart|wifi)\b).*$/u]]
 ];
 function contextualGuideWeights(query,language){
  const slot=language==="en"?1:0, weights=new Map();
@@ -259,6 +265,14 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"connection-help.html#usb",
+  ru:{title:"Проверка USB и кабелей",desc:"Начни с безопасной проверки телефона, флешки или USB-C монитора.",
+      terms:/^(?:usb|юсб|кабел[а-я]*|провод[а-я]*)$/u,
+      require:/^(?:диагност[а-я]*|помощник[а-я]*|провер[а-я]*)$/u,
+      skip:/^(?:arduino|esp32|esp8266|ардуин[а-я]*|скорост[а-я]*|врем[а-я]*|sha256)$/u},
+  en:{title:"USB and cable checks",desc:"Start with safe checks for a phone, drive or USB-C display.",
+      terms:/^(?:usb|cables?|wired)$/u,require:/^(?:diagnose|diagnostic|helper|test|checks?)$/u,
+      skip:/^(?:arduino|esp32|esp8266|speed|time|sha256)$/u}},
  {url:"board-help.html",
   ru:{title:"Разбор ошибки Arduino или ESP",desc:"Определи, где остановилась загрузка: сборка, COM-порт, модель платы или передача.",
       terms:/^(?:arduino|arduina|\u0430\u0440\u0434\u0443\u0438\u043d[а-я]*|esp(?:32|8266)|esptool)$/u,

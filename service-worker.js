@@ -1,11 +1,25 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
-const GUIDE_TOTAL = 86; // synced with guide inventory
+const GUIDE_TOTAL = 89; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v108`;
+const CACHE_NAME = `${CACHE_PREFIX}v111`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
+const DEVICE_PACKS = {
+  android: [2,3,4,51,63,77,85,87],
+  windows: [6,33,52,54,56,81,88,89],
+  watches: [8,9,42,45,53,59,79,86]
+};
+const DEVICE_CACHE_PREFIX = CACHE_PREFIX + "device-v1-";
+const devicePackKeys = Object.keys(DEVICE_PACKS).flatMap(device=>["ru","en"].map(locale=>device+"-"+locale));
+const DEVICE_OFFLINE_CACHES = new Set(devicePackKeys.map(key=>DEVICE_CACHE_PREFIX+key));
+function devicePack(key){
+  if(typeof key!=="string"||!devicePackKeys.includes(key))return null;
+  const [device,locale]=key.split("-");
+  return DEVICE_PACKS[device].map(id=>(locale==="en"?"en/":"")+
+    "guide-"+String(id).padStart(2,"0")+".html");
+}
 const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
 function isGuideFile(path) {
   const match = /^(?:en\/)?guide-(\d{2})\.html$/.exec(path);
@@ -41,7 +55,7 @@ const VISITED_PAGE_ASSETS = {
 };
 // BEGIN OPTIONAL OFFLINE REVISIONS
 const OPTIONAL_OFFLINE_REVISIONS = {
-  "android-guides.html": [15681, "125f1c96929328fc5a2a421c222c77cdaa7bc1af3e151832bbb48d030bde8057"],
+  "android-guides.html": [16157, "fed571402044a98c03cf95df27540f120593b9fa79d0f91795a5ae665a693b1b"],
   "app-search.js": [5668, "f1bad7290f803ebf117e35531a9a429390351e8de1b999c501b6d8a07ad9a340"],
   "apps.html": [29863, "678591571dcf8eb37656b63ece4cb5c367610547ceef1afbc347cfe6fe82ca5b"],
   "battery-tools.css": [1541, "8b33d646cfbe72967b69e74e4c903607374d93871c6be82c41f7d8ed94e4b02b"],
@@ -52,7 +66,7 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "board-help.js": [4374, "f6a122bb8ab1a1e8ecbfd90e54cf9ece929677f5e563aa50423adb88fd24a769"],
   "device-compare-link.js": [820, "3a89adee9d423a4f7032ac1b4caca37987f1428d359ec3b88a5eb305d7f33882"],
   "devices.html": [38760, "f794cb0c9cad7cb0b780b4a33fe5d4728bbf92de2bd2a7fcc9a428e02865c5ba"],
-  "en/android-guides.html": [11247, "abbf7ab470036b09d7f152727d72db85bc58b12c30999939a8c2de01b091e3da"],
+  "en/android-guides.html": [11568, "691cfcc218b47d0de356d685a8d5fb0708fd00cae9fd8cfd53f5a8a5a3c4fcb5"],
   "en/apps.html": [24917, "169d60d4d735d6cad07c3ad40bc92bc65d74dfcfa6fd3d7d7e210d9c63a03d31"],
   "en/battery-tools.html": [5947, "278a79726cee7e590f7913e64ccf1c199f275d6aabd50979f31d611c84e8e53f"],
   "en/board-help.html": [9536, "f878abec832d443c05931311de58e08aa8896a8a1ce01803d96e1977aacf9d0d"],
@@ -60,7 +74,7 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "en/file-tools.html": [15025, "0f636aa918b2a54376cbb033e4782bb98a93cfc68886be23651790f354bef429"],
   "en/prep.html": [10556, "1e029a70929dac4e90d33b5a088ab5bf1830ca5e15be4cf47646a7642b03c797"],
   "en/smartwatch-guides.html": [9037, "b645db53a5262235596006731b0a471cd07d03b301d4c496cc15298145e2f7f7"],
-  "en/windows-guides.html": [11808, "79f50808da8f2192d601f94c8abe58accc54ce080b01fe9bf7b90f2c0c309bdb"],
+  "en/windows-guides.html": [12310, "6a4a53535aedccc20d45a80e4cb5f00a15e8aec3a40e83f92c31aac351c769e7"],
   "file-tools.css": [8376, "324fa81a86073964b9f99878794a733144ccd38b74b800ff108b6eba2b61ed8a"],
   "file-tools.html": [18246, "eb86b2b1cd0604bcf455841c5b934ccbd2014529716d72667bba2e2feef18188"],
   "file-tools.js": [24813, "23ee9e7f83eca28c5679697c0616a156522a0769883f606950b561b369f7beb9"],
@@ -69,7 +83,7 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "prep.html": [13416, "efea7dd0180648db811d3b073c0d59ff2c7d1778771fbc783f458e69d95432f5"],
   "prep.js": [4166, "8fc11e46d568dd6b6f1722a13a072b3ce93f1b4f05ff266284bb4609c5dab037"],
   "smartwatch-guides.html": [12467, "c2f0f5e039d464aa09478f8d21ebf65d6b618c52f5804bc54e9b544b35292931"],
-  "windows-guides.html": [16321, "c6a3519f29fe86e17a40ad9e95048a6dd1f4c98d52b38234bfb3371fe9b5db83"]
+  "windows-guides.html": [17077, "defba732a83606795680aeb78e0dd1c58d2a5aa71ba781b11e4d70220d659b83"]
 };
 // END OPTIONAL OFFLINE REVISIONS
 const PRECACHE_CONCURRENCY = 6;
@@ -85,7 +99,7 @@ function offlinePack(language) {
   if (language === undefined || language === "all") return OFFLINE_GUIDE_FILES;
   if (language === "starter-ru" || language === "starter-en") return STARTER_FILES.map(file => language === "starter-en" ? "en/" + file : file);
   if (language === "en" || language === "ru") return OFFLINE_GUIDE_FILES.filter(file => file.startsWith("en/") === (language === "en"));
-  return null;
+  return devicePack(language);
 }
 
 
@@ -177,7 +191,7 @@ self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
     await carryForwardOptionalPages(names).catch(()=>{});
-    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME && name !== OFFLINE_STARTER_CACHE && name !== PINNED_GUIDE_CACHE)
+    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME && name !== OFFLINE_STARTER_CACHE && name !== PINNED_GUIDE_CACHE && !DEVICE_OFFLINE_CACHES.has(name))
       .map(name => caches.delete(name)));
     // Refresh legal pages in an existing offline library as well as in the shell.
     if (names.includes(OFFLINE_CACHE_NAME)) {
@@ -200,7 +214,7 @@ async function cacheOfflineLibrary(port, files, cacheName) {
   busyOfflinePacks.add(cacheName);
   let failed = 0, done = 0, overloaded = false;
   const controller = new AbortController();
-  const marker = file => absolute((cacheName === OFFLINE_STARTER_CACHE ? ".starter-saved/" : ".offline-saved/") + file);
+  const marker = file => absolute(".saved/" + cacheName + "/" + file);
   if (port) port.onmessage = event => {
     if (event.data?.type === "CANCEL_OFFLINE_GUIDES") controller.abort();
   };
@@ -318,7 +332,8 @@ self.addEventListener("message", event => {
   event.waitUntil((async () => {
     const language = event.data?.language;
     const files = offlinePack(language);
-    const cacheName = language === "starter-ru" || language === "starter-en" ? OFFLINE_STARTER_CACHE : OFFLINE_CACHE_NAME;
+    const cacheName = devicePackKeys.includes(language) ? DEVICE_CACHE_PREFIX+language :
+      language === "starter-ru" || language === "starter-en" ? OFFLINE_STARTER_CACHE : OFFLINE_CACHE_NAME;
     if (!files) { port?.postMessage({ type: "offline-guides-error" }); return; }
     if (type !== "GET_OFFLINE_GUIDES_STATUS" && busyOfflinePacks.size > 0) {
       port?.postMessage({ type:"offline-guides-busy" });
@@ -326,6 +341,13 @@ self.addEventListener("message", event => {
     }
     if (type === "CACHE_OFFLINE_GUIDES") return cacheOfflineLibrary(port, files, cacheName);
     try {
+      const deviceOnly=DEVICE_OFFLINE_CACHES.has(cacheName);
+      if(deviceOnly&&!(await caches.keys()).includes(cacheName)){
+        port?.postMessage(type==="GET_OFFLINE_GUIDES_STATUS"
+          ?{type:"offline-guides-status",cached:0,total:files.length}
+          :{type:"offline-guides-cleared",removed:0});
+        return;
+      }
       const cache = await caches.open(cacheName);
       if (type === "GET_OFFLINE_GUIDES_STATUS") {
         const cached = await countOfflineLibrary(cache, files);
@@ -333,7 +355,8 @@ self.addEventListener("message", event => {
         return;
       }
       const cached = await countOfflineLibrary(cache, files);
-      await Promise.all(files.map(file => cache.delete(cacheKey(absolute(file)))));
+      if(deviceOnly)await caches.delete(cacheName);
+      else await Promise.all(files.map(file => cache.delete(cacheKey(absolute(file)))));
       port?.postMessage({ type: "offline-guides-cleared", removed: cached });
     } catch (_) {
       port?.postMessage({ type: "offline-guides-error" });
@@ -398,6 +421,18 @@ self.addEventListener("fetch", event => {
     if(isGuideFile(guideFile)&&STARTER_FILES.includes(guideFile.replace(/^en\//,""))){
       const starter=await find(OFFLINE_STARTER_CACHE);
       if(starter)return {response:starter};
+    }
+    if(isGuideFile(guideFile)){
+      const locale=guideFile.startsWith("en/")?"en":"ru";
+      // A guide belongs to at most one device pack in each locale. Check only
+      // matching installed caches; an offline miss must not create new caches.
+      for(const device of Object.keys(DEVICE_PACKS)){
+        const key=device+"-"+locale;
+        if(!devicePack(key).includes(guideFile))continue;
+        if(!(await caches.keys().catch(()=>[])).includes(DEVICE_CACHE_PREFIX+key))continue;
+        const savedDeviceGuide=await find(DEVICE_CACHE_PREFIX+key);
+        if(savedDeviceGuide)return {response:savedDeviceGuide};
+      }
     }
     if(networkError)return {response:networkError}; // Never answer an uncached HTTP failure with status 200.
     const english=/\/en(?:\/|$)/.test(url.pathname);
