@@ -57,7 +57,8 @@ for (const locale of ["", "en/"]) {
     [en ? "mouse test" : "проверка мыши", "diagnostics.html#input-test"],
     [en ? "touchscreen test" : "проверить тачскрин", "diagnostics.html#input-test"],
     [en ? "keyboard test" : "проверить клавиатуру", "guide-38.html#keyboard-test"],
-    [en ? "speaker test" : "нет звука", "guide-06.html#sound-check"]
+    [en ? "speaker test" : "нет звука", "guide-06.html#sound-check"],
+    [en ? "test webcam" : "проверка камеры", "diagnostics.html#camera-test"]
   ];
   for (const [query, href] of checks) {
     type(query);

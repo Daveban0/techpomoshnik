@@ -83,6 +83,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <script src="motion.js" defer></script>
 <link rel="stylesheet" href="microphone-check.css">
 <script src="microphone-check.js" defer></script>
+<link rel="stylesheet" href="camera-check.css">
+<script src="camera-check.js" defer></script>
 </head>
 <body><a class="skip-link" href="#main">Перейти к содержимому</a>
 <header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ TechПомощник</a><nav><a class="lang" href="en/diagnostics.html">English</a></nav></div>
@@ -96,6 +98,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
     <a href="#screen-test">Экран</a>
     <a href="#input-test">Тачскрин и мышь</a>
     <a href="#mic-test">Микрофон</a>
+    <a href="#camera-test">Камера</a>
     <a href="guide-06.html#sound-check">Динамики</a>
     <a href="guide-38.html#keyboard-test">Клавиатура</a>
     <a href="#guided-check">По симптомам</a>
@@ -180,6 +183,30 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
   <details class="mic-steps"><summary>Что делать, если сигнала нет</summary>
     <ul><li>Проверь, не включена ли кнопка отключения звука на гарнитуре.</li><li>В настройках звука выбери нужный микрофон. Для сравнения попробуй встроенный микрофон без гарнитуры.</li><li><a href="guide-13.html">Микрофон на Android</a></li></ul>
   </details>
+</section>
+<section class="panel camera-check" id="camera-test" data-camera-check aria-labelledby="camera-test-title">
+  <h2 id="camera-test-title">Проверка камеры</h2>
+  <p>Посмотри, получает ли браузер изображение и какое у него разрешение. Камера включается только с твоего разрешения. Видео не записывается и никуда не отправляется; микрофон не включается.</p>
+  <p data-camera-unavailable>Для этой проверки нужен браузер с доступом к камере. Если ты в приложении, открой страницу в браузере.</p>
+  <div data-camera-controls hidden>
+    <div class="camera-actions">
+      <label data-camera-choice hidden>Устройство
+        <select data-camera-lens>
+          <option value="">По умолчанию</option>
+          <option value="user">Передняя камера</option>
+          <option value="environment">Задняя камера</option>
+        </select>
+      </label>
+      <button class="action primary" data-camera-start type="button">Включить камеру</button>
+      <button class="action primary" data-camera-stop type="button" hidden>Выключить камеру</button>
+    </div>
+    <p data-camera-status role="status"></p>
+    <figure class="camera-preview" data-camera-preview hidden>
+      <video data-camera-video muted playsinline aria-hidden="true"></video>
+      <figcaption>Разрешение видео: <strong data-camera-size> </strong></figcaption>
+    </figure>
+  </div>
+  <p><a href="guide-12.html">Что делать, если камера не запускается</a></p>
 </section>
 <section class="panel input-test" id="input-test" data-input-test aria-labelledby="input-test-title">
   <h2 id="input-test-title">Проверка тачскрина и мыши</h2>

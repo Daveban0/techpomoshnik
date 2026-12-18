@@ -83,6 +83,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <script src="../motion.js" defer></script>
 <link rel="stylesheet" href="../microphone-check.css">
 <script src="../microphone-check.js" defer></script>
+<link rel="stylesheet" href="../camera-check.css">
+<script src="../camera-check.js" defer></script>
 </head>
 <body><a class="skip-link" href="#main">Skip to content</a>
 <header><div class="wrap"><div class="top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../diagnostics.html">Русская версия</a></nav></div>
@@ -96,6 +98,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
     <a href="#screen-test">Display</a>
     <a href="#input-test">Touchscreen and mouse</a>
     <a href="#mic-test">Microphone</a>
+    <a href="#camera-test">Camera</a>
     <a href="guide-06.html#sound-check">Speakers</a>
     <a href="guide-38.html#keyboard-test">Keyboard</a>
     <a href="#guided-check">By symptom</a>
@@ -180,6 +183,30 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
   <details class="mic-steps"><summary>What to do if the meter does not respond</summary>
     <ul><li>Check whether your headset’s mute button is on.</li><li>Select the correct sound input in system settings. Try the built-in microphone without the headset for comparison.</li><li><a href="guide-13.html">Microphone on Android</a></li></ul>
   </details>
+</section>
+<section class="panel camera-check" id="camera-test" data-camera-check aria-labelledby="camera-test-title">
+  <h2 id="camera-test-title">Camera test</h2>
+  <p>See whether your browser receives a picture and check its resolution. The camera turns on only with your permission. Video is not recorded or sent, and the microphone stays off.</p>
+  <p data-camera-unavailable>This check needs a browser with camera access. If you’re in the app, open this page in your browser.</p>
+  <div data-camera-controls hidden>
+    <div class="camera-actions">
+      <label data-camera-choice hidden>Device
+        <select data-camera-lens>
+          <option value="">Default camera</option>
+          <option value="user">Front camera</option>
+          <option value="environment">Rear camera</option>
+        </select>
+      </label>
+      <button class="action primary" data-camera-start type="button">Turn on camera</button>
+      <button class="action primary" data-camera-stop type="button" hidden>Turn off camera</button>
+    </div>
+    <p data-camera-status role="status"></p>
+    <figure class="camera-preview" data-camera-preview hidden>
+      <video data-camera-video muted playsinline aria-hidden="true"></video>
+      <figcaption>Video resolution: <strong data-camera-size> </strong></figcaption>
+    </figure>
+  </div>
+  <p><a href="guide-12.html">What to do when the camera won’t open</a></p>
 </section>
 <section class="panel input-test" id="input-test" data-input-test aria-labelledby="input-test-title">
   <h2 id="input-test-title">Touchscreen and mouse test</h2>

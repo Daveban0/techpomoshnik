@@ -53,6 +53,9 @@ jobs:
       - name: Test local touch and mouse checks
         run: node scripts/test_input_check.js
 
+      - name: Test camera preview, permissions and cleanup
+        run: node scripts/test_camera_check.js
+
       - name: Test microphone permissions, signal and cleanup
         run: node scripts/test_microphone_check.js
 

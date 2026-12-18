@@ -113,6 +113,13 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"diagnostics.html#camera-test", native:false,
+  ru:{title:"Тест камеры", desc:"Проверь, появляется ли изображение с камеры в браузере.",
+      terms:/^(?:камер|вебкамер)[а-я]*$/u,
+      skip:/^(?:наблюден|видеонаблюден|скрыт)[а-я]*$/u},
+  en:{title:"Camera test",desc:"Check that your browser can display a picture from your camera.",
+      terms:/^(?:cameras?|webcams?)$/u,
+      skip:/^(?:security|surveillance|hidden)$/u}},
  {url:"diagnostics.html#mic-test", native:false,
   ru:{title:"Тест микрофона", desc:"Скажи несколько слов и посмотри на шкалу сигнала.",
       terms:/^микрофон[а-я]*$/u},
