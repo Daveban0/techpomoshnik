@@ -74,6 +74,12 @@ for (const locale of ["", "en/"]) {
     assert.deepEqual(matches(), [], query);
     assert.equal(panel.hidden, true);
   }
+  type(en ? "second monitor is black" : "не показывает второй монитор");
+  assert.ok(matches().includes("diagnostics.html?device=Windows&issue=external-display"));
+  type(en ? "phone won’t charge" : "телефон не заряжается");
+  assert.deepEqual(matches(), ["diagnostics.html?device=Android&issue=charging"]);
+  type(en ? "laptop won’t charge" : "ноутбук не заряжается");
+  assert.ok(!matches().includes("diagnostics.html?device=Android&issue=charging"));
   type("zznotfoundzz");
   assert.equal(doc.getElementById("empty").style.display, "block");
   const [query, href] = checks[0];

@@ -67,3 +67,26 @@ assert.equal(recover(russianGuides, "ytn pderf", "Android", "ru")?.kind, "layout
 assert.equal(recover(englishGuides, "qzxvblorp", "All", "en"), null);
 assert.equal(recover(russianGuides, "xx", "Все", "ru"), null);
 console.log("Search recovery tests passed: both keyboard layouts, category recovery and unrelated queries.");
+
+const ruCatalogSource = fs.readFileSync("index.html", "utf8").match(/const articles=\[[\s\S]*?\n\];/);
+assert.ok(ruCatalogSource, "Russian homepage guide catalogue exists");
+const ruCatalog = vm.runInNewContext(ruCatalogSource[0] + "\narticles");
+ruCatalog.forEach((item, index) => { item.url = "guide-" + String(index + 1).padStart(2, "0") + ".html"; });
+for (const [locale, catalog, queries] of [
+  ["ru", ruCatalog, [
+    ["микрофно", "13"], ["вай фай не ловит", "03"], ["на телефоне не приходят пуши", "01"],
+    ["не работает веб камера", "12"], ["в звонке меня не слышно", "13"], ["мой пароль слили", "47"],
+    ["окно обновления зависло", "07"], ["комп долго включается", "05"], ["не могу подключить наушники", "20"]
+  ]],
+  ["en", homepageGuides, [
+    ["camrea", "12"], ["wifi won’t connect", "03"], ["can’t open a website", "36"], ["my C drive is full", "34"],
+    ["nobody can hear me on calls", "13"], ["my password was leaked", "47"], ["Windows won’t install updates", "07"]
+  ]]
+]) {
+  for (const [query, expected] of queries) {
+    assert.equal(rank(catalog, query, "", locale)[0]?.url, "guide-" + expected + ".html", query);
+  }
+}
+assert.equal(rank(homepageGuides, "filter bubble", "All", "en").length, 0,
+  "An LTE alias cannot match part of an unrelated word");
+console.log("Real homepage queries rank the intended guides for typos, natural wording, and contractions.");

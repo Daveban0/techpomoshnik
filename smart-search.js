@@ -2,14 +2,20 @@
 "use strict";
 const stopWords={
  ru:new Set(["и","в","на","по","с","со","для","как","что","не","нет","а","или","мой","моя","мое","мои","это","при","из","к","у","же","ли","бы","но","за","от","до","после","почему","помогите","помощь"]),
- en:new Set(["the","a","an","and","or","to","of","for","on","in","is","are","my","me","it","this","that","with","from","when","how","what","why","please","help","does","do","not","no","won","will","cant","cannot"])
+ en:new Set(["the","a","an","and","or","to","of","for","on","in","is","are","my","me","it","this","that","with","from","when","how","what","why","please","help","does","do","not","no","won","will","wont","dont","doesnt","cant","cannot","couldnt","isnt","arent"])
 };
 const synonymGroups={
  ru:[
-  {aliases:["вайфай","вай фай","wifi","wi fi","роутер","беспроводная сеть"],terms:["wifi","подключение","сеть"]},
+  {aliases:["веб камера","вебкамера","не работает камера","камера черный экран"],terms:["камера","разрешения"],preferred:["камера не запускается"]},
+  {aliases:["меня не слышно","микрофон не работает","не работает микрофон"],terms:["микрофон","запись","приложение"],preferred:["микрофон не работает"]},
+  {aliases:["пароль слили","утек пароль","утечка пароля","слили пароль"],terms:["утечка","пароль","аккаунт"],preferred:["после утечки пароля"]},
+  {aliases:["обновления зависло","зависло обновление","обновление зависло","не ставится обновление"],terms:["windows","обновление"],preferred:["обновление windows не устанавливается"]},
+  {aliases:["комп долго включается","комп долго загружается","комп тормозит","долго загружается windows"],terms:["windows","медленно","автозагрузка"],preferred:["windows работает медленно"]},
+  {aliases:["подключить наушники","подключаются наушники","не видит гарнитуру"],terms:["наушники","bluetooth","подключаются"],preferred:["наушники не подключаются"]},
+  {aliases:["вайфай","вай фай","wifi","wi fi","роутер","беспроводная сеть"],terms:["wi fi","подключение","сеть"],preferred:["wi fi"]},
   {aliases:["нет интернета","интернет не работает","мобильные данные","сотовая связь","не ловит сеть","4g","5g","lte"],terms:["мобильный","интернет","сеть","данные","оператор"]},
   {aliases:["садится","быстро разряжается","разряд","аккумулятор","заряд","батарейка"],terms:["батарея","разряжается","питание"]},
-  {aliases:["пуши","оповещения","нет уведомлений","не всплывают"],terms:["уведомления","звук"]},
+  {aliases:["пуши","оповещения","нет уведомлений","не всплывают"],terms:["уведомления"],preferred:["не приходят уведомления"]},
   {aliases:["блютуз","блютус"],terms:["bluetooth","подключение"]},
   {aliases:["лагает","тормозит","зависает","медленный"],terms:["медленно","скорость","работает"]},
   {aliases:["нет звука","пропал звук","не слышно"],terms:["звук","аудио"]},
@@ -26,7 +32,12 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
-  {aliases:["wi fi","wifi","wireless","router","wireless network"],terms:["wifi","connect","network"]},
+  {aliases:["web camera","webcam","camera wont open","camera not working"],terms:["camera","permissions"],preferred:["camera that will not open"]},
+  {aliases:["can hear me","hear me on calls","cant hear me","microphone not working","mic not working"],terms:["microphone","audio","permission"],preferred:["microphone access"]},
+  {aliases:["password was leaked","password leaked","leaked password","password leak"],terms:["password","leak","account"],preferred:["after a password leak"]},
+  {aliases:["cant open a website","website wont load","website doesnt load","site wont load"],terms:["website","browser","connection"],preferred:["website will not load"]},
+  {aliases:["drive is full","disk is full","low disk space","windows disk full","c drive"],terms:["disk","storage","space"],preferred:["storage in windows"]},
+  {aliases:["wi fi","wifi","wireless","router","wireless network"],terms:["wifi","connect","network"],preferred:["wi fi"]},
   {aliases:["no internet","mobile data","cellular data","no signal","4g","5g","lte"],terms:["mobile","internet","network","data","carrier"]},
   {aliases:["battery dies","drains fast","battery drain","wont hold charge","power runs out"],terms:["battery","drain","power"]},
   {aliases:["push alerts","pop ups","no notifications","alerts missing"],terms:["notifications","alerts"]},
@@ -47,7 +58,7 @@ const synonymGroups={
  ]
 };
 function normalize(value){
- return String(value||"").toLocaleLowerCase().replace(/ё/g,"е").normalize("NFD").replace(/и\u0306/gu,"й").replace(/\p{Diacritic}/gu,"").replace(/[^a-zа-я0-9]+/giu," ").trim().replace(/\s+/g," ");
+ return String(value||"").toLocaleLowerCase().replace(/([a-z])['’](?=[a-z])/g,"$1").replace(/ё/g,"е").normalize("NFD").replace(/и\u0306/gu,"й").replace(/\p{Diacritic}/gu,"").replace(/[^a-zа-я0-9]+/giu," ").trim().replace(/\s+/g," ").replace(/(^| )wi fi(?= |$)/g,"$1wifi").replace(/(^| )вай фай(?= |$)/g,"$1вайфай");
 }
 function distanceOne(a,b){
  if(a===b)return true;
@@ -55,6 +66,7 @@ function distanceOne(a,b){
  let i=0,j=0,edits=0;
  while(i<a.length&&j<b.length){
   if(a[i]===b[j]){i++;j++;continue;}
+  if(!edits&&a.length===b.length&&i+1<a.length&&a[i]===b[j+1]&&a[i+1]===b[j]&&a.slice(i+2)===b.slice(j+2))return true;
   if(++edits>1)return false;
   if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}
  }
@@ -71,32 +83,31 @@ window.rankGuideSearch=function(items,query,category,language){
   if(exactTitles.length)return exactTitles;
  }
  const groups=synonymGroups[language]||[];
+ const containsPhrase=(text,phrase)=>(" "+text+" ").includes(" "+normalize(phrase)+" ");
  const exactAliasGroup=groups.find(group=>group.aliases.some(alias=>normalize(alias)===q));
  if(exactAliasGroup&&tokens.length<=1){
-  const aliasMatches=items.filter(item=>inCategory(item)&&exactAliasGroup.aliases.some(alias=>normalize([item.title,item.desc,item.cat].join(" ")).includes(normalize(alias))));
+  const aliasMatches=items.filter(item=>inCategory(item)&&exactAliasGroup.aliases.some(alias=>containsPhrase(normalize([item.title,item.desc,item.cat].join(" ")),alias)));
   if(aliasMatches.length)return aliasMatches;
  }
- const expanded=[];
- groups.forEach(group=>{
-  if(group.aliases.some(alias=>q.includes(normalize(alias))))expanded.push(...group.terms.map(normalize));
- });
- const terms=[...new Set([...tokens,...expanded])];
- const hasSynonymAlias=groups.some(group=>group.aliases.some(alias=>q.includes(normalize(alias))));
- const minimumMatches=tokens.length>=3&&!hasSynonymAlias?2:1;
+ const matches=groups.filter(group=>group.aliases.some(alias=>containsPhrase(q,alias)));
+ const terms=[...new Set([...tokens,...matches.flatMap(group=>group.terms.map(normalize))])];
+ const preferred=[...new Set(matches.flatMap(group=>group.preferred||[]))];
+ const minimumMatches=tokens.length>=3&&!matches.length?2:1;
  return items.map((item,index)=>{
   if(category&&category!=="Все"&&category!=="All"&&item.cat!==category)return null;
   const title=normalize(item.title),desc=normalize(item.desc),cat=normalize(item.cat);
-  const corpus=normalize([item.title,item.desc,item.cat].join(" "));
-  let score=0,matched=0;
+  const corpus=[title,desc,cat].join(" ");
+  const titleWords=title.split(" "),corpusWords=corpus.split(" ");
+  let score=preferred.some(phrase=>containsPhrase(title,phrase))?12:0,matched=0;
   if(q.length>1&&title.includes(q))score+=14;
   else if(q.length>1&&desc.includes(q))score+=7;
   terms.forEach(term=>{
    let best=0;
-   if(title.split(" ").some(word=>word===term))best=7;
+   if(titleWords.includes(term))best=7;
    else if(title.includes(term))best=5;
    else if(desc.includes(term))best=3;
    else if(cat.includes(term))best=2;
-   else if(corpus.split(" ").some(word=>distanceOne(term,word)))best=1;
+   else if(corpusWords.some(word=>distanceOne(term,word)))best=1;
    if(best){score+=best;matched++;}
   });
   if(tokens.length>1&&tokens.every(token=>corpus.includes(token)))score+=4;
@@ -113,6 +124,18 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"diagnostics.html?device=Windows&issue=external-display",
+  ru:{title:"Диагностика внешнего монитора",desc:"Проверь вход, кабель и настройки второго экрана.",
+      terms:/^монитор[а-я]*$/u,require:/^(?:внешн|втор|черн|показыв|изображ|подключ)[а-я]*$/u},
+  en:{title:"External monitor troubleshooting",desc:"Check the input, cable and second-display settings.",
+      terms:/^monitors?$/u,require:/^(?:external|second|black|picture|connect\w*)$/u}},
+ {url:"diagnostics.html?device=Android&issue=charging",
+  ru:{title:"Телефон не заряжается",desc:"Пройди безопасные проверки кабеля, адаптера и разъёма.",
+      terms:/^заряжа[а-я]*$/u,require:/^(?:не|медленно)$/u,
+      skip:/^(?:час[а-я]*|ноутбук[а-я]*|айфон[а-я]*|iphone)$/u},
+  en:{title:"Phone not charging",desc:"Run safe checks for the charging cable, adapter and port.",
+      terms:/^charg(?:e|es|ing)$/u,require:/^(?:not|wont|slowly)$/u,
+      skip:/^(?:watch|smartwatch|laptop|iphone)$/u}},
  {url:"diagnostics.html#network-test", native:false,
   ru:{title:"Тест подключения", desc:"Проверь, отвечает ли «Техпомощник» по сети, а не из офлайн-копии.",
       terms:/^интернет[а-я]*$|^(?:вайфай|wifi|wi)$/u,
@@ -168,7 +191,8 @@ function rankToolSearch(query,language,native){
  const inputTerms=toolDefs.find(tool=>tool.kind==="input")[lang].terms;
  return toolDefs.filter(tool=>{
   if(native&&tool.native===false)return false;
-  const {terms,skip}=tool[lang];
+  const {terms,skip,require}=tool[lang];
+  if(require&&!words.some(word=>require.test(word)))return false;
   if(tool.kind==="display"&&words.some(word=>inputTerms.test(word)))return false;
   return words.some(word=>terms.test(word))&&!words.some(word=>skip?.test(word));
  }).map(tool=>({url:tool.url,title:tool[lang].title,desc:tool[lang].desc}));
