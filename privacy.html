@@ -26,7 +26,7 @@
 <script src="pwa.js" defer></script>
 <link rel="stylesheet" href="privacy-controls.css">
 <script src="privacy-controls.js" defer></script>
-</head>
+<link rel="stylesheet" href="privacy-backup.css"><script src="privacy-backup.js" defer></script></head>
 <body>
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header><div class="wrap top"><a class="logo" href="index.html">⚡ TechПомощник</a><nav><a class="lang" href="en/privacy.html">English</a></nav></div></header>
@@ -49,6 +49,7 @@
   <h2 id="local-data-title">Управление данными на этом устройстве</h2>
   <p>Сайт не устанавливает собственные cookie для входа, статистики или рекламы. Настройки и личные записи хранятся в хранилище браузера, а страницы для офлайн-чтения — в кэше. Сторонних счётчиков и рекламных скриптов нет.</p>
   <div data-privacy-controls hidden>
+    <p>Перед удалением можно создать <a href="#guide-backup">резервную копию заметок и сохранённых инструкций</a>. Данные сайта и установленного APK хранятся отдельно.</p>
     <p id="privacy-erase-warning">Выберите, что удалить. Восстановить удалённые заметки здесь нельзя. Перед удалением скопируйте нужные заметки из инструкций и закройте другие вкладки «Техпомощника», чтобы они не сохранили прежние данные снова.</p>
     <form method="get" action="#local-data">
       <fieldset aria-describedby="privacy-erase-warning">
@@ -63,6 +64,23 @@
     <p class="privacy-erase-status" role="status"></p>
   </div>
   <p>Это не удаляет кэш, разрешения на камеру и микрофон, историю браузера, письма или журналы хостинга. Офлайн-библиотеку можно удалить на главной странице. Для сброса разрешений на камеру и микрофон или очистки кэша используйте настройки сайта в браузере. <a href="index.html#downloadOfflineGuides">Офлайн-библиотека</a></p>
+</section>
+<section class="guide-backup" id="guide-backup" data-guide-backup hidden aria-labelledby="guide-backup-title">
+  <h2 id="guide-backup-title">Резервная копия заметок и инструкций</h2>
+  <p>Перенесите заметки к инструкциям и список сохранённых инструкций в другой браузер. Копия не включает историю, настройки, отметки шагов или сохранённые приложения.</p>
+  <p id="guide-backup-warning">Это обычный незашифрованный текст. Любой, у кого есть копия, сможет прочитать заметки. Храните её в закрытом месте и не отправляйте в переписку. Сайт никуда не передаёт этот текст.</p>
+  <button type="button" data-backup-create>Создать текст копии</button>
+  <label for="guide-backup-output">Текст для копирования</label>
+  <textarea id="guide-backup-output" data-backup-output readonly spellcheck="false" aria-describedby="guide-backup-warning"></textarea>
+  <label for="guide-backup-input">Вставьте текст копии</label>
+  <textarea id="guide-backup-input" data-backup-input maxlength="400000" spellcheck="false" autocomplete="off" aria-describedby="guide-backup-warning guide-backup-explanation"></textarea>
+  <p id="guide-backup-explanation">После проверки появится число новых и уже имеющихся записей. Существующие заметки и инструкции не заменяются.</p>
+  <p id="guide-backup-preview" class="guide-backup-preview" data-backup-preview aria-live="polite"></p>
+  <div class="guide-backup-actions">
+    <button type="button" data-backup-check>Проверить копию</button>
+    <button type="button" data-backup-restore disabled aria-describedby="guide-backup-preview">Подтвердить добавление</button>
+  </div>
+  <p class="guide-backup-status" data-backup-status role="status"></p>
 </section>
 <h2>Обратная связь</h2>
 <p>На сайте нет формы для отправки сообщений. Ссылка на странице <a href="contact.html">«Обратная связь»</a> открывает выбранное вами почтовое приложение, но сама по себе не отправляет письмо. Если вы отправите письмо, получатель получит адрес отправителя и содержание письма и сможет использовать их для рассмотрения обращения и ответа. У получателя почта Gmail, которую обслуживает Google; см. <a href="https://policies.google.com/privacy?hl=ru">политику Google</a>. Не отправляйте лишние личные сведения, пароли или копии документов в обычном сообщении.</p>

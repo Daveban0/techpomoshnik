@@ -1,0 +1,14 @@
+.guide-backup{scroll-margin-top:5rem;margin:1.75rem 0;padding:1rem;border:1px solid #bac9df;border-radius:12px;background:#f8fbff;color:#203048}
+.guide-backup h2{margin-top:0}
+.guide-backup label{display:block;font-weight:650;margin-top:.7rem}
+.guide-backup textarea{box-sizing:border-box;display:block;width:100%;margin:.3rem 0 .7rem;padding:.65rem;min-height:6rem;resize:vertical;border:1px solid #71829f;border-radius:8px;color:#17233a;background:#fff;font:inherit}
+.guide-backup button{min-height:44px;padding:.5rem .85rem;border:1px solid #1d4ed8;border-radius:8px;background:#1d4ed8;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.guide-backup button:disabled{opacity:.6;cursor:default}
+.guide-backup button:focus-visible,.guide-backup textarea:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+.guide-backup-actions{display:flex;flex-wrap:wrap;gap:.55rem}
+.guide-backup-status:empty,.guide-backup-preview:empty{margin:0}
+html[data-theme="dark"] .guide-backup{background:#152139;color:#e5edfc;border-color:#587194}
+html[data-theme="dark"] .guide-backup textarea{background:#0d192c;color:#e5edfc;border-color:#8098bd}
+html[data-theme="dark"] .guide-backup button{background:#afcbff;color:#112348;border-color:#afcbff}
+html[data-theme="dark"] .guide-backup button:focus-visible,html[data-theme="dark"] .guide-backup textarea:focus-visible{outline-color:#a6c8ff}
+@media print{.guide-backup{display:none!important}}

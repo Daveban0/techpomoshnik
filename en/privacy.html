@@ -26,7 +26,7 @@
 <script src="../pwa.js" defer></script>
 <link rel="stylesheet" href="../privacy-controls.css">
 <script src="../privacy-controls.js" defer></script>
-</head>
+<link rel="stylesheet" href="../privacy-backup.css"><script src="../privacy-backup.js" defer></script></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../privacy.html">Русская версия</a></nav></div></header>
@@ -49,6 +49,7 @@
   <h2 id="local-data-title">Manage data on this device</h2>
   <p>This site does not set its own cookies for sign-in, analytics or advertising. Settings and personal entries use browser storage; pages saved for offline reading use the cache. There are no third-party analytics or advertising scripts.</p>
   <div data-privacy-controls hidden>
+    <p>Before deleting items, you can <a href="#guide-backup">back up your notes and saved guides</a>. The website and installed APK store their data separately.</p>
     <p id="privacy-erase-warning">Choose what to delete. Deleted notes cannot be recovered here. Copy any notes you want to keep and close other Tech Helper tabs before deleting, so they cannot save old data again.</p>
     <form method="get" action="#local-data">
       <fieldset aria-describedby="privacy-erase-warning">
@@ -63,6 +64,23 @@
     <p class="privacy-erase-status" role="status"></p>
   </div>
   <p>This does not delete the cache, camera or microphone permission, browser history, email or hosting logs. You can remove the offline library on the homepage. Use your browser’s site settings to reset camera and microphone permissions or clear the cache. <a href="index.html#downloadOfflineGuides">Offline library</a></p>
+</section>
+<section class="guide-backup" id="guide-backup" data-guide-backup hidden aria-labelledby="guide-backup-title">
+  <h2 id="guide-backup-title">Back up notes and saved guides</h2>
+  <p>Move your guide notes and saved guides to another browser. This backup excludes browsing history, settings, checked steps and saved apps.</p>
+  <p id="guide-backup-warning">This is unencrypted plain text. Anyone with a copy can read your notes. Keep it somewhere private and do not send it in messages. The website does not transmit this text.</p>
+  <button type="button" data-backup-create>Create backup text</button>
+  <label for="guide-backup-output">Text to copy</label>
+  <textarea id="guide-backup-output" data-backup-output readonly spellcheck="false" aria-describedby="guide-backup-warning"></textarea>
+  <label for="guide-backup-input">Paste your backup text</label>
+  <textarea id="guide-backup-input" data-backup-input maxlength="400000" spellcheck="false" autocomplete="off" aria-describedby="guide-backup-warning guide-backup-explanation"></textarea>
+  <p id="guide-backup-explanation">After checking, you will see the number of new and existing items. Existing notes and saved guides will not be replaced.</p>
+  <p id="guide-backup-preview" class="guide-backup-preview" data-backup-preview aria-live="polite"></p>
+  <div class="guide-backup-actions">
+    <button type="button" data-backup-check>Check backup</button>
+    <button type="button" data-backup-restore disabled aria-describedby="guide-backup-preview">Confirm additions</button>
+  </div>
+  <p class="guide-backup-status" data-backup-status role="status"></p>
 </section>
 <h2>Feedback</h2>
 <p>This website has no message submission form. The link on the <a href="contact.html">Feedback page</a> opens your email app; it does not send an email by itself. If you send an email, the recipient receives your sender address and message and can use those to review and answer it. The recipient uses Gmail, provided by Google; see the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>. Avoid sending unnecessary personal information, passwords or copies of documents in ordinary email.</p>
