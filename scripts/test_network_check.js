@@ -105,6 +105,19 @@ async function test(locale) {
   assert.equal(draft,undefined,"The result is not transferred automatically");
   get("journal").click();
   assert.equal(draft[3],get("status").textContent);
+  get("pin").click();
+  assert.match(get("comparison-value").textContent,/2 \/ 3/);
+  get("repeat").click();
+  for(let i=0;i<3;i++){
+    resolveRequest({ok:true,headers:new Map([["content-type","text/plain"]]),text:async()=>body});
+    await step();await step();
+  }
+  assert.match(get("comparison-value").textContent,/2 \/ 3.*3 \/ 3/);
+  get("journal").click();
+  assert.match(draft[3],/2 \/ 3.*3 \/ 3/);
+  get("clear").click();
+  assert.equal(get("comparison").hidden,true);
+
   get("repeat").click();
   assert.equal(get("cancel").hidden,false);
   const was=requests;

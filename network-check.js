@@ -63,7 +63,8 @@
   journal?.addEventListener("click",()=>{
     const key=status.dataset.result;
     if(key==="series"&&seriesSummary){
-      window.TechPomoshnikCaseDraft?.open(en?"Repeated connection check":"Повторная проверка подключения","other","doing",seriesSummary);
+      const summary=baseline&&latest&&latest!==baseline?comparisonText():seriesSummary;
+      window.TechPomoshnikCaseDraft?.open(en?"Repeated connection check":"Повторная проверка подключения","other","doing",summary);
       return;
     }
     if(!key || key==="waiting" || !Object.hasOwn(texts,key))return;
@@ -103,7 +104,27 @@
       finish(run, navigator.onLine === false ? "offline" : "unreachable");
     }
   });
-  let series,seriesSummary="";
+  let series,seriesSummary="",baseline=null,latest=null;
+  const pin=get("pin"),clear=get("clear"),comparison=get("comparison"),value=get("comparison-value");
+  function counts(sample){return `${sample.successful} / 3`;}
+  function comparisonText(){
+    if(!baseline)return "";
+    const first=en?"A: ":"А: ",second=en?" B: ":" Б: ";
+    return first+counts(baseline)+". "+(latest&&latest!==baseline
+      ?second.trimStart()+counts(latest)+"."
+      :(en?"Run the check again after leaving your settings unchanged or switching networks.":"Запусти проверку снова с теми же настройками или после переключения сети."));
+  }
+  function drawComparison(){
+    const pinFocused=document.activeElement===pin, clearFocused=document.activeElement===clear;
+    pin.hidden=!latest||latest===baseline||!!series;
+    clear.hidden=!baseline;
+    comparison.hidden=!baseline;
+    value.textContent=comparisonText();
+    if(pinFocused&&pin.hidden&&!clear.hidden)clear.focus();
+    if(clearFocused&&clear.hidden)repeat.focus();
+  }
+  pin.addEventListener("click",()=>{if(latest&&!series){baseline=latest;drawComparison();}});
+  clear.addEventListener("click",()=>{baseline=null;drawComparison();});
   const stop = get("cancel");
   function cancelSeries(report){
     if(!series)return;
@@ -145,7 +166,7 @@
     renderAttempts([]);
     if(navigator.onLine===false){show("offline");return;}
     const run={controller:null,attempts:[]};
-    series=run;seriesSummary="";
+    series=run;seriesSummary="";latest=null;drawComparison();
     stop.hidden=false;
     start.setAttribute("aria-disabled","true");repeat.setAttribute("aria-disabled","true");
     if(journal)journal.hidden=true;
@@ -172,10 +193,12 @@
         :(en?"Results were mixed. Repeat on the same network, then compare with another if available.":"Ответ пришёл не каждый раз. Повтори на этой сети, затем сравни с другой, если есть возможность.");
     seriesSummary=(en?`This site responded ${successful} out of 3 times. `:`Сайт ответил ${successful} из 3 раз. `)+guide;
     status.dataset.result="series";status.textContent=seriesSummary;
+    latest={successful};drawComparison();
     if(journal)journal.hidden=!window.TechPomoshnikCaseDraft;
   });
   window.addEventListener("pagehide", () => {
     cancelSeries(false);
+    latest=null;baseline=null;drawComparison();
     const run = active;
     if (!run) return;
     run.controller.abort();

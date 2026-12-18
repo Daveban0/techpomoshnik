@@ -263,6 +263,9 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
     <p id="network-repeat-help">Three small requests in a row, useful when the connection drops intermittently.</p>
     <button class="action" data-network-journal type="button" hidden>Transfer result to the journal</button>
     <ol class="network-outcomes" data-network-attempts aria-label="Results by attempt" hidden></ol>
+    <div><button class="action" data-network-pin type="button" hidden>Keep as series A</button> <button class="action" data-network-clear type="button" hidden>Clear comparison</button></div>
+    <div class="network-compare" data-network-comparison hidden><h3>Compare two series</h3>
+      <p data-network-comparison-value role="status"></p><p>Counts apply only to this site. The comparison is discarded when you leave.</p></div>
 <p class="network-status" data-network-status role="status"></p>
   </div>
   <details class="network-help"><summary>What to check if there’s no reply</summary>

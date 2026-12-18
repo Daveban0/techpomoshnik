@@ -11,3 +11,8 @@
 .network-outcomes{margin:.5rem 0 1rem;padding-inline-start:1.55rem;font-size:.94rem}
 .network-outcomes li{margin-block:.28rem;padding:.2rem .35rem;overflow-wrap:anywhere;line-height:1.4;border-inline-start:2px solid currentColor}
 .network-outcomes [data-outcome=success]{font-weight:730}
+
+.network-compare{margin:.5rem 0 1rem;padding:.65rem .8rem;border:1px solid currentColor;border-radius:.65rem}
+.network-compare h3{margin:0 0 .45rem;font-size:1.04em}
+.network-compare p:last-child{margin:0;font-size:.88em}
+.network-compare [data-network-comparison-value]{font-variant-numeric:tabular-nums;font-weight:650}

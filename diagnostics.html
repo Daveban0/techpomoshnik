@@ -263,6 +263,9 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
     <p id="network-repeat-help">Три коротких запроса подряд. Полезно, если связь иногда пропадает.</p>
     <button class="action" data-network-journal type="button" hidden>Перенести результат в журнал</button>
     <ol class="network-outcomes" data-network-attempts aria-label="Результаты по попыткам" hidden></ol>
+    <div><button class="action" data-network-pin type="button" hidden>Запомнить как серию A</button> <button class="action" data-network-clear type="button" hidden>Убрать сравнение</button></div>
+    <div class="network-compare" data-network-comparison hidden><h3>Сравнение двух серий</h3>
+      <p data-network-comparison-value role="status"></p><p>Числа относятся только к этому сайту. Сравнение исчезнет при уходе со страницы.</p></div>
 <p class="network-status" data-network-status role="status"></p>
   </div>
   <details class="network-help"><summary>Что проверить, если ответа нет</summary>
