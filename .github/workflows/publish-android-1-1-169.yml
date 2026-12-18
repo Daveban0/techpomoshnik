@@ -1,0 +1,38 @@
+name: Publish Android 1.1.169
+on:
+  push:
+    branches:
+      - release/android-v1.1.169
+    paths:
+      - .github/workflows/publish-android-1-1-169.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-v1.1.169
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Daveban0/techpomoshnik
+    steps:
+      - name: Verify the exact APK, then publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17202647034" --jq .workflow_run.head_sha | grep -Fx '20cd24480cf44ab70394291cdf8180a9499146a6'
+          gh api "repos/$GH_REPO/actions/artifacts/17202647034/zip" > artifact.zip
+          printf '%s  artifact.zip\n' '2d62a9d5e0b870ad577e869d4e59570da568b56e57f4d6b4a58abb07d07f63ec' | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' 'db4d21e76e130aa7ce7233a1a8a716c400122b94d2aac8cf4e123d0cb391f948' | sha256sum --check
+          cat > notes.md <<'END'
+          В «Инструментах для файлов» можно рассчитать время передачи, а в обычном браузере — проверить размер, распознать семейство по первым байтам и сверить SHA-256. Файлы не отправляются в интернет. В APK для выбора файла есть переход на сайт; расчёт времени работает прямо в приложении.
+          
+          **Это APK для новой установки, не обновление поверх 1.1.168.** Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если экспорт доступен, сохрани его файл отдельно.
+          END
+          printf '\nSHA-256 файла: %s\n' 'db4d21e76e130aa7ce7233a1a8a716c400122b94d2aac8cf4e123d0cb391f948' >> notes.md
+          gh release create 'android-v1.1.169' TechPomoshnik.apk --repo "$GH_REPO" --target '20cd24480cf44ab70394291cdf8180a9499146a6' --title 'Техпомощник 1.1.169 для Android' --notes-file notes.md --latest
+          gh release view 'android-v1.1.169' --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
