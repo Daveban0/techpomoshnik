@@ -1,0 +1,121 @@
+name: Verify public APK on an Android emulator
+on:
+  push:
+    branches: [qa/android-readability-191]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install official Android image and verify release binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "SDK=$SDK" >> "$GITHUB_ENV"
+          echo "$SDK/platform-tools" >> "$GITHUB_PATH"
+          test -c /dev/kvm
+          sudo chmod 666 /dev/kvm
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "system-images;android-34;default;x86_64" "platform-tools" "emulator"
+          echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd -n readability34 -k "system-images;android-34;default;x86_64" --force
+          curl -fsSL --retry 3 'https://github.com/Daveban0/techpomoshnik/releases/download/android-v1.1.191/TechPomoshnik.apk' -o tested.apk
+          echo '63234e06f07dd68a9b9210b0080e02afa5d40e93e79a30a629155245b5e4f990  tested.apk' | sha256sum -c
+      - name: Open the real offline app in light and dark Android
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p visual-proof
+          "$SDK/emulator/emulator" -avd readability34 -accel on -gpu swiftshader_indirect -no-window -no-audio -no-boot-anim -no-snapshot >visual-proof/emulator.log 2>&1 &
+          emu=$!
+          trap 'kill "$emu" 2>/dev/null || true' EXIT
+          timeout 105 adb wait-for-device
+          boot=""
+          for attempt in $(seq 1 60); do
+            boot=$(adb shell getprop sys.boot_completed | tr -d '\r')
+            [ "$boot" = 1 ] && break
+            sleep 2
+          done
+          [ "$boot" = 1 ]
+          adb shell wm size 590x1280
+          adb shell wm density 240
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell input keyevent 82
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell cmd uimode night no
+          adb install tested.apk
+          adb shell am start -W -n no.techpomoshnik.app/.MainActivity
+          adb shell dumpsys package no.techpomoshnik.app | grep -F 'versionName=1.1.191'
+          adb shell getprop ro.build.version.release
+          sleep 8
+          adb exec-out screencap -p >visual-proof/light-top.png
+          adb forward tcp:9225 "localabstract:webview_devtools_remote_$(adb shell pidof no.techpomoshnik.app | tr -d '\r')"
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --max-time 4 http://127.0.0.1:9225/json/list -o visual-proof/webview-target.json; then break; fi
+            sleep 2
+          done
+          node --input-type=module <<'JS'
+          import fs from "node:fs";
+          import assert from "node:assert/strict";
+          const target = JSON.parse(fs.readFileSync("visual-proof/webview-target.json","utf8")).find(t => t.url.startsWith("https://appassets.androidplatform.net/") && t.url.endsWith("/index.html"));
+          assert.ok(target, "Started the local Android WebView");
+          const socket = new WebSocket(target.webSocketDebuggerUrl);
+          await new Promise((resolve,reject) => { socket.addEventListener("open",resolve,{once:true}); socket.addEventListener("error",reject,{once:true}); });
+          let id=0;
+          const evalWeb = expression => new Promise((resolve,reject) => {
+            const current=++id;
+            const timer=setTimeout(()=>reject(Error("WebView CDP response timed out")),5000);
+            const handle=event=>{
+              const v=JSON.parse(event.data);
+              if(v.id!==current) return;
+              clearTimeout(timer);
+              socket.removeEventListener("message",handle);
+              if(v.error || v.result.exceptionDetails) reject(v.error || v.result.exceptionDetails);
+              else resolve(v.result.result.value);
+            };
+            socket.addEventListener("message",handle);
+            socket.send(JSON.stringify({id:current,method:"Runtime.evaluate",params:{expression,returnByValue:true}}));
+          });
+          const data=await evalWeb(`({
+            theme:document.documentElement.dataset.theme, native:document.documentElement.classList.contains("native-bottom-nav"),
+            width:innerWidth, scrollWidth:document.documentElement.scrollWidth, bar:document.querySelector(".app-topbar")?.getBoundingClientRect().height,
+            nodes:[...document.querySelectorAll(".hero-platforms>p,.hero-platforms a:not(.hero-web-offline),.case-entry-point>a")].map(e=>{
+              let n=e;while(n&&getComputedStyle(n).backgroundColor==="rgba(0, 0, 0, 0)")n=n.parentElement;
+              return {label:e.innerText,fg:getComputedStyle(e).color,bg:n&&getComputedStyle(n).backgroundColor,height:e.getBoundingClientRect().height,link:e.tagName==="A"};
+            })
+          })`);
+          assert.equal(data.theme,"light");
+          assert.equal(data.native,true);
+          assert.equal(data.width,data.scrollWidth);
+          assert.ok(data.bar>=44);
+          assert.equal(data.nodes.length,6);
+          const L=value => value.match(/\\d+/g).slice(0,3).map(Number).map(v=>{const x=v/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((n,x,i)=>n+x*[.2126,.7152,.0722][i],0);
+          for(const item of data.nodes){
+            const a=L(item.fg),b=L(item.bg);
+            item.ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+            assert.ok(item.ratio>=4.5, item.label);
+            if(item.link) assert.ok(item.height>=44, item.label);
+          }
+          fs.writeFileSync("visual-proof/native-contrast.json",JSON.stringify(data,null,2));
+          console.log(JSON.stringify(data));
+          await evalWeb('document.querySelector(".case-entry-point").scrollIntoView({block:"center"})');
+          socket.close();
+          JS
+          sleep 1
+          adb exec-out screencap -p >visual-proof/light-journal.png
+          adb shell am force-stop no.techpomoshnik.app
+          adb shell cmd uimode night yes
+          adb shell am start -W -n no.techpomoshnik.app/.MainActivity
+          sleep 6
+          adb exec-out screencap -p >visual-proof/dark-top.png
+      - name: Store synthetic emulator verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-14-contrast-1-1-191
+          path: visual-proof/
+          retention-days: 3
