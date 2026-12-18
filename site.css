@@ -7,7 +7,7 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #60a5fa!important;outline-offset:3px!important}
 img,video,iframe{max-width:100%}
-main{width:100%}
+main{width:100%;box-sizing:border-box}
 article,.card,.panel,.box{overflow-wrap:anywhere}
 .card,.box,.panel{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
 .card:hover{border-color:#bfd1f4;box-shadow:0 12px 28px #1c315014}
@@ -600,9 +600,10 @@ html[data-theme="dark"] .guide-contents :is(a,summary):focus-visible{outline-col
  html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav-search input{flex:1;min-width:0;width:0;min-height:44px}
  html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav-search button{min-height:44px}
  html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav-inner:has(>.mobile-nav-toggle){align-items:center}
+ html:not(:has(meta[name="techpomoshnik-native-app"])) .site-nav:has(.mobile-nav-toggle){position:sticky;top:0}
  .mobile-nav-toggle{min-height:44px;padding:.3rem .6rem;border:1px solid #5875a4;border-radius:10px;background:#fff;color:#183870;font:inherit;font-weight:700;cursor:pointer}
  .mobile-nav-toggle:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
- .mobile-nav-content{flex:1 1 100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0}
+ .mobile-nav-content{flex:1 1 100%;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0;max-height:min(65vh,20rem);overflow:auto}
  .mobile-nav-content[hidden]{display:none}
  .mobile-nav-content a{white-space:normal;min-height:44px;text-align:center}
  html[data-theme="dark"] .mobile-nav-toggle{background:#1b2a3e;border-color:#7893bd;color:#e3efff}
