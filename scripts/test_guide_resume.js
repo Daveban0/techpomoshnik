@@ -31,7 +31,7 @@ for (const locale of ["", "en/"]) {
   const section = doc.getElementById("continue-guides");
   window.eval(read("site-favorites.js"));
   assert.equal(section.hidden, false);
-  assert.deepEqual(get(), ["guide-09.html#guide-checklist", "guide-03.html#guide-checklist"]);
+  assert.deepEqual(get(), ["guide-09.html#continue-checks", "guide-03.html#continue-checks"]);
   assert.match(doc.querySelector(".guide-resume-count").textContent,locale?/1 of 2/:/1 из 2/);
   const changed = key => window.dispatchEvent(new window.StorageEvent("storage", { key }));
   for (let id=10; id<17; id++) local.setItem(stepKey(id),"[true,false]");
@@ -47,3 +47,20 @@ for (const locale of ["", "en/"]) {
   window.close();
 }
 console.log("Continue guides passes both real homepage catalogues: unfinished only, cross-tab refresh and no new storage.");
+
+for (const locale of ["", "en/"]) {
+  const { window } = new JSDOM(read(locale + "guide-51.html"), {
+    url:"https://example.test/techpomoshnik/"+locale+"guide-51.html#continue-checks",runScripts:"outside-only",pretendToBeVisual:true
+  });
+  const doc = window.document;
+  window.matchMedia = ()=>({matches:true, addEventListener(){}});
+  window.requestAnimationFrame = callback=>{callback();return 1;};
+  window.localStorage.setItem("techpomoshnik-guide-progress-51","[true,true,false,true]");
+  window.eval(read("related-guides.js"));
+  const steps = [...doc.querySelectorAll(".guide-step-checkbox")];
+  assert.ok(steps.length>=4);
+  assert.equal(doc.activeElement,steps[2], "Resume focuses the first incomplete local step");
+  assert.equal(window.location.hash,"#continue-checks", "The link reveals no personal check state");
+  window.close();
+}
+console.log("Continue jumps directly to the first unfinished guide step in either language.");

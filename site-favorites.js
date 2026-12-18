@@ -152,7 +152,7 @@
       const row = document.createElement("div");
       row.className = "saved-guide-row guide-resume-row";
       const link = document.createElement("a");
-      link.href = guideUrl(item.id) + "#guide-checklist";
+      link.href = guideUrl(item.id) + "#continue-checks";
       link.textContent = item.title;
       const steps = document.createElement("span");
       steps.className = "guide-resume-count";

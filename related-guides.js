@@ -175,6 +175,7 @@
     35: ["Windows", "security"], 36: ["Windows", "pc-network"], 38: ["Windows", "keyboard"],
     39: ["Windows", "deleted-file"], 40: ["watch", "watch-notifications"], 41: ["watch", "watch-transfer"],
     42: ["watch", "watch-battery"], 43: ["watch", "watch-update"], 45: ["watch", "watch-sync"],
+    52: ["Windows", "external-display"], 53: ["watch", "watch-charging"],
   };
   const diagnostic = diagnosticByGuide[currentId];
   const lead = article.querySelector(":scope > .intro, :scope > .lead") || article.querySelector("h1");
@@ -258,13 +259,15 @@
     };
     readChecks().forEach((checked, index) => { stepChecks[index].checked = checked; });
     renderStepProgress();
-    nextStep.addEventListener("click", () => {
+    function focusNextUnchecked(instant = false) {
       const first = stepChecks.find(check => !check.checked);
-      if (!first) return;
+      if (!first) return false;
       first.focus({preventScroll:true});
       const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      first.closest(".guide-step-item")?.scrollIntoView?.({behavior:reduce?"instant":"smooth",block:"center"});
-    });
+      first.closest(".guide-step-item")?.scrollIntoView?.({behavior:instant||reduce?"instant":"smooth",block:"center"});
+      return true;
+    }
+    nextStep.addEventListener("click", () => { focusNextUnchecked(); });
     stepChecks.forEach(check => check.addEventListener("change", () => {
       const saved = writeChecks();
       renderStepProgress(saved ? "" : copy.storageError);
@@ -284,11 +287,19 @@
     actions.append(nextStep, resetSteps);
     stepProgress.append(stepTitle, stepMeter, stepStatus, actions);
     stepItems[0].parentElement.insertAdjacentElement("beforebegin", stepProgress);
-    if (window.location.hash === "#guide-checklist") {
+    function followProgressLink() {
+      const hash=window.location.hash;
+      if (hash !== "#guide-checklist" && hash !== "#continue-checks") return;
       window.requestAnimationFrame(() => {
-        if (window.location.hash === "#guide-checklist") stepProgress.scrollIntoView?.({behavior:"instant",block:"start"});
+        if (window.location.hash !== hash) return;
+        // An explicit Continue link opens a local incomplete step, not a step encoded in the URL.
+        if (hash === "#continue-checks" && stepChecks.some(check=>check.checked) && focusNextUnchecked(true)) return;
+        stepProgress.scrollIntoView?.({behavior:"instant",block:"start"});
       });
     }
+    followProgressLink();
+    window.addEventListener("hashchange", followProgressLink);
+
   }
   const noteKey = `techpomoshnik-guide-notes-${currentId}`;
   const noteCopy = isEnglish
