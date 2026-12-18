@@ -126,6 +126,7 @@
   }
 
   const resumeSection = document.querySelector("[data-guide-resume]");
+  const resumeShortcut = document.querySelector("[data-guide-resume-shortcut]");
   let showAllInProgress = false;
   function renderResumeList() {
     if (!resumeSection || !Array.isArray(window.guideResumeTitles)) return;
@@ -147,6 +148,18 @@
     }
     items.sort((a,b) => (recent.get(b.id) || 0) - (recent.get(a.id) || 0) || a.id-b.id);
     resumeSection.hidden = items.length === 0;
+    if (resumeShortcut) {
+      const item = items[0];
+      const label = resumeShortcut.querySelector("[data-guide-resume-shortcut-label]");
+      resumeShortcut.hidden = !item;
+      if (item) {
+        resumeShortcut.href = guideUrl(item.id) + "#continue-checks";
+        label.textContent = item.title + (lang === "en" ? ` · ${item.done} of ${item.total} steps` : ` · ${item.done} из ${item.total} шагов`);
+      } else {
+        resumeShortcut.setAttribute("href", "#continue-guides");
+        label.textContent = "";
+      }
+    }
     list.replaceChildren();
     for (const item of (showAllInProgress ? items : items.slice(0,5))) {
       const row = document.createElement("div");

@@ -31,6 +31,10 @@ for (const locale of ["", "en/"]) {
   const section = doc.getElementById("continue-guides");
   window.eval(read("site-favorites.js"));
   assert.equal(section.hidden, false);
+  const shortcut=doc.querySelector("[data-guide-resume-shortcut]");
+  assert.equal(shortcut.hidden,false);
+  assert.equal(shortcut.getAttribute("href"),"guide-09.html#continue-checks");
+  assert.match(shortcut.textContent,locale?/1 of 2/:/1 из 2/);
   assert.deepEqual(get(), ["guide-09.html#continue-checks", "guide-03.html#continue-checks"]);
   assert.match(doc.querySelector(".guide-resume-count").textContent,locale?/1 of 2/:/1 из 2/);
   const changed = key => window.dispatchEvent(new window.StorageEvent("storage", { key }));
@@ -42,6 +46,8 @@ for (const locale of ["", "en/"]) {
   for (let id=1; id <=50; id++) local.removeItem(stepKey(id));
   changed(null);
   assert.equal(section.hidden,true);
+  assert.equal(shortcut.hidden,true);
+  assert.equal(shortcut.getAttribute("href"),"#continue-guides");
   assert.deepEqual(get(),[]);
   assert.equal(local.length,1,"The resume list does not create stored user records");
   window.close();

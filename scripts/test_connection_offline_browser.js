@@ -94,6 +94,18 @@ async function main(){
         await page.waitForSelector("#first-checks",{visible:true});
       }
       await page.setViewport({width:393,height:850,isMobile:true,hasTouch:true});
+      await page.evaluate(()=>{
+        const key="techpomoshnik-guide-progress-78";
+        localStorage.setItem(key,"[true,false,false]");
+        window.dispatchEvent(new StorageEvent("storage",{key}));
+      });
+      const shortcut="[data-guide-resume-shortcut]";
+      await page.waitForSelector(shortcut,{visible:true});
+      await page.click(shortcut);
+      await page.waitForFunction(()=>location.hash==="#continue-checks" && document.activeElement?.classList.contains("guide-step-checkbox"));
+      assert.equal(page.url(),base+locale+"guide-78.html#continue-checks");
+      assert.equal(await page.$eval(".guide-step-checkbox",first=>first.checked),true);
+      await page.evaluate(()=>localStorage.removeItem("techpomoshnik-guide-progress-78"));
       const r=await page.goto(base+locale+"connection-help.html#wifi",{waitUntil:"load"});
       assert.equal(r.fromServiceWorker(),true,"Offline navigation was served by the site worker");
       assert.equal(r.status(),200);
