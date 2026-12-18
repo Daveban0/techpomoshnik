@@ -1,0 +1,38 @@
+name: Publish Android 1.1.186
+on:
+  push:
+    branches:
+      - release/android-v1.1.186
+    paths:
+      - .github/workflows/publish-android-1-1-186.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-v1.1.186
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Daveban0/techpomoshnik
+    steps:
+      - name: Verify the exact APK, then publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17206848209" --jq .workflow_run.head_sha | grep -Fx '002ab05586fe6bcbf61f05f08358a05c079cb5dc'
+          gh api "repos/$GH_REPO/actions/artifacts/17206848209/zip" > artifact.zip
+          printf '%s  artifact.zip\n' '59e73edb26d8833f6391905238f63a63d0373b640c71927552a74d159a4f38bd' | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' '61c4647bbdf6ebe6226e96da7f62e1b0712ee36136f84f4f92769389fe7cadc0' | sha256sum --check
+          cat > notes.md <<'END'
+          Добавлены пошаговые проверки переноса приложений Android, тачпада Windows и времени на Wear OS. Всего 40 сценариев и 70 инструкций на каждом языке.
+          
+          **Это APK для новой установки, не обновление поверх 1.1.185.** Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если экспорт доступен, сохрани его файл отдельно.
+          END
+          printf '\nSHA-256 файла: %s\n' '61c4647bbdf6ebe6226e96da7f62e1b0712ee36136f84f4f92769389fe7cadc0' >> notes.md
+          gh release create 'android-v1.1.186' TechPomoshnik.apk --repo "$GH_REPO" --target '002ab05586fe6bcbf61f05f08358a05c079cb5dc' --title 'Техпомощник 1.1.186 для Android' --notes-file notes.md --latest
+          gh release view 'android-v1.1.186' --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
