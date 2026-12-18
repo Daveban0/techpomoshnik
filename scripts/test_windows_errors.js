@@ -1,0 +1,32 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{JSDOM}=require("jsdom");
+const read=file=>fs.readFileSync(path.join(__dirname,"..",file),"utf8");
+for(const locale of ["","en/"]){
+ const {window:w}=new JSDOM(read(locale+"windows-errors.html"),{url:"https://example.test/techpomoshnik/"+locale+"windows-errors.html",runScripts:"outside-only"});
+ const d=w.document,q=s=>d.querySelector(s),cards=()=>[...d.querySelectorAll("[data-update-code]:not([hidden])")].map(e=>e.dataset.updateCode);
+ const input=q("[data-error-input]"),tx=()=>q("[data-error-status]").textContent;
+ const requests=[];w.fetch=(...data)=>{requests.push(data);throw Error("unexpected network");};
+ const submit=value=>{input.value=value;q("[data-error-form]").dispatchEvent(new w.Event("submit",{bubbles:true,cancelable:true}));};
+ assert.equal(cards().length,6);
+ assert.equal(q("[data-error-find]").hidden,true);
+ w.eval(read("windows-errors.js"));
+ assert.equal(q("[data-error-find]").hidden,false);
+ submit("0x80070070");
+ assert.deepEqual(cards(),["80070070"]);
+ assert.equal(d.activeElement.id,"heading-80070070");
+ submit("Error 0xC1900101 - 0x20017");
+ assert.deepEqual(cards(),["C1900101"]);
+ submit("0x80070070; 0x80070005; 0x80070070");
+ assert.deepEqual(cards(),["80070070","80070005"]);
+ submit("80070002");
+ assert.deepEqual(cards(),["80070002"]);
+ submit("error 0x80070070n");
+ assert.equal(cards().length,6);assert.equal(input.getAttribute("aria-invalid"),"true");
+ submit("private email name@example.test 0x1234FFFF");
+ assert.equal(cards().length,6);assert.equal(tx().includes("example.test"),false);
+ submit("0x80070005");q("[data-error-clear]").click();
+ assert.equal(input.value,"");assert.equal(cards().length,6);assert.equal(d.activeElement,input);
+ assert.equal(w.location.search,"");assert.equal(w.localStorage.length,0);assert.deepEqual(requests,[]);
+ w.close();
+}
+console.log("Bilingual error lookup: exact codes, composite codes, duplicate suppression, private input and focus passed.");

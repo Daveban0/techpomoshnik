@@ -6,3 +6,10 @@
 .error-card .error-links{display:flex;flex-wrap:wrap;gap:.3rem .8rem;margin-block-start:.55rem}
 .error-links a{display:inline-flex;align-items:center;min-height:44px}
 .error-page .error-card p+p{margin-block-start:.65rem}
+
+.error-page .error-find{margin-block:0 1rem}
+.error-find label{display:block;margin-block-start:.72rem;font-weight:700}
+.error-find input{flex:1 1 17rem;min-width:0;box-sizing:border-box;min-height:44px;padding:.4rem .55rem;border:1px solid var(--prep-stroke);border-radius:.7rem;background:var(--prep-panel);color:var(--prep-ink);font:inherit}
+.error-find input::placeholder{color:var(--prep-muted)}
+.error-find button[type=submit]{font-weight:750;background:var(--prep-mark);color:var(--prep-accent)}
+.error-find [data-error-status]:empty{display:none}

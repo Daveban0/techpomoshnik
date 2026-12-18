@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/windows-errors.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html">
 <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta name="theme-color" content="#10234c"><link rel="manifest" href="../site-en.webmanifest">
 <link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="../prep.css"><link rel="stylesheet" href="../windows-errors.css">
-<script src="../site-theme.js"></script><script src="../pwa.js" defer></script></head>
+<script src="../site-theme.js"></script><script src="../pwa.js" defer></script><script src="../windows-errors.js" defer></script></head>
 <body class="prep-page error-page">
 <a class="skip-link" href="#main-content">Skip to content</a><header class="prep-hero"><div class="prep-wrap">
 <div class="library-brand"><a class="logo" href="index.html">⚡ Tech Helper</a><a href="../windows-errors.html" lang="ru" hreflang="ru">Русский</a></div>
@@ -15,6 +15,14 @@
 <main class="prep-wrap" id="main-content" tabindex="-1" data-error-library>
 <nav class="prep-jump" aria-label="Codes"><a href="#code-80070070">0x80070070</a><a href="#code-80070005">0x80070005</a><a href="#code-80070002">0x80070002</a><a href="#code-80070422">0x80070422</a><a href="#code-8024402c">0x8024402C</a><a href="#code-c1900101">0xC1900101</a></nav>
 <p class="prep-privacy">This reference is for Windows Update. The same code in another app may have a different cause. If two codes appear, note both along with the update name. <a href="prep.html#prep-update">Prepare before an update</a>.</p>
+<section class="prep-card error-find" data-error-find hidden aria-labelledby="error-find-title">
+<h2 id="error-find-title">Find a code</h2><p id="error-find-hint">Enter one or two codes from update history, such as 0x80070070. Do not paste the whole log or personal details.</p>
+<form action="#error-find-title" method="get" data-error-form>
+<label for="error-code-input">Windows Update code</label>
+<div class="prep-actions"><input id="error-code-input" maxlength="96" data-error-input type="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="0x80070070" aria-describedby="error-find-hint">
+<button type="submit">Show</button><button type="button" data-error-clear hidden>Reset</button></div>
+</form>
+<p data-error-status role="status" aria-atomic="true"></p></section>
 <div class="prep-grid"><article class="prep-card error-card" id="code-80070070" data-update-code="80070070" aria-labelledby="heading-80070070">
 <div class="prep-card-head"><div><p class="error-label"><code>0x80070070</code></p><h2 id="heading-80070070" tabindex="-1">The update needs more disk space</h2></div></div>
 <p>Check free space on the system drive, usually C:. Inspect Downloads and the Recycle Bin before removing anything, and clear only files you recognize.</p><p><strong>Avoid as a first step:</strong> Do not delete Windows folders by hand.</p>
@@ -45,5 +53,5 @@
 <p>Note the full code, including any suffix. After saving your work, disconnect nonessential external devices. Check the device maker’s official page for relevant updates.</p><p><strong>Avoid as a first step:</strong> Do not remove all drivers or install unofficial driver bundles.</p>
 <p class="error-links"><a href="guide-07.html">Related guide</a><a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/get-help-with-windows-upgrade-and-installation-errors">Official Microsoft help</a></p>
 </article></div>
-</main><footer class="prep-wrap prep-footer"><a href="windows-guides.html">Windows guides</a> · <a href="guide-33.html">Update troubleshooting</a></footer>
+</main><footer class="prep-wrap prep-footer"><a href="windows-guides.html">Windows guides</a> · <a href="guide-33.html">Update troubleshooting</a> · <a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows">Official Microsoft update help</a></footer>
 </body></html>

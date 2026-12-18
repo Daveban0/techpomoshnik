@@ -12,7 +12,7 @@ REPOSITORY = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else PROJECT.paren
 DESTINATION = PROJECT / "app" / "src" / "main" / "assets" / "site"
 
 ROOT_FILES = [
-    "index.html", "prep.html", "prep.css", "prep.js", "windows-errors.html", "windows-errors.css", "cases.html", "file-tools.html", "about.html", "apps.html", "contact.html", "devices.html",
+    "index.html", "prep.html", "prep.css", "prep.js", "windows-errors.html", "windows-errors.css", "windows-errors.js", "cases.html", "file-tools.html", "about.html", "apps.html", "contact.html", "devices.html",
     "android-guides.html", "windows-guides.html", "smartwatch-guides.html",
     "diagnostics.html", "privacy.html", "404.html", "offline.html", "site.css", "site-theme.js", "cases.css", "file-tools.css", "file-tools.js", "case-store.js", "case-draft.js", "cases.js", "privacy-controls.js", "privacy-controls.css", "privacy-backup.js", "privacy-backup.css", "motion.js",
     "site-favorites.js", "smart-search.js", "app-search.js", "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js", "frame-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js", "camera-check.css", "network-check.js", "network-check.css", "diagnostics-progress.js", "diagnostics-search.js", "diagnostic-toolbox.js", "diagnostics-navigation.js", "diagnostics-summary.js", "port-chooser.js", "platform-search.js", "device-compare-link.js", "pwa.js", "service-worker.js",

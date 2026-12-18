@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/windows-errors.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/windows-errors.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/windows-errors.html">
 <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta name="theme-color" content="#10234c"><link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="prep.css"><link rel="stylesheet" href="windows-errors.css">
-<script src="site-theme.js"></script><script src="pwa.js" defer></script></head>
+<script src="site-theme.js"></script><script src="pwa.js" defer></script><script src="windows-errors.js" defer></script></head>
 <body class="prep-page error-page">
 <a class="skip-link" href="#main-content">Перейти к содержимому</a><header class="prep-hero"><div class="prep-wrap">
 <div class="library-brand"><a class="logo" href="index.html">⚡ Техпомощник</a><a href="en/windows-errors.html" lang="en" hreflang="en">English</a></div>
@@ -15,6 +15,14 @@
 <main class="prep-wrap" id="main-content" tabindex="-1" data-error-library>
 <nav class="prep-jump" aria-label="Коды"><a href="#code-80070070">0x80070070</a><a href="#code-80070005">0x80070005</a><a href="#code-80070002">0x80070002</a><a href="#code-80070422">0x80070422</a><a href="#code-8024402c">0x8024402C</a><a href="#code-c1900101">0xC1900101</a></nav>
 <p class="prep-privacy">Справочник для Windows Update. Тот же код в другой программе может иметь другую причину. Если есть два кода, запиши оба вместе с названием обновления. <a href="prep.html#prep-update">Подготовиться к обновлению</a>.</p>
+<section class="prep-card error-find" data-error-find hidden aria-labelledby="error-find-title">
+<h2 id="error-find-title">Найти по коду</h2><p id="error-find-hint">Введи один или два кода из журнала обновлений. Например, 0x80070070. Не вставляй весь журнал или другие личные данные.</p>
+<form action="#error-find-title" method="get" data-error-form>
+<label for="error-code-input">Код Windows Update</label>
+<div class="prep-actions"><input id="error-code-input" maxlength="96" data-error-input type="search" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="0x80070070" aria-describedby="error-find-hint">
+<button type="submit">Показать</button><button type="button" data-error-clear hidden>Сбросить</button></div>
+</form>
+<p data-error-status role="status" aria-atomic="true"></p></section>
 <div class="prep-grid"><article class="prep-card error-card" id="code-80070070" data-update-code="80070070" aria-labelledby="heading-80070070">
 <div class="prep-card-head"><div><p class="error-label"><code>0x80070070</code></p><h2 id="heading-80070070" tabindex="-1">Обновлению не хватает места</h2></div></div>
 <p>Проверь свободное место именно на системном диске, обычно C:. Перед удалением проверь содержимое «Загрузок» и «Корзины»; освобождай место только за счёт известных файлов.</p><p><strong>Не начинай с этого:</strong> Не удаляй папки Windows вручную.</p>
@@ -45,5 +53,5 @@
 <p>Запиши полный код с суффиксом, если он есть. После сохранения работы отсоедини неиспользуемые внешние устройства. Сверь доступные обновления с официальной страницей производителя.</p><p><strong>Не начинай с этого:</strong> Не удаляй все драйверы и не устанавливай сборники драйверов.</p>
 <p class="error-links"><a href="guide-07.html">Связанная инструкция</a><a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/get-help-with-windows-upgrade-and-installation-errors">Официальная справка Microsoft</a></p>
 </article></div>
-</main><footer class="prep-wrap prep-footer"><a href="windows-guides.html">Инструкции для Windows</a> · <a href="guide-33.html">Решение проблем с обновлением</a></footer>
+</main><footer class="prep-wrap prep-footer"><a href="windows-guides.html">Инструкции для Windows</a> · <a href="guide-33.html">Решение проблем с обновлением</a> · <a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/troubleshoot-problems-updating-windows">Официальная справка Microsoft по обновлениям</a></footer>
 </body></html>
