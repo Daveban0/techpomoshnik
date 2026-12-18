@@ -865,7 +865,8 @@
     65:[27,44,42],
     66:[38,54,18],
     67:[2,63,26],
-    68:[22,25,51]
+    68:[22,25,51],
+    69:[38,66,18]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -939,6 +940,7 @@
       66: ["Мышь делает двойной клик вместо одного", "Сравни одиночные нажатия, настройку Проводника и поведение другой мыши. Не меняй скорость наугад."],
       67: ["Как сравнить расход батареи Android до и после изменения", "Сделай два сравнимых замера процента и времени. Отличи заметное изменение от округления."],
       68: ["Как перенести приложения и данные на новый Android", "Начни перенос штатным мастером, проверь кабель и отдельно сверь чаты, входы и файлы."],
+      69: ["Тачпад ноутбука Windows не двигает курсор или не нажимает", "Отличи отключённый тачпад от проблем с жестами, настройкой мыши и общим зависанием."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1009,6 +1011,7 @@
       66: ["Your mouse double-clicks when you press once", "Compare separate presses, File Explorer settings and another mouse before changing double-click speed."],
       67: ["Compare Android battery drain before and after a change", "Take two comparable readings and tell a useful difference from charge-percentage rounding."],
       68: ["Move apps and data to a new Android phone", "Use the official setup flow, check the cable, and verify chats, sign-ins and important files separately."],
+      69: ["Your Windows laptop touchpad does not move or click", "Tell a disabled touchpad from a gesture setting, an external-mouse option or a frozen PC."],
     },
   };
   // END RELATED GUIDE PREVIEWS

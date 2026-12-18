@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 68; // synced with guide inventory
+  const GUIDE_TOTAL = 69; // synced with guide inventory
   const panel = document.querySelector("[data-guide-backup]");
   if (!panel) return;
   const en = document.documentElement.lang === "en";

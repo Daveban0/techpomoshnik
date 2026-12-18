@@ -1618,5 +1618,95 @@
       ],
       "safe": "Do not erase the old phone until you have checked the new one. Do not enter passwords, codes or banking information on a third-party transfer page."
     }
+  },
+  {
+    "id": 69,
+    "platform": "windows",
+    "icon": "🖲️",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/input-devices/fix-touchpad-problems-in-windows",
+    "diagnostic": "diagnostics.html#input-test",
+    "related": [
+      38,
+      66,
+      18
+    ],
+    "ru": {
+      "title": "Тачпад ноутбука Windows не двигает курсор или не нажимает",
+      "description": "Отличи отключённый тачпад от проблем с жестами, настройкой мыши и общим зависанием.",
+      "intro": "Когда курсор не движется, сначала выясни, реагирует ли Windows на клавиатуру или внешнюю мышь. Это помогает отличить тачпад от зависания всей системы.",
+      "version": "В Windows 11 настройки находятся в разделе «Bluetooth и устройства → Сенсорная панель», если её поддерживает драйвер модели.",
+      "steps": [
+        [
+          "Проверь, работает ли система",
+          "Нажми Win или Tab. Если меню открывается и фокус перемещается, система реагирует. Если не работает и внешняя мышь, сохрани работу доступным способом и не делай вывод по одному тачпаду."
+        ],
+        [
+          "Проверь клавишу и системный переключатель",
+          "У некоторых ноутбуков есть клавиша отключения тачпада с рисунком панели. Сверь её с инструкцией модели. Затем проверь переключатель в настройках Windows и то, выключается ли тачпад при подключении мыши."
+        ],
+        [
+          "Сравни движение, тап и физический клик",
+          "Чистым сухим пальцем проверь движение указателя, лёгкое касание и физический щелчок отдельно. Для сравнения открой площадку на сайте и прокрути двумя пальцами. Если движение есть, а жеста нет, сначала проверь настройки жестов."
+        ],
+        [
+          "Проверь обновления только после обратимых проверок",
+          "Если Windows не видит тачпад, сохрани работу и попробуй обычный перезапуск. Затем проверь рекомендованное обновление Windows или страницу поддержки точной модели. Оставь внешнюю мышь или другой способ управления доступным."
+        ]
+      ],
+      "checks": [
+        [
+          "Проблема только на зарядке",
+          "Повтори обычные действия без подключённого кабеля. Если есть повреждение или сильный нагрев адаптера, прекрати использовать его."
+        ],
+        [
+          "Курсор движется, но лёгкое касание не нажимает",
+          "Может быть выключен тап. Сравни с физическим нажатием и проверь параметры касаний, не меняя чувствительность и прокрутку одновременно."
+        ],
+        [
+          "Корпус возле тачпада выпирает",
+          "Не дави на панель и не пытайся её выровнять. Выключи устройство, если это безопасно, и обратись в сервис."
+        ]
+      ],
+      "safe": "Не удаляй драйвер тачпада и не отключай внешнюю мышь одновременно. Не разбирай корпус ради первой проверки."
+    },
+    "en": {
+      "title": "Your Windows laptop touchpad does not move or click",
+      "description": "Tell a disabled touchpad from a gesture setting, an external-mouse option or a frozen PC.",
+      "intro": "If the pointer does not move, check whether Windows responds to the keyboard or an external mouse. This separates a touchpad-specific issue from a frozen computer.",
+      "version": "Settings can vary. In Windows 11, look under Bluetooth & devices → Touchpad when the device driver exposes those settings.",
+      "steps": [
+        [
+          "Check whether Windows responds",
+          "Press Win or Tab. If Start opens or focus moves, the system is responding. If an external mouse does not work either, save work by another available method and do not assume the touchpad is at fault."
+        ],
+        [
+          "Check the physical key and setting",
+          "Some laptops have a touchpad toggle key. Check your model’s manual. Look for the Touchpad switch in Windows settings and whether it is disabled when a mouse is connected."
+        ],
+        [
+          "Compare movement, tap and physical click",
+          "With a clean, dry finger, test pointer movement, a light tap and the physical click separately. Try two-finger scrolling in the browser test. If movement works but a gesture does not, review the gesture settings first."
+        ],
+        [
+          "Check for an update only after the simple tests",
+          "If Windows cannot see the touchpad, save work and try a normal restart. Then check recommended Windows updates or the manufacturer’s support page for your exact model. Keep a working input method available."
+        ]
+      ],
+      "checks": [
+        [
+          "It misbehaves only while charging",
+          "Repeat normal use with the cable disconnected. Stop using a damaged adapter or one that overheats."
+        ],
+        [
+          "The pointer moves but tapping does not click",
+          "Tap-to-click may be off. Compare with a physical click and check tap settings separately from scroll or sensitivity."
+        ],
+        [
+          "The case around the touchpad is raised",
+          "Do not press on the surface or try to flatten it. Turn the device off if safe and seek service."
+        ]
+      ],
+      "safe": "Do not remove the touchpad driver while also disconnecting your working mouse. Do not open the laptop for these initial checks."
+    }
   }
 ]
