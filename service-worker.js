@@ -56,7 +56,7 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "en/prep.html": [10556, "1e029a70929dac4e90d33b5a088ab5bf1830ca5e15be4cf47646a7642b03c797"],
   "en/smartwatch-guides.html": [8834, "54eeca0564c9b1958322b24f9cdd9deba743ddab9da9334abc7174562a416184"],
   "en/windows-guides.html": [11209, "3e157bff46e467f478dde1bf19a458be5b1781e5d57d81c836c0f9595eaafeb5"],
-  "file-tools.css": [8367, "7ed96065bd949246240f61bc63642dec26af3b2a26134897dbe6d9c19a3bf441"],
+  "file-tools.css": [8376, "324fa81a86073964b9f99878794a733144ccd38b74b800ff108b6eba2b61ed8a"],
   "file-tools.html": [18246, "eb86b2b1cd0604bcf455841c5b934ccbd2014529716d72667bba2e2feef18188"],
   "file-tools.js": [24813, "23ee9e7f83eca28c5679697c0616a156522a0769883f606950b561b369f7beb9"],
   "platform-search.js": [2789, "1e9386c8d0f4ee75c1238ddaf7535520ab077bc59691d9217e6c01292d951217"],

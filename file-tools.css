@@ -1,4 +1,4 @@
-.file-tools-page{background:#f4f7fd;color:#1a2a42;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
+.file-tools-page{margin:0;background:#f4f7fd;color:#1a2a42;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55}
 .file-wrap{max-width:58rem;margin-inline:auto;padding-inline:clamp(.85rem,3vw,1.35rem);box-sizing:border-box}
 .file-hero{background:linear-gradient(120deg,#11274c,#24497e);color:#fff;padding:.9rem 0 1.25rem}
 .file-hero a{color:#e7f2ff}
