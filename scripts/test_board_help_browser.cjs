@@ -31,14 +31,21 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
   async function centered(page,selector){
    await page.waitForSelector(selector,{visible:true});
    await page.$eval(selector,el=>el.scrollIntoView({block:"center",inline:"center",behavior:"instant"}));
-   await page.waitForFunction(sel=>{
-    const el=document.querySelector(sel),r=el.getBoundingClientRect();
+   const point=await page.waitForFunction(sel=>{
+    const el=document.querySelector(sel),r=el.getBoundingClientRect(),v=window.visualViewport;
     const x=r.left+r.width/2,y=r.top+r.height/2;
-    return y>=0&&y<innerHeight&&r.height>=44&&el.contains(document.elementFromPoint(x,y));
+    const left=v?.offsetLeft||0,top=v?.offsetTop||0;
+    const viewportWidth=v?.width||innerWidth,viewportHeight=v?.height||innerHeight;
+    if(x<left||x>=left+viewportWidth||y<top||y>=top+viewportHeight||
+     r.height<44||!el.contains(document.elementFromPoint(x,y)))return null;
+    // The soft keyboard can move the visual viewport without moving the layout
+    // viewport. CDP input positions are relative to the visual viewport.
+    return {x:x-left,y:y-top};
    },{},selector);
+   try{return await point.jsonValue();}finally{await point.dispose();}
   }
-  const tapCentered=async (page,selector)=>{await centered(page,selector);await page.tap(selector);};
-  const clickCentered=async (page,selector)=>{await centered(page,selector);await page.click(selector);};
+  const tapCentered=async (page,selector)=>{const p=await centered(page,selector); await page.touchscreen.tap(p.x,p.y);};
+  const clickCentered=async (page,selector)=>{const p=await centered(page,selector); await page.mouse.click(p.x,p.y);};
   for(const [language,width,theme] of [["ru",320,"light"],["en",360,"dark"]]){
    const prefix=language==="en"?"en/":"",home=base+prefix;
    const ctx=await browser.createBrowserContext(),p=await ctx.newPage(),errors=[];
@@ -55,17 +62,14 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
    assert.equal(new URL(p.url()).pathname,new URL(home+"board-help.html").pathname);
    const marker="PRIVATE_TEST_NOT_A_PATH",input="[data-board-line]",submit='[data-board-form] button[type="submit"]',
    current='[data-board-answer]:not([hidden])',focus=()=>p.evaluate(()=>document.activeElement.id);
-   const noOverflow=()=>p.evaluate(()=>document.documentElement.scrollWidth===innerWidth);
+   const noOverflow=()=>p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth);
    assert.ok(await noOverflow());assert.equal(await p.$eval("html",x=>x.dataset.theme),theme);
    const requestLines=[];p.on("request",r=>requestLines.push(r.url()+" "+(r.postData()||"")));
    await tapCentered(p,input);
    await p.waitForFunction(sel=>document.activeElement===document.querySelector(sel),{},input);
    await p.keyboard.type("Wrong chip argument "+marker);
    assert.equal(await p.$eval(input,e=>e.value),"Wrong chip argument "+marker);
-   // Use a pointer click for submission after typing. Current desktop Chrome's
-   // mobile emulation can suppress a synthetic post-edit touch click; the
-   // textarea, manual route and sample buttons are still verified by touch.
-   await clickCentered(p,submit);
+   await tapCentered(p,submit);
    await p.waitForSelector("#board-chip",{visible:true});
    assert.equal(await focus(),"board-chip-title");assert.equal(await p.$$eval(current,x=>x.length),1);
    assert.ok(await noOverflow());

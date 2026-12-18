@@ -128,15 +128,16 @@ try {
     const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi"]
       : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi"];
     for(const [i,query] of queries.entries()){
-      await move(prefix+"index.html","document.querySelector('#searchForm input')");
+      await move(prefix+"index.html","document.readyState==='complete' && document.querySelector('#searchForm input') && document.querySelector('#grid article a')");
       const dest="guide-"+(i+83)+".html";
-      const top=await evalWeb(`(()=>{
+      await evalWeb(`(()=>{
         const field=document.querySelector('#searchForm input');
         field.value=${JSON.stringify(query)};
         field.dispatchEvent(new Event('input',{bubbles:true}));
-        return document.querySelector('#grid article a')?.getAttribute('href');
+        return null;
       })()`);
-      assert.equal(top,dest);
+      await expectWeb("document.querySelector('#grid article a')?.getAttribute('href')==="+JSON.stringify(dest),
+        "The first offline search result should be "+dest+" in "+lang);
       await evalWeb("document.querySelector('#grid article a').click();null");
       await expectWeb("location.pathname.endsWith('/"+dest+"') && document.querySelectorAll('article .step').length===4",
         "New guide was not searchable and accessible offline: "+dest);

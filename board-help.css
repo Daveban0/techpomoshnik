@@ -1,3 +1,5 @@
+.board-page{margin:0}
+.board-page .prep-wrap{min-inline-size:0;overflow-wrap:anywhere}
 .board-page .prep-hero{padding-block-end:23px}
 .board-page .board-input{margin-block:1rem}
 .board-page .board-input h2,.board-page .board-stage-picker h2{margin-block:.1rem .7rem}
