@@ -4,11 +4,12 @@
   if (!panel) return;
   const get = name => panel.querySelector("[data-camera-" + name + "]");
   const media = navigator.mediaDevices;
-  if (!window.isSecureContext || !media?.getUserMedia || document.querySelector('meta[name="techpomoshnik-native-app"]')) return;
+  const native = !!document.querySelector('meta[name="techpomoshnik-native-app"]');
+  if (!window.isSecureContext || !media?.getUserMedia) return;
 
   const start = get("start"), stop = get("stop"), choice = get("choice");
   const controls = get("controls"), preview = get("preview"), video = get("video");
-  const status = get("status"), size = get("size"), lens = get("lens");
+  const status = get("status"), size = get("size"), lens = get("lens"), timer = get("timer");
   const texts = document.documentElement.lang === "en" ? {
     waiting: "Waiting for camera permission…",
     connecting: "Opening the preview…",
@@ -32,6 +33,10 @@
     lost: "Изображение пропало. Подключи камеру заново и повтори проверку.",
     failed: "Не удалось открыть предпросмотр. Попробуй камеру по умолчанию или проверь настройки устройства."
   };
+  const en = document.documentElement.lang === "en";
+  if (native) texts.denied = en
+    ? "Camera access was not allowed. Check Android settings → Apps → Tech Helper → Permissions."
+    : "Нет доступа к камере. Проверь «Настройки Android → Приложения → Техпомощник → Разрешения».";
   let active;
   const release = stream => stream?.getTracks().forEach(track => track.stop());
   const announce = key => { status.textContent = texts[key]; };
@@ -43,6 +48,8 @@
     if (run !== active) return;
     active = undefined;
     window.clearTimeout(run.limit);
+    window.clearInterval(run.timer);
+    if (timer) { timer.hidden = true; timer.textContent = ""; }
     release(run.stream);
     video.srcObject = null; // No paused frame is left on the page.
     size.textContent = "";
@@ -60,8 +67,9 @@
   choice.hidden = !media.getSupportedConstraints?.().facingMode;
   video.addEventListener("resize", showSize);
 
-  start.addEventListener("click", async () => {
-    if (active) return;
+  start.addEventListener("click", async event => {
+    if (active || (native && !event.isTrusted)) return;
+    document.dispatchEvent(new CustomEvent("techpomoshnik:media-start", { detail: "camera" }));
     const run = {};
     active = run;
     const camera = choice.hidden ? "" : lens.value;
@@ -80,7 +88,17 @@
       if (!track || track.readyState === "ended") { finish(run, "missing", true); return; }
       track.addEventListener("ended", () => finish(run, "lost", true), { once: true });
       // Cap the active stream even if starting playback stalls.
+      const captureEnds = performance.now() + 30000;
       run.limit = window.setTimeout(() => finish(run, run.playing ? "timeout" : "failed", true), 30000);
+      if (timer) {
+        const tick = () => {
+          const label = Math.max(0, Math.ceil((captureEnds - performance.now()) / 1000)) + (en ? " s" : " с");
+          if (timer.textContent !== label) timer.textContent = label;
+        };
+        tick();
+        timer.hidden = false;
+        run.timer = window.setInterval(tick, 250);
+      }
       announce("connecting");
       preview.hidden = false;
       video.srcObject = stream;
@@ -96,5 +114,9 @@
   });
   stop.addEventListener("click", () => { if (active) finish(active, "stopped", true); });
   document.addEventListener("visibilitychange", () => { if (document.hidden && active) finish(active, "stopped"); });
-  window.addEventListener("pagehide", () => { if (active) finish(active, "stopped"); });
+  const deactivate = () => { if (active) finish(active, "stopped"); };
+  document.addEventListener("techpomoshnik:media-start", event => { if (event.detail === "microphone") deactivate(); });
+  document.addEventListener("techpomoshnik:media-background", deactivate);
+  window.addEventListener("pagehide", deactivate);
+  window.addEventListener("hashchange", deactivate);
 })();

@@ -135,7 +135,9 @@ jobs:
         run: node scripts/test_camera_check.js
 
       - name: Test microphone permissions, signal and cleanup
-        run: node scripts/test_microphone_check.js
+        run: |
+          node scripts/test_microphone_check.js
+          node scripts/test_media_native.js
 
       - name: Test bilingual site motion and reduced-motion preference
         run: node scripts/test_site_motion.js

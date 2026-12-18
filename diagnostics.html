@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head>
-  <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="frame-src 'none'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Диагностика техники — TechПомощник</title><meta name="description" content="Пошаговая диагностика Android, Windows и умных часов: поиск проблемы, безопасные проверки и подходящие инструкции.">
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/diagnostics.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/diagnostics.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
 <meta property="og:title" content="Диагностика техники — TechПомощник"><meta property="og:description" content="Пошаговая диагностика Android, Windows и умных часов: поиск проблемы, безопасные проверки и подходящие инструкции."><meta property="og:type" content="website">
@@ -227,8 +227,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 </section>
 <section class="panel mic-check" id="mic-test" data-mic-check aria-labelledby="mic-test-title">
   <h2 id="mic-test-title">Проверка микрофона</h2>
-  <p>Скажи несколько слов и посмотри, реагирует ли шкала. Звук не записывается и никуда не отправляется. Микрофон включается только после разрешения браузера.</p>
-  <p data-mic-unavailable>Проверка доступна в браузере с поддержкой микрофона. Если ты в приложении, открой эту страницу в браузере.</p>
+  <p>Скажи несколько слов и посмотри, реагирует ли шкала. Звук не записывается и никуда не отправляется. Микрофон включается только после нажатия кнопки и разрешения.</p>
+  <p data-mic-unavailable>На этом устройстве или в этой версии браузера тест микрофона недоступен. Ниже есть шаги для проверки в настройках устройства.</p>
   <div class="mic-controls" data-mic-controls hidden>
     <div class="mic-display" aria-hidden="true"><span data-mic-segment style="--height:23%"></span><span data-mic-segment style="--height:30%"></span><span data-mic-segment style="--height:37%"></span><span data-mic-segment style="--height:44%"></span><span data-mic-segment style="--height:51%"></span><span data-mic-segment style="--height:58%"></span><span data-mic-segment style="--height:65%"></span><span data-mic-segment style="--height:72%"></span><span data-mic-segment style="--height:79%"></span><span data-mic-segment style="--height:86%"></span><span data-mic-segment style="--height:93%"></span><span data-mic-segment style="--height:100%"></span></div>
     <p class="mic-status" data-mic-status role="status"></p>
@@ -244,8 +244,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 </section>
 <section class="panel camera-check" id="camera-test" data-camera-check aria-labelledby="camera-test-title">
   <h2 id="camera-test-title">Проверка камеры</h2>
-  <p>Посмотри, получает ли браузер изображение и какое у него разрешение. Камера включается только с твоего разрешения. Видео не записывается и никуда не отправляется; микрофон не включается.</p>
-  <p data-camera-unavailable>Для этой проверки нужен браузер с доступом к камере. Если ты в приложении, открой страницу в браузере.</p>
+  <p>Посмотри, появляется ли изображение и какое у него разрешение. Камера включается только после нажатия кнопки и разрешения. Видео не записывается и никуда не отправляется.</p>
+  <p data-camera-unavailable>На этом устройстве или в этой версии браузера предпросмотр недоступен. Ниже есть шаги для обычной проверки камеры.</p>
   <div data-camera-controls hidden>
     <div class="camera-actions">
       <label data-camera-choice hidden>Устройство
@@ -257,6 +257,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
       </label>
       <button class="action primary" data-camera-start type="button">Включить камеру</button>
       <button class="action primary" data-camera-stop type="button" hidden>Выключить камеру</button>
+      <span class="mic-timer" data-camera-timer aria-hidden="true" hidden></span>
     </div>
     <p data-camera-status role="status"></p>
     <figure class="camera-preview" data-camera-preview hidden>

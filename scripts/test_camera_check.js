@@ -41,12 +41,6 @@ async function test(locale) {
   window.setTimeout = (callback, ms) => { assert.equal(ms,30000); finishTimer = callback; return 123; };
   window.clearTimeout = () => { finishTimer = null; };
 
-  const meta = doc.createElement("meta");
-  meta.name = "techpomoshnik-native-app";
-  doc.head.append(meta);
-  window.eval(code);
-  assert.equal(get("controls").hidden, true, "Native app does not open a camera");
-  meta.remove();
   window.eval(code);
   assert.equal(get("controls").hidden, false);
   assert.equal(requests, 0, "Opening page does not request the camera");
@@ -83,8 +77,11 @@ async function test(locale) {
   assert.equal(video.srcObject, live.stream);
   assert.equal(get("preview").hidden, false);
   assert.equal(get("size").textContent, "640 × 480");
+  assert.equal(get("timer").hidden, false);
+  assert.match(get("timer").textContent, /^30 /);
   finishTimer();
   assert.equal(stopCount, 2, "Time limit releases stream");
+  assert.equal(get("timer").hidden, true);
   assert.equal(get("preview").hidden, true);
   assert.equal(video.srcObject, null);
   assert.equal(get("size").textContent, "");
@@ -108,9 +105,14 @@ async function test(locale) {
   get("start").click();
   resolveRequest(fixture().stream);
   await step();
+  doc.dispatchEvent(new window.CustomEvent("techpomoshnik:media-start", {detail:"microphone"}));
+  assert.equal(stopCount, 5, "Starting the microphone stops the camera");
+  get("start").click();
+  resolveRequest(fixture().stream);
+  await step();
   Object.defineProperty(doc, "hidden", {value:true});
   doc.dispatchEvent(new window.Event("visibilitychange"));
-  assert.equal(stopCount, 5, "Switching tabs releases the camera");
+  assert.equal(stopCount, 6, "Switching tabs releases the camera");
   assert.equal(window.localStorage.length,0);
   assert.equal(window.sessionStorage.length,0);
   window.close();

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-  <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="frame-src 'none'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Device troubleshooting — Tech Helper</title><meta name="description" content="Step-by-step troubleshooting for Android, Windows and smartwatches: find an issue, try safe checks and open relevant guides.">
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/diagnostics.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/diagnostics.html">
 <meta property="og:title" content="Device troubleshooting — Tech Helper"><meta property="og:description" content="Step-by-step troubleshooting for Android, Windows and smartwatches: find an issue, try safe checks and open relevant guides."><meta property="og:type" content="website">
@@ -227,8 +227,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 </section>
 <section class="panel mic-check" id="mic-test" data-mic-check aria-labelledby="mic-test-title">
   <h2 id="mic-test-title">Microphone test</h2>
-  <p>Say a few words and see if the meter responds. The site does not record or send audio. The microphone only turns on after browser permission.</p>
-  <p data-mic-unavailable>The test needs a browser that supports microphone access. If you’re in the app, open this page in your browser.</p>
+  <p>Speak for a few seconds and check whether the meter moves. Audio is not recorded or sent. The microphone only turns on after you start the test and grant permission.</p>
+  <p data-mic-unavailable>The test is unavailable on this device or browser version. Follow the checks below to test the microphone in your device settings.</p>
   <div class="mic-controls" data-mic-controls hidden>
     <div class="mic-display" aria-hidden="true"><span data-mic-segment style="--height:23%"></span><span data-mic-segment style="--height:30%"></span><span data-mic-segment style="--height:37%"></span><span data-mic-segment style="--height:44%"></span><span data-mic-segment style="--height:51%"></span><span data-mic-segment style="--height:58%"></span><span data-mic-segment style="--height:65%"></span><span data-mic-segment style="--height:72%"></span><span data-mic-segment style="--height:79%"></span><span data-mic-segment style="--height:86%"></span><span data-mic-segment style="--height:93%"></span><span data-mic-segment style="--height:100%"></span></div>
     <p class="mic-status" data-mic-status role="status"></p>
@@ -244,8 +244,8 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 </section>
 <section class="panel camera-check" id="camera-test" data-camera-check aria-labelledby="camera-test-title">
   <h2 id="camera-test-title">Camera test</h2>
-  <p>See whether your browser receives a picture and check its resolution. The camera turns on only with your permission. Video is not recorded or sent, and the microphone stays off.</p>
-  <p data-camera-unavailable>This check needs a browser with camera access. If you’re in the app, open this page in your browser.</p>
+  <p>Check whether a live picture appears and see its resolution. The camera only turns on after you start the test and grant permission. Video is not recorded or sent.</p>
+  <p data-camera-unavailable>The live preview is unavailable on this device or browser version. Try the camera checks below instead.</p>
   <div data-camera-controls hidden>
     <div class="camera-actions">
       <label data-camera-choice hidden>Device
@@ -257,6 +257,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
       </label>
       <button class="action primary" data-camera-start type="button">Turn on camera</button>
       <button class="action primary" data-camera-stop type="button" hidden>Turn off camera</button>
+      <span class="mic-timer" data-camera-timer aria-hidden="true" hidden></span>
     </div>
     <p data-camera-status role="status"></p>
     <figure class="camera-preview" data-camera-preview hidden>

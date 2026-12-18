@@ -1,5 +1,6 @@
 package no.techpomoshnik.app;
 
+import android.Manifest;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -31,6 +32,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.PathInterpolator;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -89,6 +91,22 @@ public final class MainActivity extends Activity {
     private Long inspectedLength;
     private boolean inspectBusy;
     private long inspectRevision;
+    private static final int CAPTURE_PERMISSION = 4083;
+    private CaptureRequest pendingCapture;
+
+    private static final class CaptureRequest {
+        final PermissionRequest request;
+        final int generation;
+        final String resource;
+        final String permission;
+
+        CaptureRequest(PermissionRequest request, int generation, String resource, String permission) {
+            this.request = request;
+            this.generation = generation;
+            this.resource = resource;
+            this.permission = permission;
+        }
+    }
 
     private static final class InspectRequest {
         final String id;
@@ -184,6 +202,7 @@ public final class MainActivity extends Activity {
             @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
                 pageGeneration++;
+                denyPendingCapture();
                 // A previously selected grant may never be reused across pages.
                 inspectPicker = null;
                 discardInspectedDocument();
@@ -213,6 +232,16 @@ public final class MainActivity extends Activity {
             }
         });
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                handleCaptureRequest(request);
+            }
+
+            @Override
+            public void onPermissionRequestCanceled(PermissionRequest request) {
+                if (pendingCapture != null && pendingCapture.request == request) pendingCapture = null;
+            }
+
             @Override
             public void onProgressChanged(WebView view, int newProgress) {
                 progressBar.setProgress(newProgress);
@@ -904,6 +933,63 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private void handleCaptureRequest(PermissionRequest request) {
+        String resource = allowedCapture(request);
+        if (resource == null || pendingCapture != null) {
+            request.deny();
+            return;
+        }
+        String permission = MediaCapturePolicy.VIDEO.equals(resource)
+                ? Manifest.permission.CAMERA : Manifest.permission.RECORD_AUDIO;
+        if (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) {
+            request.grant(new String[] {resource});
+            return;
+        }
+        CaptureRequest capture = new CaptureRequest(request, pageGeneration, resource, permission);
+        pendingCapture = capture;
+        try {
+            // Android grants at most the single permission for the chosen test.
+            requestPermissions(new String[] {permission}, CAPTURE_PERMISSION);
+        } catch (IllegalStateException failure) {
+            denyPendingCapture();
+        }
+    }
+
+    private String allowedCapture(PermissionRequest request) {
+        if (!activityVisible || webView == null || isFinishing() || request.getOrigin() == null) return null;
+        return MediaCapturePolicy.allowedResource(
+                request.getOrigin().toString(), webView.getUrl(), request.getResources());
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code != CAPTURE_PERMISSION) return;
+        CaptureRequest capture = pendingCapture;
+        pendingCapture = null;
+        if (capture == null) return;
+        boolean granted = capture.generation == pageGeneration
+                && capture.resource.equals(allowedCapture(capture.request))
+                && permissions.length == 1 && capture.permission.equals(permissions[0])
+                && results.length == 1 && results[0] == PackageManager.PERMISSION_GRANTED
+                && checkSelfPermission(capture.permission) == PackageManager.PERMISSION_GRANTED;
+        if (granted) capture.request.grant(new String[] {capture.resource});
+        else capture.request.deny();
+    }
+
+    private void denyPendingCapture() {
+        CaptureRequest capture = pendingCapture;
+        pendingCapture = null;
+        if (capture != null) capture.request.deny();
+    }
+
+    private void stopActiveCapture() {
+        if (webView != null && MediaCapturePolicy.isDiagnostics(webView.getUrl())) {
+            webView.evaluateJavascript(
+                    "document.dispatchEvent(new Event('techpomoshnik:media-background'))", null);
+        }
+    }
+
     private boolean openOutsideApp(Uri uri) {
         if (ASSET_HOST.equals(uri.getHost()) && "https".equals(uri.getScheme())) {
             return false;
@@ -955,14 +1041,25 @@ public final class MainActivity extends Activity {
     }
 
     @Override
+    protected void onPause() {
+        // A system permission dialog can pause this Activity. Do not silently
+        // discard its pending request unless the Activity actually becomes hidden.
+        if (pendingCapture == null) stopActiveCapture();
+        super.onPause();
+    }
+
+    @Override
     protected void onStop() {
         activityVisible = false;
+        denyPendingCapture();
+        stopActiveCapture();
         if (bottomNavigation != null) bottomNavigation.finishMotion();
         super.onStop();
     }
 
     @Override
     protected void onDestroy() {
+        denyPendingCapture();
         backupRequest = null;
         documentIo.shutdownNow();
         inspectPicker = null;

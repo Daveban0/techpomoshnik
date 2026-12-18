@@ -15,7 +15,7 @@
   if(native){
     for(const card of cards.filter(el=>el.dataset.access!=="local")){
       const link=card.querySelector("h3 a"),rel=link.getAttribute("href");
-      if(!/^diagnostics\.html#(?:camera|mic|network)-test$/.test(rel))continue;
+      if(!/^diagnostics\.html#network-test$/.test(rel))continue;
       link.href="https://daveban0.github.io/techpomoshnik/"+(en?"en/":"")+rel;
       link.textContent+=(en?" (opens in browser)":" (в браузере)");
     }

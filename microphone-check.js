@@ -9,7 +9,7 @@
   const native = !!document.querySelector('meta[name="techpomoshnik-native-app"]');
   const media = navigator.mediaDevices;
   const Audio = window.AudioContext || window.webkitAudioContext;
-  if (native || !window.isSecureContext || !media?.getUserMedia || !Audio) return;
+  if (!window.isSecureContext || !media?.getUserMedia || !Audio) return;
   fallback.hidden = true;
   controls.hidden = false;
   const isEnglish = document.documentElement.lang === "en";
@@ -36,6 +36,14 @@
     busy: "Микрофон недоступен. Закрой другие приложения, которые его используют, и попробуй снова.",
     failed: "Не удалось запустить проверку. Проверь настройки звукового входа и попробуй снова."
   };
+  if (native) {
+    copy.denied = isEnglish
+      ? "Microphone access was not allowed. Check Android settings → Apps → Tech Helper → Permissions."
+      : "Нет доступа к микрофону. Проверь «Настройки Android → Приложения → Техпомощник → Разрешения».";
+    copy.yes = isEnglish
+      ? "Signal detected. The app received sound, but this does not test its quality."
+      : "Сигнал есть. Приложение получило звук, но тест не оценивает его качество.";
+  }
   let active;
   const announce = key => { status.textContent = copy[key]; };
   const display = level => bars.forEach((bar, i) => bar.classList.toggle("lit", i < level));
@@ -57,8 +65,9 @@
     announce(reason === "result" ? (run.heard ? "yes" : "no") : reason);
   }
 
-  start.addEventListener("click", async () => {
-    if (active) return;
+  start.addEventListener("click", async event => {
+    if (active || (native && !event.isTrusted)) return;
+    document.dispatchEvent(new CustomEvent("techpomoshnik:media-start", { detail: "microphone" }));
     const run = { heard: false, frames: 0 };
     active = run;
     const focusStart = document.activeElement === start;
@@ -118,5 +127,9 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && active) finish(active, "stopped");
   });
-  window.addEventListener("pagehide", () => { if (active) finish(active, "stopped"); });
+  const deactivate = () => { if (active) finish(active, "stopped"); };
+  document.addEventListener("techpomoshnik:media-start", event => { if (event.detail === "camera") deactivate(); });
+  document.addEventListener("techpomoshnik:media-background", deactivate);
+  window.addEventListener("pagehide", deactivate);
+  window.addEventListener("hashchange", deactivate);
 })();

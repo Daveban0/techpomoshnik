@@ -14,11 +14,13 @@ for(const locale of ["","en/"]){
   w.eval(read("tools-directory.js"));
   assert.equal(q("[data-tools-filter]").hidden,false);
   const camera=q('a[href$="diagnostics.html#camera-test"]');
-  assert.equal(camera.getAttribute("href"),(native?"https://daveban0.github.io/techpomoshnik/"+locale:"")+"diagnostics.html#camera-test");
+  assert.equal(camera.getAttribute("href"),"diagnostics.html#camera-test");
+  const network=q('a[href$="diagnostics.html#network-test"]');
+  assert.equal(network.getAttribute("href"),(native?"https://daveban0.github.io/techpomoshnik/"+locale:"")+"diagnostics.html#network-test");
   const mic=locale?"microphone":"микрофон";
   act(query,mic,"input");assert.equal(count(),1);
   act(access,"local","change");assert.equal(count(),0);assert.equal(q("[data-tools-empty]").hidden,false);
-  act(access,"browser","change");assert.equal(count(),1);
+  act(access,"permission","change");assert.equal(count(),1);
   act(category,"display","change");assert.equal(count(),0);
   q("[data-tools-clear]").click();assert.equal(count(),16);assert.equal(d.activeElement,query);
   act(access,"live","change");assert.equal(count(),1);

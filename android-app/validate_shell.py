@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 PROJECT = Path(__file__).resolve().parent
 ASSETS = PROJECT / "app" / "src" / "main" / "assets" / "site"
 CSS = PROJECT / "app-shell.css"
 JS = PROJECT / "app-shell.js"
 ACTIVITY = PROJECT / "app" / "src" / "main" / "java" / "no" / "techpomoshnik" / "app" / "MainActivity.java"
+MANIFEST = PROJECT / "app" / "src" / "main" / "AndroidManifest.xml"
 THEME = PROJECT / "app" / "src" / "main" / "res" / "values" / "styles.xml"
 
 
@@ -38,6 +40,15 @@ def main() -> None:
             summary_script = f"{prefix}diagnostics-summary.js"
             require(content.count(f'src="{summary_script}"') == 1, f"{page.relative_to(ASSETS)} must load diagnostic summary support")
             require((page.parent / summary_script).is_file(), f"Missing diagnostic summary script for {page.relative_to(ASSETS)}")
+
+    android = "{http://schemas.android.com/apk/res/android}"
+    manifest = ET.parse(MANIFEST).getroot()
+    permissions = {item.attrib.get(android+"name") for item in manifest.findall("uses-permission")}
+    require(permissions == {"android.permission.CAMERA", "android.permission.RECORD_AUDIO"},
+            "Only the explicit camera and microphone tests can ask for Android permissions; no internet or storage access")
+    features = {item.attrib.get(android+"name"): item.attrib.get(android+"required") for item in manifest.findall("uses-feature")}
+    require(len(features) == 4 and all(value == "false" for value in features.values()),
+            "Microphone and camera features must not be required for installation")
 
     css = CSS.read_text(encoding="utf-8")
     js = JS.read_text(encoding="utf-8")

@@ -68,7 +68,7 @@ assert.equal(recover(russianGuides, "ytn pderf", "Android", "ru")?.kind, "layout
 assert.equal(recover(englishGuides, "qzxvblorp", "All", "en"), null);
 assert.equal(recover(russianGuides, "xx", "Все", "ru"), null);
 assert.equal(recover([], "ntcn rfvths", "Все", "ru")?.query, "тест камеры");
-assert.equal(recover([], "ntcn rfvths", "Все", "ru", true)?.query, "тест камеры", "An explicitly requested test can lead to the labelled browser handoff");
+assert.equal(recover([], "ntcn rfvths", "Все", "ru", true)?.query, "тест камеры", "The native camera test is discoverable across layouts");
 console.log("Search recovery tests passed: both keyboard layouts, category recovery and unrelated queries.");
 
 const ruCatalogSource = fs.readFileSync("index.html", "utf8").match(/const articles=\[[\s\S]*?\n\];/);

@@ -131,6 +131,7 @@
     let activeBackOverlay = null;
     let handlingBackPop = false;
     const openBackOverlay = kind => {
+      doc.dispatchEvent(new Event("techpomoshnik:media-background"));
       if (activeBackOverlay) return;
       activeBackOverlay = kind;
       history.pushState({ techpomoshnikOverlay: kind }, "", location.href);

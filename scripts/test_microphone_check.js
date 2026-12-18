@@ -43,13 +43,6 @@ async function test(locale) {
   };
   const lit = () => doc.querySelectorAll("[data-mic-segment].lit").length;
 
-  const meta = doc.createElement("meta");
-  meta.name = "techpomoshnik-native-app";
-  doc.head.append(meta);
-  window.eval(code);
-  assert.equal(get("controls").hidden, true, "Native shell provides the fallback");
-  assert.equal(get("unavailable").hidden, false);
-  meta.remove();
   window.eval(code);
   assert.equal(get("controls").hidden, false);
   assert.equal(get("unavailable").hidden, true);
@@ -97,9 +90,14 @@ async function test(locale) {
   get("start").click();
   requestsResolve(makeStream());
   await step();
+  doc.dispatchEvent(new window.Event("techpomoshnik:media-background"));
+  assert.equal(stops, 4, "The native background signal releases the microphone");
+  get("start").click();
+  requestsResolve(makeStream());
+  await step();
   Object.defineProperty(doc, "hidden", { value: true });
   doc.dispatchEvent(new window.Event("visibilitychange"));
-  assert.equal(stops, 4, "Switching tabs releases the microphone");
+  assert.equal(stops, 5, "Switching tabs releases the microphone");
   assert.equal(draws, null);
   assert.equal(limit, null);
   assert.deepEqual(buttons.map(name => get(name).hidden), [false, true]);
