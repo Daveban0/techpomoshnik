@@ -49,6 +49,9 @@ jobs:
       - name: Test Android touch, Bluetooth audio and watch-workout diagnostic routes
         run: node scripts/test_diagnostics_new_problems.js
 
+      - name: Check physical mobile width across both themes and Android shell
+        run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_mobile_reflow_browser.cjs
+
       - name: Test offline board upload helper
         run: node scripts/test_board_help.js
       - name: Check board upload helper on narrow screens and offline
