@@ -1,21 +1,24 @@
 (() => {
   "use strict";
   window.TechPomoshnikDiagnosticSummary = {
-    format(issue, checkedIndexes, labels) {
+    format(issue, checkedIndexes, labels, result = null) {
       const checked = checkedIndexes instanceof Set ? checkedIndexes : new Set(checkedIndexes || []);
       const steps = issue.steps.map((step, index) => {
         const status = checked.has(index) ? labels.checked : labels.notChecked;
         return `- ${status}: ${step.title}`;
       });
+      const outcome = result?.solved && labels.resolved ? [labels.resolved] : [];
+      if (outcome.length && labels.helped && Number.isInteger(result.step) && checked.has(result.step) && issue.steps[result.step]) {
+        outcome.push(`${labels.helped}: ${issue.steps[result.step].title}`);
+      }
       const followUp = issue.next.map(step => `- ${step}`).join("\n");
       return [
         `${labels.title}: ${issue.name}`,
+        ...(outcome.length ? ["", ...outcome] : []),
         "",
         labels.checks,
         ...steps,
-        "",
-        labels.followUp,
-        followUp
+        ...(!result?.solved ? ["", labels.followUp, followUp] : [])
       ].join("\n");
     },
     async copyToClipboard(text, clipboard, secureContext) {

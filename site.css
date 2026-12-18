@@ -668,3 +668,12 @@ html[data-theme="dark"] .site-update-actions .site-update-later{background:#2034
 .port-panel li{padding-inline-start:.2rem;margin-block:0 .6rem}
 .port-panel .port-source{display:inline-flex;min-block-size:44px;align-items:center;color:var(--port-link)!important;text-decoration:underline;text-underline-offset:3px}
 .port-tip{border-inline-start:3px solid var(--port-link);padding:.55rem .68rem;background:var(--port-accent);border-radius:6px}
+
+.diagnostic-resolution-field{margin:1rem auto;max-inline-size:34rem;text-align:start}
+.diagnostic-resolution-field label,#done-manual label{display:block;margin-block-end:.35rem;font-weight:700}
+.diagnostic-resolution-field select,#done-manual textarea{box-sizing:border-box;min-block-size:44px;inline-size:100%;min-inline-size:0;padding:.6rem;border:1px solid #71829f;border-radius:10px;background:var(--card,#fff);color:var(--ink,#172033)}
+[data-theme="dark"] .diagnostic-resolution-field select,[data-theme="dark"] #done-manual textarea{background:#15263d;color:#e5efff}
+.diagnostic-resolution-actions{justify-content:center;align-items:center}
+#done-manual{margin:0 auto 1rem;max-inline-size:34rem;text-align:start}
+
+html[data-theme="dark"] #done-screen .success p{color:#bac9dc!important}

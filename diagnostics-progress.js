@@ -37,7 +37,8 @@
         screen,
         filter,
         query: typeof saved.query === "string" ? saved.query.slice(0, 180) : "",
-        checked
+        checked,
+        resolvedStep: checked.includes(saved.resolvedStep) ? saved.resolvedStep : null
       };
     } catch (_) {
       return null;
@@ -71,7 +72,7 @@
       return saved;
     }
     if (saved?.device === shared.device && saved.issueId === shared.issueId) {
-      return { ...shared, checked: saved.checked, filter: saved.filter, query: saved.query };
+      return { ...shared, checked: saved.checked, filter: saved.filter, query: saved.query, resolvedStep: saved.resolvedStep };
     }
     return shared;
   }
@@ -126,7 +127,8 @@
         filter: typeof state.filter === "string" ? state.filter.slice(0, 80) : "",
         query: typeof state.query === "string" ? state.query.slice(0, 180) : "",
         total: state.issue && Array.isArray(state.issue.steps) ? state.issue.steps.length : null,
-        checked: state.issue && state.checked instanceof Set ? [...state.checked] : []
+        checked: state.issue && state.checked instanceof Set ? [...state.checked] : [],
+        resolvedStep: Number.isInteger(state.resolvedStep) && state.checked?.has(state.resolvedStep) ? state.resolvedStep : null
       }));
     } catch (_) {
       // Diagnostics still works if storage is blocked or full.
