@@ -75,7 +75,7 @@ CATALOGS = {
             ("watch-sync","Данные не синхронизируются","Activity data won’t sync")
         ],
         "groups": [
-            ("Подключение и синхронизация", "Pairing and sync", [9,41,45,59]),
+            ("Подключение и синхронизация", "Pairing and sync", [9,41,45,59,70]),
             ("Уведомления и приложения", "Notifications and apps", [8,40,27,44,65]),
             ("Батарея, обновления и уход", "Battery, updates and care", [26,42,28,43,46,53])
         ]

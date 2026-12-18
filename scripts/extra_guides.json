@@ -1708,5 +1708,95 @@
       ],
       "safe": "Do not remove the touchpad driver while also disconnecting your working mouse. Do not open the laptop for these initial checks."
     }
+  },
+  {
+    "id": 70,
+    "platform": "smartwatch",
+    "icon": "🕒",
+    "source": "https://support.google.com/wearos/answer/6344664?hl=en",
+    "diagnostic": "guide-09.html",
+    "related": [
+      9,
+      41,
+      65
+    ],
+    "ru": {
+      "title": "Часы Wear OS показывают неправильное время или часовой пояс",
+      "description": "Сверь время на телефоне и часах. Отличи неправильный часовой пояс от формата 12/24 часа.",
+      "intro": "Если часы отстают ровно на час или несколько часов, проверь часовой пояс прежде, чем менять часы вручную или удалять сопряжение.",
+      "version": "В Wear OS пункты «Дата и время» зависят от модели. Двойной циферблат или мировые часы могут показывать второй пояс отдельно.",
+      "steps": [
+        [
+          "Сравни телефон и системное время часов",
+          "Посмотри дату и время на подключённом телефоне. На часах сравни циферблат со временем в системном меню. Если отличается только один виджет, проверь настройки именно этого виджета."
+        ],
+        [
+          "Проверь подключение",
+          "Открой приложение-компаньон и убедись, что часы подключены. Если телефон отстаёт тоже, сначала исправь время и автоматический часовой пояс на телефоне."
+        ],
+        [
+          "Проверь автоматическое время",
+          "На часах открой «Настройки → Система → Дата и время», если меню есть. Для совпадения с телефоном включи автоматическую дату и время. В поездке сравни автоматический часовой пояс с рекомендацией для модели."
+        ],
+        [
+          "Отдельно проверь формат",
+          "Если различаются 8:00 PM и 20:00, это одинаковое время в разных форматах. Проверь переключатель 24-часового формата. После настройки проверь время обычного уведомления или тестового будильника."
+        ]
+      ],
+      "checks": [
+        [
+          "Расходятся только часы на циферблате",
+          "Некоторые циферблаты показывают вторую зону. Переключись на встроенный циферблат и сравни системное время."
+        ],
+        [
+          "Сбой начался после поездки",
+          "Дай телефону выбрать правильный пояс и сравни часы после подключения. Не меняй вручную время и пояс одновременно."
+        ],
+        [
+          "Подключение есть, но часы всё равно отстают",
+          "Перезапусти часы обычным способом после сохранения нужной активности. Если сбой вернулся, запиши модель и проверь справку производителя."
+        ]
+      ],
+      "safe": "Не сбрасывай часы ради вида времени. Пока время не сверено, не полагайся только на эти часы для важных напоминаний."
+    },
+    "en": {
+      "title": "A Wear OS watch shows the wrong time or time zone",
+      "description": "Compare the phone and watch. Distinguish a wrong time zone from the 12- or 24-hour format.",
+      "intro": "If the watch is off by exactly an hour or more, check the time zone before manually changing the clock or removing pairing.",
+      "version": "Settings can vary by model. A dual-time face or World Clock widget may intentionally show a second time zone.",
+      "steps": [
+        [
+          "Compare the phone and system clock",
+          "Check the paired phone’s date and time. On the watch, compare the face against the system time. If only one widget differs, check that widget’s settings."
+        ],
+        [
+          "Check the connection",
+          "Open the companion app and check whether the watch is connected. If the phone is also showing the wrong time, fix its time and automatic time zone first."
+        ],
+        [
+          "Review automatic time",
+          "On the watch, look under Settings → System → Date and time if available. Turn on automatic date and time to match the phone. When traveling, check automatic time-zone behavior for your model."
+        ],
+        [
+          "Check the format separately",
+          "8:00 PM and 20:00 are the same time. Review the 24-hour option. After changing a setting, try an ordinary notification or a test alarm to confirm."
+        ]
+      ],
+      "checks": [
+        [
+          "Only the watch face differs",
+          "Some faces show a second time zone. Switch to a built-in face and compare the system time."
+        ],
+        [
+          "It started during a trip",
+          "Let the phone pick the correct time zone, then compare the watch after reconnecting. Avoid changing both the time and zone manually at once."
+        ],
+        [
+          "The devices are connected but the watch still lags",
+          "Save any needed activity and restart the watch normally. If it returns, note the model and check the manufacturer’s support instructions."
+        ]
+      ],
+      "safe": "Do not factory reset the watch to change the display format. Until the clock is verified, use another device for important reminders."
+    }
   }
 ]
