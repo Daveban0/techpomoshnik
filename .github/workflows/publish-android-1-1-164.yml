@@ -1,0 +1,38 @@
+name: Publish Android 1.1.164
+on:
+  push:
+    branches:
+      - release/android-v1.1.164
+    paths:
+      - .github/workflows/publish-android-1-1-164.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-v1.1.164
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Daveban0/techpomoshnik
+    steps:
+      - name: Verify the exact APK, then publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17200710585" --jq .workflow_run.head_sha | grep -Fx '1d1ef28d2f7ab305376797fb8b2c8b6ef3c8ff77'
+          gh api "repos/$GH_REPO/actions/artifacts/17200710585/zip" > artifact.zip
+          printf '%s  artifact.zip\n' 'c6e59500466b27eb66a06113e9f3532ea6c852fab60204ac4dce51b4fceadc99' | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' '50e5cf549029e23fae8b125910b81b68243ecbe4a764c27391f6b9048b94e542' | sha256sum --check
+          cat > notes.md <<'END'
+          Поиск по инструкциям теперь доступен внутри подборок Android, Windows и умных часов. На главной появилась раскрывающаяся подборка новых инструкций. Отмеченные шаги заметнее, а после последнего шага появляется короткий переход к дополнительным проверкам. Анимация учитывает настройку уменьшения движения.
+          
+          **Это APK для новой установки, не обновление поверх 1.1.163.** Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если экспорт доступен, сохрани его файл отдельно.
+          END
+          printf '\nSHA-256 файла: %s\n' '50e5cf549029e23fae8b125910b81b68243ecbe4a764c27391f6b9048b94e542' >> notes.md
+          gh release create 'android-v1.1.164' TechPomoshnik.apk --repo "$GH_REPO" --target '1d1ef28d2f7ab305376797fb8b2c8b6ef3c8ff77' --title 'Техпомощник 1.1.164 для Android' --notes-file notes.md --latest
+          gh release view 'android-v1.1.164' --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
