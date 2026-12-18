@@ -125,6 +125,12 @@ try {
     await move(prefix+"index.html#new-guides","document.querySelectorAll('#new-guides li').length===4");
     assert.deepEqual(await evalWeb("Array.from(document.querySelectorAll('#new-guides li a'), a=>a.getAttribute('href'))"),
       ["guide-89.html","guide-88.html","guide-87.html","guide-86.html"]);
+    await move(prefix+"connection-help.html#usb","document.querySelector('[data-connection-question=usb]')?.hidden===false");
+    assert.equal(await evalWeb("document.querySelectorAll('[data-connection-question=usb] [data-connection-result]').length"),4);
+    await evalWeb("document.querySelector('[data-connection-result=usb-drive]').click();null");
+    await expectWeb("location.hash==='#usb-drive' && document.querySelector('[data-connection-card=usb-drive] h3')===document.activeElement","Offline USB drive result must receive focus");
+    assert.equal(await evalWeb("document.querySelector('[data-connection-card=usb-drive] a[href^=guide]').getAttribute('href')"),"guide-54.html");
+    proof.local.push(lang+"-usb-drive-plan-offline");
     const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер"]
       : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key"];
     for(const [i,query] of queries.entries()){

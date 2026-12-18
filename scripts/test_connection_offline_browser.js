@@ -129,6 +129,24 @@ async function main(){
       await page.click(card+" a[href='guide-77.html']");
       await page.waitForSelector('[data-guide-favorite][data-guide-id="77"]');
       assert.equal(page.url(),base+locale+"guide-77.html");
+      const usb=await page.goto(base+locale+"connection-help.html#usb",{waitUntil:"load"});
+      assert.equal(usb.fromServiceWorker(),true,"USB wizard is present offline");
+      assert.equal(await page.$$eval('[data-connection-question=usb] [data-connection-result]',x=>x.length),4);
+      const flash="[data-connection-result=usb-drive]";
+      await page.$eval(flash,el=>el.scrollIntoView({block:"center",behavior:"instant"}));
+      await page.tap(flash);
+      const usbResult="[data-connection-card=usb-drive]";
+      await page.waitForSelector(usbResult,{visible:true});
+      const result=await page.$eval(usbResult,e=>({
+        focus:e.querySelector("h3")===document.activeElement,
+        guide:e.querySelector("a[href^='guide']").getAttribute("href"),
+        width:document.documentElement.scrollWidth,
+        viewport:innerWidth
+      }));
+      assert.deepEqual(result,{focus:true,guide:"guide-54.html",width:result.viewport,viewport:result.viewport});
+      await page.$eval(usbResult+" a[href='guide-54.html']",a=>a.scrollIntoView({block:"center",behavior:"instant"}));
+      await page.click(usbResult+" a[href='guide-54.html']");
+      await page.waitForSelector('[data-guide-favorite][data-guide-id="54"]');
       const status=await page.goto(base+locale+"about.html#site-status",{waitUntil:"load"});
       assert.equal(status.fromServiceWorker(),true);
       await page.waitForSelector("[data-site-build]",{visible:true});

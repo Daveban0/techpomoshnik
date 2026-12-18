@@ -11,7 +11,7 @@ BASE = "https://daveban0.github.io/techpomoshnik/"
 TEXT = {
     "ru": {
         "title":"Где пропала связь?",
-        "description":"Выбери симптом и получи безопасные первые проверки Wi‑Fi, мобильного интернета или Bluetooth. Помощник работает офлайн.",
+        "description":"Выбери симптом и получи безопасные первые проверки Wi‑Fi, мобильного интернета, Bluetooth или USB. Помощник работает офлайн.",
         "badge":"Офлайн-помощник",
         "intro":"Не сбрасывай настройки наугад. Сравни симптомы и получи короткий план, с которого стоит начать.",
         "privacy":"Помощник не измеряет скорость и не сканирует сеть. Он работает по твоим ответам, не отправляет их и не сохраняет отметки после закрытия страницы.",
@@ -39,7 +39,7 @@ TEXT = {
     },
     "en": {
         "title":"Where did the connection fail?",
-        "description":"Pick a symptom to get safe first checks for Wi‑Fi, mobile data or Bluetooth. This helper works offline.",
+        "description":"Pick a symptom to get safe first checks for Wi‑Fi, mobile data, Bluetooth or USB. This helper works offline.",
         "badge":"Offline helper",
         "intro":"Don’t reset settings at random. Compare symptoms and get a short plan of checks to start with.",
         "privacy":"This helper does not measure speed or scan networks. It uses your choices locally and does not send them or keep checkmarks after the page closes.",
