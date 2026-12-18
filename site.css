@@ -44,6 +44,7 @@ footer a[href$="contact.html"]{display:inline-flex;align-items:center;gap:6px;ma
 footer a[href$="contact.html"]::before{content:"✉";font-size:15px}
 footer a[href$="contact.html"]:hover{background:#173b83;border-color:#173b83;box-shadow:0 5px 14px #1d4ed84d;transform:translateY(-1px)}
 footer a[href$="contact.html"]:focus-visible{outline:3px solid #60a5fa!important;outline-offset:3px!important}
+html[data-theme="dark"] footer a[href$="contact.html"]{color:#fff!important}
 
 
 /* Guide feedback prompt: accessible, bilingual buttons without fake vote counters. */
@@ -1000,3 +1001,13 @@ html[data-theme="dark"] .site-home .latest-guide-teaser{color:#c6d6ef}
 .home-offline-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:690;text-underline-offset:.2em}
 .home-offline-links a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:.2rem}
 @media(forced-colors:active){.case-entry-point>a{border:1px solid ButtonText}.case-entry-point>a:focus-visible{outline-color:Highlight}}
+
+/* Secondary text stays legible on light pages and in dynamically opened dark cards. */
+html[data-theme="light"] :is(footer,.crumb,.count,.sort-row,#count){color:#505e74!important}
+html[data-theme="dark"] .progress-head{color:#c1d9fb}
+html[data-theme="dark"] .device-grid .device-card small,
+html[data-theme="dark"] .issue-grid .issue-card>span:not(.issue-meta){color:#c2d1e9}
+html[data-theme="dark"] .device-grid .device-count{color:#8de0bd}
+html[data-theme="dark"] .search-wrap label{color:#cad9ef}
+html[data-theme="dark"] #deviceGrid .card li,
+html[data-theme="dark"] .project-about>p{color:#c3d1e7}

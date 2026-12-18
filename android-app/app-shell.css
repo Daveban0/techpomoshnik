@@ -89,7 +89,7 @@ html.app-shell .safety,html.app-shell .notice,html.app-shell .note{background:#2
 @media(prefers-reduced-motion:reduce){html.app-shell *,html.app-shell *::before,html.app-shell *::after{scroll-behavior:auto!important;transition:none!important}}
 
 /* Light mode stays a first-class app theme, synchronized with the website preference. */
-html.app-shell[data-theme="light"]{--app-bg:#f3f6fb;--app-surface:#fff;--app-surface-2:#edf2f8;--app-ink:#172033;--app-muted:#64748b;--app-blue:#2563eb;--app-line:#dbe3ee;--app-link:#1e4298;color-scheme:light!important}
+html.app-shell[data-theme="light"]{--app-bg:#f3f6fb;--app-surface:#fff;--app-surface-2:#edf2f8;--app-ink:#172033;--app-muted:#505e74;--app-blue:#2563eb;--app-line:#dbe3ee;--app-link:#1e4298;color-scheme:light!important}
 html.app-shell[data-theme="light"] body{background:#f3f6fb!important;color:#172033!important}
 html.app-shell[data-theme="light"] .app-topbar{color:#172033}
 html.app-shell[data-theme="light"] .app-search-open{background:#e7edf6;color:#172033;border-color:#d5deeb}
@@ -102,18 +102,18 @@ html.app-shell[data-theme="light"] body:not(.app-home)>header h1{color:#172033!i
 html.app-shell[data-theme="light"] body:not(.app-home)>header .lead{color:#52627a!important}
 html.app-shell[data-theme="light"] .app-promo-strip>.diagnostic-promo,html.app-shell[data-theme="light"] .app-promo-strip>.devices-promo,html.app-shell[data-theme="light"] .app-promo-strip>.apps-promo{background:#fff!important;border-color:#dbe3ee!important;box-shadow:0 8px 24px #24344e12!important;color:#172033!important}
 html.app-shell[data-theme="light"] .app-promo-strip h2{color:#172033!important}
-html.app-shell[data-theme="light"] .app-promo-strip p{color:#64748b!important}
+html.app-shell[data-theme="light"] .app-promo-strip p{color:var(--app-muted)!important}
 html.app-shell[data-theme="light"] #saved-guides,html.app-shell[data-theme="light"] main>.notice{background:#fff!important;border-color:#dbe3ee!important;color:#172033!important}
 html.app-shell[data-theme="light"] #topics{color:#172033!important}
 html.app-shell[data-theme="light"] .filters .filter{background:#fff!important;color:#334155!important;border-color:#d3dce8!important}
 html.app-shell[data-theme="light"] .filters .filter.active{background:#eaf1ff!important;color:#1d4ed8!important;border-color:#85a9fb!important}
 html.app-shell[data-theme="light"] .card,html.app-shell[data-theme="light"] article,html.app-shell[data-theme="light"] .box,html.app-shell[data-theme="light"] .issue-card{background:#fff!important;border-color:#dbe3ee!important;color:#172033!important;box-shadow:0 5px 18px #1c31500a!important}
 html.app-shell[data-theme="light"] .card h3,html.app-shell[data-theme="light"] article h1,html.app-shell[data-theme="light"] article h2{color:#172033!important}
-html.app-shell[data-theme="light"] .card p,html.app-shell[data-theme="light"] .intro,html.app-shell[data-theme="light"] .hint,html.app-shell[data-theme="light"] .count,html.app-shell[data-theme="light"] .crumb{color:#64748b!important}
-html.app-shell[data-theme="light"] .empty{background:#fff!important;color:#64748b!important;border-color:#cbd5e1!important}
-html.app-shell[data-theme="light"] footer{color:#64748b!important;border-color:#dbe3ee!important}
+html.app-shell[data-theme="light"] .card p,html.app-shell[data-theme="light"] .intro,html.app-shell[data-theme="light"] .hint,html.app-shell[data-theme="light"] .count,html.app-shell[data-theme="light"] .crumb{color:var(--app-muted)!important}
+html.app-shell[data-theme="light"] .empty{background:#fff!important;color:var(--app-muted)!important;border-color:#cbd5e1!important}
+html.app-shell[data-theme="light"] footer{color:var(--app-muted)!important;border-color:#dbe3ee!important}
 html.app-shell[data-theme="light"] .app-bottom-nav{background:#ffffffed;border-color:#dbe3ee;box-shadow:0 -8px 25px #26364b18}
-html.app-shell[data-theme="light"] .app-tab{color:#738199}
+html.app-shell[data-theme="light"] .app-tab{color:#4e5e76}
 html.app-shell[data-theme="light"] .app-tab.is-active{color:#2563eb}
 html.app-shell[data-theme="light"] .app-more-panel{background:#fffffffa;border-color:#dbe3ee;box-shadow:0 18px 50px #1720332a}
 html.app-shell[data-theme="light"] .app-more-item{background:#f1f5fa;color:#172033}
