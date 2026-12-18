@@ -59,7 +59,7 @@ def main() -> None:
     ):
         require(marker in css, f"Missing {description}")
     for marker, description in (
-        ('themeToggle', "shared site theme controller"),
+        ('TechPomoshnikTheme', "shared site theme controller"),
         ('techpomoshnik-text-size', "persistent reading text-size preference"),
         ('app-reading-size', "in-app reading-size controls"),
         ("textSizes = [90, 100, 110, 120, 130]", "bounded reading-size settings"),
@@ -79,7 +79,7 @@ def main() -> None:
         ('searchCloseButton.focus()', "keyboard focus loop inside search dialog"),
         ('if (wasOpen) more.focus()', "focus return from More dialog"),
         ('addEventListener("popstate"', "overlay dismissal when Android back is pressed"),
-        ('menu.querySelector("a[href],button:not([disabled])")?.focus()', "initial focus placement in the More dialog"),
+        ('menu.querySelector(moreFocusable)?.focus()', "initial focus placement in the More dialog"),
         ('event.key !== "Tab"', "keyboard focus containment in overlays"),
     ):
         require(marker in js, f"Missing {description}")

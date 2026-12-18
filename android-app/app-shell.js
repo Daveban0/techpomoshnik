@@ -20,8 +20,11 @@
     const stored = window.localStorage.getItem("techpomoshnik-theme");
     if (stored === "dark" || stored === "light") savedTheme = stored;
   } catch (_) {}
-  let manualTheme = savedTheme !== null;
-  root.dataset.theme = savedTheme || (media.matches ? "dark" : "light");
+  const sharedTheme = window.TechPomoshnikTheme;
+  if (!sharedTheme) {
+    root.dataset.theme = savedTheme || (media.matches ? "dark" : "light");
+    root.dataset.themePreference = savedTheme || "system";
+  }
 
   const href = (ru, english) => en ? english : ru;
   const icon = (name) => {
@@ -285,43 +288,64 @@
     textControls.append(textLabel, decreaseText, textSizeValue, increaseText);
     menu.append(textControls);
     renderTextSize();
-    const themeButton = doc.createElement("button");
-    themeButton.type = "button";
-    themeButton.className = "app-more-item app-theme-choice";
-    themeButton.addEventListener("click", () => {
-      manualTheme = true;
-      const siteThemeButton = doc.getElementById("themeToggle");
-      if (siteThemeButton) {
-        // Reuse the website's theme controller so its live system-preference listener
-        // also knows the choice was manual and will not override it later.
-        siteThemeButton.click();
-      } else {
-        const next = root.dataset.theme === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        try { window.localStorage.setItem("techpomoshnik-theme", next); } catch (_) {}
-      }
-      syncThemeButton();
-    });
-    function syncThemeButton() {
+    const themePanel = doc.createElement("div");
+    themePanel.className = "app-theme-choice";
+    const themeLabel = doc.createElement("label");
+    themeLabel.htmlFor = "app-theme-mode";
+    themeLabel.textContent = en ? "Theme" : "Тема";
+    const themeMode = doc.createElement("select");
+    themeMode.id = "app-theme-mode";
+    themeMode.setAttribute("aria-describedby", "app-theme-status");
+    for (const [value, label] of [
+      ["system", en ? "As on device" : "Как на устройстве"],
+      ["light", labels.light],
+      ["dark", labels.dark]
+    ]) {
+      const item = doc.createElement("option");
+      item.value = value;
+      item.textContent = label;
+      themeMode.append(item);
+    }
+    const themeStatus = doc.createElement("small");
+    themeStatus.id = "app-theme-status";
+    themeStatus.setAttribute("role", "status");
+    function syncTheme() {
       const dark = root.dataset.theme === "dark";
-      themeButton.textContent = `${dark ? "☀" : "☾"} ${dark ? labels.light : labels.dark}`;
-      themeButton.setAttribute("aria-pressed", String(dark));
-      themeButton.setAttribute("aria-label", dark ? labels.light : labels.dark);
+      themeMode.value = sharedTheme?.getPreference() || savedTheme || "system";
+      themeStatus.textContent = en ? `Now: ${dark ? "dark" : "light"}` : `Сейчас: ${dark ? "тёмная" : "светлая"}`;
       if (nativeBottomNavigation) {
         try { nativeBridge.setTheme(dark ? "dark" : "light"); } catch (_) {}
       }
     }
-    syncThemeButton();
-    menu.append(themeButton);
+    themeMode.addEventListener("change", () => {
+      const preference = themeMode.value;
+      if (sharedTheme) {
+        sharedTheme.setPreference(preference);
+        return;
+      }
+      savedTheme = preference === "light" || preference === "dark" ? preference : null;
+      try {
+        if (savedTheme) window.localStorage.setItem("techpomoshnik-theme", savedTheme);
+        else window.localStorage.removeItem("techpomoshnik-theme");
+      } catch (_) {}
+      root.dataset.themePreference = savedTheme || "system";
+      root.dataset.theme = savedTheme || (media.matches ? "dark" : "light");
+      syncTheme();
+    });
+    window.addEventListener("techpomoshnik-theme-change", syncTheme);
+    themePanel.append(themeLabel, themeMode, themeStatus);
+    menu.append(themePanel);
+    syncTheme();
     doc.body.append(backdrop, menu);
-    if (media.addEventListener) {
+    if (!sharedTheme && media.addEventListener) {
       media.addEventListener("change", event => {
-        if (!manualTheme) {
+        if (!savedTheme) {
           root.dataset.theme = event.matches ? "dark" : "light";
-          syncThemeButton();
+          syncTheme();
         }
       });
     }
+    const moreFocusable = "a[href],button:not([disabled]),select:not([disabled])";
     const closeMore = () => {
       const wasOpen = menu.classList.contains("is-open");
       menu.classList.remove("is-open");
@@ -336,7 +360,7 @@
         return;
       }
       if (event.key !== "Tab") return;
-      const focusable = [...menu.querySelectorAll("a[href],button:not([disabled])")];
+      const focusable = [...menu.querySelectorAll(moreFocusable)];
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
       if (event.shiftKey && doc.activeElement === first) {
@@ -355,7 +379,7 @@
       more.setAttribute("aria-expanded", String(open));
       if (open) {
         openBackOverlay("more");
-        menu.querySelector("a[href],button:not([disabled])")?.focus();
+        menu.querySelector(moreFocusable)?.focus();
       } else {
         closeBackOverlay("more");
       }

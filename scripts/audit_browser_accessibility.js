@@ -173,8 +173,8 @@ async function main() {
           assert.equal(dom.window.localStorage.getItem("techpomoshnik-text-size"), "110");
           readingSize.querySelector("button:first-of-type").click();
           assert.equal(document.querySelector("main").style.zoom, "1", "Android text-size choice should be reversible");
-          const firstMoreItem = morePanel.querySelector("a[href],button:not([disabled])");
-          const lastMoreItem = [...morePanel.querySelectorAll("a[href],button:not([disabled])")].at(-1);
+          const firstMoreItem = morePanel.querySelector("a[href],button:not([disabled]),select:not([disabled])");
+          const lastMoreItem = [...morePanel.querySelectorAll("a[href],button:not([disabled]),select:not([disabled])")].at(-1);
           assert.equal(document.activeElement, firstMoreItem, "More dialog should move focus into the menu");
           lastMoreItem.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }));
           assert.equal(document.activeElement, firstMoreItem, "More dialog should contain forward Tab");

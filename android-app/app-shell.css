@@ -74,7 +74,11 @@ html.app-shell .app-reading-size-value{min-width:44px;text-align:center;font-siz
 html.app-shell .app-reading-size-step{min-width:44px;min-height:44px;border:1px solid #3b5276;border-radius:12px;background:#223554;color:#dbeafe;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
 html.app-shell .app-reading-size-step:disabled{opacity:.45;cursor:not-allowed}
 html.app-shell .app-reading-size-step:focus-visible{outline:2px solid #74a0ff;outline-offset:2px}
-html.app-shell .app-theme-choice{grid-column:1/-1;width:100%;text-align:left;font:inherit;cursor:pointer}
+html.app-shell .app-theme-choice{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.32rem .6rem;padding:8px 10px;border:1px solid var(--app-line);border-radius:14px;background:var(--app-surface-2);color:var(--app-ink);font-weight:680}
+html.app-shell .app-theme-choice select{min-width:0;width:100%;min-height:44px;padding:4px 8px;border:1px solid #7893b8;border-radius:8px;background:var(--app-surface);color:var(--app-ink);font:inherit;cursor:pointer}
+html.app-shell .app-theme-choice small{grid-column:2;color:var(--app-muted);font-weight:560}
+html.app-shell .app-theme-choice select:focus-visible{outline:2px solid var(--home-focus);outline-offset:2px}
+@media(forced-colors:active){html.app-shell .app-theme-choice select:focus-visible{outline-color:Highlight}}
 html.app-shell .app-more-item svg{width:20px;height:20px;flex:0 0 20px;margin-right:8px;stroke:#9db8ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html.app-shell .app-more-backdrop{position:fixed;z-index:85;inset:0;background:#02071680;display:none}
 html.app-shell .app-more-backdrop.is-open{display:block}

@@ -269,6 +269,12 @@ html[data-theme="dark"] .theme-toggle{cursor:pointer}
 .theme-toggle::before{content:"☀";margin-right:6px;font-size:16px;line-height:1}
 .theme-toggle[aria-pressed="true"]::before{content:"☾"}
 .theme-toggle:hover{background:#f1f5f9}
+.theme-system{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid #718bb3;border-radius:9px;background:#fff;color:#244473;font:inherit;font-size:.82rem;font-weight:690;cursor:pointer}
+.theme-system[aria-pressed="true"]{background:#e7efff;color:#1b3e89;border-color:#6684bb}
+.theme-system[aria-pressed="true"]::before{content:"✓";margin-inline-end:.38em}
+.theme-system:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html[data-theme="dark"] .theme-system{background:#1a2d48;color:#e7f0ff;border-color:#819cc7}
+html[data-theme="dark"] .theme-system[aria-pressed="true"]{background:#b0d0ff;color:#122d59;border-color:#b0d0ff}
 html[data-theme="dark"] .text-size-controls{background:#1b2a3e;color:#e2e8f0;border-color:#3b4c64}
 html[data-theme="dark"] .text-size-step{background:#253958;color:#bfdbfe}
 .text-size-step:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}

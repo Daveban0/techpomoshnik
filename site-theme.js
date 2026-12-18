@@ -71,7 +71,6 @@ for (const type of ["pageswap", "pagereveal"]) {
     const candidate = window.localStorage.getItem(themeKey);
     if (candidate === "dark" || candidate === "light") savedTheme = candidate;
   } catch (_) {}
-  let manualChoice = savedTheme !== null;
 
   const syncButton = theme => {
     const button = document.getElementById("themeToggle");
@@ -87,8 +86,41 @@ for (const type of ["pageswap", "pagereveal"]) {
   };
   const applyTheme = theme => {
     root.dataset.theme = theme;
+    root.dataset.themePreference = savedTheme || "system";
     syncButton(theme);
+    const reset = document.getElementById("themeSystem");
+    if (reset) reset.setAttribute("aria-pressed", String(savedTheme === null));
+    if (typeof window.CustomEvent === "function" && typeof window.dispatchEvent === "function") {
+      window.dispatchEvent(new window.CustomEvent("techpomoshnik-theme-change", { detail: { theme, preference: savedTheme || "system" } }));
+    }
   };
+  const selectTheme = preference => {
+    if (!["system", "light", "dark"].includes(preference)) return;
+    savedTheme = preference === "system" ? null : preference;
+    try {
+      if (savedTheme) window.localStorage.setItem(themeKey, savedTheme);
+      else window.localStorage.removeItem(themeKey);
+    } catch (_) {}
+    applyTheme(savedTheme || (media.matches ? "dark" : "light"));
+  };
+  window.TechPomoshnikTheme = Object.freeze({
+    setPreference: selectTheme,
+    getPreference: () => savedTheme || "system"
+  });
+
+  function setupSystemThemeControl() {
+    const toggle = document.getElementById("themeToggle");
+    if (!toggle?.insertAdjacentElement || document.getElementById("themeSystem") ||
+        document.querySelector('meta[name="techpomoshnik-native-app"]')) return;
+    const reset = document.createElement("button");
+    reset.id = "themeSystem";
+    reset.className = "theme-system";
+    reset.type = "button";
+    reset.textContent = english ? "Use device theme" : "Как на устройстве";
+    reset.setAttribute("aria-pressed", String(savedTheme === null));
+    reset.addEventListener("click", () => selectTheme("system"));
+    toggle.insertAdjacentElement("afterend", reset);
+  }
 
   function setupTextSizeControls() {
     const themeButton = document.getElementById("themeToggle");
@@ -194,12 +226,7 @@ for (const type of ["pageswap", "pagereveal"]) {
       : null;
     if (!button) return;
     const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-    manualChoice = true;
-    try {
-      window.localStorage.setItem(themeKey, nextTheme);
-      savedTheme = nextTheme;
-    } catch (_) {}
-    applyTheme(nextTheme);
+    selectTheme(nextTheme);
   });
 
   function initializeReadingControls() {
@@ -207,6 +234,7 @@ for (const type of ["pageswap", "pagereveal"]) {
     applyTextSize(textSize);
     syncButton(root.dataset.theme || "light");
     setupTextSizeControls();
+    setupSystemThemeControl();
     setupMobileNavigation();
   }
   if (document.readyState === "loading") {
@@ -234,14 +262,13 @@ for (const type of ["pageswap", "pagereveal"]) {
     if ((event.key === themeKey || event.key === null) && event.newValue !== savedTheme) {
       const candidate = event.newValue;
       savedTheme = candidate === "dark" || candidate === "light" ? candidate : null;
-      manualChoice = savedTheme !== null;
       applyTheme(savedTheme || (media.matches ? "dark" : "light"));
     }
   });
 
   if (media.addEventListener) {
     media.addEventListener("change", event => {
-      if (!manualChoice) applyTheme(event.matches ? "dark" : "light");
+      if (!savedTheme) applyTheme(event.matches ? "dark" : "light");
     });
   }
 })();
