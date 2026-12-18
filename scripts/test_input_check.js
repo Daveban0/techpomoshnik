@@ -73,7 +73,35 @@ for (const file of ["diagnostics.html", "en/diagnostics.html"]) {
   assert.equal(target.dispatchEvent(new window.MouseEvent("contextmenu", { cancelable: true })), false);
   assert.equal(outside.dispatchEvent(new window.MouseEvent("contextmenu", { cancelable: true })), true);
 
+  const pad = panel.querySelector("[data-input-touch]");
+  const touchState = () => ["now", "peak"].map(key =>
+    panel.querySelector("[data-input-touch-" + key + "]").textContent);
+  const touch = (element, type, id, extras = {}) =>
+    pointer(element, type, { pointerId: id, isPrimary: id === 10, ...extras });
+  touch(outside, "pointerdown", 10);
+  touch(pad, "pointerdown", 11, { pointerType: "mouse" });
+  touch(pad, "pointerdown", 12, { pointerType: "pen" });
+  assert.deepEqual(touchState(), ["0", "0"]);
+  touch(pad, "pointerdown", 10);
+  touch(pad, "pointerdown", 11);
+  touch(pad, "pointerdown", 11);
+  touch(pad, "pointerdown", 12);
+  assert.deepEqual(touchState(), ["3", "3"], "All unique simultaneous finger contacts count");
+  touch(outside, "pointerup", 10);
+  touch(pad, "pointercancel", 11);
+  assert.deepEqual(touchState(), ["1", "3"]);
+  touch(pad, "lostpointercapture", 12);
+  assert.deepEqual(touchState(), ["0", "3"]);
+  touch(pad, "pointerdown", 13);
+  window.dispatchEvent(new window.Event("blur"));
+  assert.deepEqual(touchState(), ["0", "3"]);
+  touch(pad, "pointerdown", 14);
+  assert.deepEqual(touchState(), ["1", "3"]);
+
   panel.querySelector("[data-input-reset]").click();
+  assert.deepEqual(touchState(), ["0", "0"], "Reset clears active touches and peak");
+  touch(pad, "pointerup", 14);
+  assert.deepEqual(touchState(), ["0", "0"]);
   assert.equal(mark(), "0 / 9");
   assert.ok(zones.every(zone => zone.querySelector(".input-test-tick").hidden));
   for (const key of ["left", "middle", "right", "up", "down"]) assert.equal(count(key), "0");

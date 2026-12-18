@@ -57,7 +57,48 @@
     record(event.deltaY < 0 ? "up" : "down");
   }, {passive: true});
 
+  const pad = test.querySelector("[data-input-touch]");
+  const currentTouches = test.querySelector("[data-input-touch-now]");
+  const peakTouches = test.querySelector("[data-input-touch-peak]");
+  const contacts = new Set();
+  let peak = 0;
+
+  function renderTouches() {
+    currentTouches.textContent = String(contacts.size);
+    peakTouches.textContent = String(peak);
+    pad.classList.toggle("has-contact", contacts.size > 0);
+  }
+  function releaseTouch(event) {
+    if (contacts.delete(event.pointerId)) renderTouches();
+  }
+  function clearTouches() {
+    const active = [...contacts];
+    contacts.clear();
+    active.forEach(id => {
+      if (pad.hasPointerCapture?.(id)) pad.releasePointerCapture(id);
+    });
+    renderTouches();
+  }
+  if (pad && currentTouches && peakTouches) {
+    pad.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "touch" || contacts.has(event.pointerId)) return;
+      contacts.add(event.pointerId);
+      // Keep tracking a touch that slides outside its starting area.
+      try { pad.setPointerCapture?.(event.pointerId); } catch { /* Contact already ended. */ }
+      peak = Math.max(peak, contacts.size);
+      renderTouches();
+    });
+    pad.addEventListener("lostpointercapture", releaseTouch);
+    document.addEventListener("pointerup", releaseTouch);
+    document.addEventListener("pointercancel", releaseTouch);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) clearTouches(); });
+    window.addEventListener("blur", clearTouches);
+    window.addEventListener("pagehide", clearTouches);
+  }
+
   test.querySelector("[data-input-reset]").addEventListener("click", () => {
+    peak = 0;
+    if (pad && currentTouches && peakTouches) clearTouches();
     marked.clear();
     starts.clear();
     renderMarked();

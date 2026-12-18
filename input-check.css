@@ -26,3 +26,6 @@ html[data-theme="dark"] .diagnostic-jumps a{color:#bad6ff!important}
 .input-test-help summary{display:list-item;padding:.45rem .25rem;font-weight:700;cursor:pointer}
 .input-test-help ul{margin:.35rem 0 .45rem;padding-inline-start:1.55rem}
 .input-test-help li+li{margin-top:.45rem}
+.input-test-multi{grid-column:1/-1}
+.input-test-touchpad{min-height:clamp(7rem,20vw,10rem);cursor:crosshair;touch-action:none}
+.input-test-touchpad.has-contact{border-color:var(--check-mark-ink);background:var(--check-mark);color:var(--check-mark-ink)}

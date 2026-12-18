@@ -257,6 +257,17 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
         <div><dt>Scroll down</dt><dd data-input-count="down">0</dd></div>
         </dl>
       </div>
+      <div class="input-test-card input-test-multi">
+        <h3>Simultaneous touches</h3>
+        <p>Place several fingers on the pad and hold them briefly. Lift them and check the peak count. The pad does not scroll during the test; scrolling works as usual elsewhere. Your browser may detect fewer contacts than the screen supports.</p>
+        <div class="input-test-target input-test-touchpad" data-input-touch>Touch-only test pad</div>
+        <div role="status" aria-atomic="true">
+          <dl class="input-test-counts">
+            <div><dt>Current</dt><dd data-input-touch-now>0</dd></div>
+            <div><dt>Peak this test</dt><dd data-input-touch-peak>0</dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
     <button class="action" data-input-reset type="button">Reset results</button>
   </div>
