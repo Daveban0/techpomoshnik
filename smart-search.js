@@ -147,6 +147,13 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"prep.html",
+  ru:{title:"Чек-листы подготовки",desc:"Проверь данные перед обновлением, переносом на телефон или ремонтом.",
+      terms:/^(?:обновлен|перенос|ремонт|сервис)[а-я]*$/u,
+      require:/^(?:перед|подготов[а-я]*|чек|чеклист[а-я]*)$/u},
+  en:{title:"Preparation checklists",desc:"Check your data before an update, phone migration or repair.",
+      terms:/^(?:update|migration|repair|transfer)\w*$/u,
+      require:/^(?:prepare|preparing|before|checklist)$/u}},
  {url:"diagnostics.html#frame-test",
   ru:{title:"Проверка плавности в браузере",desc:"Сравни частоту и интервалы кадров браузера, без замера частоты самого экрана.",
       terms:/^(?:fps|фпс|герцовк[а-я]*|плавност[а-я]*|кадр[а-я]*)$/u,
