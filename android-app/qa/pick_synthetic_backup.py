@@ -6,7 +6,7 @@ import time
 import xml.etree.ElementTree as ET
 
 action, = sys.argv[1:]
-assert action in {"save", "open"}
+assert action in {"save", "open", "trigger-save", "trigger-open"}
 dest = "/sdcard/qa-techpomoshnik-picker.xml"
 
 def adb(*args, inherit=False):
@@ -26,9 +26,21 @@ def tap(node):
     return True
 
 navigated = set()
+last_summary = []
 for i in range(10):
     try:
         children=nodes()
+        last_summary=[(n.get("package",""),n.get("text","")[:96],n.get("content-desc","")[:72],n.get("resource-id","")) for n in children if n.get("text") or n.get("content-desc")]
+        if action.startswith("trigger"):
+            labels = {"trigger-save": {"сохранить файл на устройстве", "save file on device"},
+                      "trigger-open": {"открыть файл с устройства", "open file from device"}}[action]
+            controls=[n for n in children if n.get("package")=="no.techpomoshnik.app" and
+             any(n.get(k,"").strip().lower() in labels for k in ("text","content-desc"))]
+            if any(tap(n) for n in controls if n.get("enabled")=="true"):
+                print("Tapped the actual Android app backup control.")
+                break
+            time.sleep(.65)
+            continue
         stock=[n for n in children if "documentsui" in n.get("package","").lower()]
         if not stock:
             time.sleep(.65)
@@ -58,4 +70,5 @@ for i in range(10):
         pass
     time.sleep(.8)
 else:
+    print("Observed synthetic UI:", last_summary[:32])
     raise SystemExit(f"Synthetic Android DocumentsUI {action} control not found")

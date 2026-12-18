@@ -41,15 +41,9 @@ const cdp=(method,params)=>new Promise((resolve,reject)=>{
  ws.send(JSON.stringify({id,method,params}));
 });
 const evaluate=async expression=>(await cdp("Runtime.evaluate",{expression,returnByValue:true})).result.value;
-async function clickTrusted(selector){
- const coords=await evaluate(`(()=>{
-  const e=document.querySelector(${JSON.stringify(selector)});
-  e.scrollIntoView({behavior:"instant",block:"center"});
-  const r=e.getBoundingClientRect();
-  return {x:r.x+r.width/2,y:r.y+r.height/2};
- })()`);
- await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[coords]});
- await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+async function scrollToControl(selector){
+ await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({behavior:"instant",block:"center"});null`);
+ await new Promise(resolve=>setTimeout(resolve,300));
 }
 async function waitFor(expression){
  for(let i=0;i<45;i++){
@@ -95,8 +89,9 @@ try{
   assert.equal(data.cases.length,1);
   await fs.writeFile(fixture,result.exportText,{mode:0o600});
   if(nativeFile){
-    await clickTrusted("[data-backup-native-save]");
-    pick("save");
+    await scrollToControl("[data-backup-native-save]");
+    pick("trigger-save");
+    try{pick("save");}catch(e){console.error("Backup status",await evaluate('document.querySelector("[data-backup-status]").textContent'));throw e;}
     await waitFor('document.querySelector("[data-backup-status]").textContent.includes("Файл копии сохранён")');
   }
   console.log("The old app's backup opened from More, and a checked journal was copied outside the app.");
@@ -104,8 +99,9 @@ try{
   const backup=await fs.readFile(fixture,"utf8");
   await go("privacy.html#guide-backup",'document.querySelector("[data-guide-backup]:not([hidden])")');
   if(nativeFile){
-    await clickTrusted("[data-backup-native-open]");
-    pick("open");
+    await scrollToControl("[data-backup-native-open]");
+    pick("trigger-open");
+    try{pick("open");}catch(e){console.error("Restore status",await evaluate('document.querySelector("[data-backup-status]").textContent'));throw e;}
     await waitFor('document.querySelector("[data-backup-status]").textContent.includes("Файл прочитан")');
     const actual=await evaluate('document.querySelector("[data-backup-input]").value');
     assert.deepEqual(JSON.parse(actual).notes,JSON.parse(backup).notes);
