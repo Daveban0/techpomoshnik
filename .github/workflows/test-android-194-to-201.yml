@@ -7,6 +7,7 @@ on:
       - .github/workflows/test-android-194-to-201.yml
       - android-app/qa/verify_fresh_install_migration.mjs
       - android-app/qa/run_fresh_install_migration.sh
+      - android-app/qa/pick_synthetic_backup.py
 permissions:
   contents: read
 jobs:
@@ -26,7 +27,9 @@ jobs:
           done
           printf '%s  %s\n' b4acd8228c70eab2640add9f8ae16bf0fbe67d747eacc316d03a0fb656b845f2 1.1.194.apk | sha256sum --check
           printf '%s  %s\n' 120fcf81cfb6c5c82d5889b4d29fd62471746e829a519b5c59aee4cf01a830be 1.1.201.apk | sha256sum --check
-      - name: Test backup, signature rejection and fresh installation in an isolated emulator
+      - name: Test backup files, signature rejection and fresh installation in an isolated emulator
+        env:
+          QA_NATIVE_FILE: "1"
         run: bash android-app/qa/run_fresh_install_migration.sh 1.1.194.apk 1.1.201.apk
       - name: Save synthetic verification summary
         uses: actions/upload-artifact@v4

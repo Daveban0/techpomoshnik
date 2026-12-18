@@ -1,9 +1,13 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
+import {execFileSync} from "node:child_process";
+import {fileURLToPath} from "node:url";
 
 const [mode,fixture]=process.argv.slice(2);
 assert.ok(mode==="export"||mode==="restore");
 assert.ok(fixture);
+const nativeFile=process.env.QA_NATIVE_FILE==="1";
+const pick=(action)=>execFileSync("python3",[fileURLToPath(new URL("./pick_synthetic_backup.py",import.meta.url)),action],{stdio:"inherit",timeout:110000});
 const endpoint="http://127.0.0.1:9225";
 const origin="https://appassets.androidplatform.net/assets/site/";
 let target;
@@ -22,7 +26,7 @@ await new Promise((ok,fail)=>{
  ws.addEventListener("error",event=>{clearTimeout(timer);fail(event);},{once:true});
 });
 let serial=0;
-const evaluate=expression=>new Promise((resolve,reject)=>{
+const cdp=(method,params)=>new Promise((resolve,reject)=>{
  const id=++serial;
  const done=event=>{
   const message=JSON.parse(event.data);
@@ -30,12 +34,23 @@ const evaluate=expression=>new Promise((resolve,reject)=>{
   ws.removeEventListener("message",done);
   clearTimeout(timer);
   if(message.error||message.result.exceptionDetails)reject(Error(JSON.stringify(message.error||message.result.exceptionDetails)));
-  else resolve(message.result.result.value);
+  else resolve(message.result);
  };
  const timer=setTimeout(()=>{ws.removeEventListener("message",done);reject(Error("Timed out reading local WebView"));},6000);
  ws.addEventListener("message",done);
- ws.send(JSON.stringify({id,method:"Runtime.evaluate",params:{expression,returnByValue:true}}));
+ ws.send(JSON.stringify({id,method,params}));
 });
+const evaluate=async expression=>(await cdp("Runtime.evaluate",{expression,returnByValue:true})).result.value;
+async function clickTrusted(selector){
+ const coords=await evaluate(`(()=>{
+  const e=document.querySelector(${JSON.stringify(selector)});
+  e.scrollIntoView({behavior:"instant",block:"center"});
+  const r=e.getBoundingClientRect();
+  return {x:r.x+r.width/2,y:r.y+r.height/2};
+ })()`);
+ await cdp("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[coords]});
+ await cdp("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+}
 async function waitFor(expression){
  for(let i=0;i<45;i++){
   try{if(await evaluate(expression))return;}catch{ /* Navigation is settling. */ }
@@ -79,15 +94,28 @@ try{
   assert.ok(data.savedGuides.some(x=>x.id===2));
   assert.equal(data.cases.length,1);
   await fs.writeFile(fixture,result.exportText,{mode:0o600});
+  if(nativeFile){
+    await clickTrusted("[data-backup-native-save]");
+    pick("save");
+    await waitFor('document.querySelector("[data-backup-status]").textContent.includes("Файл копии сохранён")');
+  }
   console.log("The old app's backup opened from More, and a checked journal was copied outside the app.");
  }else{
   const backup=await fs.readFile(fixture,"utf8");
   await go("privacy.html#guide-backup",'document.querySelector("[data-guide-backup]:not([hidden])")');
+  if(nativeFile){
+    await clickTrusted("[data-backup-native-open]");
+    pick("open");
+    await waitFor('document.querySelector("[data-backup-status]").textContent.includes("Файл прочитан")');
+    const actual=await evaluate('document.querySelector("[data-backup-input]").value');
+    assert.deepEqual(JSON.parse(actual).notes,JSON.parse(backup).notes);
+    assert.deepEqual(JSON.parse(actual).cases,JSON.parse(backup).cases);
+  }
   const state=await evaluate(`(()=>{
     const storage=localStorage, q=s=>document.querySelector("[data-backup-"+s+"]");
     const fresh=!storage.getItem("techpomoshnik-guide-notes-2");
     storage.setItem("techpomoshnik-guide-notes-3","New note stays");
-    const input=q("input");input.value=${JSON.stringify(backup)};
+    const input=q("input");if(!${nativeFile})input.value=${JSON.stringify(backup)};
     input.dispatchEvent(new Event("input",{bubbles:true}));
     const disabledFirst=q("restore").disabled;
     q("check").click();
