@@ -619,3 +619,14 @@ html[data-theme="dark"] .guide-resume-count{color:#c3d2e8}
 .guide-step-actions button{width:auto;min-height:44px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:.86rem;font-weight:650;max-width:100%;overflow-wrap:anywhere}
 .guide-step-actions .guide-step-next{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
 html[data-theme="dark"] .guide-step-actions .guide-step-next{background:#acd0ff;color:#10203a;border-color:#acd0ff}
+
+/* A site update is offered, never forced during reading or diagnostics. */
+.site-update{box-sizing:border-box;position:fixed;z-index:940;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(28rem,calc(100% - 24px));padding:12px 14px;border:1px solid #91afd9;border-radius:13px;background:#fff;color:#20314a;box-shadow:0 6px 24px #10223442}
+.site-update p{margin:0 0 8px;font-size:.94rem;font-weight:650}
+.site-update-actions{display:flex;flex-wrap:wrap;gap:7px}
+.site-update-actions button{min-height:44px;padding:7px 10px;border:1px solid #1d4ed8;border-radius:9px;background:#1d4ed8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.site-update-actions .site-update-later{background:#fff;color:#19459c;border-color:#7893bd}
+html[data-theme="dark"] .site-update{background:#15263e;border-color:#7999c8;color:#e3edf8}
+html[data-theme="dark"] .site-update-actions button{background:#acd0ff;color:#10203a;border-color:#acd0ff}
+html[data-theme="dark"] .site-update-actions .site-update-later{background:#203452;color:#e3efff;border-color:#7999c8}
+@media print{.site-update{display:none!important}}

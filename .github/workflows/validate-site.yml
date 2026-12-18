@@ -116,6 +116,9 @@ jobs:
       - name: Test localized result counts
         run: node scripts/test_result_counts.js
 
+      - name: Test optional site reload notices
+        run: node scripts/test_pwa_update.js
+
       - name: Test offline connection notices
         run: node scripts/test_pwa_connection.js
 

@@ -110,6 +110,56 @@
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   const nativeApp = document.querySelector('meta[name="techpomoshnik-native-app"][content="true"]') !== null;
   const embeddedWebView = nativeApp || /;\s*wv\)|\bwv\b/i.test(navigator.userAgent);
+  if (!embeddedWebView && navigator.serviceWorker?.addEventListener) {
+    // A first visit claims a controller too; only an existing site's update needs a prompt.
+    let controller = navigator.serviceWorker.controller;
+    let updateNotice = null;
+    const updateCopy = english
+      ? { title: "Website update available", message: "A newer version of Tech Helper is ready. Reload when you’re done with this page.", reload: "Reload page", later: "Not now" }
+      : { title: "Доступно обновление сайта", message: "Новая версия «Техпомощника» уже доступна. Обнови страницу, когда закончишь с ней.", reload: "Обновить страницу", later: "Не сейчас" };
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      const current = navigator.serviceWorker.controller;
+      const isUpdate = !!controller && !!current && current !== controller;
+      controller = current;
+      if (!isUpdate || updateNotice || !document.body) return;
+      const region = document.createElement("aside");
+      updateNotice = region;
+      region.className = "site-update";
+      region.setAttribute("aria-label", updateCopy.title);
+      const message = document.createElement("p");
+      message.setAttribute("role", "status");
+      const actions = document.createElement("div");
+      actions.className = "site-update-actions";
+      const reload = document.createElement("button");
+      reload.type = "button";
+      reload.textContent = updateCopy.reload;
+      reload.addEventListener("click", () => window.location.reload());
+      const later = document.createElement("button");
+      later.type = "button";
+      later.className = "site-update-later";
+      later.textContent = updateCopy.later;
+      // Do not steal focus or reload while a test, note or checklist is in progress.
+      const lastOutsideFocus = document.activeElement;
+      later.addEventListener("click", () => {
+        if (region.contains(document.activeElement)) {
+          if (lastOutsideFocus && lastOutsideFocus !== document.body && document.contains(lastOutsideFocus)) lastOutsideFocus.focus();
+          else {
+            const main = document.querySelector("main");
+            if (main) {
+              if (!main.hasAttribute("tabindex")) main.tabIndex = -1;
+              main.focus({preventScroll:true});
+            }
+          }
+        }
+        region.remove();
+        updateNotice = null;
+      });
+      actions.append(reload, later);
+      region.append(message, actions);
+      document.body.append(region);
+      message.textContent = updateCopy.message;
+    });
+  }
   if (offlineButton && embeddedWebView) offlineButton.hidden = true;
   if (removeOfflineButton && embeddedWebView) removeOfflineButton.hidden = true;
   if (removeOfflineButton) removeOfflineButton.textContent = offlineMessages.remove;
