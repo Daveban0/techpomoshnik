@@ -858,7 +858,8 @@
     61:[3,7,55],
     62:[55,12,52],
     63:[2,51,25],
-    64:[13,55,57]
+    64:[13,55,57],
+    65:[27,44,42]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -928,6 +929,7 @@
       62: ["Веб-камера Windows показывает чёрный экран", "Проверь шторку и освещение, отличи сбой камеры от проблем с доступом в одном приложении."],
       63: ["Телефон Android не заряжается или зарядка прерывается", "Сравни розетку, кабель и адаптер по одному. Различи отсутствие зарядки, перегрев и ограничение до 80%."],
       64: ["В Windows не слышно микрофон или звук слишком тихий", "Проверь системный индикатор входа, выбранный микрофон и доступ для конкретной программы."],
+      65: ["На Wear OS не получается добавить циферблат", "Проверь, установлен ли циферблат на часах, есть ли он в списке и совместим ли он с моделью."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -994,6 +996,7 @@
       62: ["The Windows webcam shows a black picture", "Check the shutter and lighting and tell one app’s permission problem from a camera problem."],
       63: ["An Android phone won’t charge or charging keeps stopping", "Compare the outlet, cable and adapter one at a time. Tell a power problem from heat or a charge limit."],
       64: ["Your Windows microphone is silent or too quiet", "Check the system input meter, selected microphone and permission for the affected app."],
+      65: ["A new watch face will not appear on Wear OS", "Check which device installed the face, whether it appears on the watch, and whether it is compatible."],
     },
   };
   // END RELATED GUIDE PREVIEWS

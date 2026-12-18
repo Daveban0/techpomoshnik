@@ -1258,5 +1258,95 @@
       ],
       "safe": "Do not start by uninstalling drivers or installing them from unknown sites. Use a short, neutral phrase in your audio test."
     }
+  },
+  {
+    "id": 65,
+    "platform": "smartwatch",
+    "icon": "⌚",
+    "source": "https://support.google.com/wearos/answer/6140435?hl=en",
+    "diagnostic": "guide-27.html",
+    "related": [
+      27,
+      44,
+      42
+    ],
+    "ru": {
+      "title": "На Wear OS не получается добавить циферблат",
+      "description": "Проверь, установлен ли циферблат на часах, есть ли он в списке и совместим ли он с моделью.",
+      "intro": "Циферблат может скачаться на телефон, но не появиться на самих часах. Сначала проверь, меняется ли встроенный циферблат.",
+      "version": "Настройка зависит от модели часов, версии Wear OS и приложения производителя.",
+      "steps": [
+        [
+          "Смени встроенный циферблат прямо на часах",
+          "Открой главный экран часов. На многих моделях достаточно удержать палец на циферблате и выбрать другой в списке. Если жест не работает, ищи настройки экрана у производителя."
+        ],
+        [
+          "Проверь, где установлен новый циферблат",
+          "Открой Play Маркет на часах и найди циферблат там, если он доступен. При установке с телефона посмотри, можно ли выбрать часы устройством установки. Установка только на телефон не добавит его на часы."
+        ],
+        [
+          "Проверь совместимость и место",
+          "Посмотри в официальной карточке, поддерживает ли циферблат твои часы. Если установка не заканчивается, проверь обычное подключение и свободную память. Попробуй один встроенный циферблат вместо нескольких загрузок сразу."
+        ],
+        [
+          "Добавь его из списка часов",
+          "Снова открой список циферблатов и найди пункт добавления, если он есть. После выбора проверь обычный экран и постоянное отображение отдельно: у них могут быть разные настройки."
+        ]
+      ],
+      "checks": [
+        [
+          "На телефоне циферблат есть, на часах его нет",
+          "Открой список именно на часах. Сравни, видна ли установка для твоей модели в Play Маркете, а не только приложение для телефона."
+        ],
+        [
+          "Циферблат появился, но виджеты пустые",
+          "Некоторым элементам нужны отдельные поддерживаемые приложения или разрешения. Проверь один элемент и не выдавай лишние разрешения всем приложениям сразу."
+        ],
+        [
+          "С новым циферблатом часы быстрее разряжаются",
+          "На день сравни обычный встроенный циферблат и новый при одинаковых настройках яркости и постоянного экрана. Меняй один параметр, чтобы не спутать причины."
+        ]
+      ],
+      "safe": "Не сбрасывай часы ради одного циферблата и не ставь сборку из непроверенного источника."
+    },
+    "en": {
+      "title": "A new watch face will not appear on Wear OS",
+      "description": "Check which device installed the face, whether it appears on the watch, and whether it is compatible.",
+      "intro": "A watch face can install on the phone without appearing on the watch itself. First check whether you can switch to another built-in face.",
+      "version": "Settings can vary by watch model, Wear OS version and the maker’s companion app.",
+      "steps": [
+        [
+          "Switch to a built-in face on the watch",
+          "Open the watch home screen. On many models, touch and hold the face and choose another one. If the gesture does not work, check the manufacturer’s display settings."
+        ],
+        [
+          "Check which device installed the new face",
+          "Open the Play Store on the watch and search there if available. If installing from your phone, check whether you can choose the watch as the destination. An install on the phone alone will not add it to the watch."
+        ],
+        [
+          "Check support and storage",
+          "Check the official listing for your device. If installation stalls, check basic connectivity and free space. Try a built-in face instead of starting several downloads at once."
+        ],
+        [
+          "Add it from the watch’s face list",
+          "Open the face list again and look for the option to add a face. After selecting it, check the main display and always-on display separately; they may use different settings."
+        ]
+      ],
+      "checks": [
+        [
+          "The face is on the phone but not the watch",
+          "Check the face list on the watch itself. See whether the official listing offers installation on your watch model, not just on the phone."
+        ],
+        [
+          "The new face works but a complication is blank",
+          "Some widgets require supported apps or permissions. Check one widget at a time rather than granting permission to everything."
+        ],
+        [
+          "The watch drains faster with the new face",
+          "Compare a built-in face and the new face while keeping brightness and always-on settings unchanged. Change only one setting at a time."
+        ]
+      ],
+      "safe": "Do not reset the watch over a single watch face or install a build from an unverified source."
+    }
   }
 ]
