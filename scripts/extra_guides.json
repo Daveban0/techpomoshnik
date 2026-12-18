@@ -1348,5 +1348,95 @@
       ],
       "safe": "Do not reset the watch over a single watch face or install a build from an unverified source."
     }
+  },
+  {
+    "id": 66,
+    "platform": "windows",
+    "icon": "🖱️",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/input-devices/change-mouse-settings",
+    "diagnostic": "diagnostics.html#mouse-click-test",
+    "related": [
+      38,
+      54,
+      18
+    ],
+    "ru": {
+      "title": "Мышь делает двойной клик вместо одного",
+      "description": "Сравни одиночные нажатия, настройку Проводника и поведение другой мыши. Не меняй скорость наугад.",
+      "intro": "Если папка открывается с одного нажатия, это может быть настройка Проводника. Если несколько приложений видят два клика вместо одного, начни с проверок мыши и подключения.",
+      "version": "В Windows 11 настройки мыши обычно находятся в разделе «Bluetooth и устройства». Названия меню и режимы могут отличаться.",
+      "steps": [
+        [
+          "Проверь, где именно повторяется проблема",
+          "Попробуй выделить элемент в Проводнике и нажать обычную кнопку в другой программе. Если папки открываются с одного клика только в Проводнике, проверь «Параметры папок» и способ открытия элементов, прежде чем менять мышь."
+        ],
+        [
+          "Проверь одиночные нажатия на тестовой площадке",
+          "Нажми один раз, подожди секунду, повтори несколько раз. Сравни с намеренным двойным нажатием: тест показывает, какой номер подряд браузер получил в одной серии. Если вторые нажатия появляются при редких одиночных, повтори проверку."
+        ],
+        [
+          "Сравни подключение и мышь",
+          "Для беспроводной модели проверь заряд и попробуй подключить приёмник к другому порту без хаба. Проводную мышь попробуй в другом USB-порту. Если есть другая мышь, повтори в той же программе с теми же настройками."
+        ],
+        [
+          "Меняй скорость только при проблеме с намеренным двойным кликом",
+          "В Windows 11 открой «Параметры → Bluetooth и устройства → Мышь → Дополнительные параметры мыши». На вкладке кнопок настрой скорость двойного клика и сравни с тестом. Если не помогло, верни предыдущее значение."
+        ]
+      ],
+      "checks": [
+        [
+          "Два клика регистрируются только в одной программе",
+          "Проверь настройки этой программы и её действия по одному нажатию. Не переустанавливай драйвер, если всё остальное работает."
+        ],
+        [
+          "Сбой совпадает с тем, когда рука задевает тачпад",
+          "Сравни мышь отдельно от тачпада и посмотри, не дублирует ли касание действие. Если отключаешь тачпад, сначала убедись, что есть другой способ управления."
+        ],
+        [
+          "Результат одинаковый на другом компьютере",
+          "Если та же мышь часто даёт лишний клик на другом компьютере, проблема в мыши вероятнее. Это не доказывает конкретную поломку."
+        ]
+      ],
+      "safe": "Не вскрывай мышь и не распыляй жидкости в переключатели ради этой проверки. Браузер считает события, но не определяет состояние деталей."
+    },
+    "en": {
+      "title": "Your mouse double-clicks when you press once",
+      "description": "Compare separate presses, File Explorer settings and another mouse before changing double-click speed.",
+      "intro": "If one click opens a folder, a File Explorer setting may explain it. If several apps receive two clicks for one press, start with the mouse and connection.",
+      "version": "Settings can vary. In Windows 11, start under Bluetooth & devices → Mouse.",
+      "steps": [
+        [
+          "Find out where it happens",
+          "Select a file in Explorer and press a normal button in a second app. If single clicks open files only in Explorer, check its Folder Options and click-to-open behavior first."
+        ],
+        [
+          "Try separate presses on the click pad",
+          "Click once, wait a second, and repeat. Compare that with deliberate double-clicks. The test shows the number of each click in a sequence received by the browser. If a second click appears for isolated presses, test again."
+        ],
+        [
+          "Compare the connection and another mouse",
+          "For a wireless mouse, check its battery and try a receiver in another direct USB port without a hub. Try another port for a wired mouse, and repeat with a second mouse in the same app if you can."
+        ],
+        [
+          "Adjust speed only when deliberate double-clicks are the issue",
+          "In Windows 11 open Settings → Bluetooth & devices → Mouse → Additional mouse settings. On the Buttons tab, try a different double-click speed and compare. Restore the original setting if it does not help."
+        ]
+      ],
+      "checks": [
+        [
+          "Only one app receives the extra click",
+          "Check its click actions and settings first. Do not reinstall the driver if the mouse works normally everywhere else."
+        ],
+        [
+          "It happens when a hand brushes the touchpad",
+          "Compare the mouse separately from the touchpad. If disabling the touchpad to test, make sure you have another way to control the computer."
+        ],
+        [
+          "It also happens on another computer",
+          "The mouse itself is a stronger suspect if the same mouse produces extra clicks on another computer. This does not identify a particular faulty component."
+        ]
+      ],
+      "safe": "Do not open the mouse or spray liquid into its switches for this check. Browser events cannot identify a damaged component."
+    }
   }
 ]
