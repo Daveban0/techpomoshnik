@@ -139,7 +139,7 @@ try {
     }
     await move(prefix+"index.html#new-guides","document.querySelectorAll('#new-guides li').length===4");
     assert.deepEqual(await evalWeb("Array.from(document.querySelectorAll('#new-guides li a'), a=>a.getAttribute('href'))"),
-      ["guide-91.html","guide-90.html","guide-89.html","guide-88.html"]);
+      ["guide-93.html","guide-92.html","guide-91.html","guide-90.html"]);
     await move(prefix+"connection-help.html#usb","document.querySelector('[data-connection-question=usb]')?.hidden===false");
     assert.equal(await evalWeb("document.querySelectorAll('[data-connection-question=usb] [data-connection-result]').length"),4);
     await evalWeb("document.querySelector('[data-connection-result=usb-drive]').click();null");
@@ -154,8 +154,8 @@ try {
     assert.equal(usbDiagram.labels,3);assert.equal(usbDiagram.active,true);assert.equal(usbDiagram.accessible,true);
     assert.ok(usbDiagram.right<=usbDiagram.screen,"USB connection diagram fits the screen");
     proof.local.push(lang+"-usb-drive-plan-offline");
-    const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц"]
-      : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz"];
+    const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью"]
+      : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night"];
     for(const [i,query] of queries.entries()){
       await move(prefix+"index.html","document.readyState==='complete' && document.querySelector('#searchForm input') && document.querySelector('#grid article a')");
       const dest="guide-"+(i+83)+".html";

@@ -169,7 +169,11 @@ const guideIntents=[
  ["90", [/install failed update incompatible|конфликт пакет[а-я]*|(?:apk|апк).*(?:не став[а-я]*|не устан[а-я]*|не обнов[а-я]*|подпис[а-я]*|конфликт[а-я]*)|(?:не став[а-я]*|не устан[а-я]*|не обнов[а-я]*).*(?:apk|апк)/u],
         [/\b(?:install failed update incompatible|package conflict)\b|\bapk\b.*(?:wont install|not installed|doesnt install|signature mismatch|update failed|cant update)|(?:cant install|wont install).*\bapk\b/u],62],
  ["91", [/\bwindows\b|винд|пк|монитор|ноут[а-я]*/u,/герц|частот[а-я]* обнов[а-я]*|(?:60|120|144|165|240)\s*(?:гц|hz)/u],
-        [/\b(?:windows|pc|laptop|monitor|display)\b/u,/\brefresh rate\b|\b(?:60|120|144|165|240) ?hz\b/u],61]
+        [/\b(?:windows|pc|laptop|monitor|display)\b/u,/\brefresh rate\b|\b(?:60|120|144|165|240) ?hz\b/u],61],
+ ["92", [/влаг[а-я]*|жидкост[а-я]*|мусор[а-я]*|знач[а-я]* капл[а-я]*/u, /usb|заряд[а-я]*|разъем[а-я]*|порт|телефон|самсунг|пиксел/u],
+        [/\b(?:liquid|moisture|debris|water drop|unplug charger)\b/u, /\b(?:usb|charging|charger|port|android|phone|galaxy|pixel)\b/u],70],
+ ["93", [/windows|винд|пк|ноут[а-я]*|компьютер[а-я]*|powercfg/u,/выходит из сна|просыпа[а-я]*|пробужда[а-я]*|пробужден[а-я]*|lastwake|waketimers/u,/^(?!.*(?:не просыпа|не пробужда|не выходит из сна)).*$/u],
+        [/\b(?:windows|pc|computer|laptop|powercfg)\b/u,/\b(?:wakes? (?:up |from sleep )?(?:on its own|by itself|unexpectedly)|wakes? (?:up )?from sleep|lastwake|waketimers)\b/u,/^(?!.*\b(?:wont|doesnt|cant|cannot|will not) wake\b).*$/u],70]
 ];
 function contextualGuideWeights(query,language){
  const slot=language==="en"?1:0, weights=new Map();

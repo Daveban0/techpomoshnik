@@ -3782,5 +3782,203 @@
         "en": "Microsoft: troubleshoot an external monitor connection"
       }
     ]
+  },
+  {
+    "id": 92,
+    "platform": "android",
+    "icon": "💧",
+    "source": "https://support.google.com/pixelphone/answer/9280079",
+    "source_labels": {
+      "ru": "Google Pixel: влага, мусор или перегрев USB-C",
+      "en": "Google Pixel: USB-C liquid, debris or overheating"
+    },
+    "further_reading": [
+      {
+        "url": "https://www.samsung.com/uk/support/mobile-devices/my-device-displays-a-water-drop-icon-and-will-not-charge/",
+        "ru": "Samsung Galaxy: значок капли и блокировка зарядки",
+        "en": "Samsung Galaxy: water drop icon and blocked charging"
+      }
+    ],
+    "related": [
+      2,
+      4,
+      54
+    ],
+    "ru": {
+      "title": "Android обнаружил влагу в USB-C и не заряжается",
+      "description": "Что делать при значке капли или сообщении «Жидкость или мусор в USB-порту». Не пытайся обойти блокировку.",
+      "intro": "Предупреждение может появиться из-за влаги, загрязнения, высокой влажности или, на некоторых моделях, из-за перегрева разъёма или кабеля. Одинаковое сообщение не доказывает, что телефон был залит.",
+      "version": "Шаги подходят для первичной проверки; ниже отдельные инструкции Pixel и Galaxy.",
+      "steps": [
+        [
+          "Прекрати проводную зарядку",
+          "Если адаптер доступен и сухой, отключи его от розетки, затем отсоедини провод от телефона. Если штекер горячий, дай ему остыть и не берись за него сразу. Отключи и другие USB-устройства."
+        ],
+        [
+          "Дай телефону и кабелю высохнуть",
+          "При подозрении на влагу выключи телефон и положи его на сухую поверхность с обычной вентиляцией. Осмотри разъём и концы кабеля при хорошем свете, ничего внутрь не вставляя. Не ориентируйся на таймер: дождись полного высыхания и исчезновения предупреждения."
+        ],
+        [
+          "Проверь, исчезло ли предупреждение",
+          "Только когда порт и кабель сухие, не повреждены и телефон больше не предупреждает, попробуй исправный сухой кабель. Если проблема возникает с одним проводом, прекрати пользоваться им. Если предупреждение возвращается с разными кабелями, нужна проверка порта."
+        ],
+        [
+          "Знай, когда остановиться",
+          "Если телефон слишком горячий, порт потемнел, оплавился или покрылся коррозией, не заряжай устройство и не экспериментируй. Если сообщение держится на полностью сухом телефоне, открой справку своей модели или обратись в сервис."
+        ]
+      ],
+      "checks": [
+        [
+          "Появилось после ванной или улицы",
+          "Даже без прямого попадания воды срабатывание возможно. Оставь телефон в сухом помещении и не подключай провод до исчезновения предупреждения."
+        ],
+        [
+          "Модель поддерживает беспроводную зарядку",
+          "Её можно рассмотреть, только если корпус и площадка сухие, телефон не перегревается и производитель это допускает."
+        ],
+        [
+          "Телефон или кабель заметно греется",
+          "Не считай такое предупреждение обычной влагой. Прекрати зарядку; повреждённый провод больше не используй."
+        ]
+      ],
+      "safe": "Не суши порт феном или на батарее, не вставляй иглы и салфетки в разъём, не сыпь в него рис и не отключай защиту."
+    },
+    "en": {
+      "title": "Android detects liquid in the USB-C port and will not charge",
+      "description": "Respond safely to a water drop icon or a USB liquid or debris alert. Do not override the warning.",
+      "intro": "An alert can indicate moisture, debris, high humidity or, on some models, a hot port or cable. An alert alone does not prove the phone was submerged.",
+      "version": "Settings can vary. Use these initial checks, then refer to the separate Pixel or Galaxy instructions below.",
+      "steps": [
+        [
+          "Stop wired charging",
+          "If the power adapter is accessible and dry, unplug it from the wall and then remove the cable from the phone. If a connector is hot, let it cool before touching it. Disconnect other USB accessories."
+        ],
+        [
+          "Let the phone and cable dry",
+          "Turn off the phone if you suspect moisture. Leave it on a dry surface at room temperature with ventilation. Look at the port and cable ends in good light without inserting anything. Wait until everything is dry and the warning has cleared; a timer is not proof."
+        ],
+        [
+          "Verify the warning has cleared",
+          "Only try a known-good dry cable when the port and cable are dry and undamaged and the alert is gone. Stop using any cable that reliably triggers the warning. Repeated warnings with different cables point to checking the port."
+        ],
+        [
+          "Know when to stop",
+          "Do not charge or experiment if the phone is too hot or the port looks discolored, melted or corroded. If the warning persists on a dry phone, consult your model’s support instructions or arrange a repair."
+        ]
+      ],
+      "checks": [
+        [
+          "The alert appeared after a humid room or outdoor trip",
+          "It can trigger without direct exposure to water. Move the phone to a dry room and wait until the warning clears before reconnecting."
+        ],
+        [
+          "The phone supports wireless charging",
+          "Consider it only when the outside and charger are dry, the phone is not overheated and your manufacturer recommends it."
+        ],
+        [
+          "The device or cable becomes unusually hot",
+          "Do not treat it as an ordinary moisture alert. Stop charging; do not reuse a damaged cable."
+        ]
+      ],
+      "safe": "Do not use a heater or hair dryer, insert pins or paper into the connector, pack it with rice, or override the warning."
+    },
+    "diagnostic": "diagnostics.html?device=Android&issue=charging"
+  },
+  {
+    "id": 93,
+    "platform": "windows",
+    "icon": "🌙",
+    "source": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options",
+    "further_reading": [
+      {
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/sleep-settings-automatically-wake-for-tasks",
+        "ru": "Microsoft: пробуждение по таймеру",
+        "en": "Microsoft: automatic wake timers"
+      }
+    ],
+    "related": [
+      5,
+      75,
+      81
+    ],
+    "ru": {
+      "title": "Windows сам выходит из сна: как найти причину пробуждения",
+      "description": "Отличи пробуждение от мыши, док-станции или таймера обслуживания. Сначала собери факты, потом меняй одну настройку.",
+      "intro": "Если компьютер уже уснул и затем проснулся, источник обычно нужно искать отдельно от сценария, когда он вообще не засыпает.",
+      "version": "Для Windows 10 и 11 на собственном компьютере. Доступные настройки зависят от модели и драйверов.",
+      "steps": [
+        [
+          "Запиши, когда это происходит",
+          "Сохрани работу и вручную выбери «Сон» из меню питания. Запомни время. Пробуждение сразу после засыпания и пробуждение по ночному расписанию проверяют по-разному."
+        ],
+        [
+          "Посмотри сведения, ничего не меняя",
+          "Сразу после пробуждения открой Терминал или командную строку от имени администратора. Выполни powercfg /lastwake, затем powercfg /waketimers и powercfg /devicequery wake_armed. Первая команда показывает последнее известное пробуждение, вторая — активные таймеры, третья — устройства с разрешением будить ПК. Таймер или устройство в списке ещё не доказывает причину."
+        ],
+        [
+          "Если подозреваешь устройство, подтверди это",
+          "Отключи на одну проверку только необязательный USB-приёмник мыши или док. Не отключай подключённый диск, пока он используется. Если совпадение повторяется, в свойствах конкретного устройства в диспетчере устройств посмотри, есть ли разрешение на пробуждение, и запиши исходное состояние. Оставь рабочий способ разбудить компьютер."
+        ],
+        [
+          "Если подозреваешь таймер, уточни его владельца",
+          "Сравни указанные время и задачу с реальным пробуждением. Для своей задачи можно скорректировать расписание. Если это обслуживание Windows или рабочая задача, не отключай её вслепую. На управляемом компьютере обратись к администратору."
+        ]
+      ],
+      "checks": [
+        [
+          "История показывает Unknown или записей нет",
+          "Это не доказывает, что ничего не произошло. Сравни два повторения: сначала без необязательной периферии, потом с ней. Сверь время с системным журналом, если там есть событие Power-Troubleshooter."
+        ],
+        [
+          "Компьютер не засыпает вообще",
+          "Команда powercfg /requests показывает текущие запросы, которые могут мешать сну. Это другой симптом; не применяй параметры пробуждения наугад."
+        ],
+        [
+          "Ноутбук нагревается в сумке",
+          "Полностью выключай его перед переноской, пока не выяснишь причину. Не закрывай горячее устройство в сумке."
+        ]
+      ],
+      "safe": "Не выключай все таймеры или обновления и не меняй BIOS вслепую. Меняй одну обратимую настройку за раз."
+    },
+    "en": {
+      "title": "Windows wakes from sleep on its own: find the wake source",
+      "description": "Distinguish a mouse, dock or scheduled wake timer. Collect evidence before changing one setting at a time.",
+      "intro": "A PC that enters sleep and wakes again is a different problem from a PC that never goes to sleep.",
+      "version": "Settings can vary. For your own Windows 10 or 11 PC. Available controls depend on the device and its drivers.",
+      "steps": [
+        [
+          "Record when it happens",
+          "Save your work and choose Sleep from the power menu. Note the time. An immediate wake and a wake at a regular overnight time merit different checks."
+        ],
+        [
+          "Read the available evidence without changing anything",
+          "Just after a wake, open an administrator terminal or command prompt. Run powercfg /lastwake, then powercfg /waketimers and powercfg /devicequery wake_armed. These report the last reported wake, active timers and devices allowed to wake the PC. The timer and device lists alone do not show which one actually woke it."
+        ],
+        [
+          "Test a suspected peripheral",
+          "For one sleep test, disconnect only a nonessential mouse receiver or dock. Do not disconnect a drive while it is in use. If it repeatedly makes a difference, look for that device’s wake permission in Device Manager and note its original setting. Keep a working way to wake the PC."
+        ],
+        [
+          "Identify a suspected timer before changing it",
+          "Compare the listed time and task with the wake you observed. Reschedule your own task if appropriate. Do not disable Windows maintenance or a work task indiscriminately. On a managed computer, contact the administrator."
+        ]
+      ],
+      "checks": [
+        [
+          "The last wake is unknown or empty",
+          "It does not mean nothing happened. Compare two otherwise identical tests with and without a nonessential peripheral. If the System log has a Power-Troubleshooter event, compare its timestamp."
+        ],
+        [
+          "The computer never goes to sleep",
+          "Use powercfg /requests to see current sleep-prevention requests. This is a different symptom; do not change wake settings at random."
+        ],
+        [
+          "Your laptop is warm in a bag",
+          "Shut it down fully before carrying it until you find the cause. Do not enclose a hot computer."
+        ]
+      ],
+      "safe": "Do not disable all wake timers or updates or change BIOS settings blindly. Change one reversible setting at a time."
+    },
+    "diagnostic": "windows-guides.html"
   }
 ]

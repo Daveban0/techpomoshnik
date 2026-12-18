@@ -59,7 +59,7 @@ def guide(item, language):
     source_label=escape(item.get("source_labels",{}).get(language,default_source_label))
 
     providers={"support.google.com","support.microsoft.com","learn.microsoft.com","developer.android.com",
-               "support.arduino.cc","docs.espressif.com"}
+               "support.arduino.cc","docs.espressif.com","www.samsung.com"}
     follow_up=item.get("further_reading",[])
     if not isinstance(follow_up,list) or len(follow_up)>3:
         raise ValueError(f"{file}: expected up to three further reading links")

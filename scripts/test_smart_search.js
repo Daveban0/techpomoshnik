@@ -166,3 +166,11 @@ for(const [locale,cat,queries] of [
  assert.equal(rank(cat,queries[1],"",locale)[0]?.url,"guide-91.html");
 }
 console.log("Search distinguishes APK package conflicts from Windows monitor refresh-rate problems.");
+
+for (const [locale,cat,queries] of [
+ ["ru",ruCatalog,['влага в usb порту телефон не заряжается', 'windows сам просыпается из сна ночью']],
+ ["en",homepageGuides,['android liquid or debris in usb port', 'windows wakes up by itself at night']]
+]) {
+ for (const [i,query] of queries.entries()) assert.equal(rank(cat,query,"",locale)[0]?.url,`guide-${92+i}.html`);
+}
+console.log("Search prioritizes USB-C moisture and unsolicited Windows wakes.");
