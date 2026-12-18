@@ -44,8 +44,14 @@
 <section class="case-surface" aria-labelledby="case-list-title">
 <div class="case-toolbar"><h2 id="case-list-title" tabindex="-1">Твои случаи</h2><button type="button" data-case-new class="case-primary">Добавить случай</button></div>
 <div class="case-filter" data-case-filters hidden>
-<label for="case-filter">Показать</label>
-<select id="case-filter" data-case-filter><option value="all">Все</option><option value="todo">Не начато</option><option value="doing">Проверяю</option><option value="done">Решено</option></select>
+<div><label for="case-filter">Статус</label>
+<select id="case-filter" data-case-filter><option value="all">Все</option><option value="todo">Не начато</option><option value="doing">Проверяю</option><option value="done">Решено</option></select></div>
+
+<div><label for="case-device-filter">Устройство</label>
+<select id="case-device-filter" data-case-platform-filter><option value="all">Все устройства</option><option value="android">Android</option><option value="windows">Windows</option><option value="watch">Умные часы</option><option value="other">Другое</option></select></div>
+<div class="case-search-field"><label for="case-filter-text">Искать по названию</label><input id="case-filter-text" type="search" maxlength="72" autocomplete="off" placeholder="Например: наушники" data-case-title-filter></div>
+<button type="button" data-case-filter-clear hidden>Очистить фильтры</button>
+<p class="case-filter-count" data-case-filter-count role="status" aria-atomic="true"></p>
 </div>
 <p data-case-empty>Пока нет записей. Добавь первый случай, чтобы запомнить результаты.</p>
 <ul class="case-list" data-case-list aria-labelledby="case-list-title"></ul>

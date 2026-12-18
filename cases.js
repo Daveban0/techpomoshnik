@@ -9,7 +9,7 @@
   const en = document.documentElement.lang === "en";
   const T = en ? {
     names:["Android","Windows","Smartwatch","Other"], statuses:["Not started","Checking","Solved"],
-    noCases:"No cases yet. Add your first one to remember what you tried.", noMatch:"No cases with this status.",
+    noCases:"No cases yet. Add your first one to remember what you tried.", noMatch:"No cases match these filters.", shown:(visible,total)=>`Showing ${visible} of ${total} cases.`,
     edit:"Edit", deletion:"Delete", no:"Keep the case", confirm:"Delete this case for good?",
     result:"Result so far", issue:"What is happening", steps:"What you tried", added:"Case saved.", removed:"Case deleted.",
     unavailable:"Local data is unavailable or could not be read. Existing data was not changed.",
@@ -19,7 +19,7 @@
     closeDraft:"Discard unsaved edits", keepDraft:"Continue editing", discard:"Leave without saving?", unsaved:"Unsaved edits were discarded."
   } : {
     names:["Android","Windows","Умные часы","Другое"], statuses:["Не начато","Проверяю","Решено"],
-    noCases:"Пока нет записей. Добавь первый случай, чтобы запомнить результаты.", noMatch:"Случаев с таким статусом нет.",
+    noCases:"Пока нет записей. Добавь первый случай, чтобы запомнить результаты.", noMatch:"Нет случаев с такими условиями.", shown:(visible,total)=>`Показано: ${visible} из ${total}.`,
     edit:"Изменить", deletion:"Удалить", no:"Оставить случай", confirm:"Удалить этот случай без восстановления?",
     result:"Текущий результат", issue:"Что происходит", steps:"Что уже пробовал", added:"Случай сохранён.", removed:"Случай удалён.",
     unavailable:"Локальные данные недоступны или не читаются. Существующие записи не изменены.",
@@ -32,6 +32,12 @@
   const status = q("[data-case-status]"), list = q("[data-case-list]"), empty = q("[data-case-empty]");
   const add = q("[data-case-new]"), editor = q("[data-case-editor]"), form = q("[data-case-form]");
   const selector = q("[data-case-filter]"), cancel = q("[data-case-cancel]");
+  const platformFilter=q("[data-case-platform-filter]"), titleFilter=q("[data-case-title-filter]");
+  const clearFilter=q("[data-case-filter-clear]"),filterCount=q("[data-case-filter-count]");
+  const folded=text=>text.normalize("NFKC").toLowerCase().replace(/ё/g,"е");
+  function resetFilters(){
+    selector.value="all";platformFilter.value="all";titleFilter.value="";
+  }
   const input = Object.fromEntries(fields.map(key => [key,q(`[data-case-field="${key}"]`)]));
   const draftDefaults = {title:"",device:"other",state:"todo",observation:"",attempts:""};
   const date = new Intl.DateTimeFormat(en?"en":"ru",{year:"numeric",month:"short",day:"numeric"});
@@ -58,8 +64,11 @@
   function render() {
     const expanded=new Set([...list.querySelectorAll("details[open]")].map(x=>x.dataset.caseEntry));
     list.replaceChildren();
+    const words=folded(titleFilter.value.trim()).split(/\s+/).filter(Boolean);
     for (const entry of [...records].sort((a,b)=>b.updated-a.updated || b.created-a.created || a.id.localeCompare(b.id))) {
       if(selector.value!=="all" && entry.state!==selector.value) continue;
+      if(platformFilter.value!=="all" && entry.device!==platformFilter.value) continue;
+      if(words.length&&!words.every(word=>folded(entry.title).includes(word)))continue;
       const li=node("li",undefined,"case-entry");
       const detail=node("details");
       detail.dataset.caseEntry=entry.id;
@@ -89,6 +98,8 @@
     empty.hidden=list.children.length>0;
     if(!empty.hidden)empty.textContent=records.length?T.noMatch:T.noCases;
     q("[data-case-filters]").hidden=records.length===0;
+    filterCount.textContent=records.length?T.shown(list.children.length,records.length):"";
+    clearFilter.hidden=selector.value==="all"&&platformFilter.value==="all"&&!titleFilter.value;
     add.disabled=!ready||records.length>=LIMIT;
   }
   function open(entry,origin) {
@@ -142,13 +153,16 @@
       const now=Date.now(), created=previous?.created??now;
       const entry={id:active.id??makeId(),...changes,created,updated:Math.max(now,created,previous?.updated??created)};
       write([...items.filter(i=>i.id!==entry.id),entry]);
-      readFresh();selector.value="all";close();render();
+      readFresh();resetFilters();close();render();
       const newEntry=list.querySelector(`[data-case-entry="${entry.id}"]`);
       newEntry.open=true;newEntry.querySelector("summary").focus();status.textContent=T.added;
     }catch(_){status.textContent=T.unavailable;focusReport();}
   });
   add.addEventListener("click",()=>open(null,add));
   selector.addEventListener("change",render);
+  platformFilter.addEventListener("change",render);
+  titleFilter.addEventListener("input",render);
+  clearFilter.addEventListener("click",()=>{resetFilters();render();titleFilter.focus();});
   window.addEventListener("storage",event=>{
     if(event.key===KEY||event.key===null){readFresh();render();}
   });

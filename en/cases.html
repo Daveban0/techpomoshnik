@@ -44,8 +44,14 @@
 <section class="case-surface" aria-labelledby="case-list-title">
 <div class="case-toolbar"><h2 id="case-list-title" tabindex="-1">Your cases</h2><button type="button" data-case-new class="case-primary">Add a case</button></div>
 <div class="case-filter" data-case-filters hidden>
-<label for="case-filter">Show</label>
-<select id="case-filter" data-case-filter><option value="all">All cases</option><option value="todo">Not started</option><option value="doing">Checking</option><option value="done">Solved</option></select>
+<div><label for="case-filter">Status</label>
+<select id="case-filter" data-case-filter><option value="all">All cases</option><option value="todo">Not started</option><option value="doing">Checking</option><option value="done">Solved</option></select></div>
+
+<div><label for="case-device-filter">Device</label>
+<select id="case-device-filter" data-case-platform-filter><option value="all">All devices</option><option value="android">Android</option><option value="windows">Windows</option><option value="watch">Smartwatch</option><option value="other">Other</option></select></div>
+<div class="case-search-field"><label for="case-filter-text">Search by title</label><input id="case-filter-text" type="search" maxlength="72" autocomplete="off" placeholder="For example: headphones" data-case-title-filter></div>
+<button type="button" data-case-filter-clear hidden>Clear filters</button>
+<p class="case-filter-count" data-case-filter-count role="status" aria-atomic="true"></p>
 </div>
 <p data-case-empty>No cases yet. Add your first one to remember what you tried.</p>
 <ul class="case-list" data-case-list aria-labelledby="case-list-title"></ul>

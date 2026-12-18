@@ -46,3 +46,10 @@ html[data-theme="dark"] .case-badge{background:#29456e;color:#e4edff}
 html[data-theme="dark"] .case-badge[data-state="done"]{background:#214838;color:#c4f0d4}
 html[data-theme="dark"] .case-delete{background:#432721;color:#ffdecf;border-color:#b27b6b}
 html[data-theme="dark"] .case-page :is(button,input,select,textarea,a):focus-visible{outline-color:#a7c5ff}
+
+.case-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.55rem .8rem}
+.case-filter label{display:block}
+.case-filter select,.case-filter input{box-sizing:border-box;width:100%;min-width:0}
+.case-filter .case-search-field{grid-column:1/-1}
+.case-filter .case-filter-count{grid-column:1/-1;margin:0;font-size:.92em}
+.case-filter [data-case-filter-clear]{justify-self:start}
