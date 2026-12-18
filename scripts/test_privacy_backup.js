@@ -85,6 +85,38 @@ for (const file of ["privacy.html", "en/privacy.html"]) {
   assert.deepEqual(JSON.parse(b.storage.getItem(savedKey)), [{...favorite(2), savedAt:777}, favorite(3), favorite(4), favorite(1)]);
   assert.equal(b.w.document.querySelector("img[src=x]"), null);
   b.get("check").click(); assert.equal(b.get("restore").disabled, true, "second import is a no-op");
+  const appsKey = "techpomoshnik-apps-shortlist-v1";
+  a.storage.setItem(appsKey, JSON.stringify(["7-Zip", "Google Keep for Wear OS", "7-Zip", "https://example.test/odd"]));
+  a.get("create").click();
+  assert.equal(JSON.parse(a.get("output").value).savedApps, undefined, "apps are opt-in");
+  a.get("include-apps").checked = true;
+  a.get("create").click();
+  const v3 = JSON.parse(a.get("output").value);
+  assert.equal(v3.version, 3);
+  assert.deepEqual(v3.savedApps, ["7-Zip", "Google Keep for Wear OS"]);
+  for (const savedApps of [["__proto__"], ["VLC", "VLC"], [null], "VLC", ["Google Keep для Wear OS"]]) {
+    b.edit(JSON.stringify({...v3, savedApps})); b.get("check").click();
+    assert.equal(b.get("restore").disabled, true, "unknown or malformed app rejected");
+  }
+  b.storage.setItem(appsKey, '["VLC","7-Zip"]');
+  b.edit(JSON.stringify(v3)); b.get("check").click();
+  assert.match(b.get("preview").textContent, /(?:saved apps|сохранённых приложений) — 1/);
+  b.storage.setItem(appsKey, '["VLC","7-Zip","Rufus"]');
+  b.get("restore").click();
+  assert.deepEqual(JSON.parse(b.storage.getItem(appsKey)), ["VLC","7-Zip","Rufus"], "updated local shortlist requires confirmation");
+  b.get("restore").click();
+  assert.deepEqual(JSON.parse(b.storage.getItem(appsKey)), ["VLC","7-Zip","Rufus","Google Keep for Wear OS"]);
+  b.get("check").click();
+  assert.equal(b.get("restore").disabled, true);
   a.w.close(); b.w.close();
 }
-console.log("Bilingual backup round trip, rejection, preview, confirm, conflict handling and whitelist passed.");
+const recognized = /const knownApps = new Set\((\[[^\n]+\])\);/.exec(code);
+assert.ok(recognized);
+const allowedApps = JSON.parse(recognized[1]).sort();
+for (const file of ["apps.html", "en/apps.html"]) {
+  const page = fs.readFileSync(path.join(root, file), "utf8");
+  const names = [...page.matchAll(/\{name:"([^"]+)"/g)].map(([,name]) =>
+    name === "Google Keep для Wear OS" ? "Google Keep for Wear OS" : name).sort();
+  assert.deepEqual(allowedApps, names, "backup keys match both catalogs");
+}
+console.log("Bilingual backup v1–v3 round trips, rejection, preview, conflict and shortlist whitelist passed.");

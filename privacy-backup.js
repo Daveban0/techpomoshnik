@@ -11,10 +11,10 @@
     fileError: "Could not read the backup file. You can paste its text instead.",
     invalid: "This backup is not valid or is too large. No data was changed.",
     unavailable: "Could not read local storage. No data was changed.",
-    count: (notes, guides, checks, kept) => `To add: notes — ${notes}; saved guides — ${guides}; checklists — ${checks}. Already on this device and kept: ${kept}.`,
+    count: (notes, guides, checks, apps, kept) => `To add: notes — ${notes}; saved guides — ${guides}; checklists — ${checks}; saved apps — ${apps}. Already on this device and kept: ${kept}.`,
     changed: "Local data changed after the preview. Check these counts and confirm again.",
-    success: (notes, guides, checks) => `Added: notes — ${notes}; saved guides — ${guides}; checklists — ${checks}. Existing items were kept.`,
-    partial: (notes, guides, checks) => `Storage would not accept all items. Added: notes — ${notes}; saved guides — ${guides}; checklists — ${checks}. Check the backup again to retry.`
+    success: (notes, guides, checks, apps) => `Added: notes — ${notes}; saved guides — ${guides}; checklists — ${checks}; saved apps — ${apps}. Existing items were kept.`,
+    partial: (notes, guides, checks, apps) => `Storage would not accept all items. Added: notes — ${notes}; saved guides — ${guides}; checklists — ${checks}; saved apps — ${apps}. Check the backup again to retry.`
   } : {
     exported: "Текст копии выделен. Скопируйте его и храните в закрытом месте.",
     fileSelected: "Файл прочитан. Проверьте числа и подтвердите добавление.",
@@ -22,13 +22,22 @@
     fileError: "Не удалось прочитать файл. Можно вставить текст копии вручную.",
     invalid: "Копия повреждена, не поддерживается или слишком велика. Данные не изменены.",
     unavailable: "Не удалось прочитать локальное хранилище. Данные не изменены.",
-    count: (notes, guides, checks, kept) => `Будет добавлено: заметок — ${notes}; сохранённых инструкций — ${guides}; списков отметок — ${checks}. Уже есть и останется без изменений: ${kept}.`,
+    count: (notes, guides, checks, apps, kept) => `Будет добавлено: заметок — ${notes}; сохранённых инструкций — ${guides}; списков отметок — ${checks}; сохранённых приложений — ${apps}. Уже есть и останется без изменений: ${kept}.`,
     changed: "Локальные данные изменились после проверки. Проверьте числа и подтвердите ещё раз.",
-    success: (notes, guides, checks) => `Добавлено: заметок — ${notes}; сохранённых инструкций — ${guides}; списков отметок — ${checks}. Прежние данные сохранены.`,
-    partial: (notes, guides, checks) => `Не всё поместилось в хранилище. Добавлено: заметок — ${notes}; сохранённых инструкций — ${guides}; списков отметок — ${checks}. Проверьте копию ещё раз, чтобы повторить попытку.`
+    success: (notes, guides, checks, apps) => `Добавлено: заметок — ${notes}; сохранённых инструкций — ${guides}; списков отметок — ${checks}; сохранённых приложений — ${apps}. Прежние данные сохранены.`,
+    partial: (notes, guides, checks, apps) => `Не всё поместилось в хранилище. Добавлено: заметок — ${notes}; сохранённых инструкций — ${guides}; списков отметок — ${checks}; сохранённых приложений — ${apps}. Проверьте копию ещё раз, чтобы повторить попытку.`
   };
   const maxLength = 400000;
   const savedKey = "techpomoshnik-saved-guides";
+  const appsKey = "techpomoshnik-apps-shortlist-v1";
+  const knownApps = new Set(["Files by Google", "VLC", "LocalSend", "KDE Connect", "Bitwarden", "Google Keep", "Microsoft PowerToys", "7-Zip", "ShareX", "Mozilla Firefox", "Google Maps", "Google Home", "Todoist", "SimpleWear", "Google Fit", "Google Keep for Wear OS", "Signal", "Google Authenticator", "Proton Drive", "Rufus"]);
+  const validApps = items => Array.isArray(items) && items.length <= knownApps.size &&
+    items.every(item => knownApps.has(item)) && new Set(items).size === items.length;
+  const savedApps = () => {
+    const items = JSON.parse(localStorage.getItem(appsKey) ?? "[]");
+    if (!Array.isArray(items)) throw Error("local apps");
+    return [...new Set(items.filter(item => knownApps.has(item)))];
+  };
   const noteKey = id => `techpomoshnik-guide-notes-${id}`;
   const checkKey = id => `techpomoshnik-guide-progress-${id}`;
   const validChecks = checks => Array.isArray(checks) && checks.length > 0 && checks.length <= 50 &&
@@ -48,6 +57,7 @@
   };
   const output = panel.querySelector("[data-backup-output]");
   const includeChecks = panel.querySelector("[data-backup-include-checklists]");
+  const includeApps = panel.querySelector("[data-backup-include-apps]");
   const input = panel.querySelector("[data-backup-input]");
   const preview = panel.querySelector("[data-backup-preview]");
   const status = panel.querySelector("[data-backup-status]");
@@ -58,8 +68,10 @@
     if (raw.length < 1 || raw.length > maxLength) throw Error("length");
     const data = JSON.parse(raw.replace(/^\uFEFF/, ""));
     const keys = ["format", "version", "notes", "savedGuides"];
-    const v2 = data?.version === 2;
+    const v3 = data?.version === 3;
+    const v2 = data?.version === 2 || v3;
     if (v2) keys.push("checklists");
+    if (v3) keys.push("savedApps");
     if (!hasKeys(data, keys) ||
         data.format !== "techpomoshnik-guide-backup" || (!v2 && data.version !== 1) ||
         !Array.isArray(data.notes) || data.notes.length > GUIDE_TOTAL || !Array.isArray(data.savedGuides) || data.savedGuides.length > GUIDE_TOTAL ||
@@ -68,7 +80,8 @@
     if (v2 && (!Array.isArray(data.checklists) || data.checklists.length > GUIDE_TOTAL ||
         !data.checklists.every(item => hasKeys(item, ["id", "checks"]) && validId(item.id) && validChecks(item.checks)) ||
         !distinct(data.checklists))) throw Error("checklists");
-    return v2 ? data : { ...data, checklists: [] };
+    if (v3 && !validApps(data.savedApps)) throw Error("apps");
+    return { ...data, checklists: v2 ? data.checklists : [], savedApps: v3 ? data.savedApps : [] };
   };
   const plan = data => {
     const existing = saved();
@@ -76,13 +89,16 @@
     const notes = data.notes.filter(item => localStorage.getItem(noteKey(item.id)) === null);
     const guides = data.savedGuides.filter(item => !ids.has(item.id));
     const checks = data.checklists.filter(item => localStorage.getItem(checkKey(item.id)) === null);
-    return { existing, notes, guides, checks,
-      kept: data.notes.length + data.savedGuides.length + data.checklists.length - notes.length - guides.length - checks.length };
+    const originalApps = data.savedApps.length ? savedApps() : [];
+    const apps = data.savedApps.filter(name => !originalApps.includes(name));
+    return { existing, notes, guides, checks, apps, originalApps,
+      kept: data.notes.length + data.savedGuides.length + data.checklists.length + data.savedApps.length
+        - notes.length - guides.length - checks.length - apps.length };
   };
   const show = (data, current) => {
     pending = { data, fingerprint: JSON.stringify(current) };
-    preview.textContent = copy.count(current.notes.length, current.guides.length, current.checks.length, current.kept);
-    confirm.disabled = current.notes.length + current.guides.length + current.checks.length === 0;
+    preview.textContent = copy.count(current.notes.length, current.guides.length, current.checks.length, current.apps.length, current.kept);
+    confirm.disabled = current.notes.length + current.guides.length + current.checks.length + current.apps.length === 0;
   };
   function exportText() {
       const notes = [], checklists = [];
@@ -98,7 +114,13 @@
           }
         }
       }
-      const text = JSON.stringify({ format: "techpomoshnik-guide-backup", version: 2, notes, savedGuides: saved(), checklists });
+      const data = { format: "techpomoshnik-guide-backup", version: 2, notes, savedGuides: saved(), checklists };
+      // Keep plain note/checklist exports readable by earlier APKs.
+      if (includeApps?.checked) {
+        data.version = 3;
+        data.savedApps = savedApps();
+      }
+      const text = JSON.stringify(data);
       decode(text);
       return text;
   }
@@ -177,7 +199,7 @@
       return;
     }
     clear();
-    let notes = 0, guides = 0, checks = 0;
+    let notes = 0, guides = 0, checks = 0, apps = 0;
     try {
       if (current.guides.length) {
         localStorage.setItem(savedKey, JSON.stringify([...current.existing, ...current.guides]));
@@ -193,8 +215,12 @@
         localStorage.setItem(checkKey(item.id), JSON.stringify(item.checks));
         checks++;
       }
-      status.textContent = copy.success(notes, guides, checks);
-    } catch { status.textContent = copy.partial(notes, guides, checks); }
+      if (current.apps.length) {
+        localStorage.setItem(appsKey, JSON.stringify([...current.originalApps, ...current.apps]));
+        apps = current.apps.length;
+      }
+      status.textContent = copy.success(notes, guides, checks, apps);
+    } catch { status.textContent = copy.partial(notes, guides, checks, apps); }
   });
   panel.hidden = false;
 })();

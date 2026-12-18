@@ -66,10 +66,11 @@
   <p>This does not delete the cache, camera or microphone permission, browser history, email or hosting logs. You can remove the offline library on the homepage. Use your browser’s site settings to reset camera and microphone permissions or clear the cache. <a href="index.html#downloadOfflineGuides">Offline library</a></p>
 </section>
 <section class="guide-backup" id="guide-backup" data-guide-backup hidden aria-labelledby="guide-backup-title">
-  <h2 id="guide-backup-title">Back up notes and saved guides</h2>
-  <p>Move your guide notes and saved guides to another browser. This backup excludes browsing history, settings and saved apps.</p>
+  <h2 id="guide-backup-title">Move your notes and favorites</h2>
+  <p>Move notes and saved guides to a different browser or new version of the app. You can also include checked steps and the shortlist from the app catalog. History and settings are not included.</p>
   <p id="guide-backup-warning">This is unencrypted plain text. Anyone with a copy can read your notes and see which steps you checked if included. Keep it somewhere private and do not send it in messages. The website does not transmit this text.</p>
   <p><label><input type="checkbox" data-backup-include-checklists> Include checked steps</label></p>
+  <p><label><input type="checkbox" data-backup-include-apps> Include saved apps</label></p>
   <button type="button" data-backup-create>Create backup text</button>
   <button type="button" data-backup-download hidden>Download JSON file</button>
   <label for="guide-backup-output">Text to copy</label>
@@ -81,7 +82,7 @@
     <input id="guide-backup-file" data-backup-file type="file" accept=".json,application/json,text/plain" aria-describedby="guide-backup-file-info">
     <p id="guide-backup-file-info">The file is read in this browser only and is not sent.</p>
   </div>
-  <p id="guide-backup-explanation">After checking, you will see the number of new and existing items. Existing notes, saved guides and checklists will not be replaced. Older backups still work, but contain no checklists.</p>
+  <p id="guide-backup-explanation">After checking, you will see the number of new and existing items. Existing notes, saved guides, checklists and apps will not be replaced. Older backup formats still work.</p>
   <p id="guide-backup-preview" class="guide-backup-preview" data-backup-preview aria-live="polite"></p>
   <div class="guide-backup-actions">
     <button type="button" data-backup-check>Check backup</button>

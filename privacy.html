@@ -66,10 +66,11 @@
   <p>Это не удаляет кэш, разрешения на камеру и микрофон, историю браузера, письма или журналы хостинга. Офлайн-библиотеку можно удалить на главной странице. Для сброса разрешений на камеру и микрофон или очистки кэша используйте настройки сайта в браузере. <a href="index.html#downloadOfflineGuides">Офлайн-библиотека</a></p>
 </section>
 <section class="guide-backup" id="guide-backup" data-guide-backup hidden aria-labelledby="guide-backup-title">
-  <h2 id="guide-backup-title">Резервная копия заметок и инструкций</h2>
-  <p>Перенесите заметки к инструкциям и список сохранённых инструкций в другой браузер. Копия не включает историю, настройки или сохранённые приложения.</p>
+  <h2 id="guide-backup-title">Перенос заметок и избранного</h2>
+  <p>Перенесите заметки и сохранённые инструкции в другой браузер или в новую версию приложения. При желании можно добавить отметки шагов и избранное из каталога приложений. История и настройки не копируются.</p>
   <p id="guide-backup-warning">Это обычный незашифрованный текст. Любой, у кого есть копия, сможет прочитать заметки и увидеть отметки шагов, если они включены в копию. Храните её в закрытом месте и не отправляйте в переписку. Сайт никуда не передаёт этот текст.</p>
   <p><label><input type="checkbox" data-backup-include-checklists> Включить отметки шагов</label></p>
+  <p><label><input type="checkbox" data-backup-include-apps> Включить избранные приложения</label></p>
   <button type="button" data-backup-create>Создать текст копии</button>
   <button type="button" data-backup-download hidden>Скачать файл JSON</button>
   <label for="guide-backup-output">Текст для копирования</label>
@@ -81,7 +82,7 @@
     <input id="guide-backup-file" data-backup-file type="file" accept=".json,application/json,text/plain" aria-describedby="guide-backup-file-info">
     <p id="guide-backup-file-info">Загрузится только в этот браузер; ничего не отправляется.</p>
   </div>
-  <p id="guide-backup-explanation">После проверки появится число новых и уже имеющихся записей. Существующие заметки, сохранённые инструкции и отметки не заменяются. Старые копии по-прежнему можно восстановить, но в них нет отметок.</p>
+  <p id="guide-backup-explanation">После проверки появится число новых и уже имеющихся записей. Существующие заметки, инструкции, отметки и избранные приложения не заменяются. Старые форматы копий по-прежнему открываются.</p>
   <p id="guide-backup-preview" class="guide-backup-preview" data-backup-preview aria-live="polite"></p>
   <div class="guide-backup-actions">
     <button type="button" data-backup-check>Проверить копию</button>
