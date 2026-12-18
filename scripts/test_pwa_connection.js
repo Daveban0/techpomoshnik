@@ -90,3 +90,26 @@ function runLanguage(lang, expectedOffline, expectedOnline) {
 runLanguage("ru", "Нет подключения к интернету. Ранее открытые страницы могут быть доступны офлайн.", "Подключение к интернету восстановлено.");
 runLanguage("en", "You are offline. Pages you have opened before may still be available offline.", "Internet connection restored.");
 console.log("PWA connection notices pass offline, online, timeout, accessibility, and bilingual checks.");
+
+(async()=>{
+  const assert=require("node:assert/strict");
+  const {JSDOM}=require("jsdom");
+  const {window:w}=new JSDOM('<!doctype html><html lang="en"><head><link rel="manifest" href="../site-en.webmanifest"></head><body></body></html>',{
+    url:"https://example.test/techpomoshnik/en/battery-tools.html?private=do-not-transfer#tab", runScripts:"outside-only"
+  });
+  try{
+    w.matchMedia=()=>({matches:false});
+    const sent=[];
+    const service=new w.EventTarget();
+    service.controller={postMessage(message){sent.push({type:message.type,file:message.file});}};
+    service.register=async()=>({active:service.controller});
+    Object.defineProperty(w.navigator,"serviceWorker",{value:service,configurable:true});
+    w.eval(source);
+    w.dispatchEvent(new w.Event("load"));
+    service.dispatchEvent(new w.Event("controllerchange"));
+    service.dispatchEvent(new w.Event("controllerchange"));
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.deepEqual(sent,[{type:"WARM_VISITED_PAGE",file:"en/battery-tools.html"}],"first visit gives the local worker only the public path, once");
+  }finally{w.close();}
+  console.log("First-visit offline warming does not share private queries or send duplicate messages.");
+})().catch(e=>{console.error(e);process.exitCode=1;});

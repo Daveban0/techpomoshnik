@@ -563,7 +563,8 @@
     if (manifest) {
       const scope = new URL("./", manifest.href);
       const worker = new URL("service-worker.js", scope);
-      const localFile=location.pathname.startsWith(scope.pathname)?location.pathname.slice(scope.pathname.length):"";
+      const pathname=typeof location.pathname==="string"?location.pathname:"";
+      const localFile=pathname.startsWith(scope.pathname)?pathname.slice(scope.pathname.length):"";
       let warmed=false;
       const warmCurrentPage=()=>{
         const controller=navigator.serviceWorker.controller;
