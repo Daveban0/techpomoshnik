@@ -1098,3 +1098,21 @@ html[data-theme="dark"] .guide-pager{background:#15263e;border-color:#58749c;col
 html[data-theme="dark"] .guide-pager button{background:#203452;border-color:#7999c8;color:#e3efff}
 html[data-theme="dark"] .guide-pager button:hover{background:#2b466e}
 @media(max-width:420px){.guide-pager button{width:100%}}
+
+/* The first safe step works without scripts or storage, in the browser and the app. */
+.first-checks{margin:0 0 24px;scroll-margin-top:5rem;--check-line:#b8c8e3;--check-panel:#fff;--check-ink:#17243c;--check-muted:#3e5478;--check-link:#204ba0}
+html[data-theme="dark"] .first-checks{--check-line:#566b8d;--check-panel:#182338;--check-ink:#edf3ff;--check-muted:#bfcee7;--check-link:#b6d2ff}
+.first-checks h2{margin:0 0 .25rem;font-size:1.28rem;color:var(--check-ink)}
+.first-checks>p{margin:0 0 .65rem;color:var(--check-muted);line-height:1.4}
+.first-checks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+.first-checks details{box-sizing:border-box;min-width:0;background:var(--check-panel);border:1px solid var(--check-line);border-radius:12px;color:var(--check-ink)}
+.first-checks summary{min-height:44px;padding:8px 10px;box-sizing:border-box;cursor:pointer;line-height:1.4;overflow-wrap:anywhere;scroll-margin-top:6rem}
+.first-checks-device{font-size:.77rem;font-weight:650;color:var(--check-muted);margin-right:.45rem}
+.first-checks summary strong{display:block;color:var(--check-ink)}
+.first-checks summary::marker{color:var(--check-link)}
+.first-checks-body{padding:0 10px .35rem;line-height:1.5}
+.first-checks-body p{margin:.25rem 0;color:var(--check-ink)}
+.first-checks .first-checks-body a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;color:var(--check-link)!important;font-weight:650}
+@media(max-width:780px){.first-checks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.first-checks-grid{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.first-checks details{border-color:CanvasText}.first-checks .first-checks-body a{color:LinkText!important}}

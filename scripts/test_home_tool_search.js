@@ -94,6 +94,16 @@ for (const locale of ["", "en/"]) {
     type(query);
     assert.ok(!matches().some(link=>link.includes("startup")), query);
   }
+  for (const [query, result] of [
+    [en ? "Android connected to Wi-Fi but no internet" : "андроид подключен к вайфаю но нет интернета", "wifi-android"],
+    [en ? "Windows connected to Wi-Fi but no internet" : "windows подключен к вайфай но нет интернета", "wifi-windows"],
+    [en ? "Bluetooth muffled during calls" : "блютуз звук глухой в звонке", "bt-call"],
+    [en ? "Wear OS watch disconnects" : "часы wear os теряют связь", "bt-watch-drops"],
+    [en ? "Mobile data not working but signal bars" : "мобильный интернет не работает но есть сигнал", "mobile-data-off"]
+  ]) {
+    type(query);
+    assert.equal(matches()[0],"connection-help.html#"+result,query);
+  }
   type("zznotfoundzz");
   assert.equal(doc.getElementById("empty").style.display, "block");
   const [query, href] = checks.find(([,link])=>link.includes("mic-test"));

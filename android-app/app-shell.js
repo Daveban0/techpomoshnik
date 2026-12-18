@@ -222,6 +222,7 @@
       [labels.toolDirectory, href("tools.html", "tools.html"), ""],
       [labels.fileTools, href("file-tools.html", "file-tools.html"), ""],
       [labels.prepare, href("prep.html", "prep.html"), ""],
+      [en ? "First safe check" : "Первый безопасный шаг", `${home}#first-checks`, ""],
       [labels.guides, `${home}#topics`, ""],
       [labels.about, href("about.html#site-status", "about.html#site-status"), ""],
       [labels.feedback, href("contact.html", "contact.html"), ""],

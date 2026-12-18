@@ -67,6 +67,8 @@ const until=async (check,message)=>{
    assert.ok(!drafts[0][3].includes(second.nextElementSibling.textContent));
    panel.querySelector("[data-connection-copy]").click();await tick();
    assert.equal(copied.length,1);assert.ok(copied[0].includes(first.nextElementSibling.textContent));
+   panel.querySelector("[data-connection-share]").click();await tick();
+   assert.equal(copied[1],"https://daveban0.github.io/techpomoshnik/"+locale+"connection-help.html#wifi-android");
    Object.defineProperty(w.navigator,"clipboard",{value:{writeText:async()=>{throw Error("blocked");}},configurable:true});
    panel.querySelector("[data-connection-copy]").click();await tick();
    const output=panel.querySelector("[data-connection-output]");
@@ -78,6 +80,11 @@ const until=async (check,message)=>{
    assert.equal(first.checked,false);assert.equal(output.hidden,true);
    w.location.hash="#bluetooth";
    await until(()=>!q('[data-connection-question="bluetooth"]').hidden,"A new symptom hash enters the chosen group");
+   assert.equal(q('[data-connection-question="bluetooth"]').hidden,false);
+   w.location.hash="#bt-call";
+   await until(()=>!q('[data-connection-card="bt-call"]').hidden,"Result hash shows a precise result");
+   assert.equal(d.activeElement,q('[data-connection-card="bt-call"] h3'));
+   q('[data-connection-card="bt-call"] [data-connection-answer-back]').click();
    assert.equal(q('[data-connection-question="bluetooth"]').hidden,false);
    assert.deepEqual(seen,[]);assert.equal(w.location.search,"");assert.equal(w.localStorage.length,0);assert.equal(w.sessionStorage.length,0);
    assert.deepEqual(scriptErrors,[],"No exceptions inside the connection controls");

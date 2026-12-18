@@ -19,6 +19,7 @@
     show:"Show all checks",
     hide:"Hide all checks",
     copied:"Plan copied.",
+    shared:"Direct link copied.",
     manual:"Clipboard not available. Copy the selected plan.",
     draftNote:"Checks marked in the connection helper."
   }:{
@@ -29,6 +30,7 @@
     show:"Показать все проверки",
     hide:"Свернуть все проверки",
     copied:"План скопирован.",
+    shared:"Прямая ссылка скопирована.",
     manual:"Буфер обмена недоступен. Скопируй выделенный план вручную.",
     draftNote:"Отмеченные шаги из помощника по связи."
   };
@@ -37,7 +39,13 @@
   let previous=null;
   const stateForHash=()=>{
     const key=window.location.hash.slice(1);
-    return {group:questions.has(key)?key:"",result:"",depth:0};
+    if (questions.has(key)) return {group:key,result:"",depth:0};
+    if (cards.has(key)) {
+      for (const name of questions.keys()) {
+        if (buttonFor(name,key)) return {group:name,result:key,depth:0};
+      }
+    }
+    return {group:"",result:"",depth:0};
   };
   const buttonFor=(key,id)=>[...(questions.get(key)?.querySelectorAll("[data-connection-result]")||[])]
     .find(button=>button.dataset.connectionResult===id);
@@ -153,7 +161,7 @@
     const state=stateForHash();
     if(!state.group||validState(window.history.state?.[historyKey]))return;
     bookmark(state,true);
-    apply(state,"group");
+    apply(state,state.result?"result":"group");
   }
   topics.forEach(link=>link.addEventListener("click",event=>{
     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
@@ -181,17 +189,23 @@
       if(result!==id||showAll||!marked.length)return;
       window.TechPomoshnikCaseDraft?.open(get("title",card).textContent,card.dataset.device,"doing",messages.draftNote+"\n"+marked.join("\n"));
     });
-    copy.addEventListener("click",async()=>{
+    const copyResult=async(text, confirmation)=>{
       if(result!==id||showAll)return;
-      const text=summary(card),ticket=visitor;
+      const ticket=visitor;
+      output.hidden=true;
       try{
         await navigator.clipboard.writeText(text);
-        if(ticket===visitor)get("card-status",card).textContent=messages.copied;
+        if(ticket===visitor)get("card-status",card).textContent=confirmation;
       }catch{
         if(ticket!==visitor)return;
         output.hidden=false;output.value=text;output.focus();output.select();
         get("card-status",card).textContent=messages.manual;
       }
+    };
+    copy.addEventListener("click",()=>copyResult(summary(card),messages.copied));
+    get("share",card).addEventListener("click",()=>{
+      const address="https://daveban0.github.io/techpomoshnik/"+(en?"en/":"")+"connection-help.html#"+id;
+      copyResult(address,messages.shared);
     });
   }
   back.addEventListener("click",goBack);
@@ -210,4 +224,12 @@
   bookmark(initial,true);
   wizard.hidden=false;
   apply(initial,"");
+  if(initial.result&&initial.depth===0){
+    const entry=visitor;
+    const focusInitial=()=>window.setTimeout(()=>{
+      if(entry===visitor&&result===initial.result)render("result");
+    },0);
+    if(document.readyState==="complete")focusInitial();
+    else window.addEventListener("load",focusInitial,{once:true});
+  }
 })();

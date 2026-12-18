@@ -62,6 +62,26 @@ async function main(){
     const served=cameOnline;
     await page.setOfflineMode(true);
     for(const [locale,language] of [["","ru"],["en/","en"]]){
+      for(const [width,theme] of [[320,"light"],[393,"dark"],[1024,"light"]]){
+        await page.setViewport({width,height:850,isMobile:width<600,hasTouch:width<600});
+        await page.emulateMediaFeatures([{name:"prefers-color-scheme",value:theme},{name:"prefers-reduced-motion",value:"reduce"}]);
+        await page.goto(base+locale+"index.html#first-checks",{waitUntil:"load"});
+        const area=await page.$eval(".first-checks-grid",grid=>({count:grid.children.length,width:document.documentElement.scrollWidth,viewport:innerWidth}));
+        assert.equal(area.count,6);assert.equal(area.width,area.viewport,"No mobile overflow from the quick start cards");
+        const item=".first-checks details:first-child";
+        await page.click(item+" summary");
+        await page.waitForSelector(item+" .first-checks-body",{visible:true});
+        assert.ok(await page.$eval(item+" summary",e=>e.getBoundingClientRect().height>=44));
+        await page.click(item+" a");
+        await page.waitForSelector('[data-connection-card=wifi-android]',{visible:true});
+        assert.equal(page.url(),base+locale+"connection-help.html#wifi-android");
+        await page.waitForFunction(()=>document.activeElement?.dataset.connectionTitle==="",{timeout:4000});
+        const onPage=await page.$$eval('[data-connection-card]:not([hidden])',els=>els.length);
+        assert.equal(onPage,1);
+        await page.goBack({waitUntil:"load"});
+        await page.waitForSelector("#first-checks",{visible:true});
+      }
+      await page.setViewport({width:393,height:850,isMobile:true,hasTouch:true});
       const r=await page.goto(base+locale+"connection-help.html#wifi",{waitUntil:"load"});
       assert.equal(r.fromServiceWorker(),true,"Offline navigation was served by the site worker");
       assert.equal(r.status(),200);

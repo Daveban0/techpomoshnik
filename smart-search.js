@@ -309,12 +309,25 @@ function connectionGuideMatch(text,lang,native){
  const words=lang==="en"?/\b(?:troubleshoot|diagnose|connected but|no internet|keeps disconnecting|who is at fault|where it fails)\b/u:/(?:где сбой|помощник по связи|нет интернет[а-я]*|без интернет[а-я]*|сбой связи|пропадает связь|не держит связь|как найти причину)/u;
  const excludes=lang==="en"?/\b(?:speed|benchmark|latency|error code|checksum)\b/u:/(?:^| )(?:скорост[а-я]*|пинг|хеш[а-я]*|контрольн[а-я]*)(?: |$)/u;
  if(excludes.test(text))return null;
- const route=cellular.test(text)?"mobile":bluetooth.test(text)&&words.test(text)?"bluetooth":
-   wifi.test(text)&&(words.test(text)||native)?"wifi":"";
+ const en=lang==="en";
+ const android=en?/(?:^| )(?:android|phones?)(?: |$)/u:/(?:^| )(?:андроид[а-я]*|android|телефон[а-я]*)(?: |$)/u;
+ const windows=en?/(?:^| )(?:windows|laptops?)(?: |$)/u:/(?:^| )(?:windows|винд[а-я]*|ноутбук[а-я]*)(?: |$)/u;
+ const connected=en?/\b(?:connected|no internet)\b/u:/(?:подключ[а-я]*|без интернет[а-я]*|нет интернет[а-я]*)/u;
+ const badCall=en?/\b(?:calls?|teams|meet|zoom)\b/u:/(?:^| )(?:звон[а-я]*|созвон[а-я]*|teams|meet|zoom)(?: |$)/u;
+ const muffled=en?/\b(?:muffled|bad|tinny|worse|quality)\b/u:/(?:^| )(?:глух[а-я]*|плох[а-я]*|хуже|качество)(?: |$)/u;
+ const watch=en?/\b(?:wear os|smartwatch|watch)\b/u:/(?:^| )(?:wear os|часы|часов|часах|смарт часы)(?: |$)/u;
+ const lost=en?/\b(?:disconnect\w*|drops?)\b/u:/(?:отвал[а-я]*|теря[а-я]* связь|отключа[а-я]*|пропадает связь)/u;
+ let specific="";
+ if(bluetooth.test(text)&&badCall.test(text)&&muffled.test(text))specific="bt-call";
+ else if(watch.test(text)&&lost.test(text))specific="bt-watch-drops";
+ else if(wifi.test(text)&&connected.test(text)&&(android.test(text)||windows.test(text)))specific=windows.test(text)?"wifi-windows":"wifi-android";
+ else if(cellular.test(text)&&(en?/\b(?:bars?|signal|shows lte|shows 4g)\b/u:/(?:есть сигнал|ловит сеть|полос[а-я]* связи)/u).test(text))specific="mobile-data-off";
+ const route=specific||(cellular.test(text)?"mobile":bluetooth.test(text)&&words.test(text)?"bluetooth":
+   wifi.test(text)&&(words.test(text)||native)?"wifi":"");
  if(!route)return null;
  return lang==="en"?
-   {url:"connection-help.html#"+route,title:"Connection troubleshooter",desc:"Get a safe plan without a live network test."}:
-   {url:"connection-help.html#"+route,title:"Помощник по связи",desc:"Подбери безопасные проверки без сетевого теста."};
+   {url:"connection-help.html#"+route,title:specific?"First check for this symptom":"Connection troubleshooter",desc:"Get a safe plan without a live network test."}:
+   {url:"connection-help.html#"+route,title:specific?"Первый шаг для этого симптома":"Помощник по связи",desc:"Подбери безопасные проверки без сетевого теста."};
 }
 function rankToolSearch(query,language,native){
  const normalized=normalize(query);

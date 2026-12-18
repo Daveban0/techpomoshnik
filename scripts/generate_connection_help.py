@@ -27,6 +27,7 @@ TEXT = {
         "more":"Ещё одна инструкция",
         "source":"Официальная справка",
         "copy":"Скопировать план",
+        "share":"Скопировать ссылку",
         "journal":"В журнал отмеченные шаги",
         "answer_back":"Вернуться к симптомам",
         "copy_area":"План для копирования",
@@ -54,6 +55,7 @@ TEXT = {
         "more":"Read another guide",
         "source":"Official support",
         "copy":"Copy the plan",
+        "share":"Copy link to this check",
         "journal":"Send checked steps to the journal",
         "answer_back":"Back to symptoms",
         "copy_area":"Plan to copy",
@@ -104,6 +106,7 @@ def render(lang, data):
 <div class="prep-actions" data-connection-card-actions hidden>
 <button type="button" data-connection-answer-back>{h(label["answer_back"])}</button>
 <button type="button" data-connection-copy>{h(label["copy"])}</button>
+<button type="button" data-connection-share>{h(label["share"])}</button>
 <button type="button" data-connection-journal hidden>{h(label["journal"])}</button>
 </div>
 <p role="status" data-connection-card-status></p>
