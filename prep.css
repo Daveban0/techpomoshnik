@@ -1,0 +1,37 @@
+.prep-page{--prep-bg:#f3f6fc;--prep-panel:#fff;--prep-ink:#192840;--prep-muted:#405371;--prep-stroke:#a2b3ce;--prep-accent:#193f99;--prep-mark:#e6eeff;background:var(--prep-bg);color:var(--prep-ink)}
+html[data-theme="dark"] .prep-page{--prep-bg:#0d1626;--prep-panel:#17263d;--prep-ink:#f3f6fb;--prep-muted:#c4d2e8;--prep-stroke:#728ba9;--prep-accent:#bfd3ff;--prep-mark:#273b61}
+.prep-wrap{box-sizing:border-box;width:min(100%,1080px);margin-inline:auto;padding-inline:clamp(14px,4vw,36px)}
+.prep-hero{background:linear-gradient(115deg,#11275a,#183c83 74%,#224a90)!important;color:#f6f9ff;padding-block:20px 34px}
+.prep-hero .library-brand a,.prep-hero h1,.prep-hero p{color:#f6f9ff!important}
+.prep-hero-content{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;margin-top:24px}
+.prep-hero-content h1{font-size:clamp(1.75rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.025em;margin:.4rem 0}
+.prep-hero-content p{margin:0;max-width:65ch}
+.prep-hero-content svg{stroke:#dbe8ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.prep-badge{display:inline-block;padding:.25rem .62rem;border:1px solid #aebfe5;border-radius:20px;font-size:.81em}
+.prep-jump{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:1.15rem .8rem}
+.prep-page .prep-jump a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .7rem;border:1px solid var(--prep-stroke);border-radius:999px;background:var(--prep-panel);color:var(--prep-accent)!important;font-size:.92em;font-weight:700;text-decoration:none}
+.prep-page .prep-jump a:hover{text-decoration:underline}
+.prep-page .prep-privacy{padding:.75rem .9rem;margin:0 0 1rem;border:1px solid var(--prep-stroke);border-radius:.7rem;background:var(--prep-mark);color:var(--prep-ink)!important}
+.prep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.prep-page .prep-card{min-width:0;padding:clamp(.65rem,2.4vw,1.15rem);border:1px solid var(--prep-stroke);border-radius:1rem;background:var(--prep-panel);color:var(--prep-ink);scroll-margin-top:5rem}
+.prep-card-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.65rem}
+.prep-page .prep-card-head h2{color:var(--prep-ink)!important;margin:0;font-size:clamp(1.16rem,3vw,1.5rem);line-height:1.2}
+.prep-page .prep-card p{color:var(--prep-muted)!important;margin:.25rem 0 0;overflow-wrap:anywhere}
+.prep-number{display:grid;place-items:center;min-width:2.36rem;min-height:2.36rem;border-radius:.72rem;background:var(--prep-mark);color:var(--prep-accent);font-weight:780}
+.prep-progress{margin-block:1rem .75rem}
+.prep-progress progress{width:100%;height:.65rem;accent-color:var(--prep-accent)}
+.prep-progress p{font-size:.87em;font-variant-numeric:tabular-nums}
+.prep-card ol{margin:.65rem 0 .4rem;padding:0;list-style:none}
+.prep-step{padding:.35rem 0 .7rem;border-block-end:1px solid var(--prep-stroke)}
+.prep-step label{display:flex;min-height:44px;align-items:center;gap:.52rem;font-weight:700;cursor:pointer}
+.prep-step input{flex:0 0 auto;inline-size:1.2rem;block-size:1.2rem;margin:.13rem 0 0;accent-color:var(--prep-accent)}
+.prep-step p{padding-inline-start:1.72rem;font-size:.93em}
+.prep-page main a,.prep-page .prep-footer a{color:var(--prep-accent)!important}
+.prep-page .prep-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-block-start:.7rem}
+.prep-actions button{min-height:44px;padding:.3rem .55rem;border:1px solid var(--prep-stroke);border-radius:.7rem;background:var(--prep-panel);color:var(--prep-ink);font:inherit;cursor:pointer}
+.prep-card :focus-visible,.prep-jump :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.prep-confirm{margin-block-start:.75rem;padding:.65rem;border:1px solid var(--prep-stroke);border-radius:.6rem;background:var(--prep-mark)}
+.prep-page [data-prep-status]:empty,.prep-page [hidden]{display:none!important}
+.prep-footer{padding-block:1.2rem 1.5rem}
+@media(max-width:680px){.prep-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.prep-hero-content{grid-template-columns:minmax(0,1fr)}.prep-hero-content svg{display:none}}

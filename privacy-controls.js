@@ -13,7 +13,8 @@
     saved: /^techpomoshnik-(?:saved-guides|apps-shortlist-v1)$/,
     work: { test(key) { const m = /^techpomoshnik-guide-(?:notes|progress)-([1-9][0-9]?)$/.exec(key); return Boolean(m && Number(m[1]) <= GUIDE_TOTAL); } },
     settings: /^techpomoshnik-(?:theme|text-size)$/,
-    cases: /^techpomoshnik-cases-v1$/
+    cases: /^techpomoshnik-cases-v1$/,
+    preparation: /^techpomoshnik-prep-v1$/
   };
   function remove(storage, shouldRemove) {
     const keys = [];
