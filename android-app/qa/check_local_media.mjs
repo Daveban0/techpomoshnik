@@ -158,7 +158,8 @@ try {
   await touch(micButton);
   await choosePermission("microphone",true);
   await expectWeb("document.querySelector('[data-mic-timer]')?.hidden===false","The emulated microphone did not start its local meter");
-  proof.media.microphone={timer:await evalWeb("document.querySelector('[data-mic-timer]').textContent")};
+  await expectWeb("document.querySelectorAll('[data-mic-segment].lit').length>0","The Android meter did not detect the isolated synthetic tone");
+  proof.media.microphone={timer:await evalWeb("document.querySelector('[data-mic-timer]').textContent"),syntheticSignal:true};
   assert.match(proof.media.microphone.timer,/^(?:1[0-9]|20) s$/);
   await touch("[data-mic-stop]");
   await expectWeb("document.querySelector('[data-mic-timer]').hidden&&!document.querySelector('[data-mic-start]').hidden","Stop did not close the microphone meter");

@@ -31,13 +31,20 @@ tag.id=default
 AVD
 "$sdk/emulator/emulator" -list-avds | grep -Fx "$name"
 media_args=(-no-audio)
+emulator=""
+cleanup() {
+  if [ -n "$emulator" ]; then kill "$emulator" 2>/dev/null || true; fi
+  if declare -F tp_stop_virtual_audio >/dev/null; then tp_stop_virtual_audio; fi
+}
+trap cleanup EXIT
 if [ "${CHECK_LOCAL_MEDIA:-0}" = "1" ]; then
-  # The virtual microphone uses no host input; the two cameras are emulated.
-  media_args=(-camera-back emulated -camera-front emulated)
+  source "$root/virtual_audio_fixture.sh"
+  tp_start_virtual_audio "$proof"
+  # The only host audio source is a locally generated tone in the private CI daemon.
+  media_args=(-camera-back emulated -camera-front emulated -allow-host-audio)
 fi
 "$sdk/emulator/emulator" -avd "$name" -accel on -gpu swiftshader -no-window "${media_args[@]}" -no-boot-anim -no-snapshot -no-metrics >"$proof/emulator.log" 2>&1 &
 emulator=$!
-trap 'kill "$emulator" 2>/dev/null || true' EXIT
 if ! timeout 160 adb wait-for-device; then cat "$proof/emulator.log"; exit 1; fi
 boot=""
 for _ in $(seq 1 60); do
@@ -53,6 +60,7 @@ adb shell input keyevent KEYCODE_WAKEUP
 adb shell input keyevent 82
 adb shell svc wifi disable
 adb shell svc data disable
+if [ "${CHECK_LOCAL_MEDIA:-0}" = "1" ]; then adb emu avd hostmicon; fi
 adb shell cmd uimode night no
 adb install "$apk"
 adb shell dumpsys package no.techpomoshnik.app >"$proof/app-version.txt"
