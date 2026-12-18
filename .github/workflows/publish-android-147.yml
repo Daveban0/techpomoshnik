@@ -36,8 +36,15 @@ jobs:
           cat > notes.md <<'END'
           Русскоязычный и англоязычный «Техпомощник» для Android: обновлённая главная, интерактивное демо диагностики, продолжение проверок и сохранение инструкций офлайн.
 
-          **Это APK для новой установки, не обновление поверх 1.1.133.** Ключ подписи отличается. Перед удалением старой версии сохрани заметки и избранное через раздел «Конфиденциальность → Резервная копия», если эти данные нужны. Резервную копию сохрани вне старого приложения.
+          **Это APK для новой установки, не обновление поверх 1.1.133.** Ключ подписи отличается. Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если в установленной версии есть экспорт, можно сохранить его файл отдельно.
           END
           printf '\nSHA-256 файла: %s\n' "$checksum" >> notes.md
-          gh release create "$tag" TechPomoshnik.apk --repo "$GH_REPO" --target '776a2b6034a1b48e29cbff59c94e43ebccf0ddbf' --title 'Техпомощник 1.1.147 для Android' --notes-file notes.md --latest
+          if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
+            mkdir published
+            gh release download "$tag" --repo "$GH_REPO" --pattern TechPomoshnik.apk --dir published
+            cmp TechPomoshnik.apk published/TechPomoshnik.apk
+            gh release edit "$tag" --repo "$GH_REPO" --notes-file notes.md
+          else
+            gh release create "$tag" TechPomoshnik.apk --repo "$GH_REPO" --target '776a2b6034a1b48e29cbff59c94e43ebccf0ddbf' --title 'Техпомощник 1.1.147 для Android' --notes-file notes.md --latest
+          fi
           gh release view "$tag" --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
