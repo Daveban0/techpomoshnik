@@ -26,7 +26,7 @@
 <script src="../pwa.js" defer></script>
 <link rel="stylesheet" href="../privacy-controls.css">
 <script src="../privacy-controls.js" defer></script>
-<link rel="stylesheet" href="../privacy-backup.css"><script src="../privacy-backup.js" defer></script></head>
+<link rel="stylesheet" href="../privacy-backup.css"><script src="../case-store.js" defer></script><script src="../privacy-backup.js" defer></script></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header><div class="wrap top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav><a class="lang" href="../privacy.html">Русская версия</a></nav></div></header>
@@ -82,6 +82,7 @@
   <p id="guide-backup-warning">This is unencrypted plain text. Anyone with a copy can read your notes and see which steps you checked if included. Keep it somewhere private and do not send it in messages. The website does not transmit this text.</p>
   <p><label><input type="checkbox" data-backup-include-checklists> Include checked steps</label></p>
   <p><label><input type="checkbox" data-backup-include-apps> Include saved apps</label></p>
+  <p id="case-backup-choice"><label><input type="checkbox" data-backup-include-cases> Include the troubleshooting journal (copies with this option require the newer app)</label></p>
   <button type="button" data-backup-create>Create backup text</button>
   <button type="button" data-backup-download hidden>Download JSON file</button>
   <div data-backup-native-actions hidden>

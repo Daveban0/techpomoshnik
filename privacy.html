@@ -26,7 +26,7 @@
 <script src="pwa.js" defer></script>
 <link rel="stylesheet" href="privacy-controls.css">
 <script src="privacy-controls.js" defer></script>
-<link rel="stylesheet" href="privacy-backup.css"><script src="privacy-backup.js" defer></script></head>
+<link rel="stylesheet" href="privacy-backup.css"><script src="case-store.js" defer></script><script src="privacy-backup.js" defer></script></head>
 <body>
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header><div class="wrap top"><a class="logo" href="index.html">⚡ TechПомощник</a><nav><a class="lang" href="en/privacy.html">English</a></nav></div></header>
@@ -82,6 +82,7 @@
   <p id="guide-backup-warning">Это обычный незашифрованный текст. Любой, у кого есть копия, сможет прочитать заметки и увидеть отметки шагов, если они включены в копию. Храните её в закрытом месте и не отправляйте в переписку. Сайт никуда не передаёт этот текст.</p>
   <p><label><input type="checkbox" data-backup-include-checklists> Включить отметки шагов</label></p>
   <p><label><input type="checkbox" data-backup-include-apps> Включить избранные приложения</label></p>
+  <p id="case-backup-choice"><label><input type="checkbox" data-backup-include-cases> Включить журнал проблем (такая копия открывается в новой версии)</label></p>
   <button type="button" data-backup-create>Создать текст копии</button>
   <button type="button" data-backup-download hidden>Скачать файл JSON</button>
   <div data-backup-native-actions hidden>

@@ -23,3 +23,5 @@ html[data-theme="dark"] .guide-backup button:focus-visible,html[data-theme="dark
 html[data-theme="dark"] .guide-migration{background:#1b2b48;border-color:#94b6ed}
 
 .guide-backup [data-backup-native-actions]{margin-block:1rem}
+
+#case-backup-choice{scroll-margin-top:6rem}

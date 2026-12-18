@@ -1,0 +1,100 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path"),{JSDOM}=require("jsdom");
+const root=path.join(__dirname,"..");
+const src=file=>fs.readFileSync(path.join(root,file),"utf8");
+const record=(n,override={})=>({id:n.toString(16).padStart(32,"0"),title:"Case "+n,device:"other",state:"todo",observation:"",attempts:"",created:n,updated:n,...override});
+function setup(prefix,page,state) {
+  const {window:w}=new JSDOM(src(prefix+page),{url:"https://example.test/techpomoshnik/"+prefix+page+(state?.hash??""),runScripts:"outside-only"});
+  const traffic=[];
+  w.fetch=(...args)=>{traffic.push(args);throw Error("offline");};
+  w.eval(src("case-store.js"));
+  if (state?.rows) w.TechPomoshnikCaseStore.write(state.rows);
+  if (state?.draft) w.sessionStorage.setItem("techpomoshnik-case-draft-v1",JSON.stringify(state.draft));
+  w.eval(src(page==="cases.html"?"cases.js":"privacy-backup.js"));
+  return {w,traffic,q:s=>w.document.querySelector(s),store:w.TechPomoshnikCaseStore};
+}
+const save=q=>{const form=q("[data-case-form]");return form.dispatchEvent(new (form.ownerDocument.defaultView.Event)("submit",{bubbles:true,cancelable:true}));};
+for (const prefix of ["","en/"]) {
+  const c=setup(prefix,"cases.html");
+  const {w,q,store}=c;
+  assert.equal(w.localStorage.length,0,"blank load does not write a case");
+  q("[data-case-new]").click();
+  assert.equal(w.document.activeElement,q("#case-title"));
+  q("#case-title").value="Screen turns black <script>probe</script>";
+  q("#case-observation").value="Never insert as HTML.";
+  save(q);
+  let rows=store.read();assert.equal(rows.length,1);assert.equal(rows[0].title,"Screen turns black <script>probe</script>");
+  assert.equal(q(".case-entry script"),null);assert.ok(q(".case-entry summary").textContent.includes("<script>"));
+  q(".case-entry button").click();
+  q("#case-state").value="done";
+  q("#case-attempts").value="Tested without charging.";
+  save(q);
+  rows=store.read();assert.equal(rows[0].state,"done");
+  q("[data-case-filter]").value="doing";q("[data-case-filter]").dispatchEvent(new w.Event("change"));
+  assert.equal(q("[data-case-list]").children.length,0);
+  assert.equal(q("[data-case-empty]").hidden,false);
+  q("[data-case-filter]").value="all";q("[data-case-filter]").dispatchEvent(new w.Event("change"));
+  q(".case-entry button").click();
+  q("#case-title").value="Unsaved edit";
+  q("[data-case-cancel]").click();
+  assert.equal(q(".case-entry summary").textContent,rows[0].title);
+  assert.equal(q("[data-case-editor] .case-delete").hidden,false);
+  q("[data-case-editor] .case-delete button").click();
+  const revised=[{...rows[0],title:"Edited in other tab"}];
+  store.write(revised);
+  save(q);
+  assert.equal(store.read()[0].title,"Edited in other tab","a stale editor cannot overwrite an external change");
+  w.dispatchEvent(new w.StorageEvent("storage",{key:store.KEY}));
+  assert.equal(q(".case-entry summary").textContent,"Edited in other tab");
+  q(".case-entry .case-actions button:nth-child(2)").click();
+  assert.equal(store.read().length,1,"deletion requires a separate confirmation");
+  q(".case-entry .case-delete button:nth-of-type(2)").click();
+  assert.equal(store.read().length,0);
+  assert.deepEqual(c.traffic,[]);
+  w.close();
+
+  const draft=setup(prefix,"cases.html",{hash:"#add-case",draft:{title:"A public diagnostic",device:"windows",state:"doing",observation:"",attempts:"A marked step"}});
+  assert.equal(draft.store.read().length,0);
+  assert.equal(draft.q("#case-title").value,"A public diagnostic");
+  assert.equal(draft.q("#case-attempts").value,"A marked step");
+  assert.equal(draft.w.location.search+draft.w.location.hash,"");
+  assert.equal(draft.w.sessionStorage.getItem("techpomoshnik-case-draft-v1"),null);
+  save(draft.q);assert.equal(draft.store.read()[0].device,"windows");
+  draft.w.close();
+
+  const b=setup(prefix,"privacy.html",{rows:[record(1),record(2)]});
+  const backup=b.q("[data-backup-input]");
+  b.q("[data-backup-create]").click();
+  const old=JSON.parse(b.q("[data-backup-output]").value);
+  assert.equal(old.version,2); assert.ok(!Object.hasOwn(old,"cases"),"Journal is never exported by default");
+  b.q("[data-backup-include-cases]").checked=true;
+  b.q("[data-backup-create]").click();
+  const copied=JSON.parse(b.q("[data-backup-output]").value);
+  assert.equal(copied.version,4);assert.equal(copied.cases.length,2);
+  const invalid=[{...copied,cases:[record(2),record(2)]},{...copied,cases:[record(4,{title:" "})]},
+                 {...copied,cases:[record(4,{id:"../../evil"})]},{...copied,cases:[record(2,{unexpected:true})]}];
+  for(const content of invalid){
+    backup.value=JSON.stringify(content);b.q("[data-backup-check]").click();
+    assert.equal(b.q("[data-backup-restore]").disabled,true);
+    assert.equal(b.store.read().length,2);
+  }
+  const incoming={...copied,cases:[record(1,{title:"Never replace"}),record(4)]};
+  backup.value=JSON.stringify(incoming);b.q("[data-backup-check]").click();
+  assert.equal(b.store.read().length,2,"preview must not write");
+  b.store.write([record(1),record(2),record(6)]);
+  b.q("[data-backup-restore]").click();
+  assert.equal(b.store.read().length,3,"conflicting storage refreshes preview instead of writing");
+  b.q("[data-backup-restore]").click();
+  assert.deepEqual(Array.from(b.store.read(),row=>row.title),["Case 1","Case 2","Case 6","Case 4"]);
+  const full=Array.from({length:19},(_,i)=>record(i+1));
+  b.store.write(full);
+  backup.value=JSON.stringify({...copied,cases:[record(90),record(92)]});
+  b.q("[data-backup-check]").click();
+  assert.match(b.q("[data-backup-preview]").textContent,prefix?/full/:/поместилось/);
+  b.q("[data-backup-restore]").click();assert.equal(b.store.read().length,20);
+  assert.equal(b.store.read().at(-1).title,"Case 90");
+  assert.deepEqual(b.traffic,[]);
+  b.w.close();
+}
+console.log("Bilingual case journal: draft from a public scenario, edit/filter/delete, storage conflicts, strictly validated optional backup, no networking.");

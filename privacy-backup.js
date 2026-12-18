@@ -64,6 +64,14 @@
   const output = panel.querySelector("[data-backup-output]");
   const includeChecks = panel.querySelector("[data-backup-include-checklists]");
   const includeApps = panel.querySelector("[data-backup-include-apps]");
+  const includeCases = panel.querySelector("[data-backup-include-cases]");
+  const journal = window.TechPomoshnikCaseStore;
+  if (!journal && includeCases) includeCases.disabled = true;
+  const caseNote = (count, skipped = 0) => {
+    if (!count && !skipped) return "";
+    if (en) return ` Journal entries: ${count}.${skipped ? " Skipped because the journal is full: " + skipped + "." : ""}`;
+    return ` Записей журнала: ${count}.${skipped ? " Не поместилось в журнал: " + skipped + "." : ""}`;
+  };
   const input = panel.querySelector("[data-backup-input]");
   const preview = panel.querySelector("[data-backup-preview]");
   const status = panel.querySelector("[data-backup-status]");
@@ -74,10 +82,12 @@
     if (raw.length < 1 || raw.length > maxLength) throw Error("length");
     const data = JSON.parse(raw.replace(/^\uFEFF/, ""));
     const keys = ["format", "version", "notes", "savedGuides"];
-    const v3 = data?.version === 3;
+    const v4 = data?.version === 4;
+    const v3 = data?.version === 3 || v4;
     const v2 = data?.version === 2 || v3;
     if (v2) keys.push("checklists");
     if (v3) keys.push("savedApps");
+    if (v4) keys.push("cases");
     if (!hasKeys(data, keys) ||
         data.format !== "techpomoshnik-guide-backup" || (!v2 && data.version !== 1) ||
         !Array.isArray(data.notes) || data.notes.length > GUIDE_TOTAL || !Array.isArray(data.savedGuides) || data.savedGuides.length > GUIDE_TOTAL ||
@@ -87,7 +97,11 @@
         !data.checklists.every(item => hasKeys(item, ["id", "checks"]) && validId(item.id) && validChecks(item.checks)) ||
         !distinct(data.checklists))) throw Error("checklists");
     if (v3 && !validApps(data.savedApps)) throw Error("apps");
-    return { ...data, checklists: v2 ? data.checklists : [], savedApps: v3 ? data.savedApps : [] };
+    if (v4) {
+      if (!journal) throw Error("journal unavailable");
+      journal.checkList(data.cases);
+    }
+    return { ...data, checklists: v2 ? data.checklists : [], savedApps: v3 ? data.savedApps : [], cases: v4 ? data.cases : [] };
   };
   const plan = data => {
     const existing = saved();
@@ -97,14 +111,19 @@
     const checks = data.checklists.filter(item => localStorage.getItem(checkKey(item.id)) === null);
     const originalApps = data.savedApps.length ? savedApps() : [];
     const apps = data.savedApps.filter(name => !originalApps.includes(name));
-    return { existing, notes, guides, checks, apps, originalApps,
-      kept: data.notes.length + data.savedGuides.length + data.checklists.length + data.savedApps.length
+    const oldCases = data.cases.length ? journal.read() : [];
+    const caseIds = new Set(oldCases.map(item => item.id));
+    const newCases = data.cases.filter(item => !caseIds.has(item.id));
+    const cases = newCases.slice(0, Math.max(0, (journal?.LIMIT ?? 0) - oldCases.length));
+    const skippedCases = newCases.length - cases.length;
+    return { existing, notes, guides, checks, apps, originalApps, oldCases, cases, skippedCases,
+      kept: data.cases.length - newCases.length + data.notes.length + data.savedGuides.length + data.checklists.length + data.savedApps.length
         - notes.length - guides.length - checks.length - apps.length };
   };
   const show = (data, current) => {
     pending = { data, fingerprint: JSON.stringify(current) };
-    preview.textContent = copy.count(current.notes.length, current.guides.length, current.checks.length, current.apps.length, current.kept);
-    confirm.disabled = current.notes.length + current.guides.length + current.checks.length + current.apps.length === 0;
+    preview.textContent = copy.count(current.notes.length, current.guides.length, current.checks.length, current.apps.length, current.kept) + caseNote(current.cases.length, current.skippedCases);
+    confirm.disabled = current.notes.length + current.guides.length + current.checks.length + current.apps.length + current.cases.length === 0;
   };
   function exportText() {
       const notes = [], checklists = [];
@@ -125,6 +144,11 @@
       if (includeApps?.checked) {
         data.version = 3;
         data.savedApps = savedApps();
+      }
+      if (includeCases?.checked && journal) {
+        data.version = 4;
+        data.savedApps ??= [];
+        data.cases = journal.read();
       }
       const text = JSON.stringify(data);
       decode(text);
@@ -256,7 +280,7 @@
       return;
     }
     clear();
-    let notes = 0, guides = 0, checks = 0, apps = 0;
+    let notes = 0, guides = 0, checks = 0, apps = 0, cases = 0;
     try {
       if (current.guides.length) {
         localStorage.setItem(savedKey, JSON.stringify([...current.existing, ...current.guides]));
@@ -276,8 +300,12 @@
         localStorage.setItem(appsKey, JSON.stringify([...current.originalApps, ...current.apps]));
         apps = current.apps.length;
       }
-      status.textContent = copy.success(notes, guides, checks, apps);
-    } catch { status.textContent = copy.partial(notes, guides, checks, apps); }
+      if (current.cases.length) {
+        journal.write([...current.oldCases, ...current.cases]);
+        cases = current.cases.length;
+      }
+      status.textContent = copy.success(notes, guides, checks, apps) + caseNote(cases, current.skippedCases);
+    } catch { status.textContent = copy.partial(notes, guides, checks, apps) + caseNote(cases, current.skippedCases); }
   });
   panel.hidden = false;
 })();

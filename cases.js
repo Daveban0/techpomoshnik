@@ -3,12 +3,9 @@
   "use strict";
   const root = document.querySelector("[data-case-workspace]");
   if (!root) return;
-  const KEY = "techpomoshnik-cases-v1";
-  const LIMIT = 20;
-  const fields = ["title","device","state","observation","attempts"];
-  const devices = ["android","windows","watch","other"];
-  const states = ["todo","doing","done"];
-  const max = {title:72,observation:400,attempts:650};
+  const store = window.TechPomoshnikCaseStore;
+  if (!store) return;
+  const {KEY,LIMIT,fields,devices,states,validItem,read,write,makeId} = store;
   const en = document.documentElement.lang === "en";
   const T = en ? {
     names:["Android","Windows","Smartwatch","Other"], statuses:["Not started","Checking","Solved"],
@@ -42,37 +39,6 @@
   let from = add;
   let records = [];
   let ready = false;
-  const keyMatch = value => typeof value === "string" && /^[0-9a-f]{32}$/.test(value);
-  const time = value => Number.isInteger(value) && value>=0 && value<8e15;
-  const str = (value,limit) => typeof value === "string" && value.length<=limit;
-  function validItem(value) {
-    return value && !Array.isArray(value) && typeof value === "object"
-      && Object.keys(value).length === 8 && keyMatch(value.id)
-      && devices.includes(value.device) && states.includes(value.state)
-      && str(value.title,max.title) && value.title.trim().length>0
-      && str(value.observation,max.observation) && str(value.attempts,max.attempts)
-      && time(value.created) && time(value.updated) && value.updated>=value.created;
-  }
-  function checkList(value) {
-    if (!Array.isArray(value) || value.length>LIMIT || value.some(item=>!validItem(item)) || new Set(value.map(item=>item.id)).size!==value.length) throw Error("Bad journal data");
-    return value;
-  }
-  function read() {
-    const raw=window.localStorage.getItem(KEY);
-    if (raw===null) return [];
-    if (raw.length>70000) throw Error("Journal too large");
-    return checkList(JSON.parse(raw));
-  }
-  function write(value) {
-    checkList(value);
-    if(value.length) window.localStorage.setItem(KEY,JSON.stringify(value));
-    else window.localStorage.removeItem(KEY);
-  }
-  function makeId() {
-    const buffer=new Uint8Array(16);
-    window.crypto.getRandomValues(buffer);
-    return Array.from(buffer,b=>b.toString(16).padStart(2,"0")).join("");
-  }
   const node = (tag,text,cls) => {
     const element=document.createElement(tag);
     if(text!==undefined) element.textContent=text;
@@ -174,7 +140,7 @@
     if(!active.id&&items.length>=LIMIT){status.textContent=T.max;focusReport();return;}
     try {
       const now=Date.now(), created=previous?.created??now;
-      const entry={id:active.id??makeId(),...changes,created,updated:Math.max(now,created)};
+      const entry={id:active.id??makeId(),...changes,created,updated:Math.max(now,created,previous?.updated??created)};
       write([...items.filter(i=>i.id!==entry.id),entry]);
       readFresh();selector.value="all";close();render();
       const newEntry=list.querySelector(`[data-case-entry="${entry.id}"]`);
