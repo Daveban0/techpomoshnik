@@ -1,0 +1,38 @@
+name: Publish Android 1.1.153
+on:
+  push:
+    branches:
+      - release/android-v1.1.153
+    paths:
+      - .github/workflows/publish-android-1-1-153.yml
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: public-android-v1.1.153
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Daveban0/techpomoshnik
+    steps:
+      - name: Verify the exact APK, then publish the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/17198686780" --jq .workflow_run.head_sha | grep -Fx 'f75ceea8e6ccf7c27f2dabee05f8ba29b32a7fec'
+          gh api "repos/$GH_REPO/actions/artifacts/17198686780/zip" > artifact.zip
+          printf '%s  artifact.zip\n' 'c84ae8bed12abd073525942e7143b2251a7b44a791f601f43958cf5ab780530c' | sha256sum --check
+          unzip -p artifact.zip TechPomoshnik.apk > TechPomoshnik.apk
+          printf '%s  TechPomoshnik.apk\n' 'daffbd724e6d99c8af98934707529fc83bfffcd13f81fa70abe4a3bc2e81bbef' | sha256sum --check
+          cat > notes.md <<'END'
+          Поиск по всем сценариям диагностики теперь доступен до выбора устройства. Добавлена проверка интервалов кадров в браузере или в веб-части приложения. Свежий APK доступен и по ссылке на главной сайта.
+          
+          **Это APK для новой установки, не обновление поверх 1.1.151.** Перед удалением старой версии скопируй нужные заметки и ссылки из избранного в другое приложение или файл. Если экспорт доступен, сохрани его файл отдельно.
+          END
+          printf '\nSHA-256 файла: %s\n' 'daffbd724e6d99c8af98934707529fc83bfffcd13f81fa70abe4a3bc2e81bbef' >> notes.md
+          gh release create 'android-v1.1.153' TechPomoshnik.apk --repo "$GH_REPO" --target 'f75ceea8e6ccf7c27f2dabee05f8ba29b32a7fec' --title 'Техпомощник 1.1.153 для Android' --notes-file notes.md --latest
+          gh release view 'android-v1.1.153' --repo "$GH_REPO" --json url,isDraft,isPrerelease,tagName,assets,targetCommitish
