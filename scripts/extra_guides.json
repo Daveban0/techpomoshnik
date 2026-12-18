@@ -808,5 +808,95 @@
       ],
       "safe": "Testing GPS does not require publishing your route or erasing history. Do not navigate by an untested watch in an unfamiliar place."
     }
+  },
+  {
+    "id": 60,
+    "platform": "windows",
+    "icon": "🔎",
+    "source": "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash",
+    "diagnostic": "file-tools.html#file-checksum",
+    "related": [
+      31,
+      37,
+      54
+    ],
+    "ru": {
+      "title": "Как проверить скачанный файл по SHA-256",
+      "description": "Сверь контрольную сумму с данными издателя, не открывая файл и не отправляя его онлайн.",
+      "intro": "Контрольная сумма помогает проверить, совпадает ли скачанный файл с тем, для которого издатель опубликовал SHA-256. Открывать или запускать сам файл не нужно.",
+      "version": "Проверка на сайте читает до 64 МиБ на устройстве. Для больших файлов в Windows используй PowerShell.",
+      "steps": [
+        [
+          "Найди SHA-256 у издателя",
+          "Открой официальный сайт или страницу релиза. Найди строку из 64 шестнадцатеричных символов именно для своего файла: версия, язык и архитектура (например, x64 или ARM64) должны совпасть. Не бери эталон из случайного комментария."
+        ],
+        [
+          "Посчитай сумму, не запуская файл",
+          "Открой «Инструменты для файлов», выбери только нужный файл, нажми «Вычислить SHA-256» и вставь эталон в поле сравнения. Для большого файла в PowerShell выполни Get-FileHash -LiteralPath 'C:\\Users\\Public\\Downloads\\example.zip' -Algorithm SHA256. Замени путь на свой; права администратора не нужны."
+        ],
+        [
+          "Если суммы различаются, остановись",
+          "Проверь, что выбрал правильную версию, архитектуру и именно SHA-256, а не SHA-1 или SHA-512. Если всё правильно, не открывай скачанный файл. Загрузи его заново с официальной страницы и повтори проверку."
+        ],
+        [
+          "Если суммы совпали, оцени источник",
+          "Суммы совпадают с опубликованным эталоном, но это не доказывает безопасность файла. Для установщика также проверь, кто подписал файл, и не отключай защиту Windows."
+        ]
+      ],
+      "checks": [
+        [
+          "Регистр букв различается",
+          "Для шестнадцатеричной суммы заглавные и строчные буквы равнозначны. В поле сравнения можно вставить только саму строку, без имени файла и подписи SHA-256."
+        ],
+        [
+          "Издатель не даёт эталон",
+          "Можно сравнить две копии файла, но нельзя подтвердить, что они совпадают именно с версией издателя. Скачивай с официальной страницы и проверяй цифровую подпись, если она предусмотрена."
+        ],
+        [
+          "Файл больше 64 МиБ",
+          "Вычисли сумму в PowerShell. Перетаскивать файл в окно браузера или загружать на сторонний сайт не нужно."
+        ]
+      ],
+      "safe": "Даже совпавшая сумма не делает неизвестный источник надёжным. Не запускай подозрительный файл ради проверки."
+    },
+    "en": {
+      "title": "Verify a downloaded file with SHA-256",
+      "description": "Compare a checksum with the publisher’s value without opening the file or uploading it.",
+      "intro": "A checksum lets you check whether a download matches the file the publisher listed. You do not need to open or run the download itself.",
+      "version": "Settings can vary by Windows version. The website handles files up to 64 MiB on your device; use PowerShell for larger files.",
+      "steps": [
+        [
+          "Find the publisher’s SHA-256",
+          "Open the official website or release page. Find a 64-character hexadecimal value for your exact file: match the version, language and architecture (for example, x64 or ARM64). Avoid values from random comments."
+        ],
+        [
+          "Calculate the checksum without running the file",
+          "Open File tools, select just that file, calculate SHA-256, and paste the expected value into the comparison field. For bigger files use Get-FileHash -LiteralPath 'C:\\Users\\Public\\Downloads\\example.zip' -Algorithm SHA256 in PowerShell. Replace the example path with your own. Administrator rights are not needed."
+        ],
+        [
+          "Stop if the values differ",
+          "Make sure the release, architecture and file are correct, and that the publisher lists SHA-256 rather than SHA-1 or SHA-512. If those choices are correct, do not open the download. Download it again from the official page and compare it again."
+        ],
+        [
+          "Consider where the file came from",
+          "A matching checksum means it matches the published value, not that the file is safe. For an installer also check its publisher signature and keep Windows protection enabled."
+        ]
+      ],
+      "checks": [
+        [
+          "Capitalization is different",
+          "Uppercase and lowercase hexadecimal letters mean the same thing. Paste only the hash without the filename or the SHA-256 label."
+        ],
+        [
+          "The publisher does not provide a value",
+          "You can compare two copies, but not confirm a match with an original published value. Use the official download and check its digital signature when available."
+        ],
+        [
+          "The file exceeds 64 MiB",
+          "Calculate it in PowerShell. You do not need to drag the file into the browser or upload it to a third-party site."
+        ]
+      ],
+      "safe": "Even a matching value does not make an unknown source trustworthy. Do not run a suspicious file just to check it."
+    }
   }
 ]
