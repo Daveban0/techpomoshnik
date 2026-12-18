@@ -20,8 +20,8 @@
   });
   function reveal(items, direction = 1, duration = 440) {
     [...items].slice(0, 7).forEach((item, i) => play(item, [
-      { opacity: i === 0 ? .52 : .23, transform: `translate3d(0,${direction * (i === 0 ? 22 : 36)}px,0) scale(.956)` },
-      { opacity: 1, transform: "translate3d(0,0,0) scale(1)" }
+      { transform: `translate3d(0,${direction * (i === 0 ? 22 : 36)}px,0) scale(.956)` },
+      { transform: "translate3d(0,0,0) scale(1)" }
     ], { id: "tp-sequence", duration, delay: i * 46, fill: "backwards" }));
   }
 
@@ -246,10 +246,10 @@
       previous = next;
       const incoming = panels[next];
       // Shift the heading, not its controls: Back and checklist stay tappable while the panel fades in.
-      play(incoming, [{ opacity: .46 }, { opacity: 1 }], { id: "tp-stage-panel", duration: 360 });
+      play(incoming, [{ transform: "translateY(6px)" }, { transform: "translateY(0)" }], { id: "tp-stage-panel", duration: 360 });
       play(incoming.querySelector("h2"), [
-        { opacity: .22, transform: `translate3d(${movingForward ? 52 : -52}px,0,0) scale(.973)`, clipPath: movingForward ? "inset(0 0 0 12% round 12px)" : "inset(0 12% 0 0 round 12px)" },
-        { opacity: 1, transform: "translate3d(0,0,0) scale(1)", clipPath: "inset(0 0 0 0 round 0)" }
+        { transform: `translate3d(${movingForward ? 52 : -52}px,0,0) scale(.973)`, clipPath: movingForward ? "inset(0 0 0 12% round 12px)" : "inset(0 12% 0 0 round 12px)" },
+        { transform: "translate3d(0,0,0) scale(1)", clipPath: "inset(0 0 0 0 round 0)" }
       ], { id: movingForward ? "tp-stage-forward" : "tp-stage-back", duration: 490 });
       if (next === 2) reveal(incoming.querySelectorAll(".check-item"), movingForward ? 1 : -1, 530);
       if (next === 3) play(incoming.querySelector(".symbol"), [

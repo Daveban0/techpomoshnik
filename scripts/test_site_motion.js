@@ -47,6 +47,8 @@ function boot(file, reduced = false) {
       "The optional demo does not precede active quick tools in keyboard order");
     assert.ok(home.doc.querySelector(".hero-platforms").compareDocumentPosition(meter) & home.window.Node.DOCUMENT_POSITION_FOLLOWING);
     assert.ok(home.seen.some(a => a.options.id === "tp-sequence"));
+    for (const animation of home.seen.filter(a => a.options.id === "tp-sequence"))
+      assert.ok(animation.frames.every(frame => !("opacity" in frame)), "Text remains fully opaque during entrance");
     const replay = meter.querySelector(".motion-replay");
     const cardLink = home.doc.querySelectorAll(".start-card-primary")[0];
     home.doc.querySelectorAll(".start-card-primary")[1].dispatchEvent(new home.window.FocusEvent("focusin", { bubbles: true }));
