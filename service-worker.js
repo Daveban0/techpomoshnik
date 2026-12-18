@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 89; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v111`;
+const CACHE_NAME = `${CACHE_PREFIX}v112`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
@@ -275,12 +275,16 @@ async function managePinnedGuide(type, file, port) {
   if (!port) return;
   if (type === "LIST_PINNED_GUIDES") {
     try {
-      const cache = await caches.open(PINNED_GUIDE_CACHE);
-      const files = (await cache.keys()).map(request => request.url)
-        .filter(url => url.startsWith(SCOPE_URL.href))
-        .map(url => url.slice(SCOPE_URL.href.length))
-        .filter(path => isGuideFile(path));
-      port.postMessage({ type: "guide-pin-list", files: [...new Set(files)].sort() });
+      const paths = keys => keys.map(request=>request.url)
+        .filter(url=>url.startsWith(SCOPE_URL.href))
+        .map(url=>url.slice(SCOPE_URL.href.length))
+        .filter(isGuideFile);
+      const cache=await caches.open(PINNED_GUIDE_CACHE);
+      const files=paths(await cache.keys());
+      const approved=new Set([OFFLINE_CACHE_NAME,OFFLINE_STARTER_CACHE,...DEVICE_OFFLINE_CACHES]);
+      const packed=(await Promise.all((await caches.keys()).filter(name=>approved.has(name))
+        .map(async name=>paths(await (await caches.open(name)).keys())))).flat();
+      port.postMessage({type:"guide-pin-list",files:[...new Set(files)].sort(),packed:[...new Set(packed)].sort()});
     } catch (_) { port.postMessage({ type: "guide-pin-error" }); }
     return;
   }

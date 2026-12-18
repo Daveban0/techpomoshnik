@@ -31,6 +31,7 @@ async function exerciseWorker(failingPath = "") {
           stored.set(`${name}:${key}`, response);
         },
         async match(key) { return stored.get(`${name}:${key}`); },
+        async keys(){return [...stored.keys()].filter(k=>k.startsWith(name+":")).map(k=>({url:k.slice(name.length+1)}));},
         async delete(key) { return stored.delete(`${name}:${key}`); }
       };
     },
@@ -195,12 +196,22 @@ async function exerciseWorker(failingPath = "") {
   }
   await device.send("CACHE_OFFLINE_GUIDES",Infinity,"starter-en");
   await device.activate();
+  const picks=(await device.send("LIST_PINNED_GUIDES"))[0];
+  assert.equal(picks.type,"guide-pin-list");
+  assert.equal(picks.files.length,0,"Device and starter packs are not individually pinned");
+  assert.equal(picks.packed.length,new Set(picks.packed).size,"Pack scope overlaps appear only once");
+  for(const path of ["en/guide-89.html","guide-87.html","en/guide-86.html"])assert.ok(picks.packed.includes(path));
+  assert.equal(picks.packed.some(path=>! /^(?:en\/)?guide-\d{2}\.html$/.test(path)),false);
   device.setOffline(true);
   for(const [path,pack] of [["en/guide-89.html","windows-en"],["guide-87.html","android-ru"],["en/guide-86.html","watches-en"]]){
     assert.equal((await device.navigate(path)).status,200,pack);
     assert.equal((await device.send("GET_OFFLINE_GUIDES_STATUS",Infinity,pack))[0].cached,8,pack);
   }
   assert.equal((await device.send("CLEAR_OFFLINE_GUIDES",Infinity,"windows-en"))[0].removed,8);
+  const removedShelf=(await device.send("LIST_PINNED_GUIDES"))[0].packed;
+  assert.ok(!removedShelf.includes("en/guide-89.html"));
+  assert.ok(removedShelf.includes("guide-89.html"));assert.ok(removedShelf.includes("en/guide-06.html"));
+
   assert.notEqual((await device.navigate("en/guide-89.html")).status,200,"Only the selected pack is removed");
   assert.equal((await device.navigate("guide-89.html")).status,200,"Russian equivalent remains");
   assert.equal((await device.navigate("en/guide-06.html")).status,200,"A shared guide still opens from Essentials");

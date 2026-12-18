@@ -65,6 +65,15 @@ async function main(){
       const cache=await caches.open(key);
       return (await cache.keys()).length===8&&!document.querySelector("#downloadOfflineGuides").disabled;
     },{timeout:30000,polling:120},windowsPack);
+    await page.waitForSelector("#downloaded-guides [data-pack-shelf]>summary",{visible:true});
+    const shelf="[data-pack-shelf]", packLinks=shelf+" li a";
+    await page.$eval(shelf+">summary",a=>a.scrollIntoView({block:"center",behavior:"instant"}));
+    await page.click(shelf+">summary");
+    await page.waitForFunction(sel=>document.querySelectorAll(sel).length===15,{},packLinks);
+    const duplicates=await page.$$eval(packLinks,els=>new Set(els.map(e=>e.href)).size);
+    assert.equal(duplicates,15,"A guide already included elsewhere is listed once");
+    assert.ok(await page.$(packLinks+'[href$="en/guide-89.html"]'));
+    assert.equal(await page.$$eval("#downloaded-guides [data-pinned-guides-list] a",e=>e.length),0);
     disconnected=true;
     const onlineReads=cameOnline;
     await page.setOfflineMode(true);
@@ -81,6 +90,13 @@ async function main(){
     assert.equal(removed.fromServiceWorker(),true);
     assert.ok(removed.status()===503||await page.$("[data-offline-recovery]"),
       "After clearing the pack the uncached guide cannot be opened");
+    await page.goto(base+"index.html#downloaded-guides",{waitUntil:"load"});
+    await page.waitForSelector(shelf+">summary",{visible:true});
+    await page.$eval(shelf+">summary",a=>a.scrollIntoView({block:"center",behavior:"instant"}));
+    await page.click(shelf+">summary");
+    await page.waitForFunction(sel=>document.querySelectorAll(sel).length===8,{},packLinks);
+    assert.equal(await page.$(packLinks+'[href$="en/guide-89.html"]'),null);
+    assert.ok(await page.$(packLinks+'[href$="en/guide-78.html"]'));
     assert.equal(cameOnline,onlineReads,"The topic pack, its removal and the fallback did not read the origin");
     disconnected=false;
     const basic=await page.goto(base+"en/guide-78.html",{waitUntil:"load"});
