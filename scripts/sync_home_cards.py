@@ -39,11 +39,14 @@ def update(path: Path, russian: bool) -> None:
     markup = []
     for card in cards:
         c = {key: html.escape(card[key]) for key in ("cat", "icon", "title", "desc", "url")}
+        gid = f'g{card["url"][6:8]}'
+        # Refer to the visible heading instead of repeating every full title
+        # inside an aria-label in the static homepage's 80+ cards.
         markup.append(
             f'  <article class="card"><div class="icon" aria-hidden="true">{c["icon"]}</div>'
-            f'<div class="{category_class}">{c["cat"]}</div><h3>{c["title"]}</h3>'
-            f'<p>{c["desc"]}</p><a{link_class} href="{c["url"]}" '
-            f'aria-label="{label}: {c["title"]}">{label} →</a></article>'
+            f'<div class="{category_class}">{c["cat"]}</div><h3 id="{gid}">{c["title"]}</h3>'
+            f'<p>{c["desc"]}</p><a{link_class} href="{c["url"]}" id="r{gid}" '
+            f'aria-labelledby="r{gid} {gid}">{label} →</a></article>'
         )
     updated, count = GRID.subn(lambda m: m[1] + "\n" + "\n".join(markup) + "\n " + m[2], source)
     if count != 1:

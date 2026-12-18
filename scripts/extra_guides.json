@@ -3240,5 +3240,275 @@
       ],
       "safe": "Do not unpair or reset the watch just for this check. Do not weaken router security to make it connect."
     }
+  },
+  {
+    "id": 87,
+    "platform": "android",
+    "icon": "📱",
+    "source": "https://support.google.com/android/answer/7664448?hl=en",
+    "diagnostic": "guide-31.html",
+    "related": [
+      11,
+      4,
+      63
+    ],
+    "ru": {
+      "title": "Android перезагружается сам или застрял на логотипе",
+      "description": "Отличи сбой приложения, зажатую кнопку и цикл на логотипе. Начни с действий, которые не стирают файлы.",
+      "intro": "Сначала отметь, успевает ли телефон открыть рабочий стол. Если он не проходит логотип, проверка приложений и свободного места пока невозможна.",
+      "version": "Безопасный режим и названия пунктов зависят от марки. Используй руководство к точной модели.",
+      "steps": [
+        [
+          "Проверь, нет ли проблемы с кнопкой или питанием",
+          "Сними чехол и отсоедини обычные внешние аксессуары. Проверь, свободно ли возвращается кнопка питания. Если телефон перегрет, повреждён или батарея вздулась, не заряжай его и обратись в сервис."
+        ],
+        [
+          "Если рабочий стол открывается, сначала сохрани важное",
+          "Скопируй важные фото и файлы, пока телефон доступен. Затем в настройках хранилища проверь, не заполнена ли память. Не удаляй данные приложений вслепую."
+        ],
+        [
+          "Проверь безопасный режим только по инструкции производителя",
+          "Если телефон загружается достаточно далеко, проверь, исчезают ли перезапуски в безопасном режиме. Если там всё стабильно, причиной может быть скачанное приложение. В обычном режиме убирай недавно установленные приложения по одному и наблюдай результат."
+        ],
+        [
+          "Если остаётся только логотип, не сбрасывай наугад",
+          "Запиши точную модель и видимый текст на экране. Если прошла обычная попытка перезапуска по инструкции производителя, а рабочий стол не появляется, обратись в поддержку и скажи, что важна сохранность данных."
+        ]
+      ],
+      "checks": [
+        [
+          "Сбой только в одном приложении",
+          "Если закрывается только приложение, а телефон не показывает логотип заново, начни с инструкции по сбою приложения."
+        ],
+        [
+          "Телефон выключается и не показывает логотип",
+          "Проверь зарядку отдельно. Это не то же самое, что повторный старт с логотипом."
+        ],
+        [
+          "Проблема началась сразу после изменения",
+          "Отметь, что было перед этим: новое приложение, обновление, падение или контакт с жидкостью. Эта информация полезнее перебора способов сброса."
+        ]
+      ],
+      "safe": "Не выбирай Wipe data или Factory reset без проверенной копии. Не прошивай случайные файлы и не пытайся разобрать повреждённую батарею."
+    },
+    "en": {
+      "title": "Android keeps restarting or stays on the boot logo",
+      "description": "Distinguish an app crash from a stuck button or a boot loop. Start without erasing any files.",
+      "intro": "First check whether the phone reaches its home screen. If it never gets past the logo, you cannot yet test storage or individual apps.",
+      "version": "Settings can vary. Safe mode and menu labels vary by manufacturer. Use the instructions for your exact model.",
+      "steps": [
+        [
+          "Check the power button and accessories",
+          "Take the case off and disconnect ordinary accessories. Check that the power button can move freely. Do not charge a damaged phone or a swollen battery; contact a qualified repair service."
+        ],
+        [
+          "If you can open the home screen, back up important files",
+          "Copy important photos and files while the phone is available. Then check free space in storage settings. Do not clear an app’s stored data without knowing what it contains."
+        ],
+        [
+          "Use the manufacturer’s safe-mode steps",
+          "If the phone starts far enough, see if the restarting stops in safe mode. If it does, a downloaded app may be involved. Back in normal mode, remove recently added apps one at a time and retest."
+        ],
+        [
+          "If the logo is all you see, do not reset at random",
+          "Write down the precise model and any message on screen. If the manufacturer’s normal restart attempt does not reach the home screen, contact support and say that preserving files matters."
+        ]
+      ],
+      "checks": [
+        [
+          "Only one app closes",
+          "If the phone never returns to its boot logo, start with the app crash guide instead."
+        ],
+        [
+          "The phone goes dark without a logo",
+          "Check charging separately. That is not the same symptom as a repeated startup logo."
+        ],
+        [
+          "The issue followed a specific change",
+          "Note whether it started after a new app, an update, a drop or contact with liquid. That is more useful than trying a series of resets."
+        ]
+      ],
+      "safe": "Do not choose Wipe data or Factory reset without a verified backup. Do not flash untrusted files or open a damaged battery."
+    }
+  },
+  {
+    "id": 88,
+    "platform": "windows",
+    "icon": "🖥️",
+    "source": "https://support.microsoft.com/en-us/windows/experience/startup-boot/startup-repair",
+    "diagnostic": "guide-31.html",
+    "related": [
+      89,
+      33,
+      81
+    ],
+    "ru": {
+      "title": "Windows 11 не загружается: «Автоматическое восстановление»",
+      "description": "Узнай, когда уместно «Восстановление при загрузке» и что делать, если Windows просит ключ BitLocker.",
+      "intro": "Если компьютер показывает логотип Windows или экран автоматического восстановления, Windows уже начала загрузку. Отсутствие питания или сигнала на мониторе проверяют отдельно.",
+      "version": "Маршрут рассчитан на Windows 11 и встроенную среду восстановления Windows (WinRE). Названия могут немного различаться.",
+      "steps": [
+        [
+          "Запиши точный экран, не запускай сброс",
+          "Отметь, появляется ли логотип Windows, надпись «Автоматическое восстановление» или запрос ключа. Если видишь процесс обновления с признаками работы, не прерывай его."
+        ],
+        [
+          "Если среда восстановления уже открыта, выбери нужный пункт",
+          "Из «Дополнительных параметров» перейди в «Поиск и устранение неисправностей → Дополнительные параметры → Восстановление при загрузке». Оставь ноутбук подключённым к исправному питанию."
+        ],
+        [
+          "Если нужен BitLocker, остановись на этом экране",
+          "Возьми ключ восстановления только из своего доверенного источника или у администратора. Сверь ID ключа. Не отправляй ключ в сообщения и не сбрасывай компьютер, пока важные данные не защищены."
+        ],
+        [
+          "Проверь результат один раз",
+          "Если Windows открылась, сразу сохрани важные файлы. Если встроенное средство не смогло помочь, запиши сообщение и сверь дальнейшие варианты восстановления с документацией Microsoft, особенно если копии нет."
+        ]
+      ],
+      "checks": [
+        [
+          "Нет изображения ещё до логотипа Windows",
+          "Проверь питание и монитор; средство восстановления Windows не чинит отсутствие сигнала."
+        ],
+        [
+          "Диск не определяется",
+          "Если накопитель перестал определяться или издаёт необычные звуки, прекрати эксперименты с перезапусками. При важных данных разумнее обратиться к специалисту."
+        ],
+        [
+          "Восстановление просит выбрать учётную запись",
+          "Убедись, что это твой компьютер. Для устройства организации свяжись с администратором вместо обхода запроса."
+        ]
+      ],
+      "safe": "Не выбирай «Сбросить этот ПК», переустановку, форматирование или изменение разметки диска без проверенной резервной копии."
+    },
+    "en": {
+      "title": "Windows 11 will not start: Automatic Repair",
+      "description": "Find Startup Repair and know when to stop for a BitLocker recovery key rather than resetting.",
+      "intro": "If the Windows logo or Automatic Repair appears, startup has already begun. A computer without power or a display without a signal needs a different check.",
+      "version": "Settings can vary. These steps are for Windows 11 and its built-in Windows Recovery Environment (WinRE). Labels may vary slightly.",
+      "steps": [
+        [
+          "Write down the exact screen before choosing anything",
+          "Note whether you see a Windows logo, Automatic Repair, or a request for a key. Do not interrupt an update that is still visibly progressing."
+        ],
+        [
+          "If recovery is already open, select Startup Repair",
+          "From Advanced options, choose Troubleshoot → Advanced options → Startup Repair. Keep a laptop connected to working power."
+        ],
+        [
+          "Stop at a BitLocker prompt if you do not have the key",
+          "Use only a trusted source you control or your administrator. Match the recovery key ID. Do not message the key or reset the PC before protecting important files."
+        ],
+        [
+          "Check the result once",
+          "If Windows starts, back up important files right away. If the built-in tool cannot repair startup, record the error and review Microsoft’s recovery options, especially if you have no backup."
+        ]
+      ],
+      "checks": [
+        [
+          "No picture even before the Windows logo",
+          "Check power and display first. Startup Repair cannot fix a missing monitor signal."
+        ],
+        [
+          "The drive is no longer detected",
+          "If the drive is missing or making unusual noises, stop repeatedly restarting. If files matter, get professional advice."
+        ],
+        [
+          "The repair tool requests an account",
+          "Make sure this is your own PC. On an organization’s device, contact its administrator instead of trying to bypass the prompt."
+        ]
+      ],
+      "safe": "Do not choose Reset this PC, reinstall, format or repartition without a verified backup."
+    }
+  },
+  {
+    "id": 89,
+    "platform": "windows",
+    "icon": "🔑",
+    "source": "https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key",
+    "diagnostic": "guide-88.html",
+    "related": [
+      88,
+      31,
+      50
+    ],
+    "ru": {
+      "title": "Windows просит ключ восстановления BitLocker",
+      "description": "Отличи идентификатор от 48-значного ключа, найди свою копию и не рискуй зашифрованными файлами.",
+      "intro": "Запрос BitLocker не означает, что данные удалены. Для доступа нужен подходящий ключ восстановления. Пароль Windows или PIN его не заменяет.",
+      "version": "Где хранится ключ, зависит от владельца компьютера и способа настройки шифрования; на рабочем или школьном ПК сначала обратись к администратору.",
+      "steps": [
+        [
+          "Запиши ID с экрана, а не секретный ключ",
+          "ID помогает выбрать правильную запись, если ключей несколько. Сам ключ восстановления обычно содержит 48 цифр; его вводят на экране восстановления своего устройства."
+        ],
+        [
+          "На другом своём устройстве открой официальную справку Microsoft",
+          "Следуй официальной ссылке к ключам и войди в аккаунт, использованный для настройки компьютера. Если ПК настраивал другой человек, попроси владельца проверить свой аккаунт. Не отдавай никому пароль."
+        ],
+        [
+          "Сверь ID и проверь другие места хранения",
+          "Если в аккаунте несколько ключей, сравни первые восемь символов ID. Проверь свою распечатку или сохранённый файл, а для устройства организации спроси администратора. Не загружай ключ в сторонние сервисы."
+        ],
+        [
+          "Если ключа нет, остановись до сброса",
+          "Не выбирай форматирование или сброс ради эксперимента: это не откроет старые зашифрованные файлы. При успешном входе создай проверенную копию важных файлов и держи копию ключа в безопасном месте отдельно от ПК."
+        ]
+      ],
+      "checks": [
+        [
+          "Аккаунт показывает ключ от другого устройства",
+          "Ищи совпадающий ID, а не просто похожее имя компьютера. Ключ от другой записи не подойдёт."
+        ],
+        [
+          "Телефон сфотографировал экран",
+          "Если делишься фото для поддержки, закрой ключ, адрес аккаунта и другую лишнюю информацию."
+        ],
+        [
+          "Неизвестный сайт обещает вычислить ключ",
+          "Microsoft не может восстановить потерянный ключ. Не загружай файлы и не доверяй инструментам, обещающим обойти шифрование."
+        ]
+      ],
+      "safe": "Не публикуй 48 цифр, не отключай защиту и не меняй TPM или настройки прошивки наугад."
+    },
+    "en": {
+      "title": "Windows asks for a BitLocker recovery key",
+      "description": "Distinguish the key ID from the 48-digit recovery key, look for your copy, and protect encrypted files.",
+      "intro": "A BitLocker prompt does not mean your files were erased. You need the matching recovery key. Your Windows password or PIN is not a substitute.",
+      "version": "Settings can vary. Where the key was stored depends on how the computer was set up. Start with your administrator for a work or school device.",
+      "steps": [
+        [
+          "Record the key ID, not the secret itself",
+          "The ID helps distinguish entries when there are several. The recovery key normally has 48 digits; enter it on your own device’s recovery screen."
+        ],
+        [
+          "Open official Microsoft support on another trusted device",
+          "Follow Microsoft’s link to recovery keys and sign in to the account that configured the PC. If someone else set it up, ask the owner to check their account. Never hand over your password."
+        ],
+        [
+          "Match the ID and check where else a copy could be",
+          "If several entries appear, compare the first eight characters of the ID. Check your own printout, saved backup file or your organization’s administrator. Do not upload a key to another website."
+        ],
+        [
+          "If you cannot find the key, stop before a reset",
+          "Formatting or resetting will not unlock old encrypted files. If you regain access, check your backups and keep a copy of the key somewhere secure and separate from the PC."
+        ]
+      ],
+      "checks": [
+        [
+          "The account lists a different computer",
+          "Match the key ID rather than relying on a similar-looking computer name. A different key will not work."
+        ],
+        [
+          "You took a photo of the screen",
+          "Before sharing a screenshot with support, cover the key, account details and any other information that is not needed."
+        ],
+        [
+          "A website offers to calculate the key",
+          "Microsoft cannot recreate a lost recovery key. Do not upload your files or trust tools that promise to bypass encryption."
+        ]
+      ],
+      "safe": "Do not publish the 48 digits, turn off protection, or change TPM or firmware settings at random."
+    }
   }
 ]
