@@ -6,6 +6,7 @@ const stopWords={
 };
 const synonymGroups={
  ru:[
+  {"aliases":["windows не слышит микрофон","в винде меня не слышат","микрофон usb еле слышно","микрофон тихо в windows"],"terms":["ввод","микрофон","звук"],"preferred":["windows не слышит микрофон","windows не слышно микрофон"]},
   {"aliases":["плей маркет не качает","плей маркет не скачивает","google play ожидание","приложение зависло на скачивании"],"terms":["google play","загрузка","маркет"],"preferred":["маркет не скачивает","google play завис"]},
   {aliases:["нет карты маршрута","часы не пишут gps","часы не записали трек","нет маршрута прогулки"],terms:["карта","gps","маршрут","часы"],preferred:["без карты маршрута","на карте нет маршрута"]},
   {aliases:["наушники подключены нет звука","наушники подключены но звука нет","блютуз без звука"],terms:["наушники","звук","вывод"],preferred:["bluetooth наушники подключены"]},
@@ -15,7 +16,7 @@ const synonymGroups={
   {aliases:["на телефоне wifi работает","на телефоне wi fi работает","на ноутбуке нет wifi","на ноутбуке нет wi fi"],terms:["ноутбук","wi fi","сеть"],preferred:["ноутбуке нет wi fi"]},
   {aliases:["компьютер не видит телефон","телефон не видит компьютер","передача файлов по usb","телефон только заряжается"],terms:["usb","файлы","телефон","передача"],preferred:["компьютер не видит телефон по usb"]},
   {aliases:["веб камера","вебкамера","не работает камера","камера черный экран"],terms:["камера","разрешения"],preferred:["камера не запускается"]},
-  {aliases:["меня не слышно","микрофон не работает","не работает микрофон"],terms:["микрофон","запись","приложение"],preferred:["микрофон не работает"]},
+  {aliases:["меня не слышно","микрофон не работает","не работает микрофон"],terms:["микрофон","запись","приложение"],preferred:["микрофон не работает"],weight:21},
   {aliases:["пароль слили","утек пароль","утечка пароля","слили пароль"],terms:["утечка","пароль","аккаунт"],preferred:["после утечки пароля"]},
   {aliases:["обновления зависло","зависло обновление","обновление зависло","не ставится обновление"],terms:["windows","обновление"],preferred:["обновление windows не устанавливается"]},
   {aliases:["комп долго включается","комп долго загружается","комп тормозит","долго загружается windows"],terms:["windows","медленно","автозагрузка"],preferred:["windows работает медленно"]},
@@ -41,6 +42,7 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
+  {"aliases":["windows cannot hear microphone","windows usb mic too quiet","quiet microphone windows","windows microphone silent"],"terms":["microphone","input","volume"],"preferred":["windows microphone is silent","windows microphone is silent or too quiet"]},
   {"aliases":["google play pending","play store stuck downloading","play store pending download","android app download stuck"],"terms":["google play","download","pending"],"preferred":["google play download is stuck"]},
   {aliases:["watch no gps route","workout has no map","watch route missing"],terms:["route","map","watch","workout"],preferred:["watch saved a workout"]},
   {aliases:["bluetooth connected no sound","headphones connected but no sound","bluetooth headphones silent"],terms:["bluetooth","headphones","output"],preferred:["bluetooth headphones connect but windows"]},
@@ -51,7 +53,7 @@ const synonymGroups={
   {aliases:["wifi wont connect","wi fi wont connect"],terms:["connect to","wi fi"],preferred:["android will not connect to wi fi"]},
   {aliases:["computer cannot see phone","pc wont recognize my phone","usb file transfer","phone only charges"],terms:["usb","files","transfer","android"],preferred:["computer does not see your android phone over usb"]},
   {aliases:["web camera","webcam","camera wont open","camera not working"],terms:["camera","permissions"],preferred:["camera that will not open"]},
-  {aliases:["can hear me","hear me on calls","cant hear me","microphone not working","mic not working"],terms:["microphone","audio","permission"],preferred:["microphone access"]},
+  {aliases:["can hear me","hear me on calls","cant hear me","microphone not working","mic not working"],terms:["microphone","audio","permission"],preferred:["microphone access","your apps cannot hear you"],weight:21},
   {aliases:["password was leaked","password leaked","leaked password","password leak"],terms:["password","leak","account"],preferred:["after a password leak"]},
   {aliases:["cant open a website","website wont load","website doesnt load","site wont load"],terms:["website","browser","connection"],preferred:["website will not load"]},
   {aliases:["drive is full","disk is full","low disk space","windows disk full","c drive"],terms:["disk","storage","space"],preferred:["storage in windows"]},
@@ -110,14 +112,14 @@ window.rankGuideSearch=function(items,query,category,language){
  }
  const matches=groups.filter(group=>group.aliases.some(alias=>containsPhrase(q,alias)));
  const terms=[...new Set([...tokens,...matches.flatMap(group=>group.terms.map(normalize))])];
- const preferred=[...new Set(matches.flatMap(group=>group.preferred||[]))];
+ const preferred=matches.filter(group=>group.preferred?.length);
  const minimumMatches=tokens.length>=3&&!matches.length?2:1;
  return items.map((item,index)=>{
   if(category&&category!=="Все"&&category!=="All"&&item.cat!==category)return null;
   const title=normalize(item.title),desc=normalize(item.desc),cat=normalize(item.cat);
   const corpus=[title,desc,cat].join(" ");
   const titleWords=title.split(" "),corpusWords=corpus.split(" ");
-  let score=preferred.some(phrase=>containsPhrase(title,phrase))?12:0,matched=0;
+  let score=preferred.reduce((max,group)=>group.preferred.some(phrase=>containsPhrase(title,phrase))?Math.max(max,group.weight??12):max,0),matched=0;
   if(q.length>1&&title.includes(q))score+=14;
   else if(q.length>1&&desc.includes(q))score+=7;
   terms.forEach(term=>{
