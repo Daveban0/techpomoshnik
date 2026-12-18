@@ -73,6 +73,20 @@ for (const file of ["diagnostics.html", "en/diagnostics.html"]) {
   assert.equal(target.dispatchEvent(new window.MouseEvent("contextmenu", { cancelable: true })), false);
   assert.equal(outside.dispatchEvent(new window.MouseEvent("contextmenu", { cancelable: true })), true);
 
+  const clickPad=panel.querySelector("[data-input-click-pad]");
+  const clickTotals=()=>["first","second","later"].map(key=>panel.querySelector('[data-input-click-count="'+key+'"]').textContent);
+  const simulateClick=(type,detail)=>{
+    pointer(clickPad,"pointerdown",{pointerType:type});
+    clickPad.dispatchEvent(new window.PointerEvent("click",{bubbles:true,pointerType:type,detail}));
+  };
+  simulateClick("touch",1);
+  clickPad.click();
+  assert.deepEqual(clickTotals(),["0","0","0"],"Neither touch nor keyboard activation is a mouse click");
+  simulateClick("mouse",1);
+  simulateClick("mouse",2);
+  simulateClick("mouse",3);
+  assert.deepEqual(clickTotals(),["1","1","1"]);
+  assert.notEqual(panel.querySelector("[data-input-click-last]").textContent,"—");
   const pad = panel.querySelector("[data-input-touch]");
   const touchState = () => ["now", "peak"].map(key =>
     panel.querySelector("[data-input-touch-" + key + "]").textContent);
@@ -107,6 +121,8 @@ for (const file of ["diagnostics.html", "en/diagnostics.html"]) {
   for (const key of ["left", "middle", "right", "up", "down"]) assert.equal(count(key), "0");
   assert.equal(window.localStorage.length, 0);
   assert.equal(window.sessionStorage.length, 0);
+  assert.deepEqual(clickTotals(),["0","0","0"]);
+  assert.equal(panel.querySelector("[data-input-click-last]").textContent,"—");
   window.close();
 }
 

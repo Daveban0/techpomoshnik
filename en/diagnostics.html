@@ -301,6 +301,18 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
         <div><dt>Scroll down</dt><dd data-input-count="down">0</dd></div>
         </dl>
       </div>
+      <div class="input-test-card input-click-check" id="mouse-click-test">
+        <h3>Single- and double-click check</h3>
+        <p id="input-click-help">Press the left button once, wait a second, and repeat. Then compare with an intentional double-click. The pad does not count keyboard or touchscreen activation.</p>
+        <button type="button" class="input-test-target" data-input-click-pad aria-describedby="input-click-help">Click test pad</button>
+        <dl class="input-test-counts">
+          <div><dt>First clicks</dt><dd data-input-click-count="first">0</dd></div>
+          <div><dt>Second clicks in a row</dt><dd data-input-click-count="second">0</dd></div>
+          <div><dt>Third and later clicks</dt><dd data-input-click-count="later">0</dd></div>
+        </dl>
+        <p class="input-test-status" role="status">Last press: <strong data-input-click-last>—</strong></p>
+        <p>The browser treats closely spaced clicks as one sequence. If it reports second clicks when you intended one, repeat with another mouse. A count does not diagnose the cause.</p>
+      </div>
       <div class="input-test-card input-test-multi">
         <h3>Simultaneous touches</h3>
         <p>Place several fingers on the pad and hold them briefly. Lift them and check the peak count. The pad does not scroll during the test; scrolling works as usual elsewhere. Your browser may detect fewer contacts than the screen supports.</p>

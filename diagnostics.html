@@ -301,6 +301,18 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
         <div><dt>Прокрутка вниз</dt><dd data-input-count="down">0</dd></div>
         </dl>
       </div>
+      <div class="input-test-card input-click-check" id="mouse-click-test">
+        <h3>Проверка одиночного и двойного клика</h3>
+        <p id="input-click-help">Нажми левой кнопкой один раз, подожди секунду и повтори. Затем сравни с намеренным двойным кликом. Площадка не проверяет нажатия с клавиатуры или сенсорного экрана.</p>
+        <button type="button" class="input-test-target" data-input-click-pad aria-describedby="input-click-help">Площадка для кликов</button>
+        <dl class="input-test-counts">
+          <div><dt>Начала серий</dt><dd data-input-click-count="first">0</dd></div>
+          <div><dt>Вторые клики подряд</dt><dd data-input-click-count="second">0</dd></div>
+          <div><dt>Третий и дальше</dt><dd data-input-click-count="later">0</dd></div>
+        </dl>
+        <p class="input-test-status" role="status">Последнее нажатие: <strong data-input-click-last>—</strong></p>
+        <p>Браузер считает очень быстрые клики частью одной серии. Если вторые нажатия видны, хотя ты нажимал по одному, повтори с другой мышью. Счётчик сам не определяет причину.</p>
+      </div>
       <div class="input-test-card input-test-multi">
         <h3>Несколько касаний одновременно</h3>
         <p>Положи несколько пальцев на площадку и ненадолго удержи их. Убери пальцы и посмотри на максимум. Область не прокручивается во время теста; снаружи прокрутка работает как обычно. Браузер может видеть меньше касаний, чем поддерживает экран.</p>

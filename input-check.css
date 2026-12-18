@@ -29,3 +29,9 @@ html[data-theme="dark"] .diagnostic-jumps a{color:#bad6ff!important}
 .input-test-multi{grid-column:1/-1}
 .input-test-touchpad{min-height:clamp(7rem,20vw,10rem);cursor:crosshair;touch-action:none}
 .input-test-touchpad.has-contact{border-color:var(--check-mark-ink);background:var(--check-mark);color:var(--check-mark-ink)}
+
+.input-click-check{grid-column:1/-1;scroll-margin-top:5rem}
+.input-click-check [data-input-click-pad]{width:100%;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+.input-click-check [data-input-click-pad]:active{background:var(--check-mark);color:var(--check-mark-ink)}
+.input-click-check [data-input-click-pad]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.input-click-check .input-test-status+p{margin:.5rem 0 0;font-size:.88rem}
