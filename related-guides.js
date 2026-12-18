@@ -182,6 +182,7 @@
     39: ["Windows", "deleted-file"], 40: ["watch", "watch-notifications"], 41: ["watch", "watch-transfer"],
     42: ["watch", "watch-battery"], 43: ["watch", "watch-update"], 45: ["watch", "watch-sync"],
     52: ["Windows", "external-display"], 53: ["watch", "watch-charging"],
+    65: ["watch", "watch-face-missing"],
     64: ["Windows", "pc-microphone"],
     61: ["Android", "play-download-pending"],
     59: ["watch", "watch-workout-map"],

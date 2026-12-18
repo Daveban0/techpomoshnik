@@ -6,6 +6,7 @@ const stopWords={
 };
 const synonymGroups={
  ru:[
+  {"aliases":["циферблат не появился","циферблат не ставится","wear os не вижу циферблат","как добавить циферблат на часы"],"terms":["циферблат","wear os","часы"],"preferred":["циферблат не появился","не получается добавить циферблат"]},
   {"aliases":["windows не слышит микрофон","в винде меня не слышат","микрофон usb еле слышно","микрофон тихо в windows"],"terms":["ввод","микрофон","звук"],"preferred":["windows не слышит микрофон","windows не слышно микрофон"]},
   {"aliases":["плей маркет не качает","плей маркет не скачивает","google play ожидание","приложение зависло на скачивании"],"terms":["google play","загрузка","маркет"],"preferred":["маркет не скачивает","google play завис"]},
   {aliases:["нет карты маршрута","часы не пишут gps","часы не записали трек","нет маршрута прогулки"],terms:["карта","gps","маршрут","часы"],preferred:["без карты маршрута","на карте нет маршрута"]},
@@ -42,6 +43,7 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
+  {"aliases":["wear os face missing","watch face not installed","watch face not showing","add watch face wear os"],"terms":["watch face","wear os"],"preferred":["watch face will not appear"]},
   {"aliases":["windows cannot hear microphone","windows usb mic too quiet","quiet microphone windows","windows microphone silent"],"terms":["microphone","input","volume"],"preferred":["windows microphone is silent","windows microphone is silent or too quiet"]},
   {"aliases":["google play pending","play store stuck downloading","play store pending download","android app download stuck"],"terms":["google play","download","pending"],"preferred":["google play download is stuck"]},
   {aliases:["watch no gps route","workout has no map","watch route missing"],terms:["route","map","watch","workout"],preferred:["watch saved a workout"]},
