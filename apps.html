@@ -85,7 +85,7 @@ html[data-theme=dark] :is(.app-task,.app-save):focus-visible{outline-color:#93c5
     <p id="appStorageNote">Список хранится в этом браузере.</p>
   </section>
   <div class="search"><input id="search" type="search" maxlength="180" placeholder="Например: передача файлов, архиватор…" aria-label="Поиск приложений"><button class="clear-search" id="clearSearch" type="button">Очистить</button></div>
-  <div class="sort-row"><label for="sort">Сортировка:</label><select id="sort"><option value="az">По названию: А—Я</option><option value="za">По названию: Я—А</option></select></div>
+  <div class="sort-row"><label for="sort">Сортировка:</label><select id="sort"><option value="match">По совпадению</option><option value="az">По названию: А—Я</option><option value="za">По названию: Я—А</option></select></div>
   <div class="filters" role="group" aria-label="Категории приложений">
     <button type="button" class="filter active" data-filter="Все" aria-pressed="true">Все</button>
     <button type="button" class="filter" data-filter="Android" aria-pressed="false">Android</button>
@@ -106,6 +106,7 @@ html[data-theme=dark] :is(.app-task,.app-save):focus-visible{outline-color:#93c5
   <a class="back" href="index.html">← Вернуться на главную</a>
 </main>
 <footer><div class="wrap">© 2026 TechПомощник · Каталог носит информационный характер. Названия программ и товарные знаки принадлежат их владельцам. <a href="about.html">О проекте</a> · <a href="contact.html">Контакты</a></div></footer>
+<script src="app-search.js"></script>
 <script>
 const apps = [
  {name:"Files by Google",icon:"📂",cat:"Файлы и очистка",platform:"Android",desc:"Файловый менеджер для просмотра, поиска и организации файлов.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files"},
@@ -135,7 +136,7 @@ const initialParams=new URLSearchParams(window.location.search);
 search.value=window.localGuideSearch.read(window.location);
 const initialTopic=initialParams.get("topic"),initialTopicButton=[...document.querySelectorAll(".filters .filter")].find(button=>button.dataset.filter===initialTopic);
 if(initialTopicButton){category=initialTopic;document.querySelector(".filter.active")?.classList.remove("active");initialTopicButton.classList.add("active");document.querySelectorAll(".filters .filter").forEach(button=>button.setAttribute("aria-pressed",String(button===initialTopicButton)));}
-sort.value=initialParams.get("sort")==="za"?"za":"az";
+sort.value=["az","za"].includes(initialParams.get("sort"))?initialParams.get("sort"):"match";
 
 const applicationTasks={
  files:new Set(["LocalSend","KDE Connect","Proton Drive"]),
@@ -221,9 +222,10 @@ function render(){
  const shareUrl=new URL(window.location.href);
  window.localGuideSearch.write(shareUrl,rawQuery);
  if(category==="Все")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);
- if(sort.value==="az")shareUrl.searchParams.delete("sort");else shareUrl.searchParams.set("sort",sort.value);
+ if(sort.value==="match")shareUrl.searchParams.delete("sort");else shareUrl.searchParams.set("sort",sort.value);
  window.history.replaceState(null,"",shareUrl);
- const found=apps.filter(a=>(!task||applicationTasks[task].has(a.name))&&(!savedOnly.checked||shortlist.has(appKey(a.name)))&&(category==="Все"||a.platform===category)&&[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q)).sort((a,b)=>sort.value==="za"?b.name.localeCompare(a.name,"ru"):a.name.localeCompare(b.name,"ru"));
+ const candidates=apps.filter(a=>(!task||applicationTasks[task].has(a.name))&&(!savedOnly.checked||shortlist.has(appKey(a.name)))&&(category==="Все"||a.platform===category));
+ const found=window.TechPomoshnikAppsSearch?.rank(candidates,rawQuery,sort.value,"ru")||candidates.filter(a=>[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q)).sort((a,b)=>sort.value==="za"?b.name.localeCompare(a.name,"ru"):a.name.localeCompare(b.name,"ru"));
  grid.innerHTML="";
  found.forEach(a=>{
   const card=document.createElement("article");card.className="card";

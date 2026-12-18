@@ -78,7 +78,7 @@ html[data-theme=dark] :is(.app-task,.app-save):focus-visible{outline-color:#93c5
     <p id="appStorageNote">Your list stays in this browser.</p>
   </section>
   <div class="search"><input id="search" type="search" maxlength="180" placeholder="Search apps, e.g. file transfer or notes..." aria-label="Search apps"><button class="clear-search" id="clearSearch" type="button">Clear</button></div>
-<div class="sort-row"><label for="sort">Sort:</label><select id="sort"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div>
+<div class="sort-row"><label for="sort">Sort:</label><select id="sort"><option value="match">Best match</option><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div>
 <div class="filters" role="group" aria-label="Filter by platform"><button type="button" class="filter active" data-filter="All" aria-pressed="true">All</button><button type="button" class="filter" data-filter="Android" aria-pressed="false">Android</button><button type="button" class="filter" data-filter="Windows" aria-pressed="false">Windows</button><button type="button" class="filter" data-filter="Wear OS" aria-pressed="false">Wear OS</button><button type="button" class="filter" data-filter="Cross-platform" aria-pressed="false">Cross-platform</button></div><p id="count" style="color:#64748b;font-size:13px" aria-live="polite"></p><details class="apps-export" id="share-apps">
 <summary>Share your saved apps</summary><p>The list includes all saved apps, even those hidden by a filter. Copy the names, platforms and official links, then share them yourself.</p>
 <p id="appsExportCount" role="status"></p>
@@ -89,6 +89,7 @@ html[data-theme=dark] :is(.app-task,.app-save):focus-visible{outline-color:#93c5
 <div class="note"><strong>Safety:</strong> use the developer's official website or a trusted app store. Check the developer name, compatibility and requested permissions before installing. Availability may vary by country and device.</div>  <a class="back" href="index.html">← Back to homepage</a>
 </main>
 <footer><div class="wrap">© 2026 Tech Helper · App names and trademarks belong to their respective owners. <a href="about.html">About</a> · <a href="contact.html">Contact</a></div></footer>
+<script src="../app-search.js"></script>
 <script>
 const apps = [
  {name:"Files by Google",icon:"📂",cat:"Files & storage",platform:"Android",desc:"Browse, search and organise files on your Android device.",url:"https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.files"},
@@ -118,7 +119,7 @@ const initialParams=new URLSearchParams(window.location.search);
 search.value=window.localGuideSearch.read(window.location);
 const initialTopic=initialParams.get("topic"),initialTopicButton=[...document.querySelectorAll(".filters .filter")].find(button=>button.dataset.filter===initialTopic);
 if(initialTopicButton){category=initialTopic;document.querySelector(".filter.active")?.classList.remove("active");initialTopicButton.classList.add("active");document.querySelectorAll(".filters .filter").forEach(button=>button.setAttribute("aria-pressed",String(button===initialTopicButton)));}
-sort.value=initialParams.get("sort")==="za"?"za":"az";
+sort.value=["az","za"].includes(initialParams.get("sort"))?initialParams.get("sort"):"match";
 
 const applicationTasks={
  files:new Set(["LocalSend","KDE Connect","Proton Drive"]),
@@ -204,9 +205,10 @@ function render(){
  const shareUrl=new URL(window.location.href);
  window.localGuideSearch.write(shareUrl,rawQuery);
  if(category==="All")shareUrl.searchParams.delete("topic");else shareUrl.searchParams.set("topic",category);
- if(sort.value==="az")shareUrl.searchParams.delete("sort");else shareUrl.searchParams.set("sort",sort.value);
+ if(sort.value==="match")shareUrl.searchParams.delete("sort");else shareUrl.searchParams.set("sort",sort.value);
  window.history.replaceState(null,"",shareUrl);
- const found=apps.filter(a=>(!task||applicationTasks[task].has(a.name))&&(!savedOnly.checked||shortlist.has(appKey(a.name)))&&(category==="All"||a.platform===category)&&[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q)).sort((a,b)=>sort.value==="za"?b.name.localeCompare(a.name):a.name.localeCompare(b.name));
+ const candidates=apps.filter(a=>(!task||applicationTasks[task].has(a.name))&&(!savedOnly.checked||shortlist.has(appKey(a.name)))&&(category==="All"||a.platform===category));
+ const found=window.TechPomoshnikAppsSearch?.rank(candidates,rawQuery,sort.value,"en")||candidates.filter(a=>[a.name,a.cat,a.desc,a.platform].join(" ").toLowerCase().includes(q)).sort((a,b)=>sort.value==="za"?b.name.localeCompare(a.name,"en"):a.name.localeCompare(b.name,"en"));
  grid.innerHTML="";
  found.forEach(a=>{
   const card=document.createElement("article");card.className="card";
