@@ -50,7 +50,7 @@ async function exerciseWorker(failingPath = "") {
     });
     return response;
   }
-  async function send(type, cancelAt = Infinity) {
+  async function send(type, cancelAt = Infinity, language) {
     const messages = [];
     let task;
     const port = { postMessage(message) {
@@ -60,7 +60,7 @@ async function exerciseWorker(failingPath = "") {
       }
     }};
     listeners.message({
-      data: { type },
+      data: { type, language },
       ports: [port],
       waitUntil(promise) { task = promise; }
     });
@@ -128,6 +128,21 @@ async function exerciseWorker(failingPath = "") {
   const emptyStatus = await result.send("GET_OFFLINE_GUIDES_STATUS");
   assert.equal(emptyStatus[0].cached, 0, "the pack is hidden after it is removed");
 
+  const localized = await exerciseWorker();
+  const onlyRu = await localized.send("CACHE_OFFLINE_GUIDES",Infinity,"ru");
+  assert.equal(onlyRu.at(-1).cached,56);
+  assert.equal(onlyRu.at(-1).total,56);
+  assert.equal(localized.requested.length,56);
+  assert.ok(localized.requested.every(url=>!url.includes("/en/")));
+  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"en"))[0].cached,0);
+  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"all"))[0].cached,56);
+  assert.equal((await localized.send("CACHE_OFFLINE_GUIDES",Infinity,"xx")).at(-1).type,"offline-guides-error");
+  assert.equal((await localized.send("CACHE_OFFLINE_GUIDES",Infinity,"en")).at(-1).cached,56);
+  assert.equal((await localized.send("CLEAR_OFFLINE_GUIDES",Infinity,"ru"))[0].removed,56);
+  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"ru"))[0].cached,0);
+  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"en"))[0].cached,56);
+  assert.equal((await localized.send("GET_OFFLINE_GUIDES_STATUS"))[0].cached,56,
+    "older pages without a locale still use the full library view");
   const resume = await exerciseWorker();
   const stopped = await resume.send("CACHE_OFFLINE_GUIDES", 8);
   assert.equal(stopped.at(-1).type, "offline-guides-cancelled");

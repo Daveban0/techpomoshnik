@@ -692,3 +692,6 @@ html[data-theme="dark"] #done-screen .success p{color:#bac9dc!important}
 .pinned-guides li a{display:flex;align-items:center;gap:6px;min-block-size:44px;min-inline-size:0}
 .pinned-guides li button{min-block-size:44px;max-inline-size:100%;border:1px solid #7990b3;border-radius:8px;padding:.4rem .65rem;background:var(--soft,#edf3ff);color:var(--blue,#184b93)}
 .pinned-language{font-size:.72em;background:var(--soft,#dde9ff);color:var(--ink,#243952);text-decoration:none;padding:2px 6px;border-radius:5px;margin-inline-start:4px}
+.offline-library-language{min-inline-size:0;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-inline-size:100%;font-size:.875rem;font-weight:650;color:#fff}
+.offline-library-language[hidden]{display:none}
+.offline-library-language select{inline-size:auto;max-inline-size:100%;min-block-size:44px;background:#fff;color:#15233d;border:1px solid #99afd7;border-radius:8px;padding:4px 8px}

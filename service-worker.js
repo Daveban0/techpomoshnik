@@ -21,6 +21,12 @@ const OFFLINE_GUIDE_FILES = [
   "en/apps.html", "en/devices.html", "en/diagnostics.html", "en/about.html", "en/contact.html", "en/privacy.html"
 ];
 const absolute = file => new URL(file, SCOPE_URL).href;
+function offlinePack(language) {
+  if (language === undefined || language === "all") return OFFLINE_GUIDE_FILES;
+  if (language === "en" || language === "ru") return OFFLINE_GUIDE_FILES.filter(file => file.startsWith("en/") === (language === "en"));
+  return null;
+}
+
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -56,7 +62,7 @@ self.addEventListener("activate", event => {
   })());
 });
 
-async function cacheOfflineLibrary(port) {
+async function cacheOfflineLibrary(port, files) {
   let failed = 0, done = 0;
   const controller = new AbortController();
   const marker = file => absolute(".offline-saved/" + file);
@@ -66,8 +72,8 @@ async function cacheOfflineLibrary(port) {
   try {
     const cache = await caches.open(OFFLINE_CACHE_NAME);
     const shell = await caches.open(CACHE_NAME);
-    for (let offset = 0; offset < OFFLINE_GUIDE_FILES.length && !controller.signal.aborted; offset += 4) {
-      const batch = OFFLINE_GUIDE_FILES.slice(offset, offset + 4);
+    for (let offset = 0; offset < files.length && !controller.signal.aborted; offset += 4) {
+      const batch = files.slice(offset, offset + 4);
       await Promise.all(batch.map(async file => {
         const url = absolute(file);
         try {
@@ -89,12 +95,12 @@ async function cacheOfflineLibrary(port) {
         }
         if (!controller.signal.aborted) done++;
       }));
-      if (!controller.signal.aborted) port?.postMessage({ type: "offline-guides-progress", done, total: OFFLINE_GUIDE_FILES.length });
+      if (!controller.signal.aborted) port?.postMessage({ type: "offline-guides-progress", done, total: files.length });
     }
-    const cached = await countOfflineLibrary(cache);
+    const cached = await countOfflineLibrary(cache, files);
     port?.postMessage({
       type: controller.signal.aborted ? "offline-guides-cancelled" : "offline-guides-complete",
-      total: OFFLINE_GUIDE_FILES.length, cached, failed
+      total: files.length, cached, failed
     });
   } catch (_) {
     port?.postMessage({ type: "offline-guides-error" });
@@ -103,8 +109,8 @@ async function cacheOfflineLibrary(port) {
   }
 }
 
-async function countOfflineLibrary(cache) {
-  const present = await Promise.all(OFFLINE_GUIDE_FILES.map(file => cache.match(cacheKey(absolute(file)))));
+async function countOfflineLibrary(cache, files) {
+  const present = await Promise.all(files.map(file => cache.match(cacheKey(absolute(file)))));
   return present.filter(Boolean).length;
 }
 
@@ -158,16 +164,18 @@ self.addEventListener("message", event => {
   }
   if (!["CACHE_OFFLINE_GUIDES", "GET_OFFLINE_GUIDES_STATUS", "CLEAR_OFFLINE_GUIDES"].includes(type)) return;
   event.waitUntil((async () => {
-    if (type === "CACHE_OFFLINE_GUIDES") return cacheOfflineLibrary(port);
+    const files = offlinePack(event.data?.language);
+    if (!files) { port?.postMessage({ type: "offline-guides-error" }); return; }
+    if (type === "CACHE_OFFLINE_GUIDES") return cacheOfflineLibrary(port, files);
     try {
       const cache = await caches.open(OFFLINE_CACHE_NAME);
       if (type === "GET_OFFLINE_GUIDES_STATUS") {
-        const cached = await countOfflineLibrary(cache);
-        port?.postMessage({ type: "offline-guides-status", cached, total: OFFLINE_GUIDE_FILES.length });
+        const cached = await countOfflineLibrary(cache, files);
+        port?.postMessage({ type: "offline-guides-status", cached, total: files.length });
         return;
       }
-      const cached = await countOfflineLibrary(cache);
-      await Promise.all(OFFLINE_GUIDE_FILES.map(file => cache.delete(cacheKey(absolute(file)))));
+      const cached = await countOfflineLibrary(cache, files);
+      await Promise.all(files.map(file => cache.delete(cacheKey(absolute(file)))));
       port?.postMessage({ type: "offline-guides-cleared", removed: cached });
     } catch (_) {
       port?.postMessage({ type: "offline-guides-error" });

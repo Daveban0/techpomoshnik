@@ -7,6 +7,10 @@
   const cancelOfflineButton = document.getElementById("cancelOfflineGuides");
   const removeOfflineButton = document.getElementById("removeOfflineGuides");
   const offlineStatus = document.getElementById("offlineLibraryStatus");
+  const offlineLanguage = document.getElementById("offlineLibraryLanguage");
+  const selectedPack = () => offlineLanguage?.value || "all";
+  const setPackBusy = busy => { if (offlineLanguage) offlineLanguage.disabled = busy; };
+
   let installPrompt = null;
 
   const messages = english
@@ -31,7 +35,8 @@
 
   const offlineMessages = english
     ? {
-        start: "Downloading the bilingual guide library for offline use…",
+        start: "Downloading the selected guide library for offline use…",
+        ready: (cached, total) => `Selected language: ${cached} of ${total} pages saved.`,
         progress: (done, total) => `Checked ${done} of ${total} pages…`,
         stopping: "Stopping the download…",
         cancelled: (cached, total) => `Download stopped. ${cached} of ${total} pages are kept for offline use. Run the download again to continue.`,
@@ -41,14 +46,15 @@
         connection: "Connect to the internet before downloading the offline library.",
         failed: "The download could not start. Reload the page and try again.",
         timeout: "The download is taking too long. Check your connection and try again.",
-        remove: "Remove offline library copy",
+        remove: "Remove selected offline pack",
         removeStart: "Removing the downloaded library…",
         removed: count => `Removed ${count} offline pages.`,
         none: "There is no downloaded library to remove.",
         clearFailed: "Could not remove the offline library. Reload and try again."
       }
     : {
-        start: "Загружаем библиотеку инструкций для офлайн-доступа…",
+        start: "Загружаем библиотеку инструкций на выбранном языке…",
+        ready: (cached, total) => `Выбранный язык: сохранено ${cached} из ${total} страниц.`,
         progress: (done, total) => `Проверено страниц: ${done} из ${total}…`,
         stopping: "Останавливаем загрузку…",
         cancelled: (cached, total) => `Загрузка остановлена. Сохранено ${cached} из ${total} страниц. Нажми «Сохранить библиотеку», чтобы продолжить.`,
@@ -58,7 +64,7 @@
         connection: "Для загрузки библиотеки подключись к интернету.",
         failed: "Не удалось начать загрузку. Обнови страницу и попробуй снова.",
         timeout: "Загрузка выполняется слишком долго. Проверь подключение и попробуй снова.",
-        remove: "Удалить офлайн-копию библиотеки",
+        remove: "Удалить выбранный офлайн-пакет",
         removeStart: "Удаляем загруженную библиотеку…",
         removed: count => `Удалено офлайн-страниц: ${count}.`,
         none: "Скачанной офлайн-библиотеки нет.",
@@ -345,6 +351,7 @@
   }
   setupPinnedShelf();
 
+  if (offlineLanguage && embeddedWebView) offlineLanguage.closest("label").hidden = true;
   if (offlineButton && embeddedWebView) offlineButton.hidden = true;
   if (removeOfflineButton && embeddedWebView) removeOfflineButton.hidden = true;
   if (removeOfflineButton) removeOfflineButton.textContent = offlineMessages.remove;
@@ -399,9 +406,11 @@
         offlineStatus.hidden = false;
         return;
       }
+      const language = selectedPack();
       const restoreButton = removeOfflineButton && !removeOfflineButton.disabled;
       const moveFocus = document.activeElement === offlineButton;
       offlineButton.disabled = true;
+      setPackBusy(true);
       if (removeOfflineButton) removeOfflineButton.disabled = true;
       offlineStatus.textContent = offlineMessages.start;
       offlineStatus.hidden = false;
@@ -412,6 +421,7 @@
         stopCurrent = null;
         window.clearTimeout(timeout);
         offlineButton.disabled = false;
+        setPackBusy(false);
         if (removeOfflineButton && restoreButton) removeOfflineButton.disabled = false;
         if (cancelOfflineButton) {
           const refocus = document.activeElement === cancelOfflineButton;
@@ -451,7 +461,7 @@
           }
           if (data.type === "offline-guides-error") finish(offlineMessages.failed);
         };
-        worker.postMessage({ type: "CACHE_OFFLINE_GUIDES" }, [channel.port2]);
+        worker.postMessage({ type: "CACHE_OFFLINE_GUIDES", language }, [channel.port2]);
         if (cancelOfflineButton) {
           cancelOfflineButton.removeAttribute("aria-disabled");
           cancelOfflineButton.hidden = false;
@@ -470,7 +480,12 @@
         offlineStatus.hidden = false;
         return;
       }
+      if (removeOfflineButton.disabled || offlineButton?.disabled) return;
+      const language = selectedPack();
+      const focus = document.activeElement === removeOfflineButton;
+      if (offlineButton) offlineButton.disabled = true;
       removeOfflineButton.disabled = true;
+      setPackBusy(true);
       offlineStatus.textContent = offlineMessages.removeStart;
       offlineStatus.hidden = false;
       let timeout = 0, finished = false, channel = null;
@@ -479,7 +494,12 @@
         finished = true;
         window.clearTimeout(timeout);
         removeOfflineButton.disabled = false;
+        if (offlineButton) offlineButton.disabled = false;
+        setPackBusy(false);
         removeOfflineButton.hidden = hidden;
+        if (focus && (document.activeElement === document.body || document.activeElement === removeOfflineButton)) {
+          (hidden ? offlineButton : removeOfflineButton)?.focus();
+        }
         offlineStatus.textContent = message;
         channel?.port1.close();
       };
@@ -494,12 +514,42 @@
           if (data.type === "offline-guides-error") finish(offlineMessages.clearFailed);
         };
         timeout = window.setTimeout(() => finish(offlineMessages.timeout), 30000);
-        worker.postMessage({ type: "CLEAR_OFFLINE_GUIDES" }, [channel.port2]);
+        worker.postMessage({ type: "CLEAR_OFFLINE_GUIDES", language }, [channel.port2]);
       } catch (_) {
         finish(offlineMessages.clearFailed);
       }
     });
   }
+
+  let libraryRequest = 0;
+  function refreshOfflinePack(worker, announce = false) {
+    if (!worker || !removeOfflineButton || embeddedWebView || typeof MessageChannel !== "function") return;
+    if (offlineButton?.disabled || removeOfflineButton.disabled) return;
+    const token = ++libraryRequest;
+    const language = selectedPack();
+    const channel = new MessageChannel();
+    const timeout = window.setTimeout(() => channel.port1.close(),5000);
+    channel.port1.onmessage = event => {
+      const current = event.data;
+      if (current?.type === "offline-guides-status" && token === libraryRequest && language === selectedPack() &&
+          !offlineButton?.disabled && !removeOfflineButton.disabled) {
+        removeOfflineButton.hidden = current.cached === 0;
+        if (announce && offlineStatus) {
+          offlineStatus.textContent = offlineMessages.ready(current.cached,current.total);
+          offlineStatus.hidden = false;
+        }
+      }
+      window.clearTimeout(timeout);
+      channel.port1.close();
+    };
+    worker.postMessage({ type:"GET_OFFLINE_GUIDES_STATUS",language },[channel.port2]);
+  }
+  offlineLanguage?.addEventListener("change", () => {
+    if (removeOfflineButton) removeOfflineButton.hidden = true;
+    if (offlineStatus) offlineStatus.hidden = true;
+    refreshOfflinePack(navigator.serviceWorker?.controller, true);
+  });
+  navigator.serviceWorker?.addEventListener?.("controllerchange", () => refreshOfflinePack(navigator.serviceWorker.controller));
 
   if (!embeddedWebView && "serviceWorker" in navigator && location.protocol === "https:") {
     const manifest = document.querySelector('link[rel="manifest"]');
@@ -508,16 +558,7 @@
       const worker = new URL("service-worker.js", scope);
       window.addEventListener("load", () => {
         navigator.serviceWorker.register(worker.href, { scope: scope.href }).then(registration => {
-          if (!removeOfflineButton || embeddedWebView || typeof MessageChannel !== "function") return;
-          const activeWorker = registration.active || navigator.serviceWorker.controller;
-          if (!activeWorker) return;
-          const channel = new MessageChannel();
-          channel.port1.onmessage = event => {
-            const data = event.data || {};
-            if (data.type === "offline-guides-status") removeOfflineButton.hidden = data.cached === 0;
-            channel.port1.close();
-          };
-          activeWorker.postMessage({ type: "GET_OFFLINE_GUIDES_STATUS" }, [channel.port2]);
+          refreshOfflinePack(registration.active || navigator.serviceWorker.controller);
         }).catch(() => {
           /* Offline caching is optional; keep the online site fully usable. */
         });
