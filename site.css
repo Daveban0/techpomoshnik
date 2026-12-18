@@ -914,3 +914,26 @@ html[data-theme="dark"] .diagnostic-tool-count{color:#c8d8ee}
 .file-home-link{margin:.6rem 0 1.1rem}
 .file-home-link a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .7rem;gap:.4rem;border:1px solid #a6bce0;border-radius:9px;background:#edf4ff;color:#234a86;font-weight:680}
 html[data-theme="dark"] .file-home-link a{background:#1b3153;color:#c3dcff;border-color:#647da7}
+
+.hero-platforms{margin:1.1rem 0 .8rem}
+.hero-platforms p{margin:0 0 .35rem;color:#e4efff;font-size:.91rem;font-weight:700}
+.hero-platforms>div{display:flex;flex-wrap:wrap;gap:.4rem}
+.hero-platforms a{display:inline-flex;min-height:44px;align-items:center;padding:.35rem .76rem;border-radius:12px;border:1px solid #9cb8ed;background:#dcecff;color:#142f60;text-decoration:none;font-weight:740}
+.hero-platforms a:hover{background:#f1f7ff;text-decoration:underline}
+.hero-platforms a:focus-visible{outline:2px solid white;outline-offset:2px}
+.hero-platforms .hero-web-offline{background:transparent;color:#fff}
+.hero-platforms .hero-web-offline:hover{background:#153876}
+.home-offline{margin:1rem 0;border:1px solid #b9cbea;border-radius:15px;background:#f0f6ff;color:#203958;padding:clamp(.85rem,3vw,1.25rem)}
+.home-offline h2{margin:0;font-size:1.14rem;color:inherit}
+.home-offline p{margin:.4rem 0 0;color:inherit}
+.home-offline .site-install-box{margin-top:.7rem;scroll-margin-top:6rem}
+.home-offline .offline-library-language,.home-offline .site-install-status{color:inherit}
+.home-offline .site-install-action{border-color:#8ba8d5}
+html[data-theme="dark"] .home-offline{background:#192d4a;color:#dceaff;border-color:#5e779e}
+html[data-theme="dark"] .home-offline .site-install-action{color:#c9e0ff;border-color:#7594bc;background:#172846}
+html[data-theme="dark"] .home-offline .site-install-action:hover{background:#263e61}
+html.app-shell .home-offline,html.app-shell .hero-web-offline{display:none!important}
+@media(max-width:640px){
+ .quick-guides ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+ .quick-guides a{width:100%;box-sizing:border-box;justify-content:flex-start;padding:.38rem .54rem;line-height:1.25;overflow-wrap:anywhere}
+}

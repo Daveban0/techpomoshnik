@@ -24,19 +24,24 @@
     <ul id="guideAssistList" hidden></ul>
     <button id="guideAssistAction" type="button" hidden>Refine search</button>
   </div>
-  <nav class="quick-guides" aria-labelledby="quickGuidesTitle">
-   <p id="quickGuidesTitle">Common problems</p>
+  <nav class="hero-platforms" aria-label="Guides by device">
+<p>Jump to a device</p><div>
+<a href="android-guides.html">Android</a><a href="windows-guides.html">Windows</a><a href="smartwatch-guides.html">Smartwatches</a>
+<a href="#install-options" class="hero-web-offline">Offline guides</a>
+</div></nav>
+<nav class="quick-guides" aria-labelledby="quickGuidesTitle">
+   <p id="quickGuidesTitle">Common problems and checks</p>
    <ul>
     <li><a href="guide-03.html">Wi-Fi won’t connect</a></li>
     <li><a href="guide-02.html">Phone battery drains fast</a></li>
     <li><a href="guide-06.html">No sound in Windows</a></li>
     <li><a href="guide-04.html">Phone running out of space</a></li>
-    <li><a href="diagnostics.html#screen-test">Test your display</a></li>
-    <li><a href="diagnostics.html#input-test">Test your touchscreen and mouse</a></li>
-    <li><a href="diagnostics.html#mic-test">Test your microphone</a></li>
+    <li><a href="diagnostics.html#screen-test">Display test</a></li>
+    <li><a href="diagnostics.html#input-test">Touchscreen and mouse</a></li>
+    <li><a href="diagnostics.html#mic-test">Microphone test</a></li>
    </ul>
   </nav>
-  <div class="site-install-box" id="install-options"><button class="site-install-action" id="installSite" type="button">Install Tech Helper</button><label class="offline-library-language" for="offlineLibraryLanguage">Offline library language <select id="offlineLibraryLanguage"><option value="en" selected>English</option><option value="ru">Russian</option><option value="all">Both languages</option></select></label><button class="site-install-action offline-library-action" id="downloadOfflineGuides" type="button">Save the guide library for offline use</button><button class="site-install-action offline-library-action" id="cancelOfflineGuides" type="button" hidden>Stop download</button><button class="site-install-action offline-library-action" id="removeOfflineGuides" type="button" hidden>Remove offline library copy</button><p class="site-install-status" id="installStatus" role="status" aria-live="polite" hidden></p><p class="site-install-status" id="offlineLibraryStatus" role="status" aria-live="polite" hidden></p><span class="sr-only">After downloading, the guides and reference pages are available offline.</span></div></div></header>
+</div></header>
 <nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html" aria-current="page">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
 <main class="wrap" id="main-content">
 <a class="diagnostic-resume" id="continue-diagnostics" href="diagnostics.html#detail-title" hidden><span><strong>Continue diagnostics</strong><small data-diagnostic-resume-status>Progress saved in this tab</small></span><span aria-hidden="true">→</span></a>
@@ -76,6 +81,11 @@
       </div>
     </section>
   </div>
+</section>
+<section class="home-offline" aria-labelledby="home-offline-title">
+<h2 id="home-offline-title">Install the site or read offline</h2>
+<p>Choose a language before downloading a library. Once it’s downloaded, its guides and reference pages work without a connection.</p>
+<div class="site-install-box" id="install-options"><button class="site-install-action" id="installSite" type="button">Install Tech Helper</button><label class="offline-library-language" for="offlineLibraryLanguage">Offline library language <select id="offlineLibraryLanguage"><option value="en" selected>English</option><option value="ru">Russian</option><option value="all">Both languages</option></select></label><button class="site-install-action offline-library-action" id="downloadOfflineGuides" type="button">Save the guide library for offline use</button><button class="site-install-action offline-library-action" id="cancelOfflineGuides" type="button" hidden>Stop download</button><button class="site-install-action offline-library-action" id="removeOfflineGuides" type="button" hidden>Remove offline library copy</button><p class="site-install-status" id="installStatus" role="status" aria-live="polite" hidden></p><p class="site-install-status" id="offlineLibraryStatus" role="status" aria-live="polite" hidden></p><span class="sr-only">After downloading, the guides and reference pages are available offline.</span></div>
 </section>
 <section id="android-download" class="android-download" aria-labelledby="android-download-title">
 <span class="android-download-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.8"/><path d="M9 5h6M9 18.5h6m-3-10v6m-2-2 2 2 2-2"/></svg></span>

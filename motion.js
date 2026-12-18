@@ -70,7 +70,8 @@
       <div class="motion-scope-status"><strong></strong><span>01 / 03</span></div>
       <div class="motion-scope-stages" role="group" aria-label="${words.steps}">${words.label.map((label, index) => `<button type="button"><b>0${index + 1}</b> ${label}</button>`).join("")}</div>`;
     wrap.classList.add("motion-home-wrap");
-    wrap.insertBefore(meter, wrap.querySelector(".quick-guides, .site-install-box"));
+    // On narrow screens real shortcuts appear before the optional illustration.
+    wrap.append(meter);
 
     const button = meter.querySelector(".motion-replay");
     const status = meter.querySelector(".motion-scope-status strong");
