@@ -45,6 +45,8 @@ html[data-theme=dark] .app-discovery{background:#142033;color:#e5edf7;border-col
 html[data-theme=dark] :is(.app-task,.app-save){background:#1b2a3e;color:#dbeafe;border-color:#93c5fd}
 html[data-theme=dark] :is(.app-task,.app-save)[aria-pressed=true]{background:#324e77;color:white}
 html[data-theme=dark] :is(.app-task,.app-save):focus-visible{outline-color:#93c5fd}
+
+.apps-export{margin:12px 0 18px;padding:12px 16px;border:1px solid #879bb7;border-radius:12px}.apps-export summary{font-weight:700;cursor:pointer;padding:9px 0;min-height:44px}.apps-export p{margin:8px 0}.apps-export button{min-height:44px;font:inherit;padding:6px 12px;border:1px solid #24559b;border-radius:9px;color:#153e77;background:#fff}.apps-export button:disabled{opacity:.65}.apps-export label{display:block;font-weight:650}.apps-export textarea{display:block;box-sizing:border-box;width:100%;margin-top:5px;border:1px solid #879bb7;border-radius:8px;padding:8px;font:inherit;color:#172033;background:#fff}.apps-export [hidden]{display:none!important}html[data-theme="dark"] .apps-export button,html[data-theme="dark"] .apps-export textarea{background:#19263c;color:#e3efff;border-color:#7893bd}@media(max-width:520px){.apps-export button{width:100%}}
 </style><link rel="stylesheet" href="../site.css">
 
 <meta property="og:title" content="App Directory — Tech Helper">
@@ -77,7 +79,13 @@ html[data-theme=dark] :is(.app-task,.app-save):focus-visible{outline-color:#93c5
   </section>
   <div class="search"><input id="search" type="search" maxlength="180" placeholder="Search apps, e.g. file transfer or notes..." aria-label="Search apps"><button class="clear-search" id="clearSearch" type="button">Clear</button></div>
 <div class="sort-row"><label for="sort">Sort:</label><select id="sort"><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div>
-<div class="filters" role="group" aria-label="Filter by platform"><button type="button" class="filter active" data-filter="All" aria-pressed="true">All</button><button type="button" class="filter" data-filter="Android" aria-pressed="false">Android</button><button type="button" class="filter" data-filter="Windows" aria-pressed="false">Windows</button><button type="button" class="filter" data-filter="Wear OS" aria-pressed="false">Wear OS</button><button type="button" class="filter" data-filter="Cross-platform" aria-pressed="false">Cross-platform</button></div><p id="count" style="color:#64748b;font-size:13px" aria-live="polite"></p><div class="grid" id="grid"></div><div class="empty" id="empty" role="status">No apps found. Try another search or category.</div>
+<div class="filters" role="group" aria-label="Filter by platform"><button type="button" class="filter active" data-filter="All" aria-pressed="true">All</button><button type="button" class="filter" data-filter="Android" aria-pressed="false">Android</button><button type="button" class="filter" data-filter="Windows" aria-pressed="false">Windows</button><button type="button" class="filter" data-filter="Wear OS" aria-pressed="false">Wear OS</button><button type="button" class="filter" data-filter="Cross-platform" aria-pressed="false">Cross-platform</button></div><p id="count" style="color:#64748b;font-size:13px" aria-live="polite"></p><details class="apps-export" id="share-apps">
+<summary>Share your saved apps</summary><p>The list includes all saved apps, even those hidden by a filter. Copy the names, platforms and official links, then share them yourself.</p>
+<p id="appsExportCount" role="status"></p>
+<button type="button" id="appsCopyList" disabled>Copy list</button>
+<p id="appsExportStatus" role="status"></p>
+<div id="appsExportFallback" hidden><label for="appsExportText">List to copy</label><textarea id="appsExportText" readonly rows="6" spellcheck="false"></textarea></div>
+</details><div class="grid" id="grid"></div><div class="empty" id="empty" role="status">No apps found. Try another search or category.</div>
 <div class="note"><strong>Safety:</strong> use the developer's official website or a trusted app store. Check the developer name, compatibility and requested permissions before installing. Availability may vary by country and device.</div>  <a class="back" href="index.html">← Back to homepage</a>
 </main>
 <footer><div class="wrap">© 2026 Tech Helper · App names and trademarks belong to their respective owners. <a href="about.html">About</a> · <a href="contact.html">Contact</a></div></footer>
@@ -131,6 +139,45 @@ function readShortlist(){
  }catch{return new Set();}
 }
 let shortlist=readShortlist();
+const appsExportCopy=document.getElementById("appsCopyList");
+const appsExportCount=document.getElementById("appsExportCount");
+const appsExportStatus=document.getElementById("appsExportStatus");
+const appsExportFallback=document.getElementById("appsExportFallback");
+const appsExportText=document.getElementById("appsExportText");
+const appsExportLabels={"header": "Saved apps", "empty": "No apps saved yet. Select Save on the cards you want.", "count": "Apps in the list: ", "success": "List copied.", "fallback": "Automatic copying is unavailable. Copy the selected text manually."};
+let appsExportSnapshot="";
+function refreshAppsExport(){
+ const selected=apps.filter(app=>shortlist.has(appKey(app.name)));
+ const text=selected.length?[appsExportLabels.header,...selected.map(app=>app.name+" ("+app.platform+")\n"+app.url)].join("\n\n"):"";
+ if(text!==appsExportSnapshot){
+  appsExportStatus.textContent="";
+  appsExportFallback.hidden=true;
+  appsExportText.value="";
+ }
+ appsExportSnapshot=text;
+ appsExportCount.textContent=selected.length?appsExportLabels.count+selected.length:appsExportLabels.empty;
+ appsExportCopy.disabled=!selected.length;
+}
+appsExportCopy.addEventListener("click",async()=>{
+ const snapshot=appsExportSnapshot;
+ if(!snapshot)return;
+ try{
+  await navigator.clipboard.writeText(snapshot);
+  if(snapshot!==appsExportSnapshot)return;
+  appsExportFallback.hidden=true;
+  appsExportText.value="";
+  appsExportStatus.textContent=appsExportLabels.success;
+ }catch{
+  if(snapshot!==appsExportSnapshot)return;
+  appsExportText.value=snapshot;
+  appsExportFallback.hidden=false;
+  appsExportText.focus();
+  appsExportText.select();
+  appsExportStatus.textContent=appsExportLabels.fallback;
+ }
+});
+refreshAppsExport();
+
 let task="";
 const addLabel="Save",addedLabel="Saved";
 function displaySaveState(button,name){
@@ -148,6 +195,7 @@ savedOnly.addEventListener("change",render);
 window.addEventListener("storage",event=>{
  if(event.key!==shortlistKey&&event.key!==null)return;
  shortlist=readShortlist();
+ refreshAppsExport();
  if(savedOnly.checked)render();
  else grid.querySelectorAll(".app-save").forEach(button=>displaySaveState(button,button.dataset.appName));
 });
@@ -174,6 +222,7 @@ function render(){
   displaySaveState(bookmark,a.name);
   bookmark.addEventListener("click",()=>{
    if(shortlist.has(appKey(a.name)))shortlist.delete(appKey(a.name));else shortlist.add(appKey(a.name));
+   refreshAppsExport();
    try{window.localStorage.setItem(shortlistKey,JSON.stringify([...shortlist]));}
    catch{storageNote.textContent="Storage is unavailable: your list will last only until you close this page.";}
    if(savedOnly.checked&&!shortlist.has(appKey(a.name))){

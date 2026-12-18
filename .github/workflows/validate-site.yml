@@ -107,6 +107,9 @@ jobs:
       - name: Test saved guide filtering
         run: npm run test:saved-guides-search
 
+      - name: Test export of saved apps
+        run: node scripts/test_apps_export.js
+
       - name: Test diagnostic support summary
         run: npm run test:diagnostics-summary
 
