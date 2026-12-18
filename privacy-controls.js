@@ -12,7 +12,8 @@
     history: /^techpomoshnik-recent-guides$/,
     saved: /^techpomoshnik-(?:saved-guides|apps-shortlist-v1)$/,
     work: { test(key) { const m = /^techpomoshnik-guide-(?:notes|progress)-([1-9][0-9]?)$/.exec(key); return Boolean(m && Number(m[1]) <= GUIDE_TOTAL); } },
-    settings: /^techpomoshnik-(?:theme|text-size)$/
+    settings: /^techpomoshnik-(?:theme|text-size)$/,
+    cases: /^techpomoshnik-cases-v1$/
   };
   function remove(storage, shouldRemove) {
     const keys = [];
@@ -39,6 +40,11 @@
     if (groups.includes("work")) {
       try {
         removed += remove(window.sessionStorage, key => /^techpomoshnik-diagnostics-v1-(?:ru|en)$/.test(key));
+      } catch (_) { failed = true; }
+    }
+    if (groups.includes("cases")) {
+      try {
+        removed += remove(window.sessionStorage, key => key === "techpomoshnik-case-draft-v1");
       } catch (_) { failed = true; }
     }
     if (failed) {

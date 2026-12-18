@@ -174,7 +174,7 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <div class="notice stop"><h3>Когда нужно остановиться</h3><p id="stop-text"></p></div>
 <div class="notice"><h3>Безопасность</h3><p id="safe-text"></p></div>
 <div class="related"><h3>Подходящие инструкции</h3><div class="related-list" id="related-list"></div></div>
-<div class="actions"><button class="action" id="share-diagnostic" type="button">Поделиться проверкой</button><button class="action" id="share-diagnostic-summary" type="button">Поделиться сводкой для поддержки</button><button class="action" id="copy-diagnostic-summary" type="button">Скопировать сводку для поддержки</button></div><p class="count" id="diagnostic-share-status" role="status" aria-live="polite" hidden></p><p class="count" id="diagnostic-summary-status" role="status" aria-live="polite" hidden></p><div id="diagnostic-summary-fallback" hidden><label for="diagnostic-summary-text">Сводка для копирования</label><textarea id="diagnostic-summary-text" readonly rows="10" spellcheck="false"></textarea></div>
+<div class="actions"><button class="action" id="share-diagnostic" type="button">Поделиться проверкой</button><button class="action" id="share-diagnostic-summary" type="button">Поделиться сводкой для поддержки</button><button class="action" id="journal-diagnostic" type="button">Перенести отметки в журнал</button><button class="action" id="copy-diagnostic-summary" type="button">Скопировать сводку для поддержки</button></div><p class="count" id="diagnostic-share-status" role="status" aria-live="polite" hidden></p><p class="count" id="diagnostic-summary-status" role="status" aria-live="polite" hidden></p><div id="diagnostic-summary-fallback" hidden><label for="diagnostic-summary-text">Сводка для копирования</label><textarea id="diagnostic-summary-text" readonly rows="10" spellcheck="false"></textarea></div>
 <div class="actions"><button class="action" id="back-issues" type="button">← Назад</button><button class="action" id="restart-detail" type="button">Начать заново</button><button class="action primary" id="solved" type="button">✓ Проблема решена</button></div>
 <div class="actions"><button class="action" id="not-solved" type="button">Проверки не помогли</button></div>
 </section>
@@ -487,6 +487,15 @@ async function copyDiagnosticSummary(){
 document.getElementById("share-diagnostic").addEventListener("click",shareDiagnostic);
 document.getElementById("share-diagnostic-summary").addEventListener("click",shareDiagnosticSummary);
 document.getElementById("copy-diagnostic-summary").addEventListener("click",copyDiagnosticSummary);
+document.getElementById("journal-diagnostic").addEventListener("click",()=>{
+ if(!state.issue)return;
+ const device=state.device==="Android"?"android":state.device==="Windows"?"windows":"watch";
+ const chosen=state.issue.steps.filter((_,i)=>state.checked.has(i)).map(step=>"• "+step.title);
+ const draft={title:state.issue.name.slice(0,72),device,state:chosen.length?"doing":"todo",
+   observation:"",attempts:chosen.join("\n").slice(0,650)};
+ try {window.sessionStorage.setItem("techpomoshnik-case-draft-v1",JSON.stringify(draft));}catch(_){}
+ window.location.href="cases.html#add-case";
+});
 document.getElementById("issue-search").addEventListener("input",e=>{state.query=e.target.value;renderIssues();window.TechPomoshnikDiagnosticsProgress.save(state,"issues",document.documentElement.lang);});
 document.getElementById("back-device").addEventListener("click",()=>navigation.back("device"));
 document.getElementById("back-issues").addEventListener("click",()=>navigation.back("issues"));

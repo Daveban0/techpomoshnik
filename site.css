@@ -851,3 +851,15 @@ html[data-theme="dark"] .guide-step-finished a{color:#a7e4c6}
 @media print{.guide-step-finished{display:none!important}.guide-step-item.step-is-checked{background:transparent;box-shadow:none}}
 .library-group[hidden],.library-group li[hidden]{display:none}
 .library-search input::-webkit-search-cancel-button{appearance:none;display:none}
+
+.case-entry-point{display:grid;grid-template-columns:2.8rem minmax(0,1fr) auto;align-items:center;gap:.8rem;border:1px solid #b3c8e8;border-radius:15px;padding:1rem;margin:.9rem 0 1.2rem;background:#edf5ff;color:#1a2f4f}
+.case-entry-point h2{font-size:1.1rem;margin:0 0 .3rem;color:inherit}
+.case-entry-point p{margin:0;color:#385478}
+.case-entry-point a{align-self:center;display:inline-flex;justify-content:center;align-items:center;gap:.4rem;min-height:44px;padding:.35rem .75rem;border-radius:9px;background:#214bb5;color:#fff;font-weight:680;text-decoration:none}
+.case-entry-point a:hover{text-decoration:underline}
+.case-entry-icon{width:2.7rem;height:2.7rem;display:grid;place-items:center;border-radius:11px;background:#d7e8fe;color:#214c8a}
+html[data-theme="dark"] .case-entry-point{background:#1a3050;border-color:#56749e;color:#e8f1ff}
+html[data-theme="dark"] .case-entry-point p{color:#c1d1eb}
+html[data-theme="dark"] .case-entry-point a{background:#a8c8ff;color:#142c55}
+html[data-theme="dark"] .case-entry-icon{background:#284d7d;color:#c9e0ff}
+@media(max-width:600px){.case-entry-point{grid-template-columns:2.8rem minmax(0,1fr)}.case-entry-point a{grid-column:1/-1}}

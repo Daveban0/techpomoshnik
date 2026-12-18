@@ -4,8 +4,8 @@
   const path = location.pathname;
   const en = /\/en(?:\/|$)/.test(path);
   const labels = en
-    ? { home: "Home", diagnose: "Diagnostics", apps: "Apps", devices: "Devices", more: "More", search: "Search", placeholder: "Search all guides…", saved: "Saved guides", guides: "All guides", about: "About", feedback: "Feedback", privacy: "Privacy", backup: "Backup", language: "Русский", light: "Light theme", dark: "Dark theme", textSize: "Reading text size", decreaseText: "Decrease text size", increaseText: "Increase text size" }
-    : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", guides: "Все инструкции", about: "О проекте", feedback: "Обратная связь", privacy: "Конфиденциальность", backup: "Резервная копия", language: "English", light: "Светлая тема", dark: "Тёмная тема", textSize: "Размер текста для чтения", decreaseText: "Уменьшить размер текста", increaseText: "Увеличить размер текста" };
+    ? { home: "Home", diagnose: "Diagnostics", apps: "Apps", devices: "Devices", more: "More", search: "Search", placeholder: "Search all guides…", saved: "Saved guides", cases: "Troubleshooting journal", guides: "All guides", about: "About", feedback: "Feedback", privacy: "Privacy", backup: "Backup", language: "Русский", light: "Light theme", dark: "Dark theme", textSize: "Reading text size", decreaseText: "Decrease text size", increaseText: "Increase text size" }
+    : { home: "Главная", diagnose: "Диагностика", apps: "Приложения", devices: "Устройства", more: "Ещё", search: "Найти", placeholder: "Искать инструкции…", saved: "Сохранённые", cases: "Журнал проблем", guides: "Все инструкции", about: "О проекте", feedback: "Обратная связь", privacy: "Конфиденциальность", backup: "Резервная копия", language: "English", light: "Светлая тема", dark: "Тёмная тема", textSize: "Размер текста для чтения", decreaseText: "Уменьшить размер текста", increaseText: "Увеличить размер текста" };
   const root = doc.documentElement;
   root.classList.add("app-shell");
   const nativeBridge = window.TechPomoshnikAndroid;
@@ -206,6 +206,7 @@
     menu.setAttribute("aria-label", labels.more);
     const links = [
       [labels.saved, `${home}#saved-guides`, "bookmark"],
+      [labels.cases, href("cases.html", "cases.html"), ""],
       [labels.guides, `${home}#topics`, ""],
       [labels.about, href("about.html", "about.html"), ""],
       [labels.feedback, href("contact.html", "contact.html"), ""],

@@ -187,4 +187,17 @@
     if(event.key===KEY||event.key===null){readFresh();render();}
   });
   readFresh();render();root.hidden=false;
+  if(window.location.hash==="#add-case" && !add.disabled) {
+    let draft=null;
+    try {
+      const raw=window.sessionStorage.getItem("techpomoshnik-case-draft-v1");
+      window.sessionStorage.removeItem("techpomoshnik-case-draft-v1");
+      if(raw && raw.length<=4800) draft=JSON.parse(raw);
+    } catch (_) { /* The blank form still works without a stored draft. */ }
+    open(null,add);
+    const candidate={id:"0".repeat(32),...draft,created:0,updated:0};
+    if(draft && validItem(candidate)) for(const key of fields)input[key].value=candidate[key];
+    // Imported draft text is not yet saved. Cancel asks before dropping it.
+    try {window.history.replaceState(null,"",window.location.pathname);}catch(_){}
+  }
 })();
