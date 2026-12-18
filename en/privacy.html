@@ -82,6 +82,13 @@
   <p><label><input type="checkbox" data-backup-include-apps> Include saved apps</label></p>
   <button type="button" data-backup-create>Create backup text</button>
   <button type="button" data-backup-download hidden>Download JSON file</button>
+  <div data-backup-native-actions hidden>
+    <div class="guide-backup-actions">
+      <button type="button" data-backup-native-save>Save a file to this device</button>
+      <button type="button" data-backup-native-open>Open a file from this device</button>
+    </div>
+    <p>To keep the backup after reinstalling, choose Downloads or Documents, not the app’s own folder.</p>
+  </div>
   <label for="guide-backup-output">Text to copy</label>
   <textarea id="guide-backup-output" data-backup-output readonly spellcheck="false" aria-describedby="guide-backup-warning"></textarea>
   <label for="guide-backup-input">Paste your backup text</label>

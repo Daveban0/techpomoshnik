@@ -23,7 +23,7 @@ The GitHub Actions workflow builds the same APK and uploads it as the `TechPomos
 
 ## Release cadence
 
-Prepare one public Android version after every three website updates published from `main`. Count one production website change per first-parent commit, even if it changes both languages or includes several files. Docs, CI, Android-only changes and cache-version-only edits do not count. The current cycle starts after the camera test commit; Actions shows the progress in the build summary.
+Prepare one public Android version after every three website updates published from `main`. Count one production website change per first-parent commit, even if it changes both languages or includes several files. Docs, CI, Android-only changes and cache-version-only edits do not count. The current cycle starts after the verified APK source recorded in `release_cadence.py`. Actions shows the progress in the build summary.
 
 After three published site changes, review the APK and publish it separately from the build. Prefer a verified in-place update using a stable key under the owner's control. Test that path in an emulator with a saved note and a favorite. If the owner accepts a fresh installation and the certificates differ, publish only a verified APK marked as a **fresh installation**, not an in-place update. Warn users to preserve notes and favorites outside the app before removing an older version; not every old version has a backup button. Do not send signing keys or passwords through chat, upload them as artifacts, or commit them. Move the `START` checkpoint in `release_cadence.py` to the released source commit only after the public APK is available and its download is verified.
 
@@ -35,4 +35,11 @@ With Android SDK Build Tools on the path (or specify their executable paths expl
 python3 android-app/verify_apk_update.py previous-public.apk candidate.apk
 ```
 
-This conservative check rejects changed certificates (including unverified rotation), different package IDs, non-increasing version codes and unrecognized results. A pass is not proof of data retention. On a disposable emulator, install the exact old public APK, save a guide note and a favorite, install the candidate with `adb -s emulator-5554 install -r candidate.apk` without clearing data, reopen it and confirm both entries. Keep the existing public version if any check fails.
+This conservative check rejects changed certificates (including unverified rotation), different package IDs, non-increasing version codes and unrecognized results. A pass is not proof of data retention. On a disposable emulator, install the exact old public APK, save a guide note and a favorite, install the candidate with `adb -s emulator-5554 install -r candidate.apk` without clearing data, reopen it and confirm both entries. If these checks fail, do not call the candidate an update. A separately verified fresh-install candidate may be released only under the explicit fresh-install path above.
+
+
+### Moving local data between installations
+
+Before removing a version with a different signature, open **More → Privacy → Backup** in that version. Save a JSON file in shared Downloads or Documents if available, or copy the backup text to a private file outside Tech Helper. Check that the copy opens before uninstalling. In the new app, open the file or paste the text, review the counts and confirm only if they look right. Existing notes and checked steps are not overwritten. If the previous version can export only notes and guides, it cannot recover a saved-app shortlist.
+
+The Android controls use the system document picker for the selected file, without broad storage permission. Browser download/upload and older WebView copy/paste remain separate from this path. Use `bash android-app/test_backup_document.sh` to test the size-bounded UTF-8 codec. The website regression tests cover the merge preview and simulated native bridge; physical-device picker behavior should still be exercised on a supported test phone.

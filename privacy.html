@@ -82,6 +82,13 @@
   <p><label><input type="checkbox" data-backup-include-apps> Включить избранные приложения</label></p>
   <button type="button" data-backup-create>Создать текст копии</button>
   <button type="button" data-backup-download hidden>Скачать файл JSON</button>
+  <div data-backup-native-actions hidden>
+    <div class="guide-backup-actions">
+      <button type="button" data-backup-native-save>Сохранить файл на устройстве</button>
+      <button type="button" data-backup-native-open>Открыть файл с устройства</button>
+    </div>
+    <p>Чтобы копия пережила переустановку, выбери папку «Загрузки» или «Документы», а не папку самого приложения.</p>
+  </div>
   <label for="guide-backup-output">Текст для копирования</label>
   <textarea id="guide-backup-output" data-backup-output readonly spellcheck="false" aria-describedby="guide-backup-warning"></textarea>
   <label for="guide-backup-input">Вставьте текст копии</label>

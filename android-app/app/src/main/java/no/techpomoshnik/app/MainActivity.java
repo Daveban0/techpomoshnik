@@ -34,9 +34,22 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.webkit.JavaScriptReplyProxy;
 import androidx.webkit.WebViewAssetLoader;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.List;
 import java.util.Locale;
 
@@ -55,6 +68,27 @@ public final class MainActivity extends Activity {
     private WebViewAssetLoader assetLoader;
     private boolean lightTheme;
     private boolean activityVisible;
+    private static final int BACKUP_PICKER = 4081;
+    private int pageGeneration;
+    private final ExecutorService documentIo = Executors.newSingleThreadExecutor();
+    private BackupRequest backupRequest;
+    private boolean backupFileBusy;
+
+    private static final class BackupRequest {
+        final String id;
+        final boolean saving;
+        final String pendingText;
+        final JavaScriptReplyProxy channel;
+        final int generation;
+
+        BackupRequest(String id, boolean saving, String text, JavaScriptReplyProxy channel, int generation) {
+            this.id = id;
+            this.saving = saving;
+            this.pendingText = text;
+            this.channel = channel;
+            this.generation = generation;
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -92,6 +126,7 @@ public final class MainActivity extends Activity {
             settings.setSafeBrowsingEnabled(true);
         }
         webView.addJavascriptInterface(new NativeBridge(), "TechPomoshnikAndroid");
+        connectBackupDocuments();
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -107,6 +142,7 @@ public final class MainActivity extends Activity {
 
             @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                pageGeneration++;
                 updateBottomNavigation(url);
                 super.onPageStarted(view, url, favicon);
             }
@@ -432,6 +468,125 @@ public final class MainActivity extends Activity {
         updateBottomNavigation(webView == null ? START_URL : webView.getUrl());
     }
 
+    private boolean isBackupPage() {
+        if (webView == null || webView.getUrl() == null) return false;
+        Uri page = Uri.parse(webView.getUrl());
+        String path = page.getPath();
+        return "https".equals(page.getScheme()) && ASSET_HOST.equals(page.getHost())
+                && (page.getPort() == -1 || page.getPort() == 443)
+                && ("/assets/site/privacy.html".equals(path) || "/assets/site/en/privacy.html".equals(path));
+    }
+
+    private void connectBackupDocuments() {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return;
+        WebViewCompat.addWebMessageListener(webView, "TechPomoshnikBackup",
+                Collections.singleton("https://" + ASSET_HOST), (view, message, origin, mainFrame, reply) -> {
+                    if (view != webView || !mainFrame || !isBackupPage() || !activityVisible
+                            || !"https".equals(origin.getScheme()) || !ASSET_HOST.equals(origin.getHost())
+                            || (origin.getPort() != -1 && origin.getPort() != 443)) return;
+                    String raw;
+                    try { raw = message.getData(); }
+                    catch (IllegalStateException wrongType) { return; }
+                    if (raw == null || raw.length() > BackupDocumentCodec.MAX_CHARS + 32) return;
+                    // The client chooses only the operation and a reply identifier, never a path or URI.
+                    int first = raw.indexOf(':');
+                    int second = raw.indexOf(':', first + 1);
+                    if (first < 1 || second < first + 2 || second - first > 11) return;
+                    String operation = raw.substring(0, first);
+                    String id = raw.substring(first + 1, second);
+                    if (!id.matches("[0-9]{1,10}") || !("open".equals(operation) || "save".equals(operation))) return;
+                    boolean saving = "save".equals(operation);
+                    String payload = raw.substring(second + 1);
+                    if (saving ? payload.isEmpty() || payload.length() > BackupDocumentCodec.MAX_CHARS
+                            : !payload.isEmpty()) return;
+                    BackupRequest request = new BackupRequest(id, saving, payload, reply, pageGeneration);
+                    if (backupRequest != null || backupFileBusy) {
+                        replyBackup(request, "busy", null);
+                        return;
+                    }
+                    openBackupPicker(request);
+                });
+    }
+
+    @SuppressWarnings("deprecation")
+    private void openBackupPicker(BackupRequest request) {
+        Intent picker = new Intent(request.saving ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT);
+        picker.addCategory(Intent.CATEGORY_OPENABLE);
+        picker.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+        if (request.saving) {
+            picker.setType("application/json");
+            picker.putExtra(Intent.EXTRA_TITLE, "techpomoshnik-backup.json");
+        } else {
+            picker.setType("*/*");
+            picker.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/json", "text/plain", "application/octet-stream"});
+        }
+        backupRequest = request;
+        try {
+            startActivityForResult(picker, BACKUP_PICKER);
+        } catch (ActivityNotFoundException | SecurityException unavailable) {
+            backupRequest = null;
+            replyBackup(request, "error", null);
+        }
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void onActivityResult(int requestCode, int resultCode, Intent result) {
+        super.onActivityResult(requestCode, resultCode, result);
+        if (requestCode != BACKUP_PICKER) return;
+        BackupRequest request = backupRequest;
+        backupRequest = null;
+        if (request == null || request.generation != pageGeneration || !isBackupPage()) return;
+        if (resultCode != RESULT_OK) {
+            replyBackup(request, "cancel", null);
+            return;
+        }
+        Uri uri = result == null ? null : result.getData();
+        if (uri == null || !"content".equals(uri.getScheme())) {
+            replyBackup(request, "error", null);
+            return;
+        }
+        backupFileBusy = true;
+        documentIo.execute(() -> {
+            try {
+                if (request.saving) {
+                    byte[] data = BackupDocumentCodec.encode(request.pendingText);
+                    try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+                        if (out == null) throw new IOException("unavailable");
+                        out.write(data);
+                    }
+                    completeBackup(request, "saved", null);
+                } else {
+                    String text;
+                    try (InputStream input = getContentResolver().openInputStream(uri)) {
+                        text = BackupDocumentCodec.read(input);
+                    }
+                    completeBackup(request, "opened", text);
+                }
+            } catch (IOException | RuntimeException unreadable) {
+                completeBackup(request, "error", null);
+            }
+        });
+    }
+
+    private void completeBackup(BackupRequest request, String result, String text) {
+        runOnUiThread(() -> {
+            backupFileBusy = false;
+            replyBackup(request, result, text);
+        });
+    }
+
+    private void replyBackup(BackupRequest request, String result, String text) {
+        if (request.generation != pageGeneration || !isBackupPage()) return;
+        try {
+            JSONObject response = new JSONObject().put("id", request.id).put("result", result);
+            if (text != null) response.put("text", text);
+            request.channel.postMessage(response.toString());
+        } catch (JSONException | IllegalStateException ignored) {
+            // The originating frame may have been destroyed while the picker was open.
+        }
+    }
+
     private final class NativeBridge {
         @JavascriptInterface
         public boolean usesNativeBottomNavigation() {
@@ -555,6 +710,8 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        backupRequest = null;
+        documentIo.shutdownNow();
         if (webView != null) {
             webView.stopLoading();
             webView.setWebChromeClient(null);

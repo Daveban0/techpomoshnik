@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+app_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+classes="$(mktemp -d)"
+trap 'rm -rf "$classes"' EXIT
+javac -encoding UTF-8 -d "$classes" \
+  "$app_dir/app/src/main/java/no/techpomoshnik/app/BackupDocumentCodec.java" \
+  "$app_dir/BackupDocumentCodecTest.java"
+java -cp "$classes" no.techpomoshnik.app.BackupDocumentCodecTest

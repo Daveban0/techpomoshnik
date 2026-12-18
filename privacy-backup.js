@@ -8,7 +8,10 @@
     exported: "Backup text is selected. Copy it and store it privately.",
     fileSelected: "File loaded. Check the preview and confirm before adding anything.",
     fileRequested: "Your browser was asked to download the backup. Store the file privately.",
-    fileError: "Could not read the backup file. You can paste its text instead.",
+    fileError: "The backup file could not be opened or saved. You can still copy or paste the text.",
+    fileSaved: "Backup file saved. Keep it somewhere private.",
+    fileCancelled: "No file was selected.",
+    fileBusy: "Another file is being processed. Try again in a moment.",
     invalid: "This backup is not valid or is too large. No data was changed.",
     unavailable: "Could not read local storage. No data was changed.",
     count: (notes, guides, checks, apps, kept) => `To add: notes — ${notes}; saved guides — ${guides}; checklists — ${checks}; saved apps — ${apps}. Already on this device and kept: ${kept}.`,
@@ -19,7 +22,10 @@
     exported: "Текст копии выделен. Скопируйте его и храните в закрытом месте.",
     fileSelected: "Файл прочитан. Проверьте числа и подтвердите добавление.",
     fileRequested: "Браузер получил запрос на скачивание. Храните файл в закрытом месте.",
-    fileError: "Не удалось прочитать файл. Можно вставить текст копии вручную.",
+    fileError: "Не удалось открыть или сохранить файл. Можно скопировать или вставить текст вручную.",
+    fileSaved: "Файл копии сохранён. Храните его в закрытом месте.",
+    fileCancelled: "Файл не выбран.",
+    fileBusy: "Уже обрабатывается другой файл. Попробуйте чуть позже.",
     invalid: "Копия повреждена, не поддерживается или слишком велика. Данные не изменены.",
     unavailable: "Не удалось прочитать локальное хранилище. Данные не изменены.",
     count: (notes, guides, checks, apps, kept) => `Будет добавлено: заметок — ${notes}; сохранённых инструкций — ${guides}; списков отметок — ${checks}; сохранённых приложений — ${apps}. Уже есть и останется без изменений: ${kept}.`,
@@ -144,8 +150,59 @@
     catch { status.textContent = copy.unavailable; return false; }
   }
   panel.querySelector("[data-backup-check]").addEventListener("click", checkText);
-  // A browser file is just a local convenience; native WebView keeps copy/paste.
-  if (!document.querySelector('meta[name="techpomoshnik-native-app"]')) {
+  const isNative = Boolean(document.querySelector('meta[name="techpomoshnik-native-app"]'));
+  const bridge = isNative && window.TechPomoshnikBackup;
+  if (bridge && typeof bridge.postMessage === "function") {
+    const nativeActions = panel.querySelector("[data-backup-native-actions]");
+    const saveButton = panel.querySelector("[data-backup-native-save]");
+    const openButton = panel.querySelector("[data-backup-native-open]");
+    let nextRequest = 0, request;
+    const setBusy = value => {
+      saveButton.disabled = openButton.disabled = value;
+    };
+    const ask = operation => {
+      if (request || (navigator.userActivation && !navigator.userActivation.isActive)) return;
+      const id = String(++nextRequest);
+      const revision = inputRevision;
+      let text;
+      try { text = operation === "save" ? exportText() : ""; }
+      catch { status.textContent = copy.unavailable; return; }
+      request = { id, revision, operation };
+      setBusy(true);
+      status.textContent = "";
+      try { bridge.postMessage(`${operation}:${id}:${text}`); }
+      catch {
+        request = undefined;
+        setBusy(false);
+        status.textContent = copy.fileError;
+      }
+    };
+    bridge.onmessage = event => {
+      let response;
+      try { response = JSON.parse(event.data); } catch { return; }
+      if (!request || response?.id !== request.id) return;
+      const { revision, operation } = request;
+      request = undefined;
+      setBusy(false);
+      if (response.result === "saved" && operation === "save") status.textContent = copy.fileSaved;
+      else if (response.result === "cancel") status.textContent = copy.fileCancelled;
+      else if (response.result === "busy") status.textContent = copy.fileBusy;
+      else if (response.result === "opened" && operation === "open") {
+        if (revision !== inputRevision) return;
+        if (typeof response.text !== "string" || response.text.length > maxLength) {
+          status.textContent = copy.invalid;
+          return;
+        }
+        inputRevision++;
+        input.value = response.text;
+        if (checkText()) status.textContent = copy.fileSelected;
+      } else status.textContent = copy.fileError;
+    };
+    saveButton.addEventListener("click", () => ask("save"));
+    openButton.addEventListener("click", () => ask("open"));
+    nativeActions.hidden = false;
+  }
+  if (!isNative) {
     const download = panel.querySelector("[data-backup-download]");
     const file = panel.querySelector("[data-backup-file]");
     if (download && typeof URL.createObjectURL === "function" && typeof URL.revokeObjectURL === "function" && "download" in document.createElement("a")) {

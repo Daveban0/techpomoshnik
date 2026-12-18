@@ -44,6 +44,9 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Test native document backup bounds
+        run: bash android-app/test_backup_document.sh
+
       - name: Install Android SDK components
         run: |
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
