@@ -107,6 +107,13 @@ const type=async (page,selector,value)=>{
         document.querySelector("[data-capacity-file-unit]").value,
         document.activeElement.dataset.capacityFree
       ]),["13","B",""]);
+      await p.$eval(form,f=>{
+        const set=(key,v)=>f.querySelector("[data-capacity-"+key+"]").value=v;
+        set("free","999999999999999999");set("free-unit","B");
+        set("file","123456789012345679");set("file-unit","B");set("number","1");set("reserve","");set("disk","");
+      });
+      await click(form+" button[type=submit]");
+      assert.ok(await p.$eval(sel("summary"),e=>e.dataset.result==="match"&&e.scrollWidth<=e.clientWidth+1));
       await click(form+" button[type=reset]");
       assert.equal(await p.$eval(sel("output"),e=>e.hidden),true);
       assert.equal(await p.$eval(sel("free"),e=>e.value),"");

@@ -83,3 +83,5 @@ html[data-theme="dark"] .file-capacity-scale{--space-current:#57c6c8;--space-fil
 @keyframes draw-capacity{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
 
 @supports not selector(:focus-visible){.file-panel input:focus,.file-panel select:focus,.file-panel button:focus,.file-panel summary:focus,.file-panel a:focus{outline:2px solid currentColor;outline-offset:3px}}
+
+.file-capacity .file-verdict{overflow-wrap:anywhere}
