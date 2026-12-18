@@ -130,6 +130,61 @@ for (const type of ["pageswap", "pagereveal"]) {
     render();
   }
 
+  function setupMobileNavigation() {
+    if (typeof window.matchMedia !== "function" || !document.querySelector || nativeBridge ||
+        document.querySelector('meta[name="techpomoshnik-native-app"]')) return;
+    const nav = document.querySelector(".site-nav-inner");
+    const search = nav?.querySelector(".site-nav-search");
+    if (!search || nav.querySelector(".mobile-nav-toggle")) return;
+    const items = [...nav.children].filter(element => element !== search);
+    if (!items.length) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mobile-nav-toggle";
+    button.textContent = english ? "Menu" : "Меню";
+    button.setAttribute("aria-controls", "mobile-nav-content");
+    const panel = document.createElement("div");
+    panel.id = "mobile-nav-content";
+    panel.className = "mobile-nav-content";
+    const narrow = window.matchMedia("(max-width: 640px)");
+
+    function setOpen(open, returnFocus = false) {
+      // Move focus before hiding a focused link or control.
+      if (!open && returnFocus) button.focus();
+      button.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+    }
+    function adapt() {
+      if (narrow.matches) {
+        const focused = document.activeElement;
+        if (button.parentNode === nav) return;
+        panel.append(...items);
+        nav.append(button, panel);
+        const keepOpen = items.some(item => item.contains(focused));
+        setOpen(keepOpen);
+        if (keepOpen) focused.focus();
+      } else if (button.parentNode === nav) {
+        const focused = document.activeElement;
+        const restore = panel.contains(focused);
+        nav.append(...items);
+        if (restore) focused.focus();
+        else if (focused === button) search.querySelector("input")?.focus();
+        button.remove();
+        panel.remove();
+      }
+    }
+    button.addEventListener("click", () => setOpen(panel.hidden));
+    nav.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || panel.hidden || button.parentNode !== nav ||
+          !(event.target === button || panel.contains(event.target))) return;
+      event.preventDefault();
+      setOpen(false, true);
+    });
+    if (narrow.addEventListener) narrow.addEventListener("change", adapt);
+    else narrow.addListener?.(adapt);
+    adapt();
+  }
+
   applyTheme(savedTheme || (media.matches ? "dark" : "light"));
 
   // Delegate rather than binding directly so the toggle remains reliable on every static page.
@@ -152,6 +207,7 @@ for (const type of ["pageswap", "pagereveal"]) {
     applyTextSize(textSize);
     syncButton(root.dataset.theme || "light");
     setupTextSizeControls();
+    setupMobileNavigation();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initializeReadingControls, { once: true });
