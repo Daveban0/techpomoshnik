@@ -126,6 +126,8 @@ https://daveban0.github.io/techpomoshnik/windows-errors.html
 https://daveban0.github.io/techpomoshnik/en/windows-errors.html
 https://daveban0.github.io/techpomoshnik/battery-tools.html
 https://daveban0.github.io/techpomoshnik/en/battery-tools.html
+https://daveban0.github.io/techpomoshnik/tools.html
+https://daveban0.github.io/techpomoshnik/en/tools.html
 https://daveban0.github.io/techpomoshnik/guide-51.html
 https://daveban0.github.io/techpomoshnik/en/guide-51.html
 https://daveban0.github.io/techpomoshnik/guide-52.html

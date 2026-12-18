@@ -1,0 +1,9 @@
+.tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.tools-page .tool-group{margin:1rem 0 1.4rem;scroll-margin-top:5rem}
+.tools-page .tool-group>h2{font-size:clamp(1.15rem,3vw,1.5rem);color:var(--prep-ink)!important;margin:0 0 .45rem}
+.tools-page .tool-entry h3{margin:.28rem 0 0;font-size:1.04rem;line-height:1.2}
+.tool-entry h3>a{display:inline-flex;align-items:center;min-height:44px}
+.tools-page .tool-entry .tool-availability{display:inline-block;border:1px solid var(--prep-stroke);border-radius:1rem;background:var(--prep-mark);color:var(--prep-ink)!important;padding:.16rem .45rem;font-size:.81em}
+.tool-entry h3 a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:.2rem}
+@media(max-width:850px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.tools-grid{grid-template-columns:minmax(0,1fr)}}
