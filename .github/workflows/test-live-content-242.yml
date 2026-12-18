@@ -1,0 +1,42 @@
+name: Verify the exact public site v104 and APK 1.1.242
+on:
+  push:
+    branches:
+      - qa/live-content-242
+    paths:
+      - .github/workflows/test-live-content-242.yml
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm all public Pages assets and APK download with the same exact source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 36); do
+            head="$(gh api repos/Daveban0/techpomoshnik/git/ref/heads/main --jq .object.sha)"
+            if [ "$head" = "e2e0f715e6eb9c83377d102c6ecdfcd2a5f6d373" ] &&
+               curl -fsSL --max-time 10 -H 'Cache-Control: no-cache' "https://daveban0.github.io/techpomoshnik/service-worker.js?check=242-$attempt" | grep -q '^const CACHE_NAME =.*v104'; then break; fi
+            sleep 10
+          done
+          test "$head" = "e2e0f715e6eb9c83377d102c6ecdfcd2a5f6d373"
+          expected="$(gh api repos/Daveban0/techpomoshnik/releases/latest --jq 'select(.tag_name=="android-v1.1.242").assets[] | select(.name=="TechPomoshnik.apk") | .digest')"
+          digest="${expected#sha256:}"
+          test "$digest" = "aa83cdb8bfa36f0b3821e82e152496a67fc5a49ae52161b80d0001ea2f6aba79"
+          curl -fsSL --retry 2 --max-time 40 https://github.com/Daveban0/techpomoshnik/releases/latest/download/TechPomoshnik.apk > current.apk
+          printf '%s  current.apk\n' "$digest" | sha256sum --check
+          python android-app/verify_live_assets.py current.apk --release 242
+      - name: Exercise the exact public UI in Chromium
+        run: |
+          npm ci
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROME_BIN"
+          TP_LIVE=https://daveban0.github.io/techpomoshnik CHROME_BIN="$CHROME_BIN" node scripts/check-new-guides.cjs
