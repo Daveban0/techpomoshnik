@@ -11,6 +11,7 @@ const TOTAL = 2 * PER_LANGUAGE;
 async function exerciseWorker(failingPath = "") {
   const listeners = {};
   const stored = new Map();
+  const cacheNames = new Set();
   const requested = [];
   let offline = false, responseStatus = 0, rejectCacheWrites = false;
   const shellName = source.match(/CACHE_PREFIX\}v(\d+)/)?.[1];
@@ -23,6 +24,7 @@ async function exerciseWorker(failingPath = "") {
   };
   const caches = {
     async open(name) {
+      cacheNames.add(name);
       return {
         async put(key, response) {
           if (rejectCacheWrites) throw new Error("quota");
@@ -32,8 +34,11 @@ async function exerciseWorker(failingPath = "") {
         async delete(key) { return stored.delete(`${name}:${key}`); }
       };
     },
-    async keys() { return []; },
-    async delete() { return true; }
+    async keys() { return [...cacheNames]; },
+    async delete(name) {
+      for(const key of stored.keys())if(key.startsWith(name+':'))stored.delete(key);
+      return cacheNames.delete(name);
+    }
   };
   const fetch = async (url, options) => {
     if (options?.signal?.aborted) throw new Error("cancelled");
@@ -75,7 +80,8 @@ async function exerciseWorker(failingPath = "") {
     listeners.install({ waitUntil(promise) { task=promise; } });
     await task;
   }
-  return { stored, requested, send, navigate, install, shellName, setOffline(value) { offline = value; },
+  async function activate(){let task;listeners.activate({waitUntil(promise){task=promise;}});await task;}
+  return { stored, requested, send, navigate, install, activate, shellName, setOffline(value) { offline = value; },
     setResponseStatus(value) { responseStatus = value; }, stopCacheWrites() { rejectCacheWrites = true; } };
 }
 
@@ -175,6 +181,30 @@ async function exerciseWorker(failingPath = "") {
   const invalid=await starter.send("CACHE_OFFLINE_GUIDES",Infinity,"custom-path");
   assert.equal(invalid[0].type,"offline-guides-error");
 
+  const device=await exerciseWorker();
+  const ids={
+    android:[2,3,4,51,63,77,85,87],windows:[6,33,52,54,56,81,88,89],watches:[8,9,42,45,53,59,79,86]
+  };
+  for(const [name,guideIds] of Object.entries(ids))for(const loc of ["ru","en"]){
+    const pack=name+"-"+loc,prefix=loc==="en"?"en/":"",start=device.requested.length;
+    const finished=(await device.send("CACHE_OFFLINE_GUIDES",Infinity,pack)).at(-1);
+    assert.deepEqual([finished.total,finished.cached,finished.failed],[8,8,0],pack);
+    assert.deepEqual(device.requested.slice(start).sort(),guideIds.map(id=>
+       "https://example.test/techpomoshnik/"+prefix+"guide-"+String(id).padStart(2,"0")+".html").sort());
+    assert.equal((await device.send("GET_OFFLINE_GUIDES_STATUS",Infinity,pack))[0].cached,8);
+  }
+  await device.send("CACHE_OFFLINE_GUIDES",Infinity,"starter-en");
+  await device.activate();
+  device.setOffline(true);
+  for(const [path,pack] of [["en/guide-89.html","windows-en"],["guide-87.html","android-ru"],["en/guide-86.html","watches-en"]]){
+    assert.equal((await device.navigate(path)).status,200,pack);
+    assert.equal((await device.send("GET_OFFLINE_GUIDES_STATUS",Infinity,pack))[0].cached,8,pack);
+  }
+  assert.equal((await device.send("CLEAR_OFFLINE_GUIDES",Infinity,"windows-en"))[0].removed,8);
+  assert.notEqual((await device.navigate("en/guide-89.html")).status,200,"Only the selected pack is removed");
+  assert.equal((await device.navigate("guide-89.html")).status,200,"Russian equivalent remains");
+  assert.equal((await device.navigate("en/guide-06.html")).status,200,"A shared guide still opens from Essentials");
+  assert.equal((await device.send("GET_OFFLINE_GUIDES_STATUS",Infinity,"en"))[0].cached,0,"Device packs do not count as a full download");
   const partial = await exerciseWorker("en/guide-03.html");
   const partialMessages = await partial.send("CACHE_OFFLINE_GUIDES");
   const partialDone = partialMessages.find(message => message.type === "offline-guides-complete");
