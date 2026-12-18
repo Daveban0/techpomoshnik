@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://daveban0.github.io/techpomoshnik/"
@@ -54,6 +55,27 @@ def guide(item, language):
       for i,(name,body) in enumerate(d["steps"],1))
     checks='\n'.join(f'<li><strong>{escape(name)}.</strong> {escape(body)}</li>' for name,body in d["checks"])
     source=escape(item["source"],quote=True)
+    default_source_label="Official support" if en else "Официальная справка"
+    source_label=escape(item.get("source_labels",{}).get(language,default_source_label))
+
+    providers={"support.google.com","support.microsoft.com","learn.microsoft.com","developer.android.com",
+               "support.arduino.cc","docs.espressif.com"}
+    follow_up=item.get("further_reading",[])
+    if not isinstance(follow_up,list) or len(follow_up)>3:
+        raise ValueError(f"{file}: expected up to three further reading links")
+    secondary=[]
+    seen={item["source"]}
+    for reading in follow_up:
+        href=reading["url"]
+        url=urlsplit(href)
+        name=reading[language]
+        if (href in seen or url.scheme!="https" or url.netloc not in providers or
+                not url.path.startswith("/") or not isinstance(name,str) or not 4<=len(name)<=120):
+            raise ValueError(f"{file}: invalid or duplicate official support link")
+        seen.add(href)
+        secondary.append(f'<a href="{escape(href,quote=True)}">{escape(name)}</a>')
+    more_sources=(" · "+" · ".join(secondary)) if secondary else ""
+
     diagnostic=item["diagnostic"]
     if en:
         diagnostic=diagnostic.replace("%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5+%D1%87%D0%B0%D1%81%D1%8B","Smartwatches")
@@ -86,7 +108,7 @@ def guide(item, language):
 {steps}
 <div class="notice"><strong>{'Safety:' if en else 'Важно:'}</strong> {escape(d["safe"])}</div>
 <section class="guide-details" id="more-checks" aria-labelledby="guide-details-title"><h2 id="guide-details-title">{'What else to check' if en else 'Что ещё проверить'}</h2>
-<ul>{checks}</ul><p class="guide-details-source"><a href="{source}">{'Official support' if en else 'Официальная справка'}</a> · <a href="{escape(diagnostic,quote=True)}">{'Related checks on Tech Helper' if en else 'Подходящие проверки в Техпомощнике'}</a></p></section>
+<ul>{checks}</ul><p class="guide-details-source"><a href="{source}">{source_label}</a>{more_sources} · <a href="{escape(diagnostic,quote=True)}">{'Related checks on Tech Helper' if en else 'Подходящие проверки в Техпомощнике'}</a></p></section>
 <button class="guide-favorite" type="button" data-guide-favorite data-guide-id="{item['id']}" data-ru-title="{escape(ru,quote=True)}" data-en-title="{escape(en_title,quote=True)}" aria-pressed="false">{'☆ Save guide' if en else '☆ Сохранить инструкцию'}</button>
 <a class="back" href="{platform_link}">← {'Back to platform guides' if en else 'К инструкциям по устройству'}</a>
 {capacity_note}</article></main>

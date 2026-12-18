@@ -719,6 +719,10 @@
         ]
       ],
       "safe": "A browser test sees only events delivered to the browser. It cannot diagnose the hardware, and a reset is not a first check."
+    },
+    "source_labels": {
+      "ru": "Google Pixel: проверка сенсора",
+      "en": "Google Pixel: touchscreen help"
     }
   },
   {
@@ -2159,6 +2163,10 @@
         ]
       ],
       "safe": "Keep screen locking enabled and avoid choosing an unlimited timeout for this test. If the screen goes dark during active touches in every app, timeout may not be the cause."
+    },
+    "source_labels": {
+      "ru": "Google Pixel: настройки экрана",
+      "en": "Google Pixel: display settings"
     }
   },
   {
@@ -2339,6 +2347,10 @@
         ]
       ],
       "safe": "Do not reset your watch for this test. Change one setting at a time so you can tell what affects gestures and battery use."
+    },
+    "source_labels": {
+      "ru": "Google Pixel Watch: питание и настройки экрана",
+      "en": "Google Pixel Watch: power and display settings"
     }
   },
   {
@@ -2429,6 +2441,10 @@
         ]
       ],
       "safe": "Do not reset network settings or forget the network until you have compared other devices and know its password. Do not bypass browser security warnings."
+    },
+    "source_labels": {
+      "ru": "Google Pixel: подключение к Wi-Fi",
+      "en": "Google Pixel: Wi-Fi connection"
     }
   },
   {
@@ -2699,6 +2715,10 @@
           "If calls drop or sound breaks up in one location, repeat where the signal is stable. Poor coverage does not mean the speaker is faulty."
         ]
       ]
+    },
+    "source_labels": {
+      "ru": "Google Pixel: звук в звонке",
+      "en": "Google Pixel: sound during calls"
     }
   },
   {
@@ -2879,6 +2899,10 @@
           "Check power and screen wake first. A blank display does not tell you whether the touch sensor works."
         ]
       ]
+    },
+    "source_labels": {
+      "ru": "Google Pixel Watch: проверка зависшего экрана",
+      "en": "Google Pixel Watch: frozen display help"
     }
   },
   {
@@ -2969,7 +2993,14 @@
         ]
       ],
       "safe": "Do not erase flash, turn off Windows protections or install random driver packs. Unplug power if a board or cable gets unusually hot."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE",
+        "ru": "Arduino: выбор порта",
+        "en": "Arduino: select a port"
+      }
+    ]
   },
   {
     "id": 84,
@@ -3059,7 +3090,14 @@
         ]
       ],
       "safe": "Uploading a sketch replaces the running application. If you need the original firmware and do not have its source, do not upload. There is no need to erase flash for this mismatch."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/troubleshooting.html",
+        "ru": "Espressif: разбор ошибок esptool",
+        "en": "Espressif: troubleshoot esptool"
+      }
+    ]
   },
   {
     "id": 85,
@@ -3149,7 +3187,14 @@
         ]
       ],
       "safe": "Do not factory-reset the phone or install random calibration apps. Write down which of the two test apps fail."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.google.com/pixelphone/answer/6111557",
+        "ru": "Google Pixel: настройки экрана и поворота",
+        "en": "Google Pixel: display and rotation settings"
+      }
+    ]
   },
   {
     "id": 86,
@@ -3239,7 +3284,14 @@
         ]
       ],
       "safe": "Do not unpair or reset the watch just for this check. Do not weaken router security to make it connect."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.google.com/wearos/answer/6056862",
+        "ru": "Wear OS: функции без телефона",
+        "en": "Wear OS: what works without a phone"
+      }
+    ]
   },
   {
     "id": 87,
@@ -3329,7 +3381,14 @@
         ]
       ],
       "safe": "Do not choose Wipe data or Factory reset without a verified backup. Do not flash untrusted files or open a damaged battery."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.google.com/android/answer/7665064",
+        "ru": "Android: безопасный режим",
+        "en": "Android: safe mode"
+      }
+    ]
   },
   {
     "id": 88,
@@ -3419,7 +3478,19 @@
         ]
       ],
       "safe": "Do not choose Reset this PC, reinstall, format or repartition without a verified backup."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment",
+        "ru": "Microsoft: среда восстановления Windows",
+        "en": "Microsoft: Windows Recovery Environment"
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key",
+        "ru": "Microsoft: поиск ключа BitLocker",
+        "en": "Microsoft: find a BitLocker recovery key"
+      }
+    ]
   },
   {
     "id": 89,
@@ -3509,7 +3580,14 @@
         ]
       ],
       "safe": "Do not publish the 48 digits, turn off protection, or change TPM or firmware settings at random."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment",
+        "ru": "Microsoft: когда нужен ключ в среде восстановления",
+        "en": "Microsoft: when recovery tools need a key"
+      }
+    ]
   },
   {
     "id": 90,
@@ -3599,7 +3677,14 @@
         ]
       ],
       "safe": "Do not disable Play Protect, re-sign someone else’s APK or remove the installed copy before protecting your data."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.google.com/android/answer/2812853",
+        "ru": "Android: как работает Play Protect",
+        "en": "Android: how Play Protect works"
+      }
+    ]
   },
   {
     "id": 91,
@@ -3689,6 +3774,13 @@
         ]
       ],
       "safe": "Do not force unlisted display modes or install untrusted drivers. Restore the earlier setting if the screen flickers."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.microsoft.com/en-gb/windows/hardware/display-graphics/troubleshoot-external-monitor-connections-in-windows",
+        "ru": "Microsoft: подключение внешнего монитора",
+        "en": "Microsoft: troubleshoot an external monitor connection"
+      }
+    ]
   }
 ]
