@@ -74,14 +74,23 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
         await p.setOfflineMode(false);
       }
       const staticPage=await ctx.newPage();
+      await staticPage.setViewport({width,height:760,isMobile:width<600,hasTouch:width<600});
       await staticPage.setJavaScriptEnabled(false);
       assert.ok((await go(staticPage,home))?.ok());
-      const staticLink=await staticPage.$('#grid a[href="guide-89.html"]');
+      const selector='#grid a[href="guide-89.html"]';
+      const staticLink=await staticPage.$(selector);
+      assert.ok(staticLink,"The guide is a real link without JavaScript");
+      assert.equal(await staticPage.$eval(selector,el=>getComputedStyle(el.closest("article")).contentVisibility),"visible",
+        "No-script guide cards remain in the accessibility tree even off screen");
       const heading=await staticPage.$eval('#grid #g89',el=>el.textContent);
-      const accessible=await staticPage.accessibility.snapshot({root:staticLink,interestingOnly:false});
-      assert.equal(accessible.role,"link");
-      assert.ok(accessible.name.includes(heading),accessible.name);
-      assert.match(accessible.name,lang==="en"?/^Read step-by-step/:/^Читать инструкцию/);
+      const session=await staticPage.createCDPSession();
+      const backendNodeId=await staticLink.backendNodeId();
+      const snapshot=await session.send("Accessibility.getPartialAXTree",{backendNodeId,fetchRelatives:false});
+      await session.detach();
+      const accessible=snapshot.nodes.find(node=>node.backendDOMNodeId===backendNodeId&&!node.ignored);
+      assert.equal(accessible?.role?.value,"link","Static guide has a visible link role in the accessibility tree");
+      assert.ok(accessible.name?.value.includes(heading),accessible.name?.value);
+      assert.match(accessible.name?.value,lang==="en"?/^Read step-by-step/:/^Читать инструкцию/);
       assert.equal(await staticPage.$$eval('#grid article a',els=>new Set(els.map(a=>a.href)).size),89);
       assert.deepEqual(errors,[]);
       console.log(lang,width,theme,"seven accurate guide results, exact links, no overflow, offline after first view");
