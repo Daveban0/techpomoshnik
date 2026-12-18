@@ -6,6 +6,7 @@ const stopWords={
 };
 const synonymGroups={
  ru:[
+  {"aliases":["не реагирует тачпад ноутбука","тачпад не работает","не работает сенсорная панель","курсор не двигается тачпад"],"terms":["тачпад","курсор","windows"],"preferred":["тачпад windows не двигает","тачпад ноутбука windows не двигает"]},
   {"aliases":["не переносятся данные на новый телефон","не переносятся приложения","новый телефон не копирует данные","перенести данные андроид"],"terms":["перенос","данные","android"],"preferred":["перенести данные на новый android","перенести приложения и данные на новый android"]},
   {"aliases":["циферблат не появился","циферблат не ставится","wear os не вижу циферблат","как добавить циферблат на часы"],"terms":["циферблат","wear os","часы"],"preferred":["циферблат не появился","не получается добавить циферблат"]},
   {"aliases":["windows не слышит микрофон","в винде меня не слышат","микрофон usb еле слышно","микрофон тихо в windows"],"terms":["ввод","микрофон","звук"],"preferred":["windows не слышит микрофон","windows не слышно микрофон"]},
@@ -44,6 +45,7 @@ const synonymGroups={
   {aliases:["внешний монитор","монитор не работает","нет изображения на мониторе","второй экран"],terms:["монитор","экран","дисплей","изображение"]}
  ],
  en:[
+  {"aliases":["windows touchpad does not move","trackpad not clicking","laptop touchpad not working","touchpad pointer frozen"],"terms":["touchpad","pointer","windows"],"preferred":["windows touchpad does not move","windows laptop touchpad does not move"]},
   {"aliases":["apps missing after android transfer","copy android apps and data","data not transferring to new android","apps not copied to new phone"],"terms":["transfer","apps","data"],"preferred":["apps or data are missing after a move","move apps and data to a new android phone"]},
   {"aliases":["wear os face missing","watch face not installed","watch face not showing","add watch face wear os"],"terms":["watch face","wear os"],"preferred":["watch face will not appear"]},
   {"aliases":["windows cannot hear microphone","windows usb mic too quiet","quiet microphone windows","windows microphone silent"],"terms":["microphone","input","volume"],"preferred":["windows microphone is silent","windows microphone is silent or too quiet"]},

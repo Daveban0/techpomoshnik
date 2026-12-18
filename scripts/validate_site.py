@@ -674,7 +674,7 @@ def check_diagnostics() -> None:
     if not ru or not en:
         return
     mapping = {"Android": "Android", "Windows": "Windows", "Умные часы": "Smartwatches"}
-    expected_counts = {"Android": 13, "Windows": 14, "Умные часы": 11}
+    expected_counts = {"Android": 13, "Windows": 15, "Умные часы": 11}
     if set(mapping) != set(ru) or set(mapping.values()) != set(en):
         fail("Diagnostics device groups differ between Russian and English")
         return
@@ -792,7 +792,7 @@ def check_diagnostics() -> None:
             fail(f"{privacy_path}: local diagnostics progress storage is not transparently explained")
     if ".diagnostics-search-help" not in read_text("site.css"):
         fail("site.css is missing diagnostics search helper styling")
-    passed("Diagnostics has 38 aligned scenarios, synonym-aware search, reload-safe checklists, shareable issue links and safety guidance")
+    passed("Diagnostics has 39 aligned scenarios, synonym-aware search, reload-safe checklists, shareable issue links and safety guidance")
 
 
 def check_homepages() -> None:
