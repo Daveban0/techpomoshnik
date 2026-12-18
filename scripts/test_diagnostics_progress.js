@@ -103,4 +103,33 @@ for(const locale of ["ru","en"]){
   assert.equal(window.localStorage.length,0);
   window.close();
 }
-console.log("Diagnostic session persistence and bilingual homepage resume work without new storage or shared URLs.");
+for(const locale of ["ru","en"]){
+  const prefix=locale==="en"?"en/":"";
+  const { window } = new JSDOM(fs.readFileSync(prefix+"diagnostics.html","utf8"), {
+    url:"https://example.test/techpomoshnik/"+prefix+"diagnostics.html",runScripts:"outside-only"
+  });
+  const doc=window.document;
+  window.matchMedia=()=>({matches:true,addEventListener(){}});
+  for(const name of ["site-theme.js","smart-search.js","diagnostics-progress.js","diagnostics-navigation.js","diagnostics-summary.js"]){
+    window.eval(fs.readFileSync(name,"utf8"));
+  }
+  window.eval([...doc.scripts].find(script=>script.textContent.startsWith("\nconst data=")).textContent);
+  doc.querySelector("#device-grid button").click();
+  const input=doc.getElementById("issue-search");
+  const type=query=>{input.value=query;input.dispatchEvent(new window.Event("input",{bubbles:true}));};
+  doc.querySelector("#filters button:nth-child(2)").click();
+  type(locale==="en"?"Bluetooth device will not connect":"Bluetooth-устройство не подключается");
+  const clear=doc.querySelector(".diagnostic-empty-actions button");
+  assert.ok(clear,"a match in a different topic offers a category reset");
+  clear.click();
+  assert.ok(doc.querySelector("#issue-grid .issue-card"));
+  assert.equal(doc.activeElement,input);
+  const query=locale==="en"?"restore deleted file from Recycle Bin":"восстановить файл из корзины";
+  type(query);
+  const url=new URL(doc.querySelector(".diagnostic-empty-actions a").href);
+  assert.equal(url.pathname,"/techpomoshnik/"+prefix+"index.html");
+  assert.equal(url.search,"","no diagnostic queries go in the HTTP request");
+  assert.equal(new URLSearchParams(url.hash.slice(1)).get("q"),query);
+  window.close();
+}
+console.log("Diagnostics: local same-tab continuation, private fallback search, and category recovery pass in both languages.");
