@@ -184,3 +184,31 @@ for(const locale of ["","en/"]){
  window.close();
 }
 console.log("Compact bilingual guide lists, keyboard focus, filtering and last-page state passed.");
+
+for(const locale of ["","en/"]){
+ const {matches,type,doc,window}=page(locale,{native:true});
+ const en=!!locale;
+ const expected=code=>"windows-errors.html#code-"+code;
+ for(const [query,result] of [
+  ["80070070", [expected("80070070")]],
+  [en?"0xC1900101 — 0x20017":"0хC1900101 — 0х20017", [expected("c1900101")]],
+  [en?"Update error 80070005 and 8024402C":"Ошибка обновления 80070005 и 8024402C", [expected("80070005"),expected("8024402c")]],
+  [en?"Windows Update error 0xDEADBEEF":"Ошибка обновления Windows 0xDEADBEEF", ["windows-errors.html"]],
+  [en?"Windows update error code":"Код ошибки обновления Windows", ["windows-errors.html"]],
+  ["0xDEADBEEF", []],
+  [en?"Windows application error 0xDEADBEEF":"Ошибка приложения в Windows 0xDEADBEEF", []],
+  ["00x80070070A", []],
+  [en?"Android update error 0x80070070":"Ошибка обновления Android 0х80070070", []],
+  [en?"hash 0x80070070":"хеш 0х80070070", []]
+ ]){
+  type(query);
+  assert.deepEqual(matches(),result,query);
+  assert.ok(!window.location.search);
+  if(result[0]?.includes("#code-")){
+   assert.ok(doc.querySelector("#toolSearchList a").textContent.includes("0x"));
+   assert.ok(/#code-[0-9a-f]{8}$/.test(result[0]));
+  }
+ }
+ window.close();
+}
+console.log("Exact and composite Windows Update codes route locally without mislabelling unrelated codes.");

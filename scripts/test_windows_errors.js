@@ -18,6 +18,8 @@ for(const locale of ["","en/"]){
  assert.deepEqual(cards(),["C1900101"]);
  submit("0x80070070; 0x80070005; 0x80070070");
  assert.deepEqual(cards(),["80070070","80070005"]);
+ submit("Ошибка 0х80070002");
+ assert.deepEqual(cards(),["80070002"]);
  submit("80070002");
  assert.deepEqual(cards(),["80070002"]);
  submit("error 0x80070070n");

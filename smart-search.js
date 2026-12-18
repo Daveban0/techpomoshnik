@@ -311,12 +311,28 @@ function rankToolSearch(query,language,native){
   if(tool.kind==="display"&&(timeoutIssue||words.some(word=>inputTerms.test(word))))return false;
   return words.some(word=>terms.test(word))&&!words.some(word=>skip?.test(word));
  }).map(tool=>({url:tool.url,title:tool[lang].title,desc:tool[lang].desc}));
- const explicit=String(query||"").slice(0,160).match(/(?:^|[^a-z0-9])0x([0-9a-f]{8})(?![a-z0-9])/i)?.[1]?.toLowerCase();
- const updateTopic=words.some(word=>/^(?:windows|винд[а-я]*|обновлен[а-я]*|update)$/u.test(word))
-   &&words.some(word=>/^(?:код[а-я]*|ошибк[а-я]*|code|error)$/u.test(word));
- if(!explicit&&!updateTopic)return standard;
- const codes=new Set(["80070070","80070005","80070002","80070422","8024402c","c1900101"]);
- const url="windows-errors.html"+(codes.has(explicit)?"#code-"+explicit:"");
+ const windows=words.some(word=>/^(?:windows|винд[а-я]*)$/u.test(word));
+ const update=words.some(word=>/^(?:обновлен[а-я]*|update|updates|upgrade)$/u.test(word));
+ const error=words.some(word=>/^(?:код[а-я]*|ошибк[а-я]*|code|error|failed)$/u.test(word));
+ const otherPlatform=words.some(word=>/^(?:android|андроид[а-я]*|ios|iphone|айфон[а-я]*|linux|macos|play|steam|xbox|ps5)$/u.test(word));
+ const unrelated=words.some(word=>/^(?:sha|sha256|sha512|hash|checksum|хеш[а-я]*|сумма|address|адрес|color|цвет)$/u.test(word));
+ const known=new Set(["80070070","80070005","80070002","80070422","8024402c","c1900101"]);
+ const text=String(query||"").slice(0,180).normalize("NFKC").replace(/0х(?=[0-9a-f])/giu,"0x").trim();
+ const tokens=[...text.matchAll(/(?:^|[^\p{L}\p{N}])(?:0x)?([0-9a-f]{8})(?![\p{L}\p{N}])/giu)].map(m=>m[1].toLowerCase());
+ const exact=/^(?:0x)?[0-9a-f]{8}$/i.test(text);
+ const upgradePair=/^(?:0x)?[0-9a-f]{8}\s*[-–—]\s*0x[0-9a-f]{4,8}$/i.test(text);
+ const canUseCodes=!unrelated&&!otherPlatform&&(exact||upgradePair||windows||update||error);
+ if(canUseCodes){
+  const recognized=[...new Set(tokens.filter(code=>known.has(code)))].slice(0,2);
+  if(recognized.length)return [...recognized.map(code=>{
+   const label="0x"+code.toUpperCase();
+   return lang==="en"?
+    {url:"windows-errors.html#code-"+code,title:"Windows Update: "+label,desc:"Open this code and see what to check first."}:
+    {url:"windows-errors.html#code-"+code,title:"Обновление Windows: "+label,desc:"Открой этот код и узнай, что проверить сначала."};
+  }),...standard];
+ }
+ if(unrelated||otherPlatform||!windows||!update||(!error&&tokens.length===0))return standard;
+ const url="windows-errors.html";
  const lookup=lang==="en"?
    {url,title:"Windows Update error codes",desc:"Find common codes and what to check first."}:
    {url,title:"Коды ошибок обновления Windows",desc:"Узнай, что означает код и что проверить прежде всего."};

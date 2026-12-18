@@ -7,7 +7,7 @@ import re
 import subprocess
 from pathlib import Path
 
-START = "1a88c396c42b41d6098e75aadd964d2ae628c67c"  # Source of verified public APK 1.1.194.
+START = "69adb6335683e2d6ffec504a88036aa4ee749bc3"  # Exact Android 1.1.201 source. Promote only after the release is verified.
 BATCH = 3
 WEB_PAGE = re.compile(r"(?:en/)?[^/]+\.html\Z")
 WEB_ASSET = re.compile(r"[^/]+\.(?:css|js|webmanifest|ico)\Z|icons/[^/]+\.(?:png|svg|webp)\Z")

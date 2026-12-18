@@ -10,9 +10,9 @@
   const format=en?"Enter eight hexadecimal digits, optionally prefixed by 0x. Example: 0x80070070.":"Введи восемь шестнадцатеричных символов, можно с 0x. Например, 0x80070070.";
   const unknown=en?"This code is not in the reference. Check update history or use the official help link near the bottom.":"Этого кода нет в справочнике. Проверь журнал обновлений или открой официальную справку внизу страницы.";
   function codes(raw){
-    const text=raw.slice(0,96).normalize("NFKC").trim();
+    const text=raw.slice(0,96).normalize("NFKC").replace(/0х(?=[0-9a-f])/giu,"0x").trim();
     if(/^(?:0x)?[0-9a-f]{8}$/i.test(text))return [text.slice(-8).toUpperCase()];
-    return [...new Set([...text.matchAll(/(?:^|[^a-z0-9])0x([0-9a-f]{8})(?![a-z0-9])/gi)].map(match=>match[1].toUpperCase()))];
+    return [...new Set([...text.matchAll(/(?:^|[^\p{L}\p{N}])0x([0-9a-f]{8})(?![\p{L}\p{N}])/giu)].map(match=>match[1].toUpperCase()))];
   }
   function showAll(){
     cards.forEach(card=>{card.hidden=false;});
