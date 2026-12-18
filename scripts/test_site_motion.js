@@ -39,7 +39,11 @@ function boot(file, reduced = false) {
     const meter = home.doc.querySelector(".motion-scope");
     assert.equal(meter.querySelector("svg[viewBox='0 0 350 112']").getAttribute("aria-hidden"), "true");
     assert.equal(meter.querySelectorAll(".motion-scope-node").length, 3);
-    assert.equal(home.doc.getElementById("searchForm").getAttribute("role"), "search");
+    const search = home.doc.getElementById("searchForm");
+    assert.equal(search.getAttribute("role"), "search");
+    assert.ok(search.compareDocumentPosition(meter) & home.window.Node.DOCUMENT_POSITION_FOLLOWING);
+    assert.ok(home.doc.querySelector(".quick-guides").compareDocumentPosition(meter) & home.window.Node.DOCUMENT_POSITION_FOLLOWING,
+      "The hero prioritizes useful actions ahead of the optional demo in keyboard order");
     assert.ok(home.seen.some(a => a.options.id === "tp-sequence"));
     const replay = meter.querySelector(".motion-replay");
     replay.click();

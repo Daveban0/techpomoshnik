@@ -71,9 +71,7 @@
       <div class="motion-scope-stages">${words.label.map((label, index) => `<span><b>0${index + 1}</b> ${label}</span>`).join("")}</div>`;
     wrap.classList.add("motion-home-wrap");
     const packaged = doc.querySelector('meta[name="techpomoshnik-native-app"]');
-    const before = packaged
-      ? wrap.querySelector(".quick-guides, .site-install-box")
-      : wrap.querySelector("#searchForm");
+    const before = wrap.querySelector(packaged ? ".quick-guides, .site-install-box" : ".site-install-box");
     wrap.insertBefore(meter, before);
 
     const button = meter.querySelector(".motion-replay");

@@ -457,6 +457,11 @@ html[data-theme="dark"] .legal-copy p,html[data-theme="dark"] .legal-copy li{col
 html[data-theme="dark"] .legal-contact{border-color:#52617a}
 
 /* Shared motion: a replayable demo, directional stages, and progressive page transitions. */
+@media(max-width:600px){
+  html:not(.app-shell) .site-home > header{padding:18px 0 24px}
+  html:not(.app-shell) .site-home > header > .wrap{padding-inline:clamp(16px,5vw,25px)}
+  html:not(.app-shell) .site-home > header h1{font-size:clamp(1.7em,7vw,2.1em);margin:23px 0 9px;line-height:1.13}
+}
 .motion-home-wrap{position:relative}
 .motion-scope{
   --scope-ink:#eef5ff;--scope-muted:#b8cce8;--scope-accent:#ffb57d;--scope-bg:#101d35;
