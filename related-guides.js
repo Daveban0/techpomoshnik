@@ -553,20 +553,134 @@
   share.append(shareTitle, shareText, shareActions, shareStatus);
   article.append(share);
 
-  const categoryNode = article.querySelector(".kicker, .category");
-  const category = categoryNode?.textContent.trim().toLocaleLowerCase();
-  const groups = {
-    android: [1,2,3,4,11,12,13,14,15,16,17,21,22,23,24,25],
-    windows: [5,6,7,18,19,20,33,34,35,36,37,38,39],
-    watches: [8,9,26,27,28,40,41,42,43,44,45,46],
-    safety: [10,29,30,31,32,47,48,49,50]
+  // Recommendations are selected by symptom, next check, or preventive step,
+  // not file order. Each list may include useful guides from another device.
+  const relatedByGuide = {
+    1:[15,8,21], 2:[4,11,23], 3:[14,36,16], 4:[22,31,11],
+    5:[34,18,35], 6:[20,18,7], 7:[33,34,18], 8:[40,1,15],
+    9:[41,24,28], 10:[21,49,23], 11:[17,4,21], 12:[21,13,11],
+    13:[21,12,24], 14:[3,16,36], 15:[1,8,21], 16:[21,14,3],
+    17:[23,11,49], 18:[5,7,34], 19:[24,36,33], 20:[6,24,9],
+    21:[10,13,12], 22:[31,4,41], 23:[17,10,49], 24:[20,9,13],
+    25:[23,17,4], 26:[42,28,43], 27:[44,43,9], 28:[9,42,45],
+    29:[50,47,30], 30:[48,47,49], 31:[39,37,22], 32:[48,49,35],
+    33:[7,34,18], 34:[5,31,39], 35:[49,30,32], 36:[3,14,35],
+    37:[31,39,34], 38:[18,33,24], 39:[31,37,34], 40:[8,1,15],
+    41:[9,22,45], 42:[26,28,43], 43:[44,28,27], 44:[27,43,42],
+    45:[9,41,28], 46:[42,28,26], 47:[29,50,48], 48:[30,47,50],
+    49:[10,35,32], 50:[47,29,30]
   };
-  const categoryKey = category && /android/.test(category) ? "android"
-    : category && /windows/.test(category) ? "windows"
-    : category && /(watch|час)/.test(category) ? "watches"
-    : category && /(safety|безопас)/.test(category) ? "safety" : "";
-  const ids = groups[categoryKey];
-  if (!ids) return;
+  // BEGIN RELATED GUIDE PREVIEWS
+  const relatedPreviews = {
+    ru: {
+      1: ["Не приходят уведомления на Android", "Проверь разрешения, каналы уведомлений, режимы тишины и ограничения фоновой работы."],
+      2: ["Телефон быстро разряжается", "Найди приложения и настройки, которые расходуют больше энергии."],
+      3: ["Не подключается Wi‑Fi", "Проверь телефон, сеть и роутер по порядку, не сбрасывая настройки сразу."],
+      4: ["Как освободить место на смартфоне", "Найди крупные файлы и безопасно освободи память, сохранив важные данные."],
+      5: ["Windows работает медленно", "Проверь автозагрузку, свободное место и нагрузку на компьютер безопасными средствами."],
+      6: ["В Windows пропал звук", "Проверь устройство вывода, громкость, микшер и средство устранения неполадок."],
+      7: ["Обновление Windows не устанавливается", "Проверь интернет, свободное место, перезагрузку и штатное средство устранения неполадок."],
+      8: ["Часы не получают уведомления", "Проверь соединение с телефоном, разрешения приложения-компаньона и настройки уведомлений."],
+      9: ["Часы не подключаются к телефону", "Проверь Bluetooth, заряд, расстояние и официальное приложение часов."],
+      10: ["Как проверить подозрительное приложение", "Проверь источник установки, разработчика, отзывы и запрашиваемые разрешения."],
+      11: ["Приложение постоянно закрывается", "Проверь обновления, свободное место, кэш и совместимость приложения."],
+      12: ["Камера не запускается", "Проверь разрешения и не занято ли приложение камеры другим приложением."],
+      13: ["Микрофон не работает в приложении", "Проверь системное разрешение и настройки самого приложения."],
+      14: ["Мобильный интернет не работает", "Проверь передачу данных, сигнал сети и настройки оператора."],
+      15: ["Уведомления приходят без звука", "Проверь звук уведомлений, канал приложения и режимы тишины."],
+      16: ["Геолокация работает неправильно", "Проверь разрешения, точность определения местоположения и настройки геолокации."],
+      17: ["Как обновить приложения безопасно", "Устанавливай обновления через официальный магазин приложений."],
+      18: ["Как посмотреть характеристики компьютера", "Узнай модель процессора, объём памяти и версию Windows штатными средствами."],
+      19: ["Принтер не печатает", "Проверь подключение, очередь печати и выбранный принтер."],
+      20: ["Наушники не подключаются по Bluetooth", "Проверь режим сопряжения и список сохранённых устройств."],
+      21: ["Проверить разрешения приложений", "Проверь, каким приложениям разрешён доступ к камере, микрофону, геолокации и другим данным."],
+      22: ["Перенести фотографии на новый телефон", "Перенеси фотографии с помощью официального инструмента производителя или проверенной резервной копии."],
+      23: ["Проверить обновления безопасности Android", "Узнай дату последнего обновления безопасности и проверь наличие новых обновлений системы."],
+      24: ["Улучшить стабильность Bluetooth", "Проверь расстояние, заряд, помехи и сохранённые подключения, если Bluetooth работает с перебоями."],
+      25: ["Найти модель телефона и версию Android", "Узнай точную модель устройства, версию Android и сведения, которые нужны для поиска совместимых инструкций."],
+      26: ["Как продлить работу умных часов", "Настрой функции, которые расходуют заряд, не отключая важные оповещения."],
+      27: ["Как установить приложение на Wear OS", "Используй магазин приложений непосредственно на часах."],
+      28: ["Как перезапустить умные часы", "Обычная перезагрузка может помочь при временных сбоях."],
+      29: ["Как придумать надёжный пароль", "Создай уникальный пароль для каждого важного аккаунта."],
+      30: ["Как распознать подозрительное письмо", "Проверь отправителя, ссылки и неожиданные вложения."],
+      31: ["Как сделать резервную копию важных файлов", "Сохрани документы и фотографии так, чтобы восстановить их при потере или поломке устройства."],
+      32: ["Как безопасно пользоваться удалённой помощью", "Защити личные данные, прежде чем разрешать удалённое подключение к компьютеру или телефону."],
+      33: ["Как исправить ошибку обновления Windows", "Проверь код ошибки, подключение, свободное место и встроенное средство устранения неполадок."],
+      34: ["Найти крупные файлы и проверить свободное место в Windows", "Проверь, что занимает место на диске, и освободи его без удаления важных данных."],
+      35: ["Как запустить проверку безопасности Windows", "Проверь состояние защиты и запусти сканирование компьютера встроенными средствами Windows."],
+      36: ["Сайт не открывается: что проверить", "Проверь адрес, интернет, браузер и доступность самого сайта."],
+      37: ["Как безопасно извлечь USB-накопитель", "Заверши копирование и используй безопасное извлечение в Windows."],
+      38: ["На клавиатуре печатаются неправильные символы", "Проверь язык ввода, раскладку, Num Lock и специальные клавиши."],
+      39: ["Как восстановить файл из Корзины Windows", "Верни удалённый файл и проверь резервные копии."],
+      40: ["Как настроить уведомления на умных часах", "Выбери приложения, от которых часы должны получать уведомления, и настрой приватность."],
+      41: ["Как подключить умные часы к новому телефону", "Подготовь резервные копии и используй официальное приложение производителя для переноса или повторной настройки."],
+      42: ["Почему быстро разряжаются умные часы", "Проверь экран, соединения, приложения и статистику расхода заряда."],
+      43: ["Как обновить систему Wear OS на часах", "Проверь системные обновления и обновления приложений через настройки и Google Play."],
+      44: ["Как обновить или удалить приложение на Wear OS", "Управляй установленными приложениями часов через Google Play."],
+      45: ["Данные активности не синхронизируются с телефоном", "Проверь соединение, разрешения приложения-компаньона и учётную запись."],
+      46: ["Как безопасно очистить умные часы", "Очисти корпус, экран и ремешок с учётом рекомендаций производителя."],
+      47: ["Как защитить аккаунт после утечки пароля", "Смени скомпрометированный пароль, проверь активные сеансы и усили защиту входа."],
+      48: ["Как распознать мошенническое SMS или сообщение в мессенджере", "Проверь отправителя, ссылки и просьбы срочно сообщить код или перевести деньги."],
+      49: ["Как безопасно скачивать программы", "Скачивай приложения из официальных магазинов и с проверенных сайтов разработчиков."],
+      50: ["Как включить двухэтапную проверку аккаунта", "Добавь второй способ подтверждения входа, чтобы защитить учётную запись."],
+    },
+    en: {
+      1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
+      2: ["Android battery drains too quickly", "Find apps and settings that may be using more power than expected."],
+      3: ["Android will not connect to Wi-Fi", "Check the phone, network and router in order before resetting anything."],
+      4: ["Free up storage on an Android phone", "Find large files and safely free space without losing important data."],
+      5: ["Windows PC feels slow", "Check startup apps, free space and system load using built-in Windows tools."],
+      6: ["Fix missing sound in Windows", "Check the output device, volume mixer and Windows audio troubleshooter."],
+      7: ["Fix a Windows update that will not install", "Check your connection, storage, restart state and the built-in Windows Update troubleshooter."],
+      8: ["Smartwatch notifications are missing", "Check the phone connection, companion-app permissions and notification settings."],
+      9: ["Smartwatch will not pair with a phone", "Check Bluetooth, battery, distance and the watch maker's official companion app."],
+      10: ["How to spot a suspicious app", "Review the installation source, developer, reviews and requested permissions."],
+      11: ["Apps keep crashing on Android", "Check updates, available storage, cache and app compatibility."],
+      12: ["Fix an Android camera that will not open", "Check camera permissions and whether another app may be using the camera."],
+      13: ["Fix microphone access in an Android app", "Check the app's microphone permission and its own audio settings."],
+      14: ["Fix mobile data that will not work on Android", "Check mobile data, network signal and your carrier's service settings."],
+      15: ["Fix Android notifications that arrive without sound", "Check notification volume, the app's notification category and silent modes."],
+      16: ["Fix inaccurate location on Android", "Check app permissions, location accuracy and device settings."],
+      17: ["Update Android apps safely", "Install updates through official app stores and verify app details."],
+      18: ["Check your Windows PC specifications", "Find your processor, memory, graphics adapter and Windows version."],
+      19: ["Fix a printer that will not print", "Check the connection, print queue and selected printer in Windows."],
+      20: ["Fix Bluetooth headphones that will not connect", "Check pairing mode and saved devices in Windows."],
+      21: ["Review app permissions", "Review camera, microphone, location and file access, and limit permissions to what each app needs."],
+      22: ["Move photos to a new phone", "Transfer photos with the phone maker’s setup tool or a trusted backup, then verify the files before erasing the old phone."],
+      23: ["Check Android security updates", "Find the Android security patch date and check for system updates through Settings."],
+      24: ["Improve Bluetooth stability", "Troubleshoot Bluetooth dropouts by checking distance, battery, saved pairings and updates."],
+      25: ["Find your phone model and version", "Find your exact phone model and Android version without sharing unique device identifiers."],
+      26: ["Extend your smartwatch battery life", "Adjust power-hungry features without missing the alerts that matter."],
+      27: ["Install an app on Wear OS", "Find compatible watch apps in Google Play on the watch."],
+      28: ["Restart a smartwatch safely", "A normal restart can resolve temporary watch glitches."],
+      29: ["Create a strong, unique password", "Use a different password for every important account."],
+      30: ["Spot a suspicious email", "Check the sender, links and unexpected attachments before taking action."],
+      31: ["Back up important files safely", "Keep copies of documents and photos so you can recover them if a device is lost or damaged."],
+      32: ["Use remote support safely", "Protect your private information before allowing someone to access your computer or phone remotely."],
+      33: ["Fix a Windows Update error", "Check the error code, connection, available storage and the built-in Windows Update troubleshooter."],
+      34: ["Find large files and review storage in Windows", "See what is using disk space and free it without deleting important data."],
+      35: ["Run a Windows Security scan", "Use the built-in Windows Security app to check protection status and scan your PC."],
+      36: ["A website will not load: what to check", "Check the web address, internet connection, browser and whether the service is available."],
+      37: ["Safely eject a USB drive", "Finish file transfers and use Windows' safe removal option before unplugging storage."],
+      38: ["Your keyboard types the wrong characters", "Check the input language, keyboard layout, Num Lock and accessibility keys."],
+      39: ["Restore a file from the Windows Recycle Bin", "Recover a deleted file while it is still in the Recycle Bin, and check backups if it is not there."],
+      40: ["Choose which apps notify your smartwatch", "Choose which apps can send alerts to your watch and review notification privacy."],
+      41: ["Pair a smartwatch with a new phone", "Back up what you can and use the watch maker's official app to transfer or set up the connection."],
+      42: ["Understand smartwatch battery drain", "Review the display, connectivity, apps and battery-usage information."],
+      43: ["Update Wear OS on your smartwatch", "Check for system updates and app updates through Settings and Google Play."],
+      44: ["Update or uninstall an app on Wear OS", "Manage installed watch apps through Google Play."],
+      45: ["Fix activity data that will not sync", "Check the connection, companion-app permissions and the account used for syncing."],
+      46: ["Clean a smartwatch safely", "Clean the case, screen and strap according to the manufacturer's care instructions."],
+      47: ["Secure an account after a password leak", "Change the exposed password, review active sessions and strengthen sign-in protection."],
+      48: ["Recognise scam texts and messaging-app messages", "Check the sender, links and urgent requests for codes or money."],
+      49: ["Download software safely", "Get apps from official stores and verified software publishers."],
+      50: ["Secure an account with two-step verification", "Add a second sign-in check to make your account harder to access without permission."],
+    },
+  };
+  // END RELATED GUIDE PREVIEWS
+  const previews = relatedPreviews[isEnglish ? "en" : "ru"];
+  const recommendations = (relatedByGuide[currentId] || []).filter(id => id !== currentId && previews[id]);
+  if (!recommendations.length) return;
   const section = document.createElement("section");
   section.className = "related-guides";
   section.setAttribute("aria-labelledby", "related-guides-title");
@@ -576,35 +690,17 @@
   const grid = document.createElement("div");
   grid.className = "related-guides-grid";
   section.append(heading, grid);
-  const candidates = ids.filter(id => id !== currentId)
-    .sort((a,b) => Math.abs(a-currentId)-Math.abs(b-currentId)).slice(0,3);
-  Promise.all(candidates.map(async id => {
-    const file = "guide-" + String(id).padStart(2,"0") + ".html";
-    try {
-      const response = await fetch(new URL(file, window.location.href), { credentials: "same-origin" });
-      if (!response.ok) return null;
-      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
-      const title = doc.querySelector("article h1")?.textContent.trim();
-      const description = doc.querySelector("article .intro, article .lead")?.textContent.trim();
-      return title ? { file, title, description: description || "" } : null;
-    } catch (_) { return null; }
-  })).then(items => {
-    const valid = items.filter(Boolean);
-    if (!valid.length) return;
-    valid.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "related-guide-card";
-      const link = document.createElement("a");
-      link.href = item.file;
-      link.textContent = item.title;
-      card.append(link);
-      if (item.description) {
-        const description = document.createElement("p");
-        description.textContent = item.description;
-        card.append(description);
-      }
-      grid.append(card);
-    });
-    article.insertAdjacentElement("afterend", section);
+  recommendations.forEach(id => {
+    const [title, description] = previews[id];
+    const card = document.createElement("article");
+    card.className = "related-guide-card";
+    const link = document.createElement("a");
+    link.href = "guide-" + String(id).padStart(2, "0") + ".html";
+    link.textContent = title;
+    const desc = document.createElement("p");
+    desc.textContent = description;
+    card.append(link, desc);
+    grid.append(card);
   });
+  article.insertAdjacentElement("afterend", section);
 })();

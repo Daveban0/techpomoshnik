@@ -92,6 +92,9 @@ jobs:
       - name: Test text-size controls
         run: npm run test:text-size
 
+      - name: Test local related-guide recommendations
+        run: node scripts/test_related_guides.js
+
       - name: Test guide contents and jump links
         run: node scripts/test_guide_contents.js
 

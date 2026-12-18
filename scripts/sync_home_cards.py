@@ -1,4 +1,4 @@
-"""Regenerate crawlable homepage cards after changes to the searchable catalog."""
+"""Regenerate homepage cards and local guide previews after searchable catalog changes."""
 import argparse
 import html
 import json
@@ -12,7 +12,7 @@ RU_CARD = re.compile(r'\{cat:(' + QUOTED + r'),icon:(' + QUOTED
                      + r'),title:(' + QUOTED + r'),desc:(' + QUOTED + r'),steps:')
 
 
-def update(path: Path, russian: bool) -> None:
+def read_cards(path: Path, russian: bool) -> list[dict]:
     source = path.read_text(encoding="utf-8")
     if russian:
         catalog = source.split("const articles=[", 1)[1].split("\n];", 1)[0]
@@ -27,6 +27,12 @@ def update(path: Path, russian: bool) -> None:
     if set(links) != {p.name for p in path.parent.glob("guide-[0-9][0-9].html")} or len(set(links)) != len(links):
         raise SystemExit(f"{path.name}: catalog does not match the guide files")
 
+    return cards
+
+
+def update(path: Path, russian: bool) -> None:
+    source = path.read_text(encoding="utf-8")
+    cards = read_cards(path, russian)
     category_class = "category" if russian else "cat"
     link_class = ' class="open"' if russian else ""
     label = "Читать инструкцию" if russian else "Read step-by-step"
@@ -48,9 +54,37 @@ def update(path: Path, russian: bool) -> None:
         path.write_text(updated, encoding="utf-8")
 
 
+def update_related_previews() -> None:
+    path = ROOT / "related-guides.js"
+    source = path.read_text(encoding="utf-8")
+    catalogs = {}
+    for language, home in (("ru", ROOT / "index.html"), ("en", ROOT / "en" / "index.html")):
+        cards = read_cards(home, russian=language == "ru")
+        catalogs[language] = {
+            int(card["url"][6:8]): [card["title"], card["desc"]]
+            for card in sorted(cards, key=lambda card: card["url"])
+        }
+    lines = ["  const relatedPreviews = {"]
+    for language, cards in catalogs.items():
+        lines.append(f"    {language}: {{")
+        lines.extend(f"      {guide}: {json.dumps(preview, ensure_ascii=False)},"
+                     for guide, preview in cards.items())
+        lines.append("    },")
+    lines.append("  };")
+    pattern = re.compile(r"(  // BEGIN RELATED GUIDE PREVIEWS\n).*?(  // END RELATED GUIDE PREVIEWS)", re.S)
+    updated, count = pattern.subn(lambda m: m[1] + "\n".join(lines) + "\n" + m[2], source)
+    if count != 1:
+        raise SystemExit(f"{path}: expected exactly one related-guide preview block")
+    if updated != source:
+        if CHECK:
+            raise SystemExit(f"{path}: run python scripts/sync_home_cards.py")
+        path.write_text(updated, encoding="utf-8")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     CHECK = parser.parse_args().check
     update(ROOT / "index.html", russian=True)
     update(ROOT / "en" / "index.html", russian=False)
+    update_related_previews()
