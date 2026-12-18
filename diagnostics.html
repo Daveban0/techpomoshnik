@@ -96,15 +96,22 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <main class="wrap" id="main"><p class="crumb"><a href="index.html">Главная</a> / Диагностика</p>
 <nav class="diagnostic-tools" id="quick-checks" aria-labelledby="quick-checks-title">
   <h2 id="quick-checks-title">Быстрые проверки</h2>
+  <div class="diagnostic-tool-filters" data-diagnostic-tool-filters hidden role="group" aria-label="Фильтр быстрых проверок">
+    <button type="button" data-diagnostic-tool-filter="all" aria-pressed="true">Все</button>
+    <button type="button" data-diagnostic-tool-filter="input" aria-pressed="false">Экран и управление</button>
+    <button type="button" data-diagnostic-tool-filter="media" aria-pressed="false">Звук и видео</button>
+    <button type="button" data-diagnostic-tool-filter="connection" aria-pressed="false">Связь и диагностика</button>
+  </div>
+  <p class="diagnostic-tool-count" data-diagnostic-tool-count role="status" hidden></p>
   <div class="diagnostic-jumps">
-    <a href="#screen-test">Экран</a><a href="#frame-test">Плавность</a>
-    <a href="#input-test">Тачскрин и мышь</a>
-    <a href="#mic-test">Микрофон</a>
-    <a href="#camera-test">Камера</a>
-    <a href="guide-06.html#sound-check">Динамики</a>
-    <a href="guide-38.html#keyboard-test">Клавиатура</a>
-    <a href="#guided-check">По симптомам</a>
-    <a href="#network-test">Интернет</a>
+    <a href="#screen-test" data-diagnostic-tool-group="input">Экран</a><a href="#frame-test" data-diagnostic-tool-group="input">Плавность</a>
+    <a href="#input-test" data-diagnostic-tool-group="input">Тачскрин и мышь</a>
+    <a href="#mic-test" data-diagnostic-tool-group="media">Микрофон</a>
+    <a href="#camera-test" data-diagnostic-tool-group="media">Камера</a>
+    <a href="guide-06.html#sound-check" data-diagnostic-tool-group="media">Динамики</a>
+    <a href="guide-38.html#keyboard-test" data-diagnostic-tool-group="input">Клавиатура</a>
+    <a href="#guided-check" data-diagnostic-tool-group="connection">По симптомам</a>
+    <a href="#network-test" data-diagnostic-tool-group="connection">Интернет</a>
   </div>
 </nav>
 <section class="screen-check" id="screen-test" data-screen-check aria-labelledby="screen-test-title">
@@ -543,6 +550,7 @@ if(focusRestored)window.addEventListener("load",()=>{
  });
 },{once:true});
 </script>
+<script src="diagnostic-toolbox.js" defer></script>
 <script src="screen-check.js" defer></script>
 <script src="frame-check.js" defer></script>
 <script src="input-check.js" defer></script>

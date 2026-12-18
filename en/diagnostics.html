@@ -96,15 +96,22 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
 <main class="wrap" id="main"><p class="crumb"><a href="index.html">Home</a> / Diagnostics</p>
 <nav class="diagnostic-tools" id="quick-checks" aria-labelledby="quick-checks-title">
   <h2 id="quick-checks-title">Quick checks</h2>
+  <div class="diagnostic-tool-filters" data-diagnostic-tool-filters hidden role="group" aria-label="Filter quick checks">
+    <button type="button" data-diagnostic-tool-filter="all" aria-pressed="true">All tools</button>
+    <button type="button" data-diagnostic-tool-filter="input" aria-pressed="false">Screen and input</button>
+    <button type="button" data-diagnostic-tool-filter="media" aria-pressed="false">Sound and video</button>
+    <button type="button" data-diagnostic-tool-filter="connection" aria-pressed="false">Connection and checks</button>
+  </div>
+  <p class="diagnostic-tool-count" data-diagnostic-tool-count role="status" hidden></p>
   <div class="diagnostic-jumps">
-    <a href="#screen-test">Display</a><a href="#frame-test">Motion</a>
-    <a href="#input-test">Touchscreen and mouse</a>
-    <a href="#mic-test">Microphone</a>
-    <a href="#camera-test">Camera</a>
-    <a href="guide-06.html#sound-check">Speakers</a>
-    <a href="guide-38.html#keyboard-test">Keyboard</a>
-    <a href="#guided-check">By symptom</a>
-    <a href="#network-test">Internet</a>
+    <a href="#screen-test" data-diagnostic-tool-group="input">Display</a><a href="#frame-test" data-diagnostic-tool-group="input">Motion</a>
+    <a href="#input-test" data-diagnostic-tool-group="input">Touchscreen and mouse</a>
+    <a href="#mic-test" data-diagnostic-tool-group="media">Microphone</a>
+    <a href="#camera-test" data-diagnostic-tool-group="media">Camera</a>
+    <a href="guide-06.html#sound-check" data-diagnostic-tool-group="media">Speakers</a>
+    <a href="guide-38.html#keyboard-test" data-diagnostic-tool-group="input">Keyboard</a>
+    <a href="#guided-check" data-diagnostic-tool-group="connection">By symptom</a>
+    <a href="#network-test" data-diagnostic-tool-group="connection">Internet</a>
   </div>
 </nav>
 <section class="screen-check" id="screen-test" data-screen-check aria-labelledby="screen-test-title">
@@ -543,6 +550,7 @@ if(focusRestored)window.addEventListener("load",()=>{
  });
 },{once:true});
 </script>
+<script src="../diagnostic-toolbox.js" defer></script>
 <script src="../screen-check.js" defer></script>
 <script src="../frame-check.js" defer></script>
 <script src="../input-check.js" defer></script>

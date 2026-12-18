@@ -882,3 +882,12 @@ html[data-theme="dark"] .guide-step-focus .guide-focus-hint{color:#c8d7ef}
 html[data-theme="dark"] .guide-focus-controls button{background:#10213e;color:#e1edff;border-color:#7794c4}
 html[data-theme="dark"] .guide-focus-controls .guide-focus-check,html[data-theme="dark"] .guide-step-actions .guide-focus-toggle{background:#a8c7ff;color:#10264b;border-color:#a8c7ff}
 @media print{.guide-step-focus{display:none!important}}
+
+.diagnostic-tool-filters{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0 .45rem}
+.diagnostic-tool-filters[hidden],.diagnostic-tool-count[hidden],.diagnostic-jumps [data-diagnostic-tool-group][hidden]{display:none}
+.diagnostic-tool-filters button{min-height:44px;cursor:pointer;border:1px solid #97b0d6;border-radius:9px;padding:.44rem .7rem;background:#fff;color:#224579;font:inherit;font-weight:650}
+.diagnostic-tool-filters button[aria-pressed="true"]{background:#214bb5;border-color:#214bb5;color:#fff}
+.diagnostic-tool-count{margin:.38rem 0;font-size:.91rem;color:#365175}
+html[data-theme="dark"] .diagnostic-tool-filters button{background:#132844;border-color:#7894bb;color:#e3eeff}
+html[data-theme="dark"] .diagnostic-tool-filters button[aria-pressed="true"]{background:#a8c7ff;border-color:#a8c7ff;color:#172c50}
+html[data-theme="dark"] .diagnostic-tool-count{color:#c8d8ee}
