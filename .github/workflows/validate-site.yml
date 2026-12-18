@@ -83,6 +83,9 @@ jobs:
       - name: Test text-size controls
         run: npm run test:text-size
 
+      - name: Test guide contents and jump links
+        run: node scripts/test_guide_contents.js
+
       - name: Test guide read-aloud controls
         run: npm run test:guide-audio
 

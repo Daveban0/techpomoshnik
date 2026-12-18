@@ -14,6 +14,64 @@
   const article = document.querySelector("main article");
   if (!article) return;
   const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
+  // Collect authored headings before adding any generated guide tools.
+  const headingTargets = Array.from(article.querySelectorAll(":scope > h2, :scope > section > h2"))
+    .filter(heading => heading.textContent.trim() && !heading.closest("[hidden]"));
+  if (headingTargets.length >= 3 || (headingTargets.length === 2 && article.textContent.trim().split(/\s+/).length >= 320)) {
+    const nav = document.createElement("nav");
+    const disclosure = document.createElement("details");
+    const summary = document.createElement("summary");
+    const list = document.createElement("ul");
+    const title = isEnglish ? "On this page" : "На этой странице";
+    nav.className = "guide-contents";
+    nav.setAttribute("aria-label", title);
+    summary.textContent = title;
+    disclosure.append(summary, list);
+    nav.append(disclosure);
+    const newIds = new Set();
+    const links = headingTargets.map((heading, index) => {
+      if (!heading.id) {
+        const base = `guide-section-${index + 1}`;
+        let id = base;
+        let suffix = 2;
+        while (document.getElementById(id)) id = `${base}-${suffix++}`;
+        heading.id = id;
+        newIds.add(id);
+      }
+      heading.classList.add("guide-contents-target");
+      if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = "#" + encodeURIComponent(heading.id);
+      link.textContent = heading.textContent.trim();
+      item.append(link);
+      list.append(item);
+      return link;
+    });
+    let position = headingTargets[0];
+    if (position.parentElement !== article) position = position.parentElement;
+    position.before(nav);
+    const hashId = () => {
+      try { return decodeURIComponent(window.location.hash.slice(1)); }
+      catch (_) { return ""; }
+    };
+    function syncContents() {
+      const current = hashId();
+      links.forEach((link, index) => {
+        if (headingTargets[index].id === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("hashchange", syncContents);
+    syncContents();
+    // Generated targets are not present when an incoming fragment is first parsed.
+    const initialHash = hashId();
+    if (newIds.has(initialHash)) {
+      window.requestAnimationFrame(() => {
+        if (hashId() === initialHash) document.getElementById(initialHash)?.scrollIntoView?.();
+      });
+    }
+  }
   // Link only guides that match the actual symptom of a diagnostic checklist.
   const diagnosticByGuide = {
     1: ["Android", "notifications"], 2: ["Android", "battery"], 3: ["Android", "network"],
@@ -319,7 +377,7 @@
     };
     const cleanGuideText = () => {
       const copy = article.cloneNode(true);
-      copy.querySelectorAll(".reading-progress,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.guide-diagnostic-link,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
+      copy.querySelectorAll(".reading-progress,.guide-contents,.guide-step-progress,.guide-step-checkbox,.guide-notes,.guide-audio,.guide-share,.guide-feedback,.guide-diagnostic-link,.keyboard-check,[data-guide-favorite],.back,button,script,style").forEach(node => node.remove());
       return copy.textContent.replace(/\s+/g, " ").trim();
     };
     const finishAudio = message => {
