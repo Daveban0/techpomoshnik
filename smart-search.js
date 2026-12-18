@@ -512,6 +512,19 @@ window.guideSearchRecovery=function(items,query,category,language,native=false){
  if(rankToolSearch(alternative,language,native).length)return {kind:"layout",query:alternative};
  return null;
 };
+// Examples are deliberately short, local, and tied to the selected topic.
+const guideSearchExamples={
+ ru:{Android:["телефон не заряжается","не приходит уведомление","мало места"],
+     Windows:["нет звука","ноутбук не видит Wi-Fi","мало места на компьютере"],
+     "Умные часы":["часы не пишут GPS","часы теряют связь","часы показывают неправильное время"],
+     "Безопасность":["утечка пароля","подозрительное приложение","резервная копия"],
+     all:["не работает Wi-Fi","нет звука","телефон быстро разряжается"]},
+ en:{Android:["phone will not charge","no notifications","low storage"],
+     Windows:["no sound on Windows","laptop has no Wi-Fi","low disk space"],
+     "Smartwatches":["watch no GPS route","watch keeps disconnecting","watch wrong time"],
+     "Safety":["password leak","suspicious app","backup"],
+     all:["Wi-Fi will not connect","no sound on Windows","battery drains fast"]}
+};
 window.createGuideSearchAssist=function({input,items,language,apply}){
  const panel=document.getElementById("guideSearchAssist");
  const status=document.getElementById("guideAssistStatus");
@@ -529,14 +542,46 @@ window.createGuideSearchAssist=function({input,items,language,apply}){
   input.focus({preventScroll:true});
   apply(query,kind!=="layout");
  });
+ // Real links and buttons retain their normal Tab/Enter behavior. Arrow keys
+ // offer a shortcut without changing the textbox into an ARIA combobox.
+ const choices=()=>Array.from(list.querySelectorAll("a,button")).concat(action.hidden?[]:[action]);
+ const modified=event=>event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey;
+ input.addEventListener("keydown",event=>{
+  if(modified(event)||panel.hidden)return;
+  if(event.key==="Escape"){panel.hidden=true;event.preventDefault();return;}
+  if(event.key!=="ArrowDown"&&event.key!=="ArrowUp")return;
+  const options=choices();
+  if(!options.length)return;
+  event.preventDefault();
+  options[event.key==="ArrowDown"?0:options.length-1].focus();
+ });
+ panel.addEventListener("keydown",event=>{
+  if(modified(event))return;
+  if(event.key==="Escape"){
+   event.preventDefault();
+   panel.hidden=true;
+   input.focus();
+   return;
+  }
+  if(event.key!=="ArrowDown"&&event.key!=="ArrowUp")return;
+  const options=choices(),index=options.indexOf(event.target);
+  if(index<0)return;
+  const next=options[index+(event.key==="ArrowDown"?1:-1)];
+  event.preventDefault();
+  (next||input).focus();
+ });
+ function addRow(control){
+  const row=document.createElement("li");
+  row.append(control);list.append(row);
+ }
  return (query,category,matches,tools=[])=>{
   selected=null;
   list.replaceChildren();
   list.hidden=true;
   action.hidden=true;
   if(query.length<2){panel.hidden=true;announce("");return;}
+  panel.hidden=false;
   if(tools.length||matches.length){
-   panel.hidden=false;
    announce(en?"Quick results":"Быстрые результаты");
    const lead=matches[0], context=lead&&contextualGuideWeights(normalize(query),language).has(lead.url);
    const asksForTest=/(?:^| )(?:тест[а-я]*|провер[а-я]*|tests?|check)(?: |$)/u.test(normalize(query));
@@ -544,18 +589,38 @@ window.createGuideSearchAssist=function({input,items,language,apply}){
     ? [lead,...tools.slice(0,2),...matches.slice(1)]
     : [...tools.slice(0,2),...matches];
    for(const guide of quick.slice(0,3)){
-    const row=document.createElement("li"),link=document.createElement("a");
+    const link=document.createElement("a");
     link.href=guide.url;
     link.textContent=guide.title;
     if(tools.includes(guide))link.classList.add("guide-assist-tool");
-    row.append(link);list.append(row);
+    addRow(link);
    }
    list.hidden=false;
    return;
   }
   selected=window.guideSearchRecovery(items,query,category,language,native);
-  if(!selected){panel.hidden=true;announce("");return;}
-  panel.hidden=false;
+  if(!selected){
+   const examples=guideSearchExamples[en?"en":"ru"];
+   const all=en?"All":"Все";
+   const known=Object.prototype.hasOwnProperty.call(examples,category);
+   const candidate=(known?examples[category]:examples.all).filter(example=>
+    window.rankGuideSearch(items,example,known?category:all,language).length>0
+   );
+   announce(en?"No matching guides. Try a short symptom or a search below."
+    :"Не нашли подходящую инструкцию. Попробуй коротко описать симптом или выбери пример.");
+   for(const example of candidate){
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=example;
+    button.addEventListener("click",()=>{
+     input.focus({preventScroll:true});
+     apply(example,!known&&category!==all);
+    });
+    addRow(button);
+   }
+   list.hidden=!candidate.length;
+   return;
+  }
   const all=selected.kind==="all",reset=selected.kind==="layout-all";
   announce(all?(en?"There are matches in other topics.":"В других темах есть совпадения.")
     :(en?"That might be the wrong keyboard layout.":"Похоже, включена другая раскладка."));

@@ -228,3 +228,69 @@ for(const locale of ["","en/"]){
  window.close();
 }
 console.log("Exact and composite Windows Update codes route locally without mislabelling unrelated codes.");
+
+for (const locale of ["", "en/"]) {
+  const en = !!locale;
+  for (const native of [false, true]) {
+    const { doc, window, type, submit, scrolls } = page(locale, { native });
+    const input = doc.querySelector("#searchForm input");
+    const assist = doc.getElementById("guideSearchAssist");
+    const press = (node, key, props = {}) =>
+      node.dispatchEvent(new window.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...props }));
+    const filter = (topic) =>
+      doc.querySelector(en ? `.filters [data-cat="${topic}"]` : `.filters [data-filter="${topic}"]`).click();
+
+    filter("Windows");
+    type("qxzznpz");
+    assert.equal(doc.querySelectorAll("#grid .card").length, 0, "Examples are not shown as matching guides");
+    assert.equal(assist.hidden, false);
+    assert.match(doc.getElementById("guideAssistStatus").textContent, en ? /short symptom/ : /коротко описать симптом/);
+    let buttons = [...assist.querySelectorAll("li button")];
+    assert.equal(buttons.length, 3);
+    assert.equal(buttons[0].textContent, en ? "no sound on Windows" : "нет звука");
+    submit();
+    assert.equal(scrolls.length, 0, "Submitting an unmatched phrase leaves the recovery options by the search field");
+    buttons = [...assist.querySelectorAll("li button")];
+    assert.equal(doc.activeElement, input);
+    assert.equal(press(input, "ArrowDown", { isComposing:true }), true);
+    assert.equal(doc.activeElement, input);
+    press(input, "ArrowDown");
+    assert.equal(doc.activeElement, buttons[0]);
+    press(buttons[0], "ArrowDown");
+    assert.equal(doc.activeElement, buttons[1]);
+    press(buttons[1], "ArrowUp");
+    assert.equal(doc.activeElement, buttons[0]);
+    press(buttons[0], "ArrowUp");
+    assert.equal(doc.activeElement, input);
+    press(input, "ArrowUp");
+    assert.equal(doc.activeElement, buttons[2]);
+    press(buttons[2], "Escape");
+    assert.equal(doc.activeElement, input);
+    assert.equal(assist.hidden, true);
+    type("qxzznpz2");
+    const first = assist.querySelector("li button");
+    assert.ok(first);
+    first.click();
+    assert.equal(doc.activeElement, input);
+    assert.equal(input.value, en ? "no sound on Windows" : "нет звука");
+    assert.equal(doc.querySelector(".filters .filter.active")?.textContent.trim(), "Windows");
+    assert.ok(doc.querySelector("#grid .card a[href='guide-06.html']"));
+    assert.doesNotMatch(window.location.search, /qxzznpz|no.sound|нет.звука/i, "The search remains local");
+    press(input, "ArrowDown");
+    assert.equal(doc.activeElement.tagName, "A");
+    press(doc.activeElement, "Escape");
+    assert.equal(assist.hidden, true);
+
+    for (const topic of (en ? ["Android", "Smartwatches", "Safety", "All"] : ["Android", "Умные часы", "Безопасность", "Все"])) {
+      filter(topic);
+      type("qxzznpz");
+      const sample = assist.querySelector("li button");
+      assert.ok(sample, topic + " has at least one usable search example");
+      sample.click();
+      assert.ok(doc.querySelector("#grid .card"), topic + " example leads to a real guide");
+    }
+    type("");
+    assert.equal(assist.hidden, true);
+  }
+}
+console.log("Search recovery examples, keyboard shortcuts, focus, and category preservation pass in both languages and Android mode.");
