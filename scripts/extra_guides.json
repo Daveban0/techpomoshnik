@@ -2886,7 +2886,7 @@
     "platform": "windows",
     "icon": "🔌",
     "source": "https://docs.espressif.com/projects/esptool/en/latest/esp32/troubleshooting.html",
-    "diagnostic": "devices.html#usb-c-check",
+    "diagnostic": "board-help.html#board-port",
     "related": [
       84,
       51,
@@ -2976,7 +2976,7 @@
     "platform": "windows",
     "icon": "🧩",
     "source": "https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE",
-    "diagnostic": "guide-83.html",
+    "diagnostic": "board-help.html#board-chip",
     "related": [
       83,
       18,

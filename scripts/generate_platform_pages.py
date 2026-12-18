@@ -50,7 +50,8 @@ CATALOGS = {
             ("diagnostics.html?device=Windows&issue=pc-audio","Пропал звук","No sound"),
             ("diagnostics.html?device=Windows&issue=external-display","Второй экран не работает","External display won’t work"),
             ("file-tools.html#file-checksum", "Сверить скачанный файл", "Verify a downloaded file"),
-            ("windows-errors.html", "Найти код ошибки обновления", "Look up an update error code")
+            ("windows-errors.html", "Найти код ошибки обновления", "Look up an update error code"),
+            ("board-help.html", "Разобрать ошибку платы", "Identify a board upload error")
         ],
         "groups": [
             ("Скорость, место и обновления", "Speed, storage and updates", [5,18,81,34,7,33]),

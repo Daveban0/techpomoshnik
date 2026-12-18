@@ -130,6 +130,8 @@ https://daveban0.github.io/techpomoshnik/tools.html
 https://daveban0.github.io/techpomoshnik/en/tools.html
 https://daveban0.github.io/techpomoshnik/connection-help.html
 https://daveban0.github.io/techpomoshnik/en/connection-help.html
+https://daveban0.github.io/techpomoshnik/board-help.html
+https://daveban0.github.io/techpomoshnik/en/board-help.html
 https://daveban0.github.io/techpomoshnik/guide-51.html
 https://daveban0.github.io/techpomoshnik/en/guide-51.html
 https://daveban0.github.io/techpomoshnik/guide-52.html

@@ -11,7 +11,7 @@ const puppeteer = require("puppeteer-core");
 const root = path.resolve(__dirname, "..");
 const bundled = path.join(root, "android-app/app/src/main/assets/site");
 const mime = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
-const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "connection-help.html", "guide-06.html", "guide-16.html", "guide-33.html", "guide-74.html", "guide-75.html", "guide-76.html", "guide-77.html", "guide-78.html", "guide-79.html"];
+const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "connection-help.html", "board-help.html", "guide-06.html", "guide-16.html", "guide-33.html", "guide-74.html", "guide-75.html", "guide-76.html", "guide-77.html", "guide-78.html", "guide-79.html"];
 const minimum = 4.5;
 
 function serve() {
@@ -98,6 +98,18 @@ async function auditPage(page, url, name, platform, mobile) {
     assert.equal(await page.$eval("[data-capacity-summary]",e=>e.dataset.result),"different");
     assert.ok(await page.$$eval(form+" button",es=>es.filter(e=>!e.hidden).every(e=>e.getBoundingClientRect().height>=44)));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Storage form fits the viewport");
+  }
+  if (name === "board-help.html") {
+    const input="[data-board-line]", submit='[data-board-form] button[type="submit"]', current='[data-board-choose="chip"]';
+    await page.waitForSelector(submit,{visible:true});
+    await page.$eval(input,e=>{ e.value="Wrong chip argument"; });
+    await page.focus(submit);
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#board-chip",{visible:true});
+    assert.equal(await page.$eval("#board-chip h2",e=>document.activeElement===e),true);
+    assert.equal(await page.$eval(current,e=>e.getAttribute("aria-current")),"true");
+    assert.ok(await page.$$eval(submit+","+current,es=>es.every(e=>e.getBoundingClientRect().height>=44)));
+    await auditVisible(page,"board upload result and active stage");
   }
   if (name === "connection-help.html") {
     assert.match(await page.$eval("body",el=>getComputedStyle(el).fontFamily),/system-ui/,"Tools use the same readable type as the guides");

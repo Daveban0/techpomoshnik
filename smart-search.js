@@ -259,6 +259,12 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"board-help.html",
+  ru:{title:"Разбор ошибки Arduino или ESP",desc:"Определи, где остановилась загрузка: сборка, COM-порт, модель платы или передача.",
+      terms:/^(?:arduino|arduina|\u0430\u0440\u0434\u0443\u0438\u043d[а-я]*|esp(?:32|8266)|esptool)$/u,
+      require:/^(?:разбор[а-я]*|разобр[а-я]*|помощник[а-я]*|диагност[а-я]*)$/u},
+  en:{title:"Arduino and ESP error helper",desc:"Distinguish build, serial port, board selection and transfer errors.",
+      terms:/^(?:arduino|esp(?:32|8266)|esptool)$/u,require:/^(?:diagnose|diagnostic|helper|analy[sz]e|troubleshoot)$/u}},
  {url:"file-tools.html#file-checksum",
   ru:{title:"Сверка SHA-256",desc:"Сравни контрольную сумму файла с той, которую опубликовал издатель.",
       terms:/^(?:sha256|sha|хеш[а-я]*|контрольн[а-я]*)$/u,

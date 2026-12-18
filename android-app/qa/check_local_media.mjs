@@ -141,6 +141,37 @@ try {
       await expectWeb("location.pathname.endsWith('/"+dest+"') && document.querySelectorAll('article .step').length===4",
         "New guide was not searchable and accessible offline: "+dest);
     }
+    await move(prefix+"tools.html#tools-utility","document.querySelector('a[href=\"board-help.html\"]')");
+    await evalWeb("document.querySelector('a[href=\"board-help.html\"]').click();null");
+    await expectWeb("location.pathname.endsWith('/board-help.html') && document.querySelector('[data-board-input]')?.hidden===false",
+      "Board upload helper was not reachable from the bundled tools directory");
+    const board=await evalWeb(`(()=>{
+      const sample=document.querySelector('[data-board-example="Wrong chip argument"]');
+      const input=document.querySelector('[data-board-line]');
+      const form=document.querySelector('[data-board-form]');
+      const act=(line)=>{
+        input.value=line;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+      };
+      const visible=()=>Array.from(document.querySelectorAll('[data-board-answer]:not([hidden])'),e=>e.dataset.boardAnswer);
+      sample.click();
+      const chip=visible(),focus=document.activeElement.id;
+      const marker="PRIVATE_TEST_NOT_A_PATH";
+      act("Cannot configure port COM3 "+marker);
+      const port=visible(),noEcho=!document.body.textContent.includes(marker);
+      act("exit status 2");
+      const unknown=input.getAttribute("aria-invalid");
+      document.querySelector('[data-board-choose="sync"]').click();
+      const manual=visible();
+      document.querySelector('[data-board-clear]').click();
+      const clean=input.value===""&&visible().length===0;
+      const layout=document.documentElement.scrollWidth===innerWidth && sample.offsetHeight>=44;
+      const noPersist=!Object.values(localStorage).some(x=>x.includes(marker));
+      return {chip,focus,port,noEcho,unknown,manual,clean,layout,noPersist};
+    })()`);
+    assert.deepEqual(board,{chip:["chip"],focus:"board-chip-title",port:["port"],noEcho:true,unknown:"true",manual:["sync"],clean:true,layout:true,noPersist:true});
+    proof.local.push(lang+"-board-helper-offline");
     await move(prefix+"tools.html#tools-utility","document.querySelector('[data-tools-filter]')?.hidden===false");
     await evalWeb("document.querySelector('a[href=\"file-tools.html#file-capacity\"]').click();null");
     await expectWeb("location.hash==='#file-capacity' && document.querySelector('[data-file-capacity-form]')?.hidden===false",

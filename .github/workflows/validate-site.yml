@@ -49,6 +49,10 @@ jobs:
       - name: Test Android touch, Bluetooth audio and watch-workout diagnostic routes
         run: node scripts/test_diagnostics_new_problems.js
 
+      - name: Test offline board upload helper
+        run: node scripts/test_board_help.js
+      - name: Check board upload helper on narrow screens and offline
+        run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_board_help_browser.cjs
       - name: Check new board, Android and Wear OS guides from real search and offline
         run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_overnight_guides_browser.cjs
 

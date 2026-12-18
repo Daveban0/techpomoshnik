@@ -792,6 +792,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/connection-help.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/connection-help.html" />
   </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/board-help.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/board-help.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/board-help.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/board-help.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/board-help.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/board-help.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/board-help.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/board-help.html" />
+  </url>
   <!-- extended guides -->
   <url>
     <loc>https://daveban0.github.io/techpomoshnik/guide-51.html</loc>
