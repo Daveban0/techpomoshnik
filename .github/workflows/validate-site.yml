@@ -104,6 +104,7 @@ jobs:
 
       - name: Test local backup round trips and safe restore
         run: node scripts/test_privacy_backup.js
+          node scripts/test_reading_backup.js
 
       - name: Test the Android backup bridge UI
         run: node scripts/test_privacy_backup_native.js

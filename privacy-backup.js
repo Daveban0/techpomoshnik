@@ -34,6 +34,33 @@
     partial: (notes, guides, checks, apps) => `Не всё поместилось в хранилище. Добавлено: заметок — ${notes}; сохранённых инструкций — ${guides}; списков отметок — ${checks}; сохранённых приложений — ${apps}. Проверьте копию ещё раз, чтобы повторить попытку.`
   };
   const maxLength = 400000;
+  // Record only these explicitly selected local accessibility preferences.
+  const readingSpec = Object.freeze({
+    theme: ["techpomoshnik-theme", new Set(["light", "dark"])],
+    scale: ["techpomoshnik-text-size", new Set(["90", "100", "110", "120", "130"])],
+    outlines: ["techpomoshnik-stronger-outlines", new Set(["true"])]
+  });
+  const readingName = en ? {theme:"theme",scale:"reading size",outlines:"stronger outlines"}
+    : {theme:"тема",scale:"размер текста",outlines:"чёткие границы"};
+  const validReading = value => value && typeof value === "object" && !Array.isArray(value) &&
+    Object.keys(value).length > 0 && Object.entries(value).every(([key, setting]) =>
+      Object.hasOwn(readingSpec, key) && readingSpec[key][1].has(setting));
+  const readReading = () => Object.fromEntries(Object.entries(readingSpec).flatMap(([key, [storageKey, values]]) => {
+    const value = localStorage.getItem(storageKey);
+    return values.has(value) ? [[key, value]] : [];
+  }));
+  function readingPreview(items) {
+    if (!items.length) return "";
+    const names = items.map(([key]) => readingName[key]).join(", ");
+    return en ? " Reading settings to add: " + names + "."
+      : " Настройки чтения к добавлению: " + names + ".";
+  }
+  function readingResult(count) {
+    if (!count) return "";
+    return en ? " Reading settings added: " + count + ". Reopen the page to apply them."
+      : " Добавлено настроек чтения: " + count + ". Чтобы применить их, откройте страницу заново.";
+  }
+
   const savedKey = "techpomoshnik-saved-guides";
   const appsKey = "techpomoshnik-apps-shortlist-v1";
   const knownApps = new Set(["Files by Google", "VLC", "LocalSend", "KDE Connect", "Bitwarden", "Google Keep", "Microsoft PowerToys", "7-Zip", "ShareX", "Mozilla Firefox", "Google Maps", "Google Home", "Todoist", "SimpleWear", "Google Fit", "Google Keep for Wear OS", "Signal", "Google Authenticator", "Proton Drive", "Rufus"]);
@@ -65,6 +92,7 @@
   const includeChecks = panel.querySelector("[data-backup-include-checklists]");
   const includeApps = panel.querySelector("[data-backup-include-apps]");
   const includeCases = panel.querySelector("[data-backup-include-cases]");
+  const includeReading = panel.querySelector("[data-backup-include-reading]");
   const journal = window.TechPomoshnikCaseStore;
   if (!journal && includeCases) includeCases.disabled = true;
   const caseNote = (count, skipped = 0) => {
@@ -82,12 +110,14 @@
     if (raw.length < 1 || raw.length > maxLength) throw Error("length");
     const data = JSON.parse(raw.replace(/^\uFEFF/, ""));
     const keys = ["format", "version", "notes", "savedGuides"];
-    const v4 = data?.version === 4;
+    const v5 = data?.version === 5;
+    const v4 = data?.version === 4 || v5;
     const v3 = data?.version === 3 || v4;
     const v2 = data?.version === 2 || v3;
     if (v2) keys.push("checklists");
     if (v3) keys.push("savedApps");
     if (v4) keys.push("cases");
+    if (v5) keys.push("reading");
     if (!hasKeys(data, keys) ||
         data.format !== "techpomoshnik-guide-backup" || (!v2 && data.version !== 1) ||
         !Array.isArray(data.notes) || data.notes.length > GUIDE_TOTAL || !Array.isArray(data.savedGuides) || data.savedGuides.length > GUIDE_TOTAL ||
@@ -98,10 +128,12 @@
         !distinct(data.checklists))) throw Error("checklists");
     if (v3 && !validApps(data.savedApps)) throw Error("apps");
     if (v4) {
-      if (!journal) throw Error("journal unavailable");
-      journal.checkList(data.cases);
+      if (!Array.isArray(data.cases) || (!journal && (!v5 || data.cases.length))) throw Error("journal unavailable");
+      if (journal) journal.checkList(data.cases);
     }
-    return { ...data, checklists: v2 ? data.checklists : [], savedApps: v3 ? data.savedApps : [], cases: v4 ? data.cases : [] };
+    if (v5 && !validReading(data.reading)) throw Error("reading settings");
+    return { ...data, checklists: v2 ? data.checklists : [], savedApps: v3 ? data.savedApps : [],
+      cases: v4 ? data.cases : [], reading: v5 ? data.reading : {} };
   };
   const plan = data => {
     const existing = saved();
@@ -116,14 +148,16 @@
     const newCases = data.cases.filter(item => !caseIds.has(item.id));
     const cases = newCases.slice(0, Math.max(0, (journal?.LIMIT ?? 0) - oldCases.length));
     const skippedCases = newCases.length - cases.length;
-    return { existing, notes, guides, checks, apps, originalApps, oldCases, cases, skippedCases,
+    const incomingReading = Object.entries(data.reading);
+    const reading = incomingReading.filter(([key]) => localStorage.getItem(readingSpec[key][0]) === null);
+    return { existing, notes, guides, checks, apps, originalApps, oldCases, cases, skippedCases, reading,
       kept: data.cases.length - newCases.length + data.notes.length + data.savedGuides.length + data.checklists.length + data.savedApps.length
-        - notes.length - guides.length - checks.length - apps.length };
+        - notes.length - guides.length - checks.length - apps.length + incomingReading.length - reading.length };
   };
   const show = (data, current) => {
     pending = { data, fingerprint: JSON.stringify(current) };
-    preview.textContent = copy.count(current.notes.length, current.guides.length, current.checks.length, current.apps.length, current.kept) + caseNote(current.cases.length, current.skippedCases);
-    confirm.disabled = current.notes.length + current.guides.length + current.checks.length + current.apps.length + current.cases.length === 0;
+    preview.textContent = copy.count(current.notes.length, current.guides.length, current.checks.length, current.apps.length, current.kept) + caseNote(current.cases.length, current.skippedCases) + readingPreview(current.reading);
+    confirm.disabled = current.notes.length + current.guides.length + current.checks.length + current.apps.length + current.cases.length + current.reading.length === 0;
   };
   function exportText() {
       const notes = [], checklists = [];
@@ -149,6 +183,15 @@
         data.version = 4;
         data.savedApps ??= [];
         data.cases = journal.read();
+      }
+      if (includeReading?.checked) {
+        const reading = readReading();
+        if (Object.keys(reading).length) {
+          data.version = 5;
+          data.savedApps ??= [];
+          data.cases ??= [];
+          data.reading = reading;
+        }
       }
       const text = JSON.stringify(data);
       decode(text);
@@ -280,7 +323,7 @@
       return;
     }
     clear();
-    let notes = 0, guides = 0, checks = 0, apps = 0, cases = 0;
+    let notes = 0, guides = 0, checks = 0, apps = 0, cases = 0, reading = 0;
     try {
       if (current.guides.length) {
         localStorage.setItem(savedKey, JSON.stringify([...current.existing, ...current.guides]));
@@ -304,8 +347,14 @@
         journal.write([...current.oldCases, ...current.cases]);
         cases = current.cases.length;
       }
-      status.textContent = copy.success(notes, guides, checks, apps) + caseNote(cases, current.skippedCases);
-    } catch { status.textContent = copy.partial(notes, guides, checks, apps) + caseNote(cases, current.skippedCases); }
+      for (const [key, value] of current.reading) {
+        const storageKey = readingSpec[key][0];
+        if (localStorage.getItem(storageKey) !== null) continue;
+        localStorage.setItem(storageKey, value);
+        reading++;
+      }
+      status.textContent = copy.success(notes, guides, checks, apps) + caseNote(cases, current.skippedCases) + readingResult(reading);
+    } catch { status.textContent = copy.partial(notes, guides, checks, apps) + caseNote(cases, current.skippedCases) + readingResult(reading); }
   });
   panel.hidden = false;
 })();

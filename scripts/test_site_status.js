@@ -38,16 +38,16 @@ const step=()=>new Promise(setImmediate);
   const {window:w}=new JSDOM(read(locale+"about.html"),{url:"https://example.test/techpomoshnik/"+locale+"about.html",runScripts:"outside-only"});
   const d=w.document,meta=d.createElement("meta");
   meta.name="techpomoshnik-native-app";d.head.append(meta);
-  const bundle=d.createElement("meta");bundle.name="techpomoshnik-site-build";bundle.content="96";d.head.append(bundle);
+  const bundle=d.createElement("meta");bundle.name="techpomoshnik-site-build";bundle.content="97";d.head.append(bundle);
   w.TechPomoshnikAndroid={installedVersion:()=>"1.1.190"};
   w.eval(read("site-status.js"));
   assert.match(d.querySelector("[data-site-build-version]").textContent,/1\.1\.190/);
-  assert.match(d.querySelector("[data-app-site-bundle]").textContent,/96/);
+  assert.match(d.querySelector("[data-app-site-bundle]").textContent,/97/);
   assert.equal(d.querySelector("[data-site-build-check]").hidden,true);
   assert.equal(d.querySelector("[data-site-build] a").href,"https://github.com/Daveban0/techpomoshnik/releases/latest");
   assert.ok(d.querySelector("[data-site-build] a[href='#whats-new']"));
   assert.deepEqual([...d.querySelectorAll("#whats-new a")].map(e=>e.getAttribute("href")),
-    ["connection-help.html","diagnostics.html#camera-test","diagnostics.html#mic-test","guide-79.html"]);
+    ["connection-help.html","diagnostics.html#camera-test","diagnostics.html#mic-test","guide-79.html","privacy.html#guide-backup"]);
   w.close();
  }
  console.log("Site status reads bounded build metadata, never checks automatically and does not reload or touch local storage.");
