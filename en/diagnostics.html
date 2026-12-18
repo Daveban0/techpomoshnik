@@ -115,15 +115,18 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
   <dialog class="screen-check-view" aria-labelledby="screen-dialog-title">
     <button class="screen-check-reveal" data-screen-reveal type="button" hidden><span class="sr-only">Show color controls</span></button>
     <div class="screen-check-panel" data-screen-panel>
-      <h3 id="screen-dialog-title">Solid background</h3>
-      <div class="screen-check-buttons" role="group" aria-label="Background colors">
+      <h3 id="screen-dialog-title">Display sample</h3>
+      <div class="screen-check-buttons" role="group" aria-label="Colors and patterns">
         <button type="button" data-screen-color="white" aria-pressed="true">White</button>
         <button type="button" data-screen-color="black" aria-pressed="false">Black</button>
         <button type="button" data-screen-color="red" aria-pressed="false">Red</button>
         <button type="button" data-screen-color="green" aria-pressed="false">Green</button>
         <button type="button" data-screen-color="blue" aria-pressed="false">Blue</button>
         <button type="button" data-screen-color="gray" aria-pressed="false">Gray</button>
+        <button type="button" data-screen-color="grayscale" aria-pressed="false">Grayscale steps</button>
+        <button type="button" data-screen-color="near-black" aria-pressed="false">Near-black steps</button>
       </div>
+      <p data-screen-scale-help hidden>The bars help you compare neighboring shades. If they blend together, check display brightness and mode; this test alone cannot identify a fault.</p>
       <p>Hide the controls to inspect the corners. Tap or click anywhere on the background to restore them, or press Esc to close the test.</p>
       <div class="screen-check-buttons">
         <button type="button" data-screen-hide>Hide controls</button>

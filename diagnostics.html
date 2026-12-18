@@ -115,15 +115,18 @@ html[data-theme="dark"] .quick-diagnostics button:focus-visible{outline-color:#a
   <dialog class="screen-check-view" aria-labelledby="screen-dialog-title">
     <button class="screen-check-reveal" data-screen-reveal type="button" hidden><span class="sr-only">Показать панель выбора цвета</span></button>
     <div class="screen-check-panel" data-screen-panel>
-      <h3 id="screen-dialog-title">Однотонный фон</h3>
-      <div class="screen-check-buttons" role="group" aria-label="Цвета фона">
+      <h3 id="screen-dialog-title">Образец экрана</h3>
+      <div class="screen-check-buttons" role="group" aria-label="Цвета и шаблоны">
         <button type="button" data-screen-color="white" aria-pressed="true">Белый</button>
         <button type="button" data-screen-color="black" aria-pressed="false">Чёрный</button>
         <button type="button" data-screen-color="red" aria-pressed="false">Красный</button>
         <button type="button" data-screen-color="green" aria-pressed="false">Зелёный</button>
         <button type="button" data-screen-color="blue" aria-pressed="false">Синий</button>
         <button type="button" data-screen-color="gray" aria-pressed="false">Серый</button>
+        <button type="button" data-screen-color="grayscale" aria-pressed="false">Шкала серого</button>
+        <button type="button" data-screen-color="near-black" aria-pressed="false">Тёмные оттенки</button>
       </div>
+      <p data-screen-scale-help hidden>Шкалы помогают сравнить соседние оттенки. Если полосы сливаются, проверь яркость и режим экрана: одного теста недостаточно, чтобы определить неисправность.</p>
       <p>Чтобы осмотреть углы, скрой панель. Нажми в любом месте фона, чтобы вернуть её, или Esc, чтобы закрыть тест.</p>
       <div class="screen-check-buttons">
         <button type="button" data-screen-hide>Скрыть панель</button>

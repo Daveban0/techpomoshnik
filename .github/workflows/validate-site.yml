@@ -53,6 +53,9 @@ jobs:
       - name: Test diagnostic progress recovery
         run: node scripts/test_diagnostics_progress.js
 
+      - name: Test display colors and grayscale patterns
+        run: node scripts/test_screen_check.js
+
       - name: Test local touch and mouse checks
         run: node scripts/test_input_check.js
 
