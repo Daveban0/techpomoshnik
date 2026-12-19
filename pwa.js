@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 99; // synced with guide inventory
+  const GUIDE_TOTAL = 101; // synced with guide inventory
   const english = document.documentElement.lang === "en";
   const button = document.getElementById("installSite");
   const status = document.getElementById("installStatus");
@@ -192,7 +192,7 @@
   function setupSingleGuide() {
     if (embeddedWebView || !navigator.serviceWorker || typeof MessageChannel !== "function") return;
     const filename = location.pathname.split("/").pop();
-    const index = /^guide-(\d{2})\.html$/.exec(filename);
+    const index = /^guide-(\d{2}|[1-9]\d{2})\.html$/.exec(filename);
     if (!index || Number(index[1]) < 1 || Number(index[1]) > GUIDE_TOTAL) return;
     const article = document.querySelector("main article");
     if (!article || article.querySelector("[data-offline-pin]")) return;
@@ -277,7 +277,7 @@
     let paths = [];
     let busy = false;
     let request = 0;
-    const valid = /^(?:en\/)?guide-(\d{2})\.html$/;
+    const valid = /^(?:en\/)?guide-(\d{2}|[1-9]\d{2})\.html$/;
     const validFile = file => { const m = valid.exec(file); return m && Number(m[1]) >= 1 && Number(m[1]) <= GUIDE_TOTAL; };
     const manifest = document.querySelector('link[rel="manifest"]');
     if (!manifest) return;

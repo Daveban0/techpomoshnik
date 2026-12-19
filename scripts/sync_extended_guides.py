@@ -24,8 +24,8 @@ END_MARKER = "// END EXTRA GUIDES"
 def data():
     entries=json.loads((ROOT/"scripts/extra_guides.json").read_text())
     ids=[entry["id"] for entry in entries]
-    if ids!=list(range(51,51+len(ids))) or max(ids,default=50)>99:
-        raise ValueError("Extended guide IDs must be consecutive between 51 and 99")
+    if ids!=list(range(51,51+len(ids))) or max(ids,default=50)>999:
+        raise ValueError("Extended guide IDs must be consecutive between 51 and 999")
     return entries
 
 def text(name):

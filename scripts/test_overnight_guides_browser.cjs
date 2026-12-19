@@ -44,10 +44,10 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
       await p.waitForFunction(()=>navigator.serviceWorker.controller,{timeout:45000});
 
       const queries=lang==="ru" ?
-        ["Cannot configure port COM3","ESP32 instead of ESP32-S2 wrong chip argument","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью","на андроид не отправляются смс","как проверить износ батареи ноутбука windows","раздача интернета android подключено но нет интернета", "черный экран windows после входа курсор", "часы wear os не работает диктовка", "приложение андроид не видит фото"] :
-        ["esptool cannot configure port COM3","This chip is ESP32, not ESP32-S2","android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night","android wont send sms","windows laptop battery health","android hotspot connected no internet", "windows black screen with cursor after login", "wear os watch microphone not working", "android app cant see photos"];
+        ["Cannot configure port COM3","ESP32 instead of ESP32-S2 wrong chip argument","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью","на андроид не отправляются смс","как проверить износ батареи ноутбука windows","раздача интернета android подключено но нет интернета", "черный экран windows после входа курсор", "часы wear os не работает диктовка", "приложение андроид не видит фото","в windows сбивается время", "не появляется клавиатура gboard на андроид"] :
+        ["esptool cannot configure port COM3","This chip is ESP32, not ESP32-S2","android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night","android wont send sms","windows laptop battery health","android hotspot connected no internet", "windows black screen with cursor after login", "wear os watch microphone not working", "android app cant see photos","windows wrong time after shutdown", "android gboard keyboard wont appear"];
       const list=await p.$$eval("#new-guides li a",es=>es.map(e=>e.getAttribute("href")));
-      assert.deepEqual(list,["guide-99.html","guide-98.html","guide-97.html","guide-96.html"]);
+      assert.deepEqual(list,["guide-101.html","guide-100.html","guide-99.html","guide-98.html"]);
       for(const [index,query] of queries.entries()){
         await go(p,home);
         const input="#searchForm input";
@@ -151,7 +151,7 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
       assert.equal(accessible?.role?.value,"link","Static guide has a visible link role in the accessibility tree");
       assert.ok(accessible.name?.value.includes(heading),accessible.name?.value);
       assert.match(accessible.name?.value,lang==="en"?/^Read →/:/^Читать →/);
-      assert.equal(await staticPage.$$eval('#grid article a',els=>new Set(els.map(a=>a.href)).size),99);
+      assert.equal(await staticPage.$$eval('#grid article a',els=>new Set(els.map(a=>a.href)).size),101);
       assert.deepEqual(errors,[]);
       console.log(lang,width,theme,queries.length+" accurate guide results, exact links, no overflow, offline after first view");
       await ctx.close();

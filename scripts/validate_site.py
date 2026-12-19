@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE_TOTAL = max(int(p.stem[-2:]) for p in ROOT.glob("guide-[0-9][0-9].html"))
+GUIDE_TOTAL = max(int(p.stem.removeprefix("guide-")) for p in ROOT.glob("guide-*.html") if re.fullmatch(r"guide-(?:[0-9]{2}|[1-9][0-9]{2})",p.stem))
 BASE_URL = "https://daveban0.github.io/techpomoshnik/"
 SITE_HOST = "daveban0.github.io"
 BASE_PATH = "/techpomoshnik/"

@@ -185,7 +185,11 @@ const guideIntents=[
  ["98", [/wear os|(?:^| )час(?:ы|ах|ов)(?: |$)/u,/микрофон|диктов[а-я]*|голос[а-я]* ввод|помощник не слыш[а-я]*/u],
         [/\b(?:wear os|watch|smartwatch)\b/u,/\b(?:microphone|voice typing|dictation|assistant cannot hear|assistant cant hear)\b/u],76],
  ["99", [/андроид|android|прилож[а-я]*/u,/фото[а-я]*|галере[а-я]*|сним[а-я]*/u,/не вид[а-я]*|не показыва[а-я]*|доступ[а-я]*|только выбран[а-я]*/u],
-        [/\b(?:android|app)\b/u,/\b(?:photos|photo library|gallery|pictures)\b/u,/\b(?:cant see|cannot see|doesnt see|not showing|access|selected|missing)\b/u],75]
+        [/\b(?:android|app)\b/u,/\b(?:photos|photo library|gallery|pictures)\b/u,/\b(?:cant see|cannot see|doesnt see|not showing|access|selected|missing)\b/u],75],
+ ["100", [/windows|винд[а-я]*|ноут[а-я]*|пк/u,/сбива[а-я]* (?:время|дат[а-я]*)|неверн[а-я]* (?:время|дат[а-я]*)|часов[а-я]* пояс/u],
+         [/\b(?:windows|pc|laptop)\b/u,/\b(?:wrong time|wrong date|time zone|clock resets?|clock is wrong|date resets?)\b/u],75],
+ ["101", [/gboard|андроид|android|телефон[а-я]*/u,/клавиатур[а-я]*/u,/не появ[а-я]*|не открыв[а-я]*|пропал[а-я]*|не показыва[а-я]*/u],
+         [/\b(?:gboard|android|phone)\b/u,/\b(?:keyboard|gboard)\b/u,/\b(?:missing|disappears?|wont appear|doesnt appear|not showing|gone)\b/u],76]
 ];
 function contextualGuideWeights(query,language){
  const slot=language==="en"?1:0, weights=new Map();

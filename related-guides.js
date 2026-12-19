@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const match = window.location.pathname.match(/guide-(\d{2})\.html$/i);
+  const match = window.location.pathname.match(/guide-(\d{2}|[1-9]\d{2})\.html$/i);
   if (!match) return;
   // Ensure every guide page uses the site's browser-tab icon.
   if (!document.querySelector('link[rel~="icon"]')) {
@@ -930,7 +930,9 @@
     96:[14,77,56],
     97:[52,88,91],
     98:[79,86,8],
-    99:[21,22,68]
+    99:[21,22,68],
+    100:[36,70,93],
+    101:[11,38,61]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -946,6 +948,8 @@
       8: ["Часы не получают уведомления", "Проверь соединение с телефоном, разрешения приложения-компаньона и настройки уведомлений."],
       9: ["Часы не подключаются к телефону", "Проверь Bluetooth, заряд, расстояние и официальное приложение часов."],
       10: ["Как проверить подозрительное приложение", "Проверь источник установки, разработчика, отзывы и запрашиваемые разрешения."],
+      100: ["Сбиваются дата, время или часовой пояс в Windows", "Отличи неверный часовой пояс от сбоя синхронизации и сброса часов после выключения."],
+      101: ["На Android не появляется экранная клавиатура Gboard", "Восстанови ввод без сброса телефона и не перепутай ошибку одного приложения с общей."],
       11: ["Приложение постоянно закрывается", "Проверь обновления, свободное место, кэш и совместимость приложения."],
       12: ["Камера не запускается", "Проверь разрешения и не занято ли приложение камеры другим приложением."],
       13: ["Микрофон не работает в приложении", "Проверь системное разрешение и настройки самого приложения."],
@@ -1047,6 +1051,8 @@
       8: ["Smartwatch notifications are missing", "Check the phone connection, companion-app permissions and notification settings."],
       9: ["Smartwatch will not pair with a phone", "Check Bluetooth, battery, distance and the watch maker's official companion app."],
       10: ["How to spot a suspicious app", "Review the installation source, developer, reviews and requested permissions."],
+      100: ["Windows shows the wrong time, date or time zone", "Distinguish a wrong time zone from failed syncing and a clock that resets after shutdown."],
+      101: ["Gboard or the on-screen keyboard does not appear on Android", "Recover typing without resetting the phone and separate one app’s failure from a system-wide one."],
       11: ["Apps keep crashing on Android", "Check updates, available storage, cache and app compatibility."],
       12: ["Fix an Android camera that will not open", "Check camera permissions and whether another app may be using the camera."],
       13: ["Fix microphone access in an Android app", "Check the app's microphone permission and its own audio settings."],

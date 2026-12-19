@@ -165,7 +165,7 @@ for(const locale of ["","en/"]){
  const grid=doc.getElementById("grid"),pager=doc.querySelector("[data-guide-pager]");
  const more=pager.querySelector("button"),status=pager.querySelector("[role=status]");
  const visible=()=>[...grid.querySelectorAll("a")].map(link=>link.getAttribute("href"));
- const inventory=readdirSync(path.join(root,locale)).filter(file=>/^guide-\d{2}\.html$/.test(file)).length;
+ const inventory=readdirSync(path.join(root,locale)).filter(file=>/^guide-(?:\d{2}|[1-9]\d{2})\.html$/.test(file)).length;
  assert.equal(visible().length,12,"The first batch stays compact");
  assert.equal(pager.hidden,false);
  assert.match(status.textContent,new RegExp(`12.*${inventory}`));

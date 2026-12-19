@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 99; // synced with guide inventory
+  const GUIDE_TOTAL = 101; // synced with guide inventory
   const controls = document.querySelector("[data-privacy-controls]");
   if (!controls) return;
   const form = controls.querySelector("form");
@@ -11,7 +11,7 @@
   const scopes = {
     history: /^techpomoshnik-recent-guides$/,
     saved: /^techpomoshnik-(?:saved-guides|apps-shortlist-v1)$/,
-    work: { test(key) { const m = /^techpomoshnik-guide-(?:notes|progress)-([1-9][0-9]?)$/.exec(key); return Boolean(m && Number(m[1]) <= GUIDE_TOTAL); } },
+    work: { test(key) { const m = /^techpomoshnik-guide-(?:notes|progress)-([1-9][0-9]{0,2})$/.exec(key); return Boolean(m && Number(m[1]) <= GUIDE_TOTAL); } },
     settings: /^techpomoshnik-(?:theme|text-size)$/,
     cases: /^techpomoshnik-cases-v1$/,
     preparation: /^techpomoshnik-prep-v1$/

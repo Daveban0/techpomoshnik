@@ -4528,5 +4528,185 @@
       ],
       "safe": "Do not clear Gallery data or give unfamiliar apps full library access. Do not use personal documents when testing."
     }
+  },
+  {
+    "id": 100,
+    "platform": "windows",
+    "icon": "🕒",
+    "source": "https://support.microsoft.com/en-us/windows/experience/personalization/set-time-date-and-time-zone-settings-in-windows",
+    "related": [
+      36,
+      70,
+      93
+    ],
+    "diagnostic": "guide-36.html",
+    "ru": {
+      "title": "Сбиваются дата, время или часовой пояс в Windows",
+      "description": "Отличи неверный часовой пояс от сбоя синхронизации и сброса часов после выключения.",
+      "intro": "Сравни дату и минуты с исправным телефоном. Если разница ровно несколько часов, чаще дело в часовом поясе; если неверна дата или постепенно уходят минуты, проверь синхронизацию.",
+      "version": "Для личного ПК с Windows 11.",
+      "steps": [
+        [
+          "Проверь часовой пояс отдельно от времени",
+          "Открой Пуск → Параметры → Время и язык → Дата и время. Выбери часовой пояс текущего города, если автоматическое определение выбирает не то. Не компенсируй неверный пояс ручным сдвигом часов."
+        ],
+        [
+          "Проверь синхронизацию",
+          "Проверь подключение к интернету и включи автоматическую установку времени. Если есть кнопка «Синхронизировать сейчас», попробуй её один раз. На рабочем компьютере настройки могут задаваться администратором."
+        ],
+        [
+          "Сравни после двух обычных запусков",
+          "Запиши отклонение после обычной перезагрузки и после штатного выключения. Если после выключения дата снова уходит далеко назад, а после синхронизации исправляется, сообщи этот сценарий производителю или сервису."
+        ],
+        [
+          "Повтори действие, которое раньше не работало",
+          "После исправления часов перепроверь сайт или приложение. Неверное время может мешать обычным HTTPS-подключениям. Если предупреждение о сертификате осталось, не игнорируй его."
+        ]
+      ],
+      "checks": [
+        [
+          "Ошибка ровно на час",
+          "Сравни выбранный часовой пояс и переход на летнее время, если он предусмотрен в твоём регионе."
+        ],
+        [
+          "Время верное, но формат неудобный",
+          "Формат 12/24 часа и вид даты меняются отдельно в региональных параметрах."
+        ],
+        [
+          "Синхронизация недоступна на служебном устройстве",
+          "Проверь, управляет ли параметром организация, и обратись к администратору."
+        ]
+      ],
+      "safe": "Не отключай проверку сертификатов, не меняй серверы времени на случайные и не разбирай устройство ради первой проверки."
+    },
+    "en": {
+      "title": "Windows shows the wrong time, date or time zone",
+      "description": "Distinguish a wrong time zone from failed syncing and a clock that resets after shutdown.",
+      "intro": "Compare the date and minutes with a trusted phone. A clean whole-hour difference often points to the time zone; a wrong date or drifting minutes calls for a sync check.",
+      "version": "Settings can vary. This guide is for your own Windows 11 PC.",
+      "steps": [
+        [
+          "Check the time zone independently",
+          "Open Start → Settings → Time & language → Date & time. If automatic detection picks the wrong zone, select the correct one. Do not compensate for a wrong zone by manually changing the clock."
+        ],
+        [
+          "Check synchronization",
+          "Confirm internet access and turn on automatic time. Try Sync now once if the option is available. IT may manage these settings on a work device."
+        ],
+        [
+          "Compare two normal starts",
+          "Note the difference after a normal restart and a later normal shutdown and startup. If the date repeatedly jumps back after shutdown and syncing fixes it, describe that pattern to the manufacturer or repair provider."
+        ],
+        [
+          "Repeat the task that was failing",
+          "After correcting the clock, retry the relevant site or app. A wrong clock can interfere with ordinary HTTPS connections. Do not dismiss a certificate warning that remains."
+        ]
+      ],
+      "checks": [
+        [
+          "It is exactly one hour off",
+          "Check the selected zone and daylight-saving setting where applicable."
+        ],
+        [
+          "The time is right but the display format is not",
+          "Regional settings control the date layout and 12/24-hour formatting separately."
+        ],
+        [
+          "Sync is unavailable on a work device",
+          "Check whether it is managed and ask IT rather than overriding organizational settings."
+        ]
+      ],
+      "safe": "Do not disable certificate checks or switch to random time servers. Do not open the computer as a first step."
+    }
+  },
+  {
+    "id": 101,
+    "platform": "android",
+    "icon": "⌨️",
+    "source": "https://support.google.com/gboard/answer/9058584",
+    "related": [
+      11,
+      38,
+      61
+    ],
+    "diagnostic": "guide-38.html",
+    "ru": {
+      "title": "На Android не появляется экранная клавиатура Gboard",
+      "description": "Восстанови ввод без сброса телефона и не перепутай ошибку одного приложения с общей.",
+      "intro": "Сначала открой обычное текстовое поле в двух разных приложениях. Проверяй на коротком бессмысленном тексте, не на пароле.",
+      "version": "Для своего телефона с Android и Gboard.",
+      "steps": [
+        [
+          "Проверь масштаб проблемы",
+          "Попробуй открыть клавиатуру в поиске настроек и в другом приложении. Если клавиатура не появляется только в одном приложении, начни с его закрытия и повторного запуска."
+        ],
+        [
+          "Отсоедини внешнюю клавиатуру",
+          "Если к телефону подключена Bluetooth-клавиатура или чехол с клавиатурой, отключи её на время. На некоторых устройствах экранная клавиатура скрыта, когда включён внешний ввод."
+        ],
+        [
+          "Проверь выбранный способ ввода",
+          "Найди в настройках «Экранная клавиатура» или «Способ ввода». Убедись, что Gboard включена и выбрана. Если доступна другая уже установленная доверенная клавиатура, можно временно переключиться на неё."
+        ],
+        [
+          "Обнови и перезапусти штатно",
+          "Открой страницу Gboard в Google Play, если она доступна, и проверь обновление. Перезапусти телефон обычным способом. Если проблема сохранилась, запиши версию Android, Gboard и список приложений, где сбой повторяется."
+        ]
+      ],
+      "checks": [
+        [
+          "На экране входа ввод работает",
+          "Проблема может касаться отдельных приложений, а не всего телефона."
+        ],
+        [
+          "Gboard пропала из списка после обновления",
+          "Проверь, включена ли она снова в списке экранных клавиатур, как рекомендует справка Google."
+        ],
+        [
+          "Клавиши есть, но символы не те",
+          "Открой выбор языка или раскладки. Это другой симптом, чем исчезновение клавиатуры."
+        ]
+      ],
+      "safe": "Не удаляй единственный доступный способ ввода и не очищай все данные клавиатуры без необходимости. Не ставь клавиатуру с незнакомого сайта."
+    },
+    "en": {
+      "title": "Gboard or the on-screen keyboard does not appear on Android",
+      "description": "Recover typing without resetting the phone and separate one app’s failure from a system-wide one.",
+      "intro": "First try an ordinary text field in two different apps. Enter a short test phrase, not your password.",
+      "version": "Settings can vary. For your own Android phone using Gboard.",
+      "steps": [
+        [
+          "Find how widespread the issue is",
+          "Try opening the keyboard in Settings search and one other app. If only one app is affected, close and reopen that app first."
+        ],
+        [
+          "Disconnect a physical keyboard temporarily",
+          "Disconnect a Bluetooth keyboard or keyboard case to compare. Some devices hide the on-screen keyboard when a physical one is connected."
+        ],
+        [
+          "Check the selected input method",
+          "Look for On-screen keyboard or Input method in Settings. Confirm that Gboard is enabled and selected. If you already have another trusted keyboard installed, switch to it temporarily if needed."
+        ],
+        [
+          "Update and restart normally",
+          "Check the official Gboard listing in Google Play for an update if available. Restart the phone normally. If the problem persists, record the Android and Gboard versions and which apps are affected."
+        ]
+      ],
+      "checks": [
+        [
+          "Typing works at sign-in",
+          "The issue may be specific to certain apps rather than the whole phone."
+        ],
+        [
+          "Gboard disappeared after an update",
+          "Check whether it is enabled in the on-screen keyboard list again, as described in Google’s help."
+        ],
+        [
+          "Keys are visible but type the wrong characters",
+          "Check the selected language or layout. That is a different symptom from a missing keyboard."
+        ]
+      ],
+      "safe": "Do not remove your only working keyboard or clear all keyboard data as a first step. Do not install an unknown keyboard."
+    }
   }
 ]

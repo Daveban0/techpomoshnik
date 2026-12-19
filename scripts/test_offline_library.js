@@ -202,7 +202,7 @@ async function exerciseWorker(failingPath = "") {
   assert.equal(picks.files.length,0,"Device and starter packs are not individually pinned");
   assert.equal(picks.packed.length,new Set(picks.packed).size,"Pack scope overlaps appear only once");
   for(const path of ["en/guide-89.html","guide-87.html","en/guide-86.html"])assert.ok(picks.packed.includes(path));
-  assert.equal(picks.packed.some(path=>! /^(?:en\/)?guide-\d{2}\.html$/.test(path)),false);
+  assert.equal(picks.packed.some(path=>! /^(?:en\/)?guide-(?:\d{2}|[1-9]\d{2})\.html$/.test(path)),false);
   device.setOffline(true);
   for(const [path,pack] of [["en/guide-89.html","windows-en"],["guide-87.html","android-ru"],["en/guide-86.html","watches-en"]]){
     assert.equal((await device.navigate(path)).status,200,pack);

@@ -93,7 +93,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #1d4e
 <noscript><p lang="en"><a href="/techpomoshnik/en/">English homepage</a> · <a href="/techpomoshnik/en/#topics">All guides</a> · <a href="/techpomoshnik/en/diagnostics.html">Diagnostics</a></p></noscript>
 </main>
 <script>
-const GUIDE_TOTAL = 99; // synced with guide inventory
+const GUIDE_TOTAL = 101; // synced with guide inventory
 (() => {
   "use strict";
   const base = "/techpomoshnik/";
@@ -112,7 +112,7 @@ const GUIDE_TOTAL = 99; // synced with guide inventory
 
   // Read only a guide-shaped basename. Never copy user path characters into a link.
   const basename = scopedPath.split("/").filter(Boolean).pop() || "";
-  const match = /^guide[-_]?(\d{1,2})(?:\.html?)?$/i.exec(basename);
+  const match = /^guide[-_]?(\d{1,2}|[1-9]\d{2})(?:\.html?)?$/i.exec(basename);
   const number = match ? Number(match[1]) : 0;
   if (Number.isInteger(number) && number >= 1 && number <= GUIDE_TOTAL) {
     const id = String(number).padStart(2, "0");

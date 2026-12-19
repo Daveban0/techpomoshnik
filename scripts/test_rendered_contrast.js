@@ -157,7 +157,7 @@ async function auditPage(page, url, name, platform, mobile) {
         assert.fail("Back must restore focus to the selected answer: "+JSON.stringify(state));
       });
   }
-  if (mobile && /^guide-\d{2}\.html$/.test(name)) {
+  if (mobile && /^guide-(?:\d{2}|[1-9]\d{2})\.html$/.test(name)) {
     const view=await page.evaluate(()=>{
       const heading=document.querySelector("main article h1");
       const steps=document.querySelector("main article .guide-step-progress");

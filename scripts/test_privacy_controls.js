@@ -22,9 +22,9 @@ for (const locale of ["", "en/"]) {
   const fill = (storage, keys) => keys.forEach(key => storage.setItem(key, value));
   const history = "techpomoshnik-recent-guides";
   const saved = ["techpomoshnik-saved-guides","techpomoshnik-apps-shortlist-v1"];
-  const work = ["techpomoshnik-guide-notes-1", "techpomoshnik-guide-notes-50", "techpomoshnik-guide-progress-18"];
+  const work = ["techpomoshnik-guide-notes-1", "techpomoshnik-guide-notes-50", "techpomoshnik-guide-progress-18","techpomoshnik-guide-notes-100","techpomoshnik-guide-progress-101"];
   const settings = ["techpomoshnik-theme","techpomoshnik-text-size"];
-  const unrelated = ["sibling-site-key", "techpomoshnik-not-a-known-key", "techpomoshnik-guide-notes-500"];
+  const unrelated = ["sibling-site-key", "techpomoshnik-not-a-known-key", "techpomoshnik-guide-notes-500","techpomoshnik-guide-notes-003"];
   const diag = ["techpomoshnik-diagnostics-v1-ru", "techpomoshnik-diagnostics-v1-en"];
   const caseKey="techpomoshnik-cases-v1", draftKey="techpomoshnik-case-draft-v1";
   fill(local,[history,...saved,...work,...settings,caseKey,...unrelated]);

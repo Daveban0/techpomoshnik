@@ -24,7 +24,7 @@ def read_cards(path: Path, russian: bool) -> list[dict]:
         catalog = source.split("const items=", 1)[1]
         cards, _ = json.JSONDecoder().raw_decode(catalog)
     links = [card["url"] for card in cards]
-    if set(links) != {p.name for p in path.parent.glob("guide-[0-9][0-9].html")} or len(set(links)) != len(links):
+    if set(links) != {p.name for p in path.parent.glob("guide-*.html") if re.fullmatch(r"guide-(?:[0-9]{2}|[1-9][0-9]{2})",p.stem)} or len(set(links)) != len(links):
         raise SystemExit(f"{path.name}: catalog does not match the guide files")
 
     return cards
@@ -34,18 +34,20 @@ def update(path: Path, russian: bool) -> None:
     source = path.read_text(encoding="utf-8")
     cards = read_cards(path, russian)
     category_class = "category" if russian else "cat"
-    link_class = ' class="open"' if russian else ""
+    link_class = ' class=open' if russian else ""
     label = "Читать" if russian else "Read"
     markup = []
     for card in cards:
         c = {key: html.escape(card[key]) for key in ("cat", "icon", "title", "desc", "url")}
-        gid = f'g{card["url"][6:8]}'
-        # Refer to the visible heading instead of repeating every full title
-        # inside an aria-label in the static homepage's 80+ cards.
+        gid = f'g{card["url"][6:-5]}'
+        # These constant classes, IDs and checked guide paths have only token
+        # characters. Keep attributes with multiple values quoted.
+        if not re.fullmatch(r"guide-(?:[0-9]{2}|[1-9][0-9]{2})[.]html",c["url"]):
+            raise SystemExit("Unexpected guide filename")
         markup.append(
-            f'<article class="card"><div class="icon" aria-hidden="true">{c["icon"]}</div>'
-            f'<div class="{category_class}">{c["cat"]}</div><h3 id="{gid}">{c["title"]}</h3>'
-            f'<p>{c["desc"]}</p><a{link_class} href="{c["url"]}" id="r{gid}" '
+            f'<article class=card><div class=icon aria-hidden=true>{c["icon"]}</div>'
+            f'<div class={category_class}>{c["cat"]}</div><h3 id={gid}>{c["title"]}</h3>'
+            f'<p>{c["desc"]}</p><a{link_class} href={c["url"]} id=r{gid} '
             f'aria-labelledby="r{gid} {gid}">{label} →</a></article>'
         )
     updated, count = GRID.subn(lambda m: m[1] + "\n" + "\n".join(markup) + "\n " + m[2], source)
@@ -64,7 +66,7 @@ def update_related_previews() -> None:
     for language, home in (("ru", ROOT / "index.html"), ("en", ROOT / "en" / "index.html")):
         cards = read_cards(home, russian=language == "ru")
         catalogs[language] = {
-            int(card["url"][6:8]): [card["title"], card["desc"]]
+            int(card["url"][6:-5]): [card["title"], card["desc"]]
             for card in sorted(cards, key=lambda card: card["url"])
         }
     lines = ["  const relatedPreviews = {"]
