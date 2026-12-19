@@ -173,7 +173,11 @@ const guideIntents=[
  ["92", [/влаг[а-я]*|жидкост[а-я]*|мусор[а-я]*|знач[а-я]* капл[а-я]*/u, /usb|заряд[а-я]*|разъем[а-я]*|порт|телефон|самсунг|пиксел/u],
         [/\b(?:liquid|moisture|debris|water drop|unplug charger)\b/u, /\b(?:usb|charging|charger|port|android|phone|galaxy|pixel)\b/u],70],
  ["93", [/windows|винд|пк|ноут[а-я]*|компьютер[а-я]*|powercfg/u,/выходит из сна|просыпа[а-я]*|пробужда[а-я]*|пробужден[а-я]*|lastwake|waketimers/u,/^(?!.*(?:не просыпа|не пробужда|не выходит из сна)).*$/u],
-        [/\b(?:windows|pc|computer|laptop|powercfg)\b/u,/\b(?:wakes? (?:up |from sleep )?(?:on its own|by itself|unexpectedly)|wakes? (?:up )?from sleep|lastwake|waketimers)\b/u,/^(?!.*\b(?:wont|doesnt|cant|cannot|will not) wake\b).*$/u],70]
+        [/\b(?:windows|pc|computer|laptop|powercfg)\b/u,/\b(?:wakes? (?:up |from sleep )?(?:on its own|by itself|unexpectedly)|wakes? (?:up )?from sleep|lastwake|waketimers)\b/u,/^(?!.*\b(?:wont|doesnt|cant|cannot|will not) wake\b).*$/u],70],
+ ["94", [/\b(?:sms|rcs)\b|смс|ркс/u,/не (?:отправ[а-я]*|приход[а-я]*|достав[а-я]*|работа[а-я]*)|завис[а-я]*|не уда[а-я]*|ошибк[а-я]*/u,/^(?!.*(?:мошенн|фишинг|подозрит|подтвержд|вход в аккаунт|код входа|проверочн)).*$/u],
+        [/\b(?:sms|rcs)\b/u,/\b(?:wont|doesnt|not|cannot|cant|stuck|failed|failure|fails|pending)\b/u,/^(?!.*\b(?:scam|phishing|suspicious|login|verification code|2fa)\b).*$/u],71],
+ ["95", [/batteryreport|износ[а-я]* (?:батар[а-я]*|аккумулятор[а-я]*)|емкост[а-я]* (?:батар[а-я]*|аккумулятор[а-я]*)|отчет[а-я]* о батар[а-я]*/u,/batteryreport|windows|винд|ноут[а-я]*|powercfg/u,/^(?!.*(?:андроид|android|айфон|iphone)).*$/u],
+        [/\b(?:batteryreport|battery health|battery wear|battery report|battery capacity|full charge capacity)\b/u,/\b(?:batteryreport|windows|laptop|powercfg)\b/u,/^(?!.*\b(?:android|iphone|macbook)\b).*$/u],71]
 ];
 function contextualGuideWeights(query,language){
  const slot=language==="en"?1:0, weights=new Map();

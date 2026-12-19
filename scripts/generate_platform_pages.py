@@ -28,7 +28,7 @@ CATALOGS = {
         ],
         "groups": [
             ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,77,14,80,20,24,16,51]),
-            ("Приложения и уведомления", "Apps and notifications", [1,15,11,12,13,21,17,55,58,61]),
+            ("Приложения и уведомления", "Apps and notifications", [1,15,94,11,12,13,21,17,55,58,61]),
             ("Экран телефона", "Phone display", [71,74,85]),
             ("Включение и перезапуски", "Startup and restarts", [87,63]),
             ("Батарея, память и обновления", "Battery, storage and updates", [92,2,4,22,25,23,67,68]),
@@ -55,7 +55,7 @@ CATALOGS = {
             ("board-help.html", "Разобрать ошибку платы", "Identify a board upload error")
         ],
         "groups": [
-            ("Скорость, место и обновления", "Speed, storage and updates", [5,18,81,34,7,33]),
+            ("Скорость, место и обновления", "Speed, storage and updates", [5,18,95,81,34,7,33]),
             ("Звук, печать и подключение", "Sound, printing and connectivity", [6,19,20,36,38,52,55,56,57,78,62,64,66,69]),
             ("Экран и спящий режим", "Display and sleep", [72,75,91,93]),
             ("Запуск и восстановление", "Startup and recovery", [88,89]),

@@ -44,10 +44,10 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
       await p.waitForFunction(()=>navigator.serviceWorker.controller,{timeout:45000});
 
       const queries=lang==="ru" ?
-        ["Cannot configure port COM3","ESP32 instead of ESP32-S2 wrong chip argument","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью"] :
-        ["esptool cannot configure port COM3","This chip is ESP32, not ESP32-S2","android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night"];
+        ["Cannot configure port COM3","ESP32 instead of ESP32-S2 wrong chip argument","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью","на андроид не отправляются смс","как проверить износ батареи ноутбука windows"] :
+        ["esptool cannot configure port COM3","This chip is ESP32, not ESP32-S2","android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night","android wont send sms","windows laptop battery health"];
       const list=await p.$$eval("#new-guides li a",es=>es.map(e=>e.getAttribute("href")));
-      assert.deepEqual(list,["guide-93.html","guide-92.html","guide-91.html","guide-90.html"]);
+      assert.deepEqual(list,["guide-95.html","guide-94.html","guide-93.html","guide-92.html"]);
       for(const [index,query] of queries.entries()){
         await go(p,home);
         const input="#searchForm input";
@@ -56,7 +56,12 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
         await p.waitForSelector(link,{visible:true});
         assert.equal(await p.$eval(link,a=>a.getAttribute("href")),file,query);
         await p.$eval(link,a=>a.scrollIntoView({block:"center",behavior:"instant"}));
-        await Promise.all([p.waitForNavigation({waitUntil:"load"}),p.click(link)]);
+        // Use a real keyboard activation after moving the result into view.
+        // A click at its old coordinates can miss as virtualized cards reflow.
+        await p.focus(link);
+        assert.equal(await p.$eval(link,a=>document.activeElement===a),true,query);
+        try { await Promise.all([p.waitForNavigation({waitUntil:"load"}),p.keyboard.press("Enter")]); }
+        catch(error) { throw Error(`Could not open the visible result for ${query} at ${width}px`,{cause:error}); }
         assert.equal(new URL(p.url()).pathname,new URL(home+file).pathname);
         const view=await p.evaluate(()=>({
           lang:document.documentElement.lang,theme:document.documentElement.dataset.theme,
@@ -116,9 +121,9 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
       assert.equal(accessible?.role?.value,"link","Static guide has a visible link role in the accessibility tree");
       assert.ok(accessible.name?.value.includes(heading),accessible.name?.value);
       assert.match(accessible.name?.value,lang==="en"?/^Read step-by-step/:/^Читать инструкцию/);
-      assert.equal(await staticPage.$$eval('#grid article a',els=>new Set(els.map(a=>a.href)).size),93);
+      assert.equal(await staticPage.$$eval('#grid article a',els=>new Set(els.map(a=>a.href)).size),95);
       assert.deepEqual(errors,[]);
-      console.log(lang,width,theme,"eleven accurate guide results, exact links, no overflow, offline after first view");
+      console.log(lang,width,theme,"thirteen accurate guide results, exact links, no overflow, offline after first view");
       await ctx.close();
     }
   }finally{

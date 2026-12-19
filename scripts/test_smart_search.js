@@ -174,3 +174,14 @@ for (const [locale,cat,queries] of [
  for (const [i,query] of queries.entries()) assert.equal(rank(cat,query,"",locale)[0]?.url,`guide-${92+i}.html`);
 }
 console.log("Search prioritizes USB-C moisture and unsolicited Windows wakes.");
+
+for (const [locale,cat,queries] of [
+ ["ru",ruCatalog,['на андроид не отправляются смс', 'как проверить износ батареи ноутбука windows', 'rcs зависла отправка']],
+ ["en",homepageGuides,['android wont send sms', 'windows laptop battery health', 'RCS message stuck pending']]
+]) {
+ for (const [i,query] of queries.entries()) assert.equal(rank(cat,query,"",locale)[0]?.url,`guide-${[94,95,94][i]}.html`);
+}
+assert.equal(rank(homepageGuides,"batteryreport","All","en")[0]?.url,"guide-95.html");
+assert.notEqual(rank(ruCatalog,"не приходит смс код подтверждения","Все","ru")[0]?.url,"guide-94.html");
+assert.notEqual(rank(homepageGuides,"android battery health","All","en")[0]?.url,"guide-95.html");
+console.log("Search identifies SMS/RCS delivery and Windows capacity checks without hijacking verification codes or Android battery searches.");

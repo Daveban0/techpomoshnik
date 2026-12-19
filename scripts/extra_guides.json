@@ -3980,5 +3980,192 @@
       "safe": "Do not disable all wake timers or updates or change BIOS settings blindly. Change one reversible setting at a time."
     },
     "diagnostic": "windows-guides.html"
+  },
+  {
+    "id": 94,
+    "platform": "android",
+    "icon": "💬",
+    "source": "https://support.google.com/messages/answer/9077245",
+    "related": [
+      14,
+      21,
+      48
+    ],
+    "diagnostic": "connection-help.html#mobile",
+    "ru": {
+      "title": "На Android не отправляются SMS или зависают RCS-сообщения",
+      "description": "Отличи отказ обычных SMS от проблемы RCS и не потеряй переписку при проверке.",
+      "intro": "Сначала проверь, не отправляется ли простое сообщение одному человеку или сбой касается всех. SMS и интернет-чат RCS могут вести себя по-разному, даже в одном приложении.",
+      "version": "Для Google Сообщений и обычных SMS на своём телефоне. Названия меню и доступность RCS зависят от телефона и оператора.",
+      "steps": [
+        [
+          "Сделай один контрольный тест",
+          "Попробуй отправить знакомому короткий текст без вложений в обычном SMS, если приложение явно предлагает такой способ. Не проверяй на коротких платных номерах и не рассылай много повторов. Сравни, можно ли сделать обычный звонок с этой SIM."
+        ],
+        [
+          "Если обычные SMS не работают, проверь линию",
+          "Проверь сигнал и авиарежим, активность SIM и условия тарифа. На телефоне с двумя SIM проверь, с какой линии отправляется сообщение. Убедись, что нужное приложение выбрано по умолчанию для SMS. Если и связь, и обычные SMS не работают, сначала уточни возможный сбой у оператора."
+        ],
+        [
+          "Если SMS проходят, а RCS нет, проверь интернет и статус",
+          "Открой известную страницу в браузере. В Google Сообщениях открой настройки RCS и посмотри состояние подключения нужного номера. Сохрани точный текст ошибки. Если написано, что оператор не поддерживает RCS, переустановка приложения не добавит поддержку."
+        ],
+        [
+          "Проверь масштаб сбоя",
+          "Если проблема только с одним человеком, сначала проверь номер, код страны и блокировки. Если она началась после переноса номера или перехода с iPhone, опиши это оператору; для старой привязки iMessage используй официальную помощь Apple. Не удаляй переписку ради диагностики."
+        ]
+      ],
+      "checks": [
+        [
+          "Текст уходит, а фото или группа нет",
+          "Это может быть другая служба: MMS, групповые настройки или RCS. Сначала сравни ровно один простой текст без файлов."
+        ],
+        [
+          "RCS не подтверждает номер",
+          "Проверь, работает ли входящее SMS на нужной SIM, и следуй подсказке приложения. Не делись проверочными кодами с другими людьми."
+        ],
+        [
+          "SMS нужно отправить сегодня",
+          "Если приложение предлагает отправку как SMS, проверь получателя и тариф. SMS через оператора не равно защищённому интернет-чату."
+        ]
+      ],
+      "safe": "Не очищай данные «Сообщений», не сбрасывай телефон и не меняй случайные настройки центра SMS. Не публикуй номера и коды подтверждения."
+    },
+    "en": {
+      "title": "Android cannot send SMS or RCS messages are stuck",
+      "description": "Tell an ordinary SMS failure from an RCS problem without deleting conversations.",
+      "intro": "First check whether a short message fails for one person or all contacts. Carrier SMS and internet-based RCS can behave differently inside the same app.",
+      "version": "Settings can vary. This guide covers Google Messages and carrier SMS on your own phone; RCS availability depends on the operator.",
+      "steps": [
+        [
+          "Try one controlled message",
+          "If the app explicitly offers SMS, send one short text with no attachment to someone you trust. Do not use premium short codes or send repeated tests. Check whether you can make an ordinary call from the same SIM."
+        ],
+        [
+          "If plain SMS fails, check the line",
+          "Check signal, airplane mode, the active SIM and plan or balance. On a dual-SIM phone, verify which line sends the message. Confirm the intended app is set as the default for SMS. If regular calls and SMS are both failing, check with your operator before changing unrelated settings."
+        ],
+        [
+          "If SMS works but RCS does not, check connection and status",
+          "Open a familiar web page to confirm internet access. In Google Messages, open RCS settings and check the status of the intended number. Take note of the exact error. Reinstalling the app will not add operator support if the settings say RCS is unsupported."
+        ],
+        [
+          "Find out who is affected",
+          "For one recipient, check their number, country code and blocked contacts first. For a problem after porting a number or switching from iPhone, tell your operator; use Apple’s official help for any old iMessage registration. Keep existing conversations."
+        ]
+      ],
+      "checks": [
+        [
+          "Text works but a photo or group message fails",
+          "MMS, group settings and RCS have separate requirements. Test one plain text without attachments first."
+        ],
+        [
+          "RCS cannot verify the number",
+          "Check that the intended SIM receives ordinary SMS and follow the app’s directions. Never share a verification code with someone else."
+        ],
+        [
+          "The message is urgent",
+          "If the app offers sending as SMS, confirm the recipient and plan. Carrier SMS is not the same as a protected internet chat."
+        ]
+      ],
+      "safe": "Do not clear Messages storage, reset the phone or change SMS center settings at random. Do not share phone numbers or verification codes."
+    }
+  },
+  {
+    "id": 95,
+    "platform": "windows",
+    "icon": "🔋",
+    "source": "https://support.microsoft.com/en-us/windows/experience/power-battery/caring-for-your-battery-in-windows",
+    "further_reading": [
+      {
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options",
+        "ru": "Microsoft: параметры команды powercfg /batteryreport",
+        "en": "Microsoft: powercfg /batteryreport options"
+      }
+    ],
+    "related": [
+      5,
+      81,
+      93
+    ],
+    "diagnostic": "guide-81.html",
+    "ru": {
+      "title": "Как проверить износ батареи ноутбука Windows 11",
+      "description": "Создай локальный battery report и отличи уменьшение ёмкости от высокого расхода энергии.",
+      "intro": "Одинаковое время работы бывает и у изношенной батареи, и у исправной батареи под большой нагрузкой. Встроенный отчёт Windows позволяет сравнить ёмкость и историю использования.",
+      "version": "Для собственного ноутбука с Windows 11. Значения зависят от того, какие данные сообщает аккумулятор.",
+      "steps": [
+        [
+          "Создай отчёт штатной командой",
+          "Открой командную строку от имени администратора, введи powercfg /batteryreport и нажми Enter. Команда создаёт локальный HTML-файл и показывает путь к нему; она не меняет настройки питания. Открой файл из Проводника."
+        ],
+        [
+          "Сравни ёмкость одной и той же батареи",
+          "В Installed batteries найди Design Capacity (проектная ёмкость) и Full Charge Capacity (оценка доступной ёмкости при полном заряде). Для оценки остаточной ёмкости раздели второе число на первое и умножь на 100. Например, 40 000 из 50 000 мВт·ч дают около 80%. Это не текущий процент зарядки."
+        ],
+        [
+          "Сравни нагрузку и историю",
+          "Если ёмкость близка к исходной, а ноутбук быстро садится, посмотри, когда начался расход в Battery usage. Сравни два обычных сеанса с похожей яркостью и задачами. Не сравнивай чтение текста с игрой и не делай вывод по одному сеансу."
+        ],
+        [
+          "Проверь признаки неисправности",
+          "Если ёмкость резко изменилась или ноутбук выключается при заметном оставшемся заряде, проверь его штатной диагностикой производителя. При вздутии, деформации корпуса или необычно сильном нагреве прекрати пользоваться устройством и обратись в сервис."
+        ]
+      ],
+      "checks": [
+        [
+          "В отчёте две батареи",
+          "Сравни каждую только с её собственной проектной ёмкостью. Показания разных батарей не нужно смешивать."
+        ],
+        [
+          "Строки ёмкости пусты или равны нулю",
+          "Вывод об износе сделать нельзя. Используй штатную диагностику производителя. Отсутствие числа циклов само по себе не является поломкой."
+        ],
+        [
+          "Хочешь показать результат мастеру",
+          "Локальный HTML может содержать сведения о компьютере и историю питания. Лучше выписать только два значения ёмкости и симптом, без публикации полного файла."
+        ]
+      ],
+      "safe": "Не прокалывай и не прижимай вздувшуюся батарею. Не разряжай ноутбук до отключения ради этой проверки."
+    },
+    "en": {
+      "title": "How to check laptop battery wear in Windows 11",
+      "description": "Generate a local battery report and separate lost capacity from heavy power use.",
+      "intro": "A worn battery and a healthy battery under heavy load can both have short runtime. The Windows battery report lets you compare estimated capacity with usage history.",
+      "version": "Settings can vary. Use your own Windows 11 laptop; available figures depend on what its battery reports.",
+      "steps": [
+        [
+          "Generate the built-in battery report",
+          "Open Command Prompt as administrator, type powercfg /batteryreport and press Enter. The command writes a local HTML file and shows its path without changing your power settings. Open the file from File Explorer."
+        ],
+        [
+          "Compare figures from the same battery",
+          "Under Installed batteries, find Design Capacity and Full Charge Capacity. To estimate remaining capacity, divide Full Charge Capacity by Design Capacity and multiply by 100. For example, 40,000 out of 50,000 mWh is about 80%. This is not the current level of charge."
+        ],
+        [
+          "Compare load and history",
+          "If capacity remains near the original but runtime is short, look at when the charge dropped in Battery usage. Compare ordinary sessions with similar brightness and activity. Do not compare a reading session with a game or rely on one sample."
+        ],
+        [
+          "Look for signs of a fault",
+          "If reported capacity changes sharply or the laptop switches off with charge still showing, use the manufacturer’s built-in diagnosis. If the battery swells, the case deforms or the device becomes unusually hot, stop using it and contact a repair provider."
+        ]
+      ],
+      "checks": [
+        [
+          "Two batteries are listed",
+          "Compare each full-charge capacity with its own design capacity. Do not mix figures from different batteries."
+        ],
+        [
+          "Capacity figures are missing or zero",
+          "The report cannot establish wear. Try the maker’s own diagnostics. An absent cycle count alone does not indicate a fault."
+        ],
+        [
+          "You need to show someone the result",
+          "The local HTML can include device and power history. Share only the two capacity figures and the symptom instead of posting the whole report."
+        ]
+      ],
+      "safe": "Do not puncture or press on a swollen battery. Do not drain the laptop until it shuts off just to run this check."
+    }
   }
 ]

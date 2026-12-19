@@ -924,7 +924,9 @@
     90:[17,49,60],
     91:[52,72,75],
     92:[2,4,54],
-    93:[5,75,81]
+    93:[5,75,81],
+    94:[14,21,48],
+    95:[5,81,93]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -1023,6 +1025,8 @@
       91: ["Монитор в Windows 11 работает на 60 Гц вместо 120 или 144 Гц", "Проверь частоту выбранного экрана в Windows. Отличи настройку монитора от FPS игры или браузера."],
       92: ["Android обнаружил влагу в USB-C и не заряжается", "Что делать при значке капли или сообщении «Жидкость или мусор в USB-порту». Не пытайся обойти блокировку."],
       93: ["Windows сам выходит из сна: как найти причину пробуждения", "Отличи пробуждение от мыши, док-станции или таймера обслуживания. Сначала собери факты, потом меняй одну настройку."],
+      94: ["На Android не отправляются SMS или зависают RCS-сообщения", "Отличи отказ обычных SMS от проблемы RCS и не потеряй переписку при проверке."],
+      95: ["Как проверить износ батареи ноутбука Windows 11", "Создай локальный battery report и отличи уменьшение ёмкости от высокого расхода энергии."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1118,6 +1122,8 @@
       91: ["A Windows 11 monitor is stuck at 60 Hz instead of 120 or 144 Hz", "Check the selected display in Windows and distinguish refresh rate from a game or browser frame rate."],
       92: ["Android detects liquid in the USB-C port and will not charge", "Respond safely to a water drop icon or a USB liquid or debris alert. Do not override the warning."],
       93: ["Windows wakes from sleep on its own: find the wake source", "Distinguish a mouse, dock or scheduled wake timer. Collect evidence before changing one setting at a time."],
+      94: ["Android cannot send SMS or RCS messages are stuck", "Tell an ordinary SMS failure from an RCS problem without deleting conversations."],
+      95: ["How to check laptop battery wear in Windows 11", "Generate a local battery report and separate lost capacity from heavy power use."],
     },
   };
   // END RELATED GUIDE PREVIEWS
