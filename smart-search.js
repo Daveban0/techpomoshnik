@@ -177,7 +177,15 @@ const guideIntents=[
  ["94", [/\b(?:sms|rcs)\b|смс|ркс/u,/не (?:отправ[а-я]*|приход[а-я]*|достав[а-я]*|работа[а-я]*)|завис[а-я]*|не уда[а-я]*|ошибк[а-я]*/u,/^(?!.*(?:мошенн|фишинг|подозрит|подтвержд|вход в аккаунт|код входа|проверочн)).*$/u],
         [/\b(?:sms|rcs)\b/u,/\b(?:wont|doesnt|not|cannot|cant|stuck|failed|failure|fails|pending)\b/u,/^(?!.*\b(?:scam|phishing|suspicious|login|verification code|2fa)\b).*$/u],71],
  ["95", [/batteryreport|износ[а-я]* (?:батар[а-я]*|аккумулятор[а-я]*)|емкост[а-я]* (?:батар[а-я]*|аккумулятор[а-я]*)|отчет[а-я]* о батар[а-я]*/u,/batteryreport|windows|винд|ноут[а-я]*|powercfg/u,/^(?!.*(?:андроид|android|айфон|iphone)).*$/u],
-        [/\b(?:batteryreport|battery health|battery wear|battery report|battery capacity|full charge capacity)\b/u,/\b(?:batteryreport|windows|laptop|powercfg)\b/u,/^(?!.*\b(?:android|iphone|macbook)\b).*$/u],71]
+        [/\b(?:batteryreport|battery health|battery wear|battery report|battery capacity|full charge capacity)\b/u,/\b(?:batteryreport|windows|laptop|powercfg)\b/u,/^(?!.*\b(?:android|iphone|macbook)\b).*$/u],71],
+ ["96", [/точк[а-я]* доступ[а-я]*|разда[а-я]* интернет[а-я]*|usb модем|хотспот/u,/не работ[а-я]*|нет интернет[а-я]*|без интернет[а-я]*|подключ[а-я]*|не вид[а-я]*|не находит/u],
+        [/\b(?:hotspot|tethering)\b/u,/\b(?:no internet|connected|wont connect|not working|not visible|not showing|cant see)\b/u,/^(?!.*\b(?:iphone|ipad)\b).*$/u],76],
+ ["97", [/windows|винд[а-я]*|ноут[а-я]*|пк/u,/черн[а-я]* экран|пуст[а-я]* экран|пуст[а-я]* рабоч[а-я]* стол/u,/после вход[а-я]*|после парол[а-я]*|курс[а-я]*|вид[а-я]* мыш[а-я]*/u],
+        [/\b(?:windows|pc|laptop)\b/u,/\b(?:black screen|blank screen|blank desktop)\b/u,/\b(?:after sign in|after signing in|after login|after password|cursor|pointer)\b/u],78],
+ ["98", [/wear os|(?:^| )час(?:ы|ах|ов)(?: |$)/u,/микрофон|диктов[а-я]*|голос[а-я]* ввод|помощник не слыш[а-я]*/u],
+        [/\b(?:wear os|watch|smartwatch)\b/u,/\b(?:microphone|voice typing|dictation|assistant cannot hear|assistant cant hear)\b/u],76],
+ ["99", [/андроид|android|прилож[а-я]*/u,/фото[а-я]*|галере[а-я]*|сним[а-я]*/u,/не вид[а-я]*|не показыва[а-я]*|доступ[а-я]*|только выбран[а-я]*/u],
+        [/\b(?:android|app)\b/u,/\b(?:photos|photo library|gallery|pictures)\b/u,/\b(?:cant see|cannot see|doesnt see|not showing|access|selected|missing)\b/u],75]
 ];
 function contextualGuideWeights(query,language){
  const slot=language==="en"?1:0, weights=new Map();

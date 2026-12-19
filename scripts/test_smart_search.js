@@ -185,3 +185,10 @@ assert.equal(rank(homepageGuides,"batteryreport","All","en")[0]?.url,"guide-95.h
 assert.notEqual(rank(ruCatalog,"не приходит смс код подтверждения","Все","ru")[0]?.url,"guide-94.html");
 assert.notEqual(rank(homepageGuides,"android battery health","All","en")[0]?.url,"guide-95.html");
 console.log("Search identifies SMS/RCS delivery and Windows capacity checks without hijacking verification codes or Android battery searches.");
+
+for (const [locale,cat,queries] of [
+ ["ru",ruCatalog,["раздача интернета android подключено но нет интернета", "черный экран windows после входа курсор", "часы wear os не работает диктовка", "приложение андроид не видит фото"]],
+ ["en",homepageGuides,["android hotspot connected no internet", "windows black screen with cursor after login", "wear os watch microphone not working", "android app cant see photos"]]
+]) {
+ for (const [i,query] of queries.entries()) assert.equal(rank(cat,query,"",locale)[0]?.url,`guide-${96+i}.html`,query);
+}

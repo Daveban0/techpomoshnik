@@ -139,7 +139,15 @@ try {
     }
     await move(prefix+"index.html#new-guides","document.querySelectorAll('#new-guides li').length===4");
     assert.deepEqual(await evalWeb("Array.from(document.querySelectorAll('#new-guides li a'), a=>a.getAttribute('href'))"),
-      ["guide-95.html","guide-94.html","guide-93.html","guide-92.html"]);
+      ["guide-99.html","guide-98.html","guide-97.html","guide-96.html"]);
+    for(const id of ["hotspot-invisible","hotspot-client","hotspot-carrier"]){
+      await move(prefix+"connection-help.html#mobile","document.querySelector('[data-connection-question=mobile]')?.hidden===false");
+      await evalWeb(`document.querySelector('[data-connection-result=${id}]').click();null`);
+      const check=`document.querySelector('[data-connection-card=${id}]')`;
+      await expectWeb(`${check}?.hidden===false && ${check}.querySelector('h3')===document.activeElement && ${check}.querySelectorAll('input:not([disabled])').length===3`,"Offline hotspot troubleshooting could not open "+id);
+      assert.equal(await evalWeb(`${check}.querySelector('a[href^=guide]').getAttribute('href')`),"guide-96.html");
+    }
+    proof.local.push(lang+"-hotspot-three-plans-offline");
     await move(prefix+"connection-help.html#usb","document.querySelector('[data-connection-question=usb]')?.hidden===false");
     assert.equal(await evalWeb("document.querySelectorAll('[data-connection-question=usb] [data-connection-result]').length"),4);
     await evalWeb("document.querySelector('[data-connection-result=usb-drive]').click();null");
@@ -154,8 +162,8 @@ try {
     assert.equal(usbDiagram.labels,3);assert.equal(usbDiagram.active,true);assert.equal(usbDiagram.accessible,true);
     assert.ok(usbDiagram.right<=usbDiagram.screen,"USB connection diagram fits the screen");
     proof.local.push(lang+"-usb-drive-plan-offline");
-    const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью","на андроид не отправляются смс","как проверить износ батареи ноутбука windows"]
-      : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night","android wont send sms","windows laptop battery health"];
+    const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью","на андроид не отправляются смс","как проверить износ батареи ноутбука windows","раздача интернета android подключено но нет интернета", "черный экран windows после входа курсор", "часы wear os не работает диктовка", "приложение андроид не видит фото"]
+      : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night","android wont send sms","windows laptop battery health","android hotspot connected no internet", "windows black screen with cursor after login", "wear os watch microphone not working", "android app cant see photos"];
     for(const [i,query] of queries.entries()){
       await move(prefix+"index.html","document.readyState==='complete' && document.querySelector('#searchForm input') && document.querySelector('#grid article a')");
       const dest="guide-"+(i+83)+".html";

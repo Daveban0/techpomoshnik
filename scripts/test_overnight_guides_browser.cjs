@@ -44,10 +44,10 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
       await p.waitForFunction(()=>navigator.serviceWorker.controller,{timeout:45000});
 
       const queries=lang==="ru" ?
-        ["Cannot configure port COM3","ESP32 instead of ESP32-S2 wrong chip argument","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью","на андроид не отправляются смс","как проверить износ батареи ноутбука windows"] :
-        ["esptool cannot configure port COM3","This chip is ESP32, not ESP32-S2","android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night","android wont send sms","windows laptop battery health"];
+        ["Cannot configure port COM3","ESP32 instead of ESP32-S2 wrong chip argument","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью","на андроид не отправляются смс","как проверить износ батареи ноутбука windows","раздача интернета android подключено но нет интернета", "черный экран windows после входа курсор", "часы wear os не работает диктовка", "приложение андроид не видит фото"] :
+        ["esptool cannot configure port COM3","This chip is ESP32, not ESP32-S2","android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night","android wont send sms","windows laptop battery health","android hotspot connected no internet", "windows black screen with cursor after login", "wear os watch microphone not working", "android app cant see photos"];
       const list=await p.$$eval("#new-guides li a",es=>es.map(e=>e.getAttribute("href")));
-      assert.deepEqual(list,["guide-95.html","guide-94.html","guide-93.html","guide-92.html"]);
+      assert.deepEqual(list,["guide-99.html","guide-98.html","guide-97.html","guide-96.html"]);
       for(const [index,query] of queries.entries()){
         await go(p,home);
         const input="#searchForm input";
@@ -77,6 +77,23 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
         assert.ok((await p.reload({waitUntil:"load"}))?.ok());
         assert.equal(await p.$$eval("article .step",es=>es.length),4);
         await p.setOfflineMode(false);
+      }
+      await go(p,home+"connection-help.html#mobile");
+      for(const id of ["hotspot-invisible","hotspot-client","hotspot-carrier"]){
+        await p.setOfflineMode(true);
+        assert.ok((await p.reload({waitUntil:"load"}))?.ok());
+        const button='[data-connection-result="'+id+'"]';
+        await p.waitForSelector(button,{visible:true});
+        await p.$eval(button,a=>a.scrollIntoView({block:"center",behavior:"instant"}));
+        await p.focus(button);await p.keyboard.press("Enter");
+        const card='[data-connection-card="'+id+'"]';
+        await p.waitForSelector(card,{visible:true});
+        assert.equal(await p.$eval(card,el=>el.querySelector("h3")===document.activeElement),true);
+        assert.equal(await p.$$eval(card+" input:not([disabled])",es=>es.length),3);
+        assert.equal(await p.$eval(card+' a[href^="guide-"]',a=>a.getAttribute("href")),"guide-96.html");
+        assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true);
+        await p.setOfflineMode(false);
+        await go(p,home+"connection-help.html#mobile");
       }
       // Open the real device page from a home result while offline.
       await go(p,home+"devices.html");
@@ -133,10 +150,10 @@ const go=(page,url)=>page.goto(url,{waitUntil:"load"});
       const accessible=snapshot.nodes.find(node=>node.backendDOMNodeId===backendNodeId&&!node.ignored);
       assert.equal(accessible?.role?.value,"link","Static guide has a visible link role in the accessibility tree");
       assert.ok(accessible.name?.value.includes(heading),accessible.name?.value);
-      assert.match(accessible.name?.value,lang==="en"?/^Read step-by-step/:/^Читать инструкцию/);
-      assert.equal(await staticPage.$$eval('#grid article a',els=>new Set(els.map(a=>a.href)).size),95);
+      assert.match(accessible.name?.value,lang==="en"?/^Read →/:/^Читать →/);
+      assert.equal(await staticPage.$$eval('#grid article a',els=>new Set(els.map(a=>a.href)).size),99);
       assert.deepEqual(errors,[]);
-      console.log(lang,width,theme,"thirteen accurate guide results, exact links, no overflow, offline after first view");
+      console.log(lang,width,theme,queries.length+" accurate guide results, exact links, no overflow, offline after first view");
       await ctx.close();
     }
   }finally{

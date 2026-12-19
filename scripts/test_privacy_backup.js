@@ -28,7 +28,7 @@ for (const file of ["privacy.html", "en/privacy.html"]) {
   a.storage.setItem("other", "private unbacked data");
   a.storage.setItem(checkKey(1), "[true,false]");
   a.storage.setItem(checkKey(2), "[false,true]");
-  a.storage.setItem(checkKey(99), "[true]");
+  a.storage.setItem(checkKey(100), "[true]");
   a.get("create").click();
   assert.deepEqual(JSON.parse(a.get("output").value).checklists, []);
   a.get("include-checklists").checked = true;
@@ -53,9 +53,9 @@ for (const file of ["privacy.html", "en/privacy.html"]) {
   b.storage.setItem(noteKey(2), "Keep this local edit");
   b.storage.setItem(savedKey, JSON.stringify([{...favorite(2), savedAt: 777}, favorite(3)]));
   b.storage.setItem("other", "untouched");
-  for (const bad of ["{", "x".repeat(400001), JSON.stringify({...obj, notes:[{id:99,text:"bad"}]}),
+  for (const bad of ["{", "x".repeat(400001), JSON.stringify({...obj, notes:[{id:100,text:"bad"}]}),
     ...[[{id:1,checks:[1]}],[{id:1,checks:[]}],[{id:1,checks:Array(51).fill(false)}],
-      [{id:99,checks:[true]}],[obj.checklists[0],obj.checklists[0]]].map(checklists => JSON.stringify({...obj, checklists})),
+      [{id:100,checks:[true]}],[obj.checklists[0],obj.checklists[0]]].map(checklists => JSON.stringify({...obj, checklists})),
     JSON.stringify({...obj, notes:[obj.notes[0],obj.notes[0]]}), JSON.stringify({...obj, settings:{}})]) {
     b.edit(bad);
     b.get("check").click();

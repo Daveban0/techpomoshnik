@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 95; // synced with guide inventory
+  const GUIDE_TOTAL = 99; // synced with guide inventory
   const english = document.documentElement.lang === "en";
   const button = document.getElementById("installSite");
   const status = document.getElementById("installStatus");
@@ -296,6 +296,66 @@
       const number=Number(file.match(valid)[1]);
       return {title:window.guideResumeTitles?.[number-1]||copy.guide(number),label:file.startsWith("en/")?"EN":"RU"};
     };
+    const filterBox=document.createElement("div");
+    filterBox.className="saved-guide-filter";
+    filterBox.hidden=true;
+    const label=document.createElement("label");
+    label.htmlFor="downloadedGuideFilter";
+    label.textContent=english?"Find a downloaded guide":"Найти скачанную инструкцию";
+    const controls=document.createElement("div");
+    controls.className="saved-guide-filter-controls";
+    const field=document.createElement("input");
+    field.id=label.htmlFor;field.type="search";field.maxLength=100;field.autocomplete="off";
+    const clear=document.createElement("button");
+    clear.type="button";clear.textContent=english?"Clear":"Очистить";clear.hidden=true;
+    controls.append(field,clear);
+    const matchesText=document.createElement("p");
+    matchesText.setAttribute("role","status");matchesText.hidden=true;
+    filterBox.append(label,controls,matchesText);
+    list.before(filterBox);
+    const normalize=value=>String(value).normalize("NFKC").toLowerCase().replace(/ё/g,"е")
+      .replace(/wi[\s‑–—-]*fi/g,"wifi").replace(/вай[\s‑–—-]*фай/g,"wifi")
+      .replace(/битлок[еэ]р/g,"bitlocker").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+    let packBeforeSearch=null;
+    const words=()=>normalize(field.value.slice(0,100)).split(" ").filter(Boolean);
+    const keyFor=file=>{
+      const {title,label}=format(file);
+      const number=Number(file.match(valid)[1]);
+      return normalize(`${title} ${label} ${number} ${String(number).padStart(2,"0")}`);
+    };
+    function updateOfflineFilter(){
+      const search=words();
+      const wanted=file=>search.every(word=>keyFor(file).includes(word));
+      const all=[...new Set([...paths,...packedPaths])];
+      const count=all.filter(wanted).length;
+      const packedCount=packedPaths.filter(wanted).length;
+      filterBox.hidden=!all.length;
+      clear.hidden=field.value.length===0;
+      matchesText.hidden=!search.length;
+      matchesText.textContent=count?(english?`Downloaded matches: ${count}`:`Найдено среди скачанных: ${count}`)
+        :(english?"No downloaded guides match.":"Нет совпадений среди скачанных инструкций.");
+      for(const row of list.children)row.hidden=!wanted(row.dataset.pinFile);
+      if(!packDetails||!packList)return;
+      if(search.length&&packBeforeSearch===null)packBeforeSearch=packDetails.open;
+      packDetails.hidden=!packedCount;
+      if(search.length&&packedCount&&!packDetails.open)packDetails.open=true;
+      else if(!search.length&&packBeforeSearch!==null){
+        packDetails.open=packBeforeSearch;packBeforeSearch=null;
+      }
+      if(packSummary)packSummary.textContent=packedLabel(packedCount);
+      fillPackList();
+      for(const row of packList.children)row.hidden=!wanted(row.dataset.packShelfFile);
+    }
+    function clearOfflineFilter(){
+      field.value="";
+      updateOfflineFilter();
+      field.focus();
+    }
+    field.addEventListener("input",updateOfflineFilter);
+    field.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&field.value){event.preventDefault();clearOfflineFilter();}
+    });
+    clear.addEventListener("click",clearOfflineFilter);
     const makeLink = file => {
       const {title,label}=format(file);
       const link=document.createElement("a");
@@ -322,14 +382,12 @@
     function syncPackVisibility(){
       if(packDetails){
         if(!packedPaths.length&&packDetails.contains(document.activeElement))heading.focus({preventScroll:true});
-        packDetails.hidden=packedPaths.length===0;
-        if(packSummary)packSummary.textContent=packedLabel(packedPaths.length);
       }
       empty.hidden=paths.length!==0||packedPaths.length!==0;
       if(paths.length||packedPaths.length||location.hash==="#downloaded-guides")shelf.hidden=false;
-      fillPackList();
+      updateOfflineFilter();
     }
-    packDetails?.addEventListener("toggle",fillPackList);
+    packDetails?.addEventListener("toggle",() => { if(packDetails.open)updateOfflineFilter(); });
     function render(files, force = false) {
       const unique = [...new Set(files)].filter(file => typeof file === "string" && validFile(file))
         .sort((a,b) => Number(a.match(valid)[1]) - Number(b.match(valid)[1]) || a.localeCompare(b));
@@ -370,10 +428,11 @@
       if(force)shelf.hidden=false;
       syncPackVisibility();
       if (previousIndex >= 0) {
-        const next = [...list.children].find(row => row.dataset.pinFile === focusedFile) ||
-          list.children[Math.max(0, Math.min(previousIndex,list.children.length - 1))];
-        if (next) next.querySelector("button")?.focus({preventScroll:true});
-        else heading.focus({preventScroll:true});
+        const visible=[...list.children].filter(row=>!row.hidden);
+        const next=visible.find(row=>row.dataset.pinFile===focusedFile) ||
+          visible[Math.max(0, Math.min(previousIndex,visible.length-1))];
+        const target=next?.querySelector("button") || (filterBox.hidden?heading:field);
+        target.focus({preventScroll:true});
       }
     }
     const refresh = async () => {

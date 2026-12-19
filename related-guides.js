@@ -926,7 +926,11 @@
     92:[2,4,54],
     93:[5,75,81],
     94:[14,21,48],
-    95:[5,81,93]
+    95:[5,81,93],
+    96:[14,77,56],
+    97:[52,88,91],
+    98:[79,86,8],
+    99:[21,22,68]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -1027,6 +1031,10 @@
       93: ["Windows сам выходит из сна: как найти причину пробуждения", "Отличи пробуждение от мыши, док-станции или таймера обслуживания. Сначала собери факты, потом меняй одну настройку."],
       94: ["На Android не отправляются SMS или зависают RCS-сообщения", "Отличи отказ обычных SMS от проблемы RCS и не потеряй переписку при проверке."],
       95: ["Как проверить износ батареи ноутбука Windows 11", "Создай локальный battery report и отличи уменьшение ёмкости от высокого расхода энергии."],
+      96: ["Точка доступа Android подключается, но интернета нет", "Проверь мобильные данные, ограничения оператора и настройки ноутбука без сброса сети."],
+      97: ["После входа в Windows чёрный экран и виден курсор", "Отличи зависший рабочий стол от проблемы дисплея до сбросов и переустановки."],
+      98: ["На Wear OS не работает голосовой ввод или микрофон", "Сравни диктовку, голосового помощника и звонки, не сбрасывая часы."],
+      99: ["Приложение Android не видит фото: доступ только к выбранным", "Открой нужное фото через системный выбор, не выдавая доступ ко всей галерее."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1124,6 +1132,10 @@
       93: ["Windows wakes from sleep on its own: find the wake source", "Distinguish a mouse, dock or scheduled wake timer. Collect evidence before changing one setting at a time."],
       94: ["Android cannot send SMS or RCS messages are stuck", "Tell an ordinary SMS failure from an RCS problem without deleting conversations."],
       95: ["How to check laptop battery wear in Windows 11", "Generate a local battery report and separate lost capacity from heavy power use."],
+      96: ["Android hotspot connects but has no internet", "Separate a mobile data or plan problem from a hotspot or computer problem without resetting the network."],
+      97: ["Windows shows a black screen with a cursor after sign-in", "Separate a stalled desktop from a display problem before considering a reset."],
+      98: ["Wear OS voice typing or microphone does not work", "Compare dictation, the assistant and calls without resetting the watch."],
+      99: ["Android app cannot see photos with selected access", "Choose the photo through the system picker without giving an app your whole gallery."],
     },
   };
   // END RELATED GUIDE PREVIEWS

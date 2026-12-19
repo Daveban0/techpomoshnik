@@ -27,8 +27,8 @@ CATALOGS = {
             ("diagnostics.html?device=Android&issue=network", "Нет интернета", "No internet")
         ],
         "groups": [
-            ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,77,14,80,20,24,16,51]),
-            ("Приложения и уведомления", "Apps and notifications", [1,15,94,11,12,13,21,17,55,58,61]),
+            ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,77,14,96,80,20,24,16,51]),
+            ("Приложения и уведомления", "Apps and notifications", [1,15,94,11,12,13,21,99,17,55,58,61]),
             ("Экран телефона", "Phone display", [71,74,85]),
             ("Включение и перезапуски", "Startup and restarts", [87,63]),
             ("Батарея, память и обновления", "Battery, storage and updates", [92,2,4,22,25,23,67,68]),
@@ -58,7 +58,7 @@ CATALOGS = {
             ("Скорость, место и обновления", "Speed, storage and updates", [5,18,95,81,34,7,33]),
             ("Звук, печать и подключение", "Sound, printing and connectivity", [6,19,20,36,38,52,55,56,57,78,62,64,66,69]),
             ("Экран и спящий режим", "Display and sleep", [72,75,91,93]),
-            ("Запуск и восстановление", "Startup and recovery", [88,89]),
+            ("Запуск и восстановление", "Startup and recovery", [88,97,89]),
             ("Файлы и накопители", "Files and drives", [31,37,39,54,60]),
             ("Платы и COM-порты", "Boards and COM ports", [83,84]),
             ("Безопасность и поддержка", "Security and support", [35,32,30,49,50])
@@ -82,7 +82,7 @@ CATALOGS = {
         ],
         "groups": [
             ("Подключение и синхронизация", "Pairing and sync", [9,79,86,41,45,59,70]),
-            ("Уведомления и приложения", "Notifications and apps", [8,40,27,44,65]),
+            ("Уведомления и приложения", "Notifications and apps", [8,40,98,27,44,65]),
             ("Циферблат и экран", "Watch face and display", [73,76,82]),
             ("Батарея, обновления и уход", "Battery, updates and care", [26,42,28,43,46,53])
         ]

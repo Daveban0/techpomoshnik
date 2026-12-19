@@ -77,6 +77,28 @@ async function main(){
     disconnected=true;
     const onlineReads=cameOnline;
     await page.setOfflineMode(true);
+    for(const [locale,word] of [["","битлокер"],["en/","bitlocker"]]){
+      await page.goto(base+locale+"index.html#downloaded-guides",{waitUntil:"load"});
+      const filter="#downloadedGuideFilter";
+      await page.waitForSelector(filter,{visible:true});
+      assert.equal(await page.$eval(filter,field=>field.value),"");
+      const received=await page.evaluate(()=>[location.href,JSON.stringify(localStorage)]);
+      const query=async value=>page.$eval(filter,(el,v)=>{el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}));},value);
+      const visible='[data-pack-shelf]:not([hidden]) li:not([hidden]) a';
+      await query(word);
+      await page.waitForFunction(sel=>document.querySelectorAll(sel).length===1,{},visible);
+      assert.equal(await page.$eval(visible,a=>a.getAttribute("href")),base+"en/guide-89.html");
+      await query("unsaved synthetic no match");
+      assert.equal(await page.$(visible),null);
+      assert.equal(await page.$eval('[data-pack-shelf]',el=>el.hidden),true);
+      assert.match(await page.$eval('#downloaded-guides .saved-guide-filter [role=status]',el=>el.textContent),
+        locale?/No downloaded guides/:/Нет совпадений/);
+      await page.focus(filter);await page.keyboard.press("Escape");
+      assert.equal(await page.$eval(filter,el=>el.value),"");
+      assert.equal(await page.$eval(filter,el=>document.activeElement===el),true);
+      assert.deepEqual(await page.evaluate(()=>[location.href,JSON.stringify(localStorage)]),received);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth),true);
+    }
     const windowsGuide=await page.goto(base+"en/guide-89.html",{waitUntil:"load"});
     assert.equal(windowsGuide.fromServiceWorker(),true);
     await page.waitForSelector('[data-guide-favorite][data-guide-id="89"]');

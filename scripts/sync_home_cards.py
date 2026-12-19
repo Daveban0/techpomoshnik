@@ -35,7 +35,7 @@ def update(path: Path, russian: bool) -> None:
     cards = read_cards(path, russian)
     category_class = "category" if russian else "cat"
     link_class = ' class="open"' if russian else ""
-    label = "Читать инструкцию" if russian else "Read step-by-step"
+    label = "Читать" if russian else "Read"
     markup = []
     for card in cards:
         c = {key: html.escape(card[key]) for key in ("cat", "icon", "title", "desc", "url")}
@@ -43,7 +43,7 @@ def update(path: Path, russian: bool) -> None:
         # Refer to the visible heading instead of repeating every full title
         # inside an aria-label in the static homepage's 80+ cards.
         markup.append(
-            f'  <article class="card"><div class="icon" aria-hidden="true">{c["icon"]}</div>'
+            f'<article class="card"><div class="icon" aria-hidden="true">{c["icon"]}</div>'
             f'<div class="{category_class}">{c["cat"]}</div><h3 id="{gid}">{c["title"]}</h3>'
             f'<p>{c["desc"]}</p><a{link_class} href="{c["url"]}" id="r{gid}" '
             f'aria-labelledby="r{gid} {gid}">{label} →</a></article>'

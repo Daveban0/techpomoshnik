@@ -4168,5 +4168,365 @@
       "safe": "Do not puncture or press on a swollen battery. Do not drain the laptop until it shuts off just to run this check."
     },
     "battery_calculator": true
+  },
+  {
+    "id": 96,
+    "platform": "android",
+    "icon": "📡",
+    "source": "https://support.google.com/android/answer/9059108",
+    "related": [
+      14,
+      77,
+      56
+    ],
+    "diagnostic": "connection-help.html#hotspot-client",
+    "ru": {
+      "title": "Точка доступа Android подключается, но интернета нет",
+      "description": "Проверь мобильные данные, ограничения оператора и настройки ноутбука без сброса сети.",
+      "intro": "Надпись «Подключено» подтверждает связь с телефоном, но не интернет у телефона. Сначала выясни, на каком участке пропадает связь.",
+      "version": "Для раздачи мобильного интернета со своего телефона.",
+      "steps": [
+        [
+          "Проверь интернет на телефоне",
+          "Отключи Wi-Fi на самом телефоне и открой две разные знакомые страницы через мобильные данные. Если не открываются, проверь SIM для интернета, покрытие и остаток трафика. Пока у телефона нет интернета, ноутбуку нечего раздавать."
+        ],
+        [
+          "Проверь точку доступа",
+          "Включи «Точка доступа Wi-Fi». Подключи ноутбук по имени сети и проверь, видит ли телефон подключённое устройство. Если сеть вообще не видна, попробуй 2,4 ГГц или режим совместимости, если он предусмотрен."
+        ],
+        [
+          "Сравни с другим устройством",
+          "Если оба клиента подключаются, но интернета нет, проверь у оператора, разрешена ли раздача на тарифе. Если второй клиент работает, на первом можно переподключиться к этой сети; перед удалением профиля Wi-Fi убедись, что помнишь пароль."
+        ],
+        [
+          "Если Wi-Fi нестабилен, сравни USB",
+          "На совместимом компьютере подключи телефон кабелем с передачей данных и включи USB-модем в настройках. Если USB работает, а Wi-Fi нет, ищи проблему в беспроводном подключении. Если оба не работают, проверь условия тарифа и мобильную сеть."
+        ]
+      ],
+      "checks": [
+        [
+          "Работает только рядом с телефоном",
+          "Сравни сигнал в одной комнате и в обычном месте использования; для дальности проверь 2,4 ГГц."
+        ],
+        [
+          "Открывается только часть сайтов",
+          "Проверь, повторяется ли это на телефоне через мобильные данные, и не мешает ли личный VPN. Служебные настройки не меняй без администратора."
+        ],
+        [
+          "Точка отключается",
+          "Посмотри, включено ли автоотключение точки доступа при отсутствии клиентов. После проверки выключи её, чтобы не расходовать батарею."
+        ]
+      ],
+      "safe": "Не делай точку доступа открытой. Не отправляй пароль сети или номер SIM в публичный чат."
+    },
+    "en": {
+      "title": "Android hotspot connects but has no internet",
+      "description": "Separate a mobile data or plan problem from a hotspot or computer problem without resetting the network.",
+      "intro": "A connected laptop has joined the phone’s Wi-Fi. That does not prove that the phone can reach the internet.",
+      "version": "Settings can vary. For sharing mobile data from your own Android phone.",
+      "steps": [
+        [
+          "Check internet access on the phone",
+          "Turn off Wi-Fi on the phone and open two familiar websites over mobile data. If neither opens, check the selected data SIM, signal and plan balance. Fix mobile data before troubleshooting the laptop."
+        ],
+        [
+          "Check the hotspot",
+          "Turn on your Wi-Fi hotspot and connect by its network name. Check whether the phone lists the connected device. If the network does not appear at all, try the 2.4 GHz band or compatibility option if available."
+        ],
+        [
+          "Compare another client",
+          "If two clients connect but neither can browse, ask your carrier whether hotspot sharing is included in your plan. If only one client fails, reconnect that device; make sure you know the Wi-Fi password before forgetting the network."
+        ],
+        [
+          "Compare USB tethering if Wi-Fi is unstable",
+          "On a compatible computer, connect with a data-capable USB cable and turn on USB tethering. If USB works but Wi-Fi does not, focus on the wireless connection. If both fail, check mobile data and plan restrictions."
+        ]
+      ],
+      "checks": [
+        [
+          "It works only near the phone",
+          "Compare the signal in the same room and where you normally sit. Try 2.4 GHz if distance seems to matter."
+        ],
+        [
+          "Only some websites are affected",
+          "Check those same websites on mobile data and whether a personal VPN affects them. Leave work network settings to your administrator."
+        ],
+        [
+          "The hotspot shuts off",
+          "Check whether it is configured to turn off when there are no clients. Turn it off after testing to save power."
+        ]
+      ],
+      "safe": "Keep the hotspot password-protected. Do not post its password or SIM number."
+    }
+  },
+  {
+    "id": 97,
+    "platform": "windows",
+    "icon": "🖥️",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/troubleshooting-blank-screens-in-windows",
+    "related": [
+      52,
+      88,
+      91
+    ],
+    "diagnostic": "guide-52.html",
+    "ru": {
+      "title": "После входа в Windows чёрный экран и виден курсор",
+      "description": "Отличи зависший рабочий стол от проблемы дисплея до сбросов и переустановки.",
+      "intro": "Эта инструкция подходит, если экран входа виден, но после ввода пароля пропадают рабочий стол и панель задач.",
+      "version": "Для Windows 11 на личном компьютере.",
+      "steps": [
+        [
+          "Отметь, когда пропало изображение",
+          "Если логотип производителя и экран входа тоже не видны, сначала проверяй монитор, его вход и кабель. Если вход виден, а чёрный экран появляется после пароля, не начинай со сброса Windows."
+        ],
+        [
+          "Проверь, отвечает ли сеанс",
+          "Нажми Ctrl + Alt + Delete. Если открылся системный экран, выбери «Диспетчер задач». Если используешь док-станцию или внешний экран, сравни с одним встроенным или заведомо рабочим дисплеем."
+        ],
+        [
+          "Перезапусти рабочий стол",
+          "В Диспетчере задач найди «Проводник Windows» и выбери «Перезапустить». Если процесса нет, выбери «Запустить новую задачу», введи explorer.exe, не ставя галочку для прав администратора, и нажми Enter."
+        ],
+        [
+          "Проверь, разовый ли это сбой",
+          "Если рабочий стол появился, сохрани открытые документы. При повторении запиши, после какого обновления или подключения это началось, и проверь официальную помощь по графике. На рабочем компьютере сообщи администратору."
+        ]
+      ],
+      "checks": [
+        [
+          "Системный экран не открылся",
+          "Попробуй Win + Ctrl + Shift + B один раз. Экран может мигнуть, а компьютер коротко подать звук. Это не переустановка драйвера."
+        ],
+        [
+          "Изображение видно только на втором экране",
+          "Проверь режим проекции и вход дисплея, затем подключай устройства по одному."
+        ],
+        [
+          "Проводник появляется и сразу закрывается",
+          "Не запускай его снова десятки раз. Запиши время ошибки и обстоятельства; для следующих шагов используй официальную справку."
+        ]
+      ],
+      "safe": "Не редактируй реестр, не отключай защиту и не переустанавливай Windows, пока не проверены экран и сеанс."
+    },
+    "en": {
+      "title": "Windows shows a black screen with a cursor after sign-in",
+      "description": "Separate a stalled desktop from a display problem before considering a reset.",
+      "intro": "Use these checks if the sign-in screen is visible but the desktop and taskbar disappear after entering your password.",
+      "version": "Settings can vary. For your own Windows 11 PC.",
+      "steps": [
+        [
+          "Check when the display goes blank",
+          "If you never see the manufacturer logo or sign-in screen, start with the monitor, selected input and cable. If the screen goes blank only after signing in, do not start by resetting Windows."
+        ],
+        [
+          "Check whether the session responds",
+          "Press Ctrl + Alt + Delete. If the security screen opens, choose Task Manager. If using a dock or an external monitor, compare with just the built-in display or one known working screen."
+        ],
+        [
+          "Restart the desktop",
+          "In Task Manager, select Windows Explorer and Restart. If it is not listed, choose Run new task, type explorer.exe without selecting administrative privileges, and press Enter."
+        ],
+        [
+          "See whether the problem repeats",
+          "If the desktop returns, save any open work. If it happens again, note whether an update or a new connection preceded it and use official graphics troubleshooting. Contact IT for a managed computer."
+        ]
+      ],
+      "checks": [
+        [
+          "The security screen does not open",
+          "Try Win + Ctrl + Shift + B once. You may hear a tone or see the screen flicker. This does not reinstall the driver."
+        ],
+        [
+          "It only appears on a second screen",
+          "Check projection mode and the monitor input, then reconnect displays one at a time."
+        ],
+        [
+          "Explorer opens and closes again",
+          "Do not restart it repeatedly. Note the time and what preceded the failure, then use official support for follow-up checks."
+        ]
+      ],
+      "safe": "Do not edit the registry, disable protection or reinstall Windows before checking the display and session."
+    }
+  },
+  {
+    "id": 98,
+    "platform": "smartwatch",
+    "icon": "🎙️",
+    "source": "https://support.google.com/wearos/answer/6056785",
+    "related": [
+      79,
+      86,
+      8
+    ],
+    "diagnostic": "smartwatch-guides.html",
+    "ru": {
+      "title": "На Wear OS не работает голосовой ввод или микрофон",
+      "description": "Сравни диктовку, голосового помощника и звонки, не сбрасывая часы.",
+      "intro": "Если часы понимают голос только в одном приложении, микрофон скорее всего исправен. Сбой может быть в разрешении, сети или настройках конкретной функции.",
+      "version": "Названия меню зависят от модели и версии часов.",
+      "steps": [
+        [
+          "Проверь две голосовые функции",
+          "В тихой комнате попробуй короткую нейтральную фразу через кнопку микрофона в клавиатуре и через голосового помощника, если эти функции есть. Если у часов есть диктофон, сравни его, не записывая личных разговоров."
+        ],
+        [
+          "Если не слышит одно приложение, проверь разрешение",
+          "В настройках часов открой список приложений и найди разрешение на микрофон у нужного приложения. Разрешай его только доверенному приложению и только на время использования, если такой вариант предложен."
+        ],
+        [
+          "Если запись есть, но помощник не отвечает, проверь связь",
+          "Сравни работу рядом с подключённым телефоном и через Wi-Fi. Если распознаётся фраза, но сервис не выдаёт ответ, это не обязательно поломка микрофона: важны сеть, язык и доступность функции на модели."
+        ],
+        [
+          "Если звука нет нигде, проверь сами часы",
+          "Сними чехол, если он закрывает отверстие микрофона. После намокания следуй инструкции производителя по сушке. Перезапусти часы штатно; если тесты по-прежнему молчат, обратись в сервис."
+        ]
+      ],
+      "checks": [
+        [
+          "Проблема только в звонках",
+          "Проверь, выбраны ли часы как устройство для разговора, и отключён ли звук именно на микрофоне часов."
+        ],
+        [
+          "Ручной запуск работает, голосовая команда нет",
+          "Не делай вывод о микрофоне. Проверь доступность голосовой активации и язык помощника."
+        ],
+        [
+          "В шумной комнате понимает хуже",
+          "Повтори ту же фразу в тишине, держа часы ближе, но не закрывая отверстие микрофона."
+        ]
+      ],
+      "safe": "Не вставляй предметы в отверстие микрофона и не суши часы феном. Сброс не нужен для этих проверок."
+    },
+    "en": {
+      "title": "Wear OS voice typing or microphone does not work",
+      "description": "Compare dictation, the assistant and calls without resetting the watch.",
+      "intro": "If one app reliably hears you, the microphone is probably working. Other features can still fail because of permission, network or service settings.",
+      "version": "Settings can vary. Menus and available voice features vary by version and watch.",
+      "steps": [
+        [
+          "Test two voice features",
+          "In a quiet room, try a short neutral phrase using the keyboard microphone and the voice assistant, if present. If the watch has a recorder, compare it without recording anyone’s private conversation."
+        ],
+        [
+          "If only one app fails, check its permission",
+          "In the watch’s app settings, find the microphone permission for the affected app. Grant it only to an app you trust and only while using it if that option is available."
+        ],
+        [
+          "If audio is captured but the assistant does not answer, check connection",
+          "Compare while near the paired phone and over Wi-Fi. If your words are recognized but no answer arrives, the microphone may be fine: network, language and model support matter."
+        ],
+        [
+          "If nothing records sound, check the watch itself",
+          "Remove a case that covers the microphone opening. If the watch got wet, follow the maker’s drying instructions. Restart normally; if all voice tests still fail, contact the maker."
+        ]
+      ],
+      "checks": [
+        [
+          "Only calls are affected",
+          "Check the call’s selected audio device and whether the watch microphone is muted."
+        ],
+        [
+          "Manual activation works but the wake phrase does not",
+          "Check language and support for hands-free activation before blaming the microphone."
+        ],
+        [
+          "It is worse in a loud room",
+          "Repeat the same phrase in a quieter place, without covering the watch microphone."
+        ]
+      ],
+      "safe": "Do not poke the microphone opening or dry the watch with a hair dryer. A reset is not needed for these checks."
+    }
+  },
+  {
+    "id": 99,
+    "platform": "android",
+    "icon": "🖼️",
+    "source": "https://support.google.com/android/answer/9431959",
+    "related": [
+      21,
+      22,
+      68
+    ],
+    "diagnostic": "guide-21.html",
+    "ru": {
+      "title": "Приложение Android не видит фото: доступ только к выбранным",
+      "description": "Открой нужное фото через системный выбор, не выдавая доступ ко всей галерее.",
+      "intro": "В одном приложении могут быть видны только выбранные фото. Это не значит, что остальные файлы удалились или сломалась Галерея.",
+      "version": "Для Android; названия и наличие ограниченного доступа зависят от версии системы и приложения.",
+      "steps": [
+        [
+          "Убедись, что файл реально доступен",
+          "Открой нужное фото в Галерее или Файлах. Если оно хранится только в облаке, при необходимости сохрани локальную копию обычной кнопкой скачивания. Не удаляй оригинал."
+        ],
+        [
+          "Выбери одно фото через системное окно",
+          "В приложении нажми кнопку добавления фото и проверь, можно ли выбрать его через системный выбор фотографий или файлов. Для проверки используй несекретное изображение; широкий доступ к галерее обычно не нужен."
+        ],
+        [
+          "Проверь ограниченный доступ",
+          "Если приложение показывает только ранее выбранные снимки, открой Настройки → Приложения → нужное приложение → Разрешения → Фото и видео. Если система предлагает изменить выбранные фото, добавь нужное вместо выдачи полного доступа."
+        ],
+        [
+          "Сравни с другим файлом",
+          "Если одно фото не отправляется, но другие работают, проверь поддерживаемый формат и размер в приложении. Если не работает ни одно, обнови доверенное приложение и попробуй штатную команду «Поделиться» из Галереи."
+        ]
+      ],
+      "checks": [
+        [
+          "Фото видно только в облачной галерее",
+          "Проверь интернет либо сделай локальную копию. Этот симптом не доказывает ошибку разрешения."
+        ],
+        [
+          "Нет пункта «Фото и видео»",
+          "Приложение может пользоваться системным выбором без такого разрешения. Ищи «Выбрать файл» или «Поделиться»."
+        ],
+        [
+          "Фото появляется, но не загружается",
+          "Разрешение уже позволило его прочитать. Проверь сеть, ограничение размера или неподдерживаемый тип файла."
+        ]
+      ],
+      "safe": "Не очищай данные Галереи и не выдавай полный доступ незнакомым приложениям. Не используй личные документы как тестовые изображения."
+    },
+    "en": {
+      "title": "Android app cannot see photos with selected access",
+      "description": "Choose the photo through the system picker without giving an app your whole gallery.",
+      "intro": "An app may only see the photos you selected earlier. That does not mean other photos were deleted or the gallery is broken.",
+      "version": "Settings can vary. For Android; permission names and selected access depend on the Android and app versions.",
+      "steps": [
+        [
+          "Make sure the file is available",
+          "Open the photo in Gallery or Files. If it is cloud-only and the app needs a local copy, use the gallery’s normal download option. Keep the original."
+        ],
+        [
+          "Pick one photo in the system dialog",
+          "Tap the app’s attachment button and check whether Android’s photo or file picker can open it. Test with a non-sensitive image. Avoid granting the full library if you only need one photo."
+        ],
+        [
+          "Check selected-photo access",
+          "If the app sees only earlier selections, open Settings → Apps → the app → Permissions → Photos and videos. If offered, change the selected photos instead of granting full access."
+        ],
+        [
+          "Compare another file",
+          "If other photos work, check the app’s supported formats and size limit. If all photos fail, update the trusted app and try Android’s ordinary Share action from Gallery."
+        ]
+      ],
+      "checks": [
+        [
+          "It appears only in the cloud gallery",
+          "Check internet access or save a local copy. This alone does not point to a permission problem."
+        ],
+        [
+          "There is no Photos and videos permission",
+          "The app may use the picker without that permission. Look for Choose file or Share instead."
+        ],
+        [
+          "You see the photo but it will not upload",
+          "The app could already read the file. Check the network and any upload size or format limits."
+        ]
+      ],
+      "safe": "Do not clear Gallery data or give unfamiliar apps full library access. Do not use personal documents when testing."
+    }
   }
 ]

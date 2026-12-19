@@ -50,7 +50,7 @@ async function navigate(path) {
 (async()=>{
   const ru="guide-03.html", en="en/guide-03.html";
   await event("install");
-  for (const invalid of ["../guide-03.html","https://example.test/techpomoshnik/guide-03.html","guide-3.html","guide-99.html","guide-03.html?note=x","en/../../guide-03.html",null]) {
+  for (const invalid of ["../guide-03.html","https://example.test/techpomoshnik/guide-03.html","guide-3.html","guide-00.html","guide-100.html","guide-03.html?note=x","en/../../guide-03.html",null]) {
     const before=requests.length;
     assert.equal((await message("SAVE_PINNED_GUIDE",invalid)).type,"guide-pin-error");
     assert.equal(requests.length,before);
