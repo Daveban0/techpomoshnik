@@ -105,12 +105,24 @@ function offlinePack(language) {
 
 // A host under strain or a slow link must not hold an entire installation
 // hostage. Each request is bounded, and a transient status stops warming early.
-async function fetchWithDeadline(request, options, deadline) {
+async function fetchWithDeadline(request, options, deadline, localFallback) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), deadline);
+  // Start the origin immediately. Once a slower connection has had the normal
+  // short window, fall back only if a downloaded copy is actually readable.
+  let finished = false;
+  const warmTimer = localFallback && setTimeout(() => {
+    void localFallback.then(response => {
+      if (!finished && response) controller.abort();
+    }).catch(() => {});
+  }, 3200);
   try {
     return await fetch(request, {...options, signal:controller.signal});
-  } finally { clearTimeout(timer); }
+  } finally {
+    finished = true;
+    clearTimeout(timer);
+    if (warmTimer) clearTimeout(warmTimer);
+  }
 }
 async function fillShell(cache, files, limit, refresh) {
   let next = 0, overloaded = false;
@@ -380,6 +392,28 @@ function cacheKey(url) {
   return clean.href;
 }
 
+async function downloadedPage(guideFile, key) {
+  const isGuide = isGuideFile(guideFile);
+  const files = isGuide ? [PINNED_GUIDE_CACHE, OFFLINE_CACHE_NAME] : [OFFLINE_CACHE_NAME];
+  if (isGuide && STARTER_FILES.includes(guideFile.replace(/^en\//,""))) {
+    files.push(OFFLINE_STARTER_CACHE);
+  }
+  if (isGuide) {
+    const locale = guideFile.startsWith("en/") ? "en" : "ru";
+    for (const device of Object.keys(DEVICE_PACKS)) {
+      const name = device + "-" + locale;
+      if (devicePack(name).includes(guideFile)) files.push(DEVICE_CACHE_PREFIX + name);
+    }
+  }
+  // CacheStorage.match scoped to a name reads existing downloads without
+  // creating empty stores for languages/packs the user never installed.
+  const matches = await Promise.all(files.map(async cacheName => {
+    try { return await caches.match(key, {cacheName}); }
+    catch (_) { return null; }
+  }));
+  return matches.find(Boolean) || null;
+}
+
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -406,38 +440,16 @@ self.addEventListener("fetch", event => {
     }
     const saved=await cache?.match(key).catch(()=>null);
     const guideFile=url.pathname.slice(SCOPE_URL.pathname.length);
+    const localFallback = !saved ? downloadedPage(guideFile, key) : null;
     let networkError;
     try{
-      const response=await fetchWithDeadline(request,{},saved?3200:8000);
+      const response=await fetchWithDeadline(request,{},saved?3200:8000,localFallback);
       if(!TEMPORARY_STATUSES.has(response.status))return remember(response);
       networkError=response;
     }catch (_) { /* Continue with a cached page after the origin times out. */ }
     if(saved)return {response:saved};
-    const find=async cacheName=>{
-      try{return await (await caches.open(cacheName)).match(key);}catch(_){return null;}
-    };
-    if(isGuideFile(guideFile)){
-      const pinned=await find(PINNED_GUIDE_CACHE);
-      if(pinned)return {response:pinned};
-    }
-    const libraryPage=await find(OFFLINE_CACHE_NAME);
-    if(libraryPage)return {response:libraryPage};
-    if(isGuideFile(guideFile)&&STARTER_FILES.includes(guideFile.replace(/^en\//,""))){
-      const starter=await find(OFFLINE_STARTER_CACHE);
-      if(starter)return {response:starter};
-    }
-    if(isGuideFile(guideFile)){
-      const locale=guideFile.startsWith("en/")?"en":"ru";
-      // A guide belongs to at most one device pack in each locale. Check only
-      // matching installed caches; an offline miss must not create new caches.
-      for(const device of Object.keys(DEVICE_PACKS)){
-        const key=device+"-"+locale;
-        if(!devicePack(key).includes(guideFile))continue;
-        if(!(await caches.keys().catch(()=>[])).includes(DEVICE_CACHE_PREFIX+key))continue;
-        const savedDeviceGuide=await find(DEVICE_CACHE_PREFIX+key);
-        if(savedDeviceGuide)return {response:savedDeviceGuide};
-      }
-    }
+    const downloaded = await localFallback;
+    if(downloaded)return {response:downloaded};
     if(networkError)return {response:networkError}; // Never answer an uncached HTTP failure with status 200.
     const english=/\/en(?:\/|$)/.test(url.pathname);
     const fallback=await cache?.match(absolute(english?"en/offline.html":"offline.html")).catch(()=>null);

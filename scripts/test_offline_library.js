@@ -35,6 +35,7 @@ async function exerciseWorker(failingPath = "") {
         async delete(key) { return stored.delete(`${name}:${key}`); }
       };
     },
+  async match(key,{cacheName}) { return stored.get(`${cacheName}:${key}`); },
     async keys() { return [...cacheNames]; },
     async delete(name) {
       for(const key of stored.keys())if(key.startsWith(name+':'))stored.delete(key);

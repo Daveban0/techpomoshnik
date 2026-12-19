@@ -11,7 +11,7 @@ function makeWorker(){
     if(!stores.has(name))stores.set(name,new Map());
     const map=stores.get(name);
     return {async match(key){return map.get(key);},async delete(key){return map.delete(key);},async put(key,value){if(stallWrite&&key.includes('delayed-write'))await stallWrite;map.set(key,value);}};
-  },async keys(){return [...stores.keys()];},async delete(key){return stores.delete(key);}};
+  },async match(key,{cacheName}){return stores.get(cacheName)?.get(key);},async keys(){return [...stores.keys()];},async delete(key){return stores.delete(key);}};
   const fetch=async(resource,opts={})=>{
     const url=resource?.url??resource;
     requests.push(url);active++;peak=Math.max(active,peak);
@@ -62,6 +62,11 @@ function makeWorker(){
  assert.equal((await fresh.navigate("").response).status,404,"an origin 404 is never hidden by stale cached content");
  fresh.hang();
  assert.equal((await fresh.navigate("").response).url,base+"index.html","a stalled origin falls back after the bounded deadline");
+ const retained=new Map([[base+"en/guide-81.html",{url:base+"en/guide-81.html",status:200}]]);
+ fresh.stores.set("techpomoshnik-shell-device-v1-windows-en",retained);
+ const namesBefore=[...fresh.stores.keys()];
+ assert.equal((await fresh.navigate("en/guide-81.html").response).url,base+"en/guide-81.html");
+ assert.deepEqual([...fresh.stores.keys()],namesBefore,"no empty download caches from a stalled request");
  fresh.unstall();fresh.setStatus(200);
  const invalidCount=fresh.requests.length;
  for(const file of ["../privacy.html","en/apps.html?secret=hidden","network-signal.txt","https://other.example/en/apps.html","not-known.html"])await fresh.message("WARM_VISITED_PAGE",{file});

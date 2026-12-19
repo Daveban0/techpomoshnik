@@ -18,6 +18,7 @@ const caches = {
       async keys() { return [...cache.keys()].map(url=>({url})); }
     };
   },
+  async match(key,{cacheName}) { return named.get(cacheName)?.get(key); },
   async keys() { return [...named.keys()]; },
   async delete(name) { return named.delete(name); }
 };

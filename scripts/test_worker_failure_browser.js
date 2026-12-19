@@ -8,7 +8,7 @@ const types={".html":"text/html; charset=utf-8",".js":"application/javascript","
   const tmp=await fs.mkdtemp(path.join(os.tmpdir(),"tp-worker-fail-"));
   execFileSync("openssl",["req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=localhost","-addext","subjectAltName=IP:127.0.0.1","-keyout",path.join(tmp,"key"),"-out",path.join(tmp,"cert")],{stdio:"ignore"});
   const [key,cert]=await Promise.all([fs.readFile(path.join(tmp,"key")),fs.readFile(path.join(tmp,"cert"))]);
-  let state=200,dropEverything=false;
+  let state=200,dropEverything=false,slowDownloaded=false;
   const server=https.createServer({key,cert},async(req,res)=>{
     try{
       const n=new URL(req.url,"https://127.0.0.1").pathname;
@@ -24,6 +24,15 @@ const types={".html":"text/html; charset=utf-8",".js":"application/javascript","
       }
       const file=path.resolve(root,relative);
       if(!file.startsWith(root+path.sep))throw Error("outside test files");
+      if(slowDownloaded && relative==="en/guide-81.html"){
+        if(slowDownloaded===404){res.writeHead(404).end("removed");return;}
+        const timer=setTimeout(()=>res.writeHead(503).end(),12000);
+        res.on("close",()=>clearTimeout(timer));return;
+      }
+      if(slowDownloaded && relative==="en/guide-95.html"){
+        // This uncached guide must be allowed to finish beyond the offline fast deadline.
+        await new Promise(resolve=>setTimeout(resolve,4500));
+      }
       const bytes=await fs.readFile(file);
       res.writeHead(200,{"Content-Type":types[path.extname(file)]||"text/plain","Cache-Control":"no-store"}).end(bytes);
     }catch{res.writeHead(404).end();}
@@ -62,6 +71,43 @@ const types={".html":"text/html; charset=utf-8",".js":"application/javascript","
       const cache=await caches.open(shell);
       return !!(await cache.match(location.href))&&!!(await cache.match(new URL("../battery-tools.js",location.href).href));
     },{timeout:10000});
+    // Store a Windows mini-pack without first visiting a contained guide.
+    const downloaded=await tab.evaluate(async()=>{
+      const controller=navigator.serviceWorker.controller;
+      return new Promise((resolve,reject)=>{
+        const channel=new MessageChannel();
+        const timer=setTimeout(()=>reject(Error("Device pack was not downloaded")),12500);
+        channel.port1.onmessage=e=>{
+          if(e.data.type==="offline-guides-progress")return;
+          clearTimeout(timer);channel.port1.close();resolve(e.data);
+        };
+        controller.postMessage({type:"CACHE_OFFLINE_GUIDES",language:"windows-en"},[channel.port2]);
+      });
+    });
+    assert.equal(downloaded.type,"offline-guides-complete");
+    assert.equal(downloaded.cached,8);
+    const probe=await tab.evaluate(async url=>{
+      const names=await caches.keys();
+      const shell=names.find(name=>/^techpomoshnik-shell-v\d+$/.test(name));
+      return {names,inShell:!!(await caches.match(url,{cacheName:shell})),
+        inPack:!!(await caches.match(url,{cacheName:"techpomoshnik-shell-device-v1-windows-en"}))};
+    },base+"en/guide-81.html");
+    assert.equal(probe.inShell,false);assert.equal(probe.inPack,true);
+    slowDownloaded=true;
+    const start=performance.now();
+    const localCopy=await tab.goto(base+"en/guide-81.html",{waitUntil:"load",timeout:10000});
+    const elapsedMs=Math.round(performance.now()-start);
+    assert.ok(localCopy?.ok()&&localCopy.fromServiceWorker());
+    assert.match(await tab.$eval("h1",e=>e.textContent),/charg/i);
+    assert.ok(elapsedMs<6800,`the device download waited too long for the silent origin: ${elapsedMs} ms`);
+    assert.deepEqual((await tab.evaluate(()=>caches.keys())).sort(),probe.names.sort(),"opening a device-pinned page must not create empty caches");
+    const delayed=await tab.goto(base+"en/guide-95.html",{waitUntil:"load",timeout:11000});
+    assert.ok(delayed?.ok());assert.match(await tab.$eval("h1",e=>e.textContent),/battery wear/i);
+    slowDownloaded=404;
+    const gone=await tab.goto(base+"en/guide-81.html",{waitUntil:"load"});
+    assert.equal(gone?.status(),404,"an origin 404 still beats a downloaded copy");
+    slowDownloaded=false;
+    console.log(`Actual Chromium: a guide only in the device pack opened after ${elapsedMs} ms; an uncached slow request and a genuine 404 were preserved.`);
     dropEverything=true;
     await tool.setOfflineMode(true);
     const saved=await tool.goto(base+"en/battery-tools.html",{waitUntil:"load"});
