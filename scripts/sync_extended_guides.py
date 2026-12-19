@@ -86,6 +86,13 @@ def guide(item, language):
         capacity_note=(f'<section class="file-capacity-guide" aria-labelledby="file-capacity-guide-title">'
             f'<h2 id="file-capacity-guide-title">{title_capacity}</h2><p>{escape(d["capacity_note"])}</p>'
             f'<p><a href="file-tools.html#file-capacity">{link_capacity}</a></p></section>\n')
+    if item.get("battery_calculator"):
+        calculator_title = "Calculate estimated battery capacity" if en else "Рассчитать остаточную ёмкость"
+        calculator_note = ("Use just the two numbers in the report. The calculator reads no files and works offline after loading."
+                           if en else "Введи только два числа из отчёта. Калькулятор не читает файлы и после загрузки работает офлайн.")
+        capacity_note += (f'<section class="file-capacity-guide" aria-labelledby="battery-capacity-guide-title">'
+                          f'<h2 id="battery-capacity-guide-title">{calculator_title}</h2><p>{calculator_note}</p>'
+                          f'<p><a href="battery-tools.html#battery-capacity">{calculator_title}</a></p></section>\n')
     return f'''<!doctype html>
 <html lang="{language}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

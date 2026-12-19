@@ -309,6 +309,10 @@ for(const locale of ["","en/"]){
   assert.ok(route().includes("devices.html#usb-c-dock"),"The dock-specific capability checklist is searchable");
   type(en?"Android USB cable file transfer":"передача файлов USB с телефона");
   assert.ok(!route().includes("devices.html#usb-c-dock"),"A plain file transfer does not trigger the dock checklist");
+  type(en?"windows laptop battery health calculator":"калькулятор ёмкости батареи ноутбука windows");
+  assert.ok(route().includes("battery-tools.html#battery-capacity"),"The calculator has a direct search result");
+  type(en?"Android phone battery calculator":"калькулятор расхода батареи android");
+  assert.ok(!route().includes("battery-tools.html#battery-capacity"),"Do not confuse phone battery drain with a Windows report");
   type(en?"Arduino USB diagnostic":"диагностика USB Arduino");
   assert.ok(route().includes("board-help.html"));assert.ok(!route().includes("connection-help.html#usb"));
   window.close();

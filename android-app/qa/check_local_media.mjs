@@ -180,6 +180,14 @@ try {
     await evalWeb("document.querySelector('#usb-c-dock .port-related a').click();null");
     await expectWeb("location.hash==='#usb-drops' && document.querySelector('[data-connection-card=usb-drops]')?.hidden===false","The offline dock checklist must link to the USB disconnection checks");
     proof.local.push(lang+"-usb-dock-capabilities-offline");
+    await move(prefix+"guide-95.html","!!document.querySelector('a[href=\"battery-tools.html#battery-capacity\"]')");
+    await evalWeb(`document.querySelector('a[href="battery-tools.html#battery-capacity"]').click();null`);
+    await expectWeb("location.hash==='#battery-capacity' && document.querySelector('[data-battery-capacity]')?.hidden===false","Windows guide must open the local calculator");
+    await evalWeb("document.querySelector('#battery-capacity [data-capacity-example]').click();null");
+    await expectWeb(String.raw`/80\s*%/.test(document.querySelector('[data-capacity-result]').textContent)`,"The capacity example must give 80% offline");
+    await evalWeb("document.querySelector('#battery-capacity button[type=reset]').click();null");
+    await expectWeb("document.querySelector('[data-capacity-result]').textContent==='' && document.querySelector('[data-capacity-design]').value===''", "Clearing the calculator removes values");
+    proof.local.push(lang+"-battery-capacity-offline");
     await move(prefix+"tools.html#tools-utility","document.querySelector('a[href=\"board-help.html\"]')");
     await evalWeb("document.querySelector('a[href=\"board-help.html\"]').click();null");
     await expectWeb("location.pathname.endsWith('/board-help.html') && document.querySelector('[data-board-input]')?.hidden===false",

@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 95; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v119`;
+const CACHE_NAME = `${CACHE_PREFIX}v120`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
@@ -58,9 +58,9 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "android-guides.html": [17070, "5f5cdb3567a33a749506a0991ce7fd13c8bab16c4feb2a3bc3b4a2e641923c13"],
   "app-search.js": [5668, "f1bad7290f803ebf117e35531a9a429390351e8de1b999c501b6d8a07ad9a340"],
   "apps.html": [29863, "678591571dcf8eb37656b63ece4cb5c367610547ceef1afbc347cfe6fe82ca5b"],
-  "battery-tools.css": [1541, "8b33d646cfbe72967b69e74e4c903607374d93871c6be82c41f7d8ed94e4b02b"],
-  "battery-tools.html": [6965, "1d574e618b02f95c3c71ce8f6ad8a8cd6809b8361a9ba455a24c2f889e2d2c05"],
-  "battery-tools.js": [6238, "dc197d5a2d791c3012b25873758e9c9361f63b5417b461a429d4a59b0dd6f42d"],
+  "battery-tools.css": [2080, "91d83fba3148a80d1c6d8e5cfbce0c5ee2598ef3a9bbde201f31127a8cfb8a4e"],
+  "battery-tools.html": [8880, "8f21dec733da20658b49d377da0657e63d66413df3805bdf137bc3ccf61d3ff6"],
+  "battery-tools.js": [9666, "3303fbd5076b6c94a62b11ca58a41c52633a5a6c0cd5be69552671f528f18f22"],
   "board-help.css": [2506, "f73a9013dc5d0f202b4b2bc488bcf8bc53dda6dc1a316bd699104cc0d0c4a374"],
   "board-help.html": [12565, "022df4cb1f28be1fd5489689cb3506f75a7b768b634dbc7fee102802139710ef"],
   "board-help.js": [4374, "f6a122bb8ab1a1e8ecbfd90e54cf9ece929677f5e563aa50423adb88fd24a769"],
@@ -68,7 +68,7 @@ const OPTIONAL_OFFLINE_REVISIONS = {
   "devices.html": [42066, "4b274e551814905f86ddb8365054df0c4148a41c74c2d17cec1ca53c78b33613"],
   "en/android-guides.html": [12151, "bc94d3ca9ff187c7053db66e546af408c9d79c8d549c7606dae3e250f8d1a149"],
   "en/apps.html": [24917, "169d60d4d735d6cad07c3ad40bc92bc65d74dfcfa6fd3d7d7e210d9c63a03d31"],
-  "en/battery-tools.html": [5947, "278a79726cee7e590f7913e64ccf1c199f275d6aabd50979f31d611c84e8e53f"],
+  "en/battery-tools.html": [7487, "c7b094865e027cefefd4c552e28aed218d0eaf50cc10fdd09ee42faeba19dcfb"],
   "en/board-help.html": [9536, "f878abec832d443c05931311de58e08aa8896a8a1ce01803d96e1977aacf9d0d"],
   "en/devices.html": [31617, "bde717c0fb40928bc36d53743cc43d5ec30c14deec98c2358f6b96a68dc6775c"],
   "en/file-tools.html": [15025, "0f636aa918b2a54376cbb033e4782bb98a93cfc68886be23651790f354bef429"],

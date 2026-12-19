@@ -4166,6 +4166,7 @@
         ]
       ],
       "safe": "Do not puncture or press on a swollen battery. Do not drain the laptop until it shuts off just to run this check."
-    }
+    },
+    "battery_calculator": true
   }
 ]

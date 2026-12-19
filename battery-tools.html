@@ -33,5 +33,17 @@
 <p class="battery-result" data-battery-result role="status" aria-atomic="true"></p>
 </form>
 <p class="battery-links"><a href="guide-67.html">Как сравнить расход до и после изменения настройки</a> · <a href="guide-02.html">Как продлить работу Android</a> · <a href="guide-26.html">Как продлить работу часов</a></p>
+<section id="battery-capacity" class="prep-card battery-capacity" aria-labelledby="battery-capacity-title">
+<h2 id="battery-capacity-title">Износ батареи ноутбука: расчёт по отчёту Windows</h2>
+<p id="battery-capacity-help">Перепиши два целых числа в мВт·ч из отчёта одной батареи. Не загружай весь файл: в нём могут быть сведения о компьютере.</p>
+<p>Остаточная ёмкость = Full Charge Capacity ÷ Design Capacity × 100. Например, 40 000 ÷ 50 000 = 80%. Это оценка ёмкости, а не текущий заряд, прогноз времени работы или решение о замене.</p>
+<form data-battery-capacity action="#battery-capacity" method="get" autocomplete="off" hidden>
+<div class="battery-fields"><div><label for="battery-design">Проектная ёмкость (Design Capacity), мВт·ч</label><input id="battery-design" data-capacity-design type="text" inputmode="numeric" maxlength="16" aria-describedby="battery-capacity-help" placeholder="Например, 50000"></div>
+<div><label for="battery-full">Ёмкость при полном заряде (Full Charge Capacity), мВт·ч</label><input id="battery-full" data-capacity-full type="text" inputmode="numeric" maxlength="16" aria-describedby="battery-capacity-help" placeholder="Например, 40000"></div></div>
+<div class="prep-actions"><button type="submit">Рассчитать</button><button type="button" data-capacity-example>Заполнить пример</button><button type="reset">Очистить</button></div>
+<p class="battery-result" data-capacity-result role="status" aria-atomic="true"></p>
+</form>
+<p class="battery-capacity-guide"><a href="guide-95.html">Где взять эти числа в Windows →</a></p>
+</section>
 </main><footer class="prep-wrap prep-footer"><a href="index.html">Главная</a> · <a href="diagnostics.html">Диагностика</a></footer>
 </body></html>

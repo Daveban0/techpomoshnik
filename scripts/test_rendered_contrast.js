@@ -11,7 +11,7 @@ const puppeteer = require("puppeteer-core");
 const root = path.resolve(__dirname, "..");
 const bundled = path.join(root, "android-app/app/src/main/assets/site");
 const mime = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
-const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "connection-help.html", "board-help.html", "guide-06.html", "guide-16.html", "guide-33.html", "guide-74.html", "guide-75.html", "guide-76.html", "guide-77.html", "guide-78.html", "guide-79.html"];
+const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "battery-tools.html", "connection-help.html", "board-help.html", "guide-06.html", "guide-16.html", "guide-33.html", "guide-74.html", "guide-75.html", "guide-76.html", "guide-77.html", "guide-78.html", "guide-79.html"];
 const minimum = 4.5;
 
 function serve() {
@@ -82,6 +82,16 @@ async function auditPage(page, url, name, platform, mobile) {
   const result = await page.goto(url + name, { waitUntil: "load" });
   assert.equal(result.status(), 200, name);
   await auditVisible(page, name);
+  if (name === "battery-tools.html") {
+    const form="[data-battery-capacity]";
+    await page.waitForSelector(form,{visible:true});
+    await page.$eval("#battery-capacity [data-capacity-example]",e=>e.click());
+    await auditVisible(page,"battery capacity result");
+    await page.$eval("[data-capacity-design]",e=>{e.value="0";});
+    await page.$eval(form+" button[type=submit]",e=>e.click());
+    assert.equal(await page.$eval("[data-capacity-design]",e=>e.getAttribute("aria-invalid")),"true");
+    await auditVisible(page,"battery capacity validation error");
+  }
   if (name === "file-tools.html") {
     const form="[data-file-capacity-form]";
     await page.waitForSelector(form,{visible:true});
