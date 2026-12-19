@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 95; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v120`;
+const CACHE_NAME = `${CACHE_PREFIX}v121`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
@@ -451,9 +451,24 @@ self.addEventListener("fetch", event => {
     const downloaded = await localFallback;
     if(downloaded)return {response:downloaded};
     if(networkError)return {response:networkError}; // Never answer an uncached HTTP failure with status 200.
-    const english=/\/en(?:\/|$)/.test(url.pathname);
-    const fallback=await cache?.match(absolute(english?"en/offline.html":"offline.html")).catch(()=>null);
-    if(fallback)return {response:fallback};
+    const english=guideFile==="en"||guideFile.startsWith("en/");
+    const folder=absolute(english?"en/":"");
+    const fallback=await cache?.match(new URL("offline.html",folder).href).catch(()=>null);
+    if(fallback){
+      // The browser keeps the requested URL for a navigation response. An
+      // older deep link needs the language folder as its base for recovery
+      // CSS, scripts and links without sending away the original retry target.
+      if(new URL(".",url).href!==folder){
+        try{
+          const base=folder.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+          const html=(await fallback.clone().text()).replace(/<head>/i,`<head><base href="${base}">`);
+          return {response:new Response(html,{status:fallback.status,headers:{
+            "Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Robots-Tag":"noindex"
+          }})};
+        }catch(_){ /* The original cached recovery fallback can still be read. */ }
+      }
+      return {response:fallback};
+    }
     return {response:new Response("Offline — reconnect to open this page.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}})};
   })();
   event.waitUntil?.(job.then(result=>result.write,()=>{}));

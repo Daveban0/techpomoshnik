@@ -12,8 +12,8 @@
       :(en?"The browser sees a connection, but this page may still be unavailable.":"Браузер видит подключение, но страница всё ещё может быть недоступна.");
   };
   button.addEventListener("click",()=>{
-    if(/(?:^|\/)offline\.html$/.test(location.pathname)){
-      location.assign(new URL("index.html",location.href).href);
+    if(new URL("offline.html",document.baseURI).pathname===location.pathname){
+      location.assign(new URL("index.html",document.baseURI).href);
     }else{
       location.reload();
     }

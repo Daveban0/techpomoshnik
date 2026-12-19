@@ -8,12 +8,17 @@ const types={".html":"text/html; charset=utf-8",".js":"application/javascript","
   const tmp=await fs.mkdtemp(path.join(os.tmpdir(),"tp-worker-fail-"));
   execFileSync("openssl",["req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=localhost","-addext","subjectAltName=IP:127.0.0.1","-keyout",path.join(tmp,"key"),"-out",path.join(tmp,"cert")],{stdio:"ignore"});
   const [key,cert]=await Promise.all([fs.readFile(path.join(tmp,"key")),fs.readFile(path.join(tmp,"cert"))]);
-  let state=200,dropEverything=false,slowDownloaded=false;
+  let state=200,dropEverything=false,slowDownloaded=false,socketOffline=false,recoveredUrl="";
   const server=https.createServer({key,cert},async(req,res)=>{
     try{
       const n=new URL(req.url,"https://127.0.0.1").pathname;
       if(!n.startsWith(prefix)){res.writeHead(404).end();return;}
       const relative=n.slice(prefix.length)||"index.html";
+      if(recoveredUrl && req.url===recoveredUrl){
+        res.writeHead(200,{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"});
+        res.end("<!doctype html><title>Ready</title><h1>Origin recovered</h1>");return;
+      }
+      if(socketOffline){req.socket.destroy();return;}
       if(dropEverything){res.writeHead(503).end();return;}
       if(relative==="index.html"||relative==="network-signal.txt"){
         if(state==="stall"){
@@ -113,6 +118,40 @@ const types={".html":"text/html; charset=utf-8",".js":"application/javascript","
     const saved=await tool.goto(base+"en/battery-tools.html",{waitUntil:"load"});
     assert.ok(saved?.ok()&&saved.fromServiceWorker(),"the first directly visited optional tool is available offline, with its script");
     assert.match(await tool.$eval("h1",e=>e.textContent),/battery/i);
+    socketOffline=true;
+    for(const [locale,folder,archive] of [["ru","","archive/en/"],["en","en/","archive/"]]){
+      const target=base+folder+archive+"offline.html?session=synthetic";
+      await tool.goto(target,{waitUntil:"load"});
+      assert.equal(new URL(tool.url()).pathname,new URL(target).pathname,"Retry must keep the original missing page address");
+      assert.equal(await tool.$eval("html",e=>e.lang),locale);
+      const info=await tool.evaluate(()=>({
+        tools:document.querySelector(".recovery-primary").href,
+        shelf:document.querySelector('a[href$="#downloaded-guides"]').href,
+        retry:!document.querySelector("[data-recovery-retry]").hidden,
+        css:getComputedStyle(document.body).display
+      }));
+      assert.equal(info.tools,base+folder+"tools.html");
+      assert.equal(info.shelf,base+folder+"index.html#downloaded-guides");
+      assert.equal(info.retry,true);
+      assert.equal(info.css,"grid");
+      assert.equal(await tool.$eval("[data-recovery-status]",e=>e.hidden),false);
+      await tool.setJavaScriptEnabled(false);
+      await tool.goto(target,{waitUntil:"load"});
+      const link=".recovery-primary";
+      await tool.focus(link);
+      await Promise.all([tool.waitForNavigation({waitUntil:"load"}),tool.keyboard.press("Enter")]);
+      assert.equal(new URL(tool.url()).pathname,new URL(base+folder+"tools.html").pathname);
+      await tool.setJavaScriptEnabled(true);
+    }
+    await tool.goto(base+"en/archive/offline.html?session=synthetic",{waitUntil:"load"});
+    await tool.setOfflineMode(false);
+    socketOffline=false;dropEverything=false;
+    recoveredUrl=prefix+"en/archive/offline.html?session=synthetic";
+    await tool.focus("[data-recovery-retry]");
+    await Promise.all([tool.waitForNavigation({waitUntil:"load"}),tool.keyboard.press("Enter")]);
+    assert.equal(new URL(tool.url()).search,"?session=synthetic");
+    assert.equal(await tool.$eval("h1",e=>e.textContent),"Origin recovered");
+    console.log("Actual Chromium: nested bilingual offline recovery renders, opens local tools without JavaScript and retries the exact address only on request.");
     console.log("Actual Chromium: cached homepage survived 429/500/503 and a stalled origin; true 404 and live network probe were preserved; a directly visited tool reopened offline.");
   }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));await fs.rm(tmp,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});
