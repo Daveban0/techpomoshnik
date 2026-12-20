@@ -45,7 +45,8 @@ def guide(item, language):
     category=cat_en if en else cat_ru
     source_template=text(folder+"guide-36.html")
     css=re.search(r'<style>.*?</style>',source_template,re.S)[0]
-    nav=re.search(r'<nav class="site-nav".*?</nav>',text(folder+"index.html"),re.S)[0].replace(' aria-current="page"','')
+    # The homepage has a local search jump; guides need the interior search form.
+    nav=re.search(r'<nav class="site-nav".*?</nav>',source_template,re.S)[0].replace(' aria-current="page"','')
     title=escape(d["title"])
     desc=escape(d["description"])
     canonical=BASE+folder+file

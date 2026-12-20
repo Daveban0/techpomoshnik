@@ -133,10 +133,12 @@ def render(slug, lang):
     heading = data["headline"][lang]
     desc = data["description"][lang]
     intro = data["intro"][lang]
-    home_src = (ROOT / folder / "index.html").read_text()
-    nav = re.search(r'<nav class="site-nav".*?</nav>', home_src, re.S)
+    # Reuse the interior search form, not the homepage's same-page shortcut.
+    interior_src = (ROOT / folder / "guide-36.html").read_text(encoding="utf-8")
+    nav = re.search(r'<nav class="site-nav".*?</nav>', interior_src, re.S)
     if not nav:
-        raise ValueError("Missing shared site navigation")
+        raise ValueError("Missing interior site navigation")
+    nav_html = nav[0].replace(' aria-current="page"', '')
     articles = []
     for index,(ru,en,ids) in enumerate(data["groups"],1):
         links = []
@@ -188,7 +190,7 @@ def render(slug, lang):
 <div class="library-brand"><a class="logo" href="index.html">⚡ {brand}</a><a href="{lang_link}" lang="{'ru' if english else 'en'}" hreflang="{'ru' if english else 'en'}">{lang_label}</a></div>
 <nav class="library-crumb" aria-label="{breadcrumb}"><a href="index.html">{home}</a><span aria-hidden="true"> / </span><span>{escape(data["name"][lang])}</span></nav>
 <h1>{escape(heading)}</h1><p>{escape(intro)}</p></div></header>
-{nav[0]}
+{nav_html}
 <main class="library-wrap" id="main-content">
 <section class="library-quick" aria-labelledby="library-quick-title"><h2 id="library-quick-title">{quick_label}</h2><div class="library-shortcuts">{"".join(quick)}</div></section>
 <div class="library-search" data-platform-search role="search" aria-label="{'Find a platform guide' if english else 'Поиск по инструкциям для платформы'}" hidden>

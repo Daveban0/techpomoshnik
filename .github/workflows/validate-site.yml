@@ -108,6 +108,9 @@ jobs:
       - name: Verify static platform libraries match their guides
         run: python scripts/generate_platform_pages.py --check
 
+      - name: Verify homepage and interior search and reading in Chromium
+        run: node scripts/test_home_guide_ux.cjs
+
       - name: Test quick filtering of platform guides
         run: node scripts/test_platform_search.js
 

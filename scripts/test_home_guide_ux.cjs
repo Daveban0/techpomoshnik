@@ -53,6 +53,20 @@ const server=http.createServer((req,res)=>{
    });
    assert.equal(order.after,true);assert.ok(order.first<=844,JSON.stringify(order));assert.equal(order.scroll,order.width);
    assert.match(order.title,locale?/battery/i:/разряж/i);
+   // Both generators must retain working interior search without sending the query.
+   for(const interior of env==="web"?["guide-51.html","android-guides.html"]:[]){
+    await page.goto(base+interior,{waitUntil:"load"});
+    assert.equal(await page.$(".site-nav-search-jump"),null);
+    const field=".site-nav-search input[type=search]";
+    await page.type(field,locale?"phone battery drains fast":"телефон быстро садится");
+    await Promise.all([page.waitForNavigation({waitUntil:"load",timeout:12000}),page.click(".site-nav-search button")]);
+    const target=new URL(page.url());
+    assert.equal(target.href.split("#")[0],base+"index.html");
+    assert.equal(target.search,"");
+    assert.equal(new URLSearchParams(target.hash.slice(1)).get("q"),locale?"phone battery drains fast":"телефон быстро садится");
+    await page.waitForFunction(()=>document.querySelectorAll("#grid article").length===2,{timeout:8000});
+    assert.deepEqual(await page.$$eval("#grid article a",els=>els.map(e=>e.getAttribute("href"))),links);
+   }
    assert.deepEqual(errors,[]);
    console.log(env,locale||"ru",width,theme,"2 on-topic results; first step at",order.first,"px");
    await context.close();
