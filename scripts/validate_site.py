@@ -242,10 +242,15 @@ def check_primary_navigation() -> None:
             continue
         nav = nav_match.group(1)
         search_label = "Search all guides" if language == "en" else "Поиск по всем инструкциям"
-        if 'class="site-nav-search"' not in nav or 'data-local-guide-search' not in nav or 'name="q"' in nav or 'action="index.html"' not in nav:
-            fail(f"{relative}: global guide search form is missing or misconfigured")
-        if search_label not in nav or 'id="globalSearch"' not in nav:
-            fail(f"{relative}: global guide search needs a localized accessible label")
+        if relative in ("index.html", "en/index.html"):
+            search_id = "q" if language == "en" else "search"
+            if f'class="site-nav-search-jump" href="#{search_id}"' not in nav or 'class="site-nav-search"' in nav:
+                fail(f"{relative}: homepage should link to its single main search")
+        else:
+            if 'class="site-nav-search"' not in nav or 'data-local-guide-search' not in nav or 'name="q"' in nav or 'action="index.html"' not in nav:
+                fail(f"{relative}: global guide search form is missing or misconfigured")
+            if search_label not in nav or 'id="globalSearch"' not in nav:
+                fail(f"{relative}: global guide search needs a localized accessible label")
         saved_label = "Saved" if language == "en" else "Сохранённые"
         if f'href="index.html#saved-guides">{saved_label}</a>' not in nav:
             fail(f"{relative}: localized saved-guides shortcut is missing")

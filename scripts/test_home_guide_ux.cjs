@@ -1,0 +1,61 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),http=require("node:http");
+const puppeteer=require("puppeteer-core"),chromium=require("@sparticuz/chromium");
+const root=path.dirname(__dirname), native=path.join(root,"android-app/app/src/main/assets/site");
+const mime={".html":"text/html; charset=utf-8",".css":"text/css",".js":"application/javascript",".svg":"image/svg+xml",".png":"image/png",".webmanifest":"application/manifest+json"};
+const server=http.createServer((req,res)=>{
+ const match=new URL(req.url,"http://127.0.0.1").pathname.match(/^\/(web|apk)\/(.+)$/);
+ if(!match){res.writeHead(404).end();return;}
+ const base=match[1]==="apk"?native:root, file=path.resolve(base,match[2]);
+ if(!file.startsWith(base+path.sep)){res.writeHead(404).end();return;}
+ try{res.writeHead(200,{"content-type":mime[path.extname(file)]||"application/octet-stream"}).end(fs.readFileSync(file));}
+ catch{res.writeHead(404).end();}
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+ const origin="http://127.0.0.1:"+server.address().port;
+ let browser;
+ try{
+  browser=await puppeteer.launch({executablePath:process.env.CHROME_BIN||await chromium.executablePath(),headless:true,
+   args:[...chromium.args.filter(a=>a!=="--single-process"),"--disable-background-networking"]});
+  for(const [env,locale,width,theme] of [["web","",390,"light"],["web","en/",390,"dark"],["web","",1280,"dark"],["web","en/",1280,"light"],["apk","",390,"dark"],["apk","en/",390,"light"]]){
+   const context=await browser.createBrowserContext(),page=await context.newPage();
+   const errors=[];page.on("pageerror",error=>errors.push(error.message));
+   await page.setViewport({width,height:width===390?844:900,isMobile:width===390,hasTouch:width===390});
+   await page.emulateMediaFeatures([{name:"prefers-color-scheme",value:theme},{name:"prefers-reduced-motion",value:"reduce"}]);
+   await page.setRequestInterception(true);
+   page.on("request",r=>void (r.url().startsWith(origin+"/")||r.url().startsWith("data:")?r.continue():r.abort()).catch(()=>{}));
+   const base=origin+"/"+env+"/"+locale, search=locale?"#q":"#search";
+   await page.goto(base+"index.html",{waitUntil:"load"});
+   assert.equal(await page.$$eval('form[role="search"] input[type="search"]',n=>n.filter(x=>x.getClientRects().length).length),1);
+   const more=".quick-guides-more";assert.equal(await page.$eval(more,n=>n.open),false);
+   assert.equal(await page.$$eval(".quick-guides > ul > li",n=>n.length),4);
+   await page.click(more+" summary");assert.equal(await page.$eval(more,n=>n.open),true);
+   if(env==="web"&&width===390){
+    await page.click(".mobile-nav-toggle");
+    assert.equal(await page.$eval(".mobile-nav-toggle",n=>n.getAttribute("aria-expanded")),"true");
+    await page.keyboard.press("Escape");assert.equal(await page.$eval(".mobile-nav-toggle",n=>n.getAttribute("aria-expanded")),"false");
+    await page.click(".site-nav-search-jump"); assert.equal(await page.$eval(search,n=>document.activeElement===n),true);
+   }
+   await page.type(search,locale?"phone battery drains fast":"телефон быстро садится");
+   const links=await page.$$eval("#grid article a",els=>els.map(e=>e.getAttribute("href")));
+   assert.deepEqual(links,["guide-02.html","guide-67.html"]);
+   await page.focus("#grid article a");
+   await Promise.all([page.waitForNavigation({waitUntil:"load",timeout:12000}),page.keyboard.press("Enter")]);
+   assert.equal(page.url(),base+"guide-02.html");
+   await page.waitForSelector(".guide-step-checkbox",{timeout:8000}).catch(error=>{throw new Error(page.url()+" "+JSON.stringify(errors)+": "+error.message);});
+   const order=await page.evaluate(()=>{
+    const first=document.querySelector("article > ol > li,article > section.step");
+    const count=document.querySelector("#guide-checklist"),list=[...document.querySelectorAll(".guide-audio,.guide-offline-pin,.guide-contents,.guide-find")];
+    return {first:Math.round(first.getBoundingClientRect().top+scrollY),title:document.querySelector("h1").textContent,
+     after:[...list,count].filter(Boolean).every(n=>Boolean(first.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING)),
+     scroll:document.documentElement.scrollWidth,width:innerWidth};
+   });
+   assert.equal(order.after,true);assert.ok(order.first<=844,JSON.stringify(order));assert.equal(order.scroll,order.width);
+   assert.match(order.title,locale?/battery/i:/разряж/i);
+   assert.deepEqual(errors,[]);
+   console.log(env,locale||"ru",width,theme,"2 on-topic results; first step at",order.first,"px");
+   await context.close();
+  }
+ } finally {await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));}
+})().catch(err=>{console.error(err);process.exitCode=1;});

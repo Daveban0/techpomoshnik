@@ -242,6 +242,22 @@ function guideTermScore(entry,term){
  entry.scores.set(term,best);
  return best;
 }
+// Generic words such as “quickly” or “phone” are not evidence of battery drain.
+function phoneDrainQuery(query,language){
+ if(language==="en"){
+  return /\b(?:android|phone|smartphone|pixel|galaxy)\b/u.test(query)&&
+   /\b(?:drain\w*|dies (?:fast|quickly)|runs? out (?:fast|quickly)|los(?:es|ing) charge)\b/u.test(query)&&
+   !/\b(?:iphone|ipad|ios|windows|laptop|computer|pc|watch|smartwatch|wear os)\b/u.test(query);
+ }
+ return /(?:^| )(?:android|андроид[а-я]*|телефон[а-я]*|смартфон[а-я]*|самсунг[а-я]*|пиксел[а-я]*)(?: |$)/u.test(query)&&
+  /(?:^| )(?:сад[ия][а-я]*|сели|разряж[а-я]*|теря[а-я]* заряд|быстро расход[а-я]* заряд)(?: |$)/u.test(query)&&
+  !/(?:^| )(?:iphone|ipad|ios|айфон[а-я]*|айпад[а-я]*|windows|винд[а-я]*|ноут[а-я]*|компьютер[а-я]*|пк|час(?:ы|ах|ов|ам)|wear os)(?: |$)/u.test(query);
+}
+function phoneDrainGuide(item,title,language){
+ return item.cat==="Android"&&(item.url==="guide-02.html"||
+  (language==="en"?/\b(?:battery (?:life|drain\w*)|drains? (?:fast|quickly)|power consumption)\b/u:
+   /батаре[а-я]* (?:быстро|сад[ия]|разряж)|разряж[а-я]*|расход[а-я]* (?:заряд|энерги|батаре)/u).test(title));
+}
 window.rankGuideSearch=function(items,query,category,language){
  const q=normalize(query);
  const ignored=stopWords[language]||new Set();
@@ -251,6 +267,12 @@ window.rankGuideSearch=function(items,query,category,language){
  if(q.length>=4){
   const exactTitles=items.filter(item=>inCategory(item)&&guideIndex(item).title.includes(q));
   if(exactTitles.length)return exactTitles;
+ }
+ const drain=phoneDrainQuery(q,language);
+ const batteryMatches=drain?items.filter(item=>phoneDrainGuide(item,guideIndex(item).title,language)):[];
+ if(batteryMatches.length){
+  // Let explicit filters win; an incompatible filter can offer the standard “All” recovery.
+  return batteryMatches.filter(inCategory).sort((a,b)=>Number(b.url==="guide-02.html")-Number(a.url==="guide-02.html"));
  }
  const groups=synonymIndex(language);
  const exactAliasGroup=groups.find(group=>group.aliases.includes(q));

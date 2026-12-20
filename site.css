@@ -1145,3 +1145,11 @@ html[data-theme="dark"] .first-checks{--check-line:#566b8d;--check-panel:#182338
 .port-panel .port-related a,.connection-usb-shortcut a{
   display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:.15em
 }
+
+/* One entry field on the homepage; the navigation only jumps back to it. */
+.site-home :is(#search,#q){scroll-margin-block-start:5rem}
+.quick-guides-more{margin-block-start:7px}
+.quick-guides-more summary{width:fit-content;min-height:44px;padding:10px 0;color:#fff;font-size:.92rem;font-weight:700;cursor:pointer}
+.quick-guides-more summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.quick-guides-more[open] summary{margin-block-end:3px}
+html.app-shell .app-home-compact .quick-guides-more summary{color:var(--home-ink)}

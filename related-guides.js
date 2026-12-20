@@ -48,9 +48,7 @@
       list.append(item);
       return link;
     });
-    let position = headingTargets[0];
-    if (position.parentElement !== article) position = position.parentElement;
-    position.before(nav);
+    article.append(nav);
     const hashId = () => {
       try { return decodeURIComponent(window.location.hash.slice(1)); }
       catch (_) { return ""; }
@@ -120,13 +118,7 @@
     details.append(title,form);
     const contents=article.querySelector(".guide-contents");
     if (contents) contents.after(details);
-    else {
-      let insertBefore = parts[0];
-      // The first searchable passage may be an ordered-list item. Keep the
-      // search beside the top-level list or section, never inside list markup.
-      while (insertBefore.parentElement && insertBefore.parentElement !== article) insertBefore = insertBefore.parentElement;
-      insertBefore.before(details);
-    }
+    else article.append(details);
     const norm=value=>value.toLocaleLowerCase().replace(/ё/g,"е");
     function renderFind() {
       const phrase=field.value.trim();
@@ -421,7 +413,14 @@
     actions.append(focusToggle,nextStep,resetSteps);
     stepProgress.append(stepTitle, stepMeter, stepStatus, actions);
     const firstStep=stepItems[0];
-    (firstStep.tagName==="LI"?firstStep.parentElement:firstStep).before(stepProgress,focusMode);
+    (firstStep.tagName==="LI"?firstStep.parentElement:firstStep).before(focusMode);
+    const lastStep=stepItems[stepItems.length-1];
+    const lastBlock=lastStep.tagName==="LI"?lastStep.parentElement:lastStep;
+    lastBlock.after(stepProgress);
+    // Keep general menu-version advice and the optional alternate checklist
+    // out of the way of the first step; authored safety warnings stay put.
+    const extraTools=[article.querySelector(":scope > .version-note"),article.querySelector(":scope > .guide-diagnostic-link")].filter(Boolean);
+    if(extraTools.length)stepProgress.after(...extraTools);
     function followProgressLink() {
       const hash=window.location.hash;
       if (hash !== "#guide-checklist" && hash !== "#continue-checks") return;
@@ -739,8 +738,7 @@
     });
     audioActions.append(toggleAudio, stopAudio);
     audioSection.append(audioTitle, audioDescription, audioActions, audioStatus);
-    const titleNode = article.querySelector("h1");
-    if (titleNode) titleNode.insertAdjacentElement("afterend", audioSection);
+    noteSection.before(audioSection);
     window.addEventListener("pagehide", () => speech.cancel(), { once: true });
   }
   const share = document.createElement("section");

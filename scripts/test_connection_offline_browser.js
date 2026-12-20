@@ -45,6 +45,7 @@ async function main(){
     await page.goto(base+"index.html",{waitUntil:"load"});
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
     assert.ok(cameOnline>10);
+    await page.click(".quick-guides-more summary");
     await page.click(".quick-guides a[href='connection-help.html']");
     await page.waitForSelector("[data-connection-group=wifi]",{visible:true});
     assert.equal(page.url(),base+"connection-help.html");

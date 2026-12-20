@@ -230,7 +230,7 @@ for (const type of ["pageswap", "pagereveal"]) {
     if (typeof window.matchMedia !== "function" || !document.querySelector || nativeBridge ||
         document.querySelector('meta[name="techpomoshnik-native-app"]')) return;
     const nav = document.querySelector(".site-nav-inner");
-    const search = nav?.querySelector(".site-nav-search");
+    const search = nav?.querySelector(".site-nav-search,.site-nav-search-jump");
     if (!search || nav.querySelector(".mobile-nav-toggle")) return;
     const items = [...nav.children].filter(element => element !== search);
     if (!items.length) return;
@@ -264,7 +264,7 @@ for (const type of ["pageswap", "pagereveal"]) {
         const restore = panel.contains(focused);
         nav.append(...items);
         if (restore) focused.focus();
-        else if (focused === button) search.querySelector("input")?.focus();
+        else if (focused === button) (search.querySelector("input") || search).focus();
         button.remove();
         panel.remove();
       }

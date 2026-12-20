@@ -222,9 +222,9 @@
     status.setAttribute("role", "status");
     status.hidden = true;
     row.append(button, hint, status);
-    const heading = article.querySelector("h1");
-    if (heading) heading.insertAdjacentElement("afterend", row);
-    else article.prepend(row);
+    const tools = article.querySelector(".guide-notes");
+    if (tools) tools.before(row);
+    else article.append(row);
     let saved = false;
     let busy = false;
     const show = message => {
