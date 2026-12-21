@@ -1,0 +1,166 @@
+name: Release paired TechПомощник APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-android-apk
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build, verify and publish the APK matching the live website
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the exact public source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require the workflow source to be the current main revision
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$GITHUB_SHA" = "$(git rev-parse origin/main)" || {
+            echo "Dispatch this workflow only from the exact current main commit." >&2
+            exit 1
+          }
+
+      - name: Select the next release number
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          previous_tag="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)"
+          [[ "$previous_tag" =~ ^android-v1\.1\.([0-9]+)$ ]]
+          previous="${BASH_REMATCH[1]}"
+          next=$((previous + 1))
+          printf 'previous_tag=%s\n' "$previous_tag" >> "$GITHUB_OUTPUT"
+          printf 'number=%s\n' "$next" >> "$GITHUB_OUTPUT"
+          printf 'version=1.1.%s\n' "$next" >> "$GITHUB_OUTPUT"
+          printf 'tag=android-v1.1.%s\n' "$next" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Node.js and browser-test dependencies
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK components
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_SDK_DIR=$SDK" >> "$GITHUB_ENV"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Test the native permission boundary and APK checks
+        run: |
+          python3 android-app/test_verify_apk_update.py
+          python3 android-app/test_release_cadence.py
+          python3 android-app/test_verify_live_assets.py
+          bash android-app/test_backup_document.sh
+
+      - name: Build the release APK from the live website source
+        env:
+          RELEASE_NUMBER: ${{ steps.version.outputs.number }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          python3 android-app/sync_site.py
+          python3 android-app/validate_shell.py
+          gradle --no-daemon -p android-app \
+            -PappVersionCode="$RELEASE_NUMBER" \
+            -PappVersionName="$RELEASE_VERSION" \
+            assembleDebug
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk TechPomoshnik.apk
+          python3 android-app/sync_site.py --check-apk TechPomoshnik.apk
+
+      - name: Verify package, increasing version and signing compatibility
+        id: compatibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_TAG: ${{ steps.version.outputs.previous_tag }}
+          RELEASE_NUMBER: ${{ steps.version.outputs.number }}
+        run: |
+          set -euo pipefail
+          mkdir -p previous-release
+          gh release download "$PREVIOUS_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern TechPomoshnik.apk --dir previous-release
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          TOOLS="$SDK/build-tools/35.0.0"
+          if python3 android-app/verify_apk_update.py \
+            previous-release/TechPomoshnik.apk TechPomoshnik.apk \
+            --aapt2 "$TOOLS/aapt2" --apksigner "$TOOLS/apksigner" \
+            > apk-compatibility.txt 2>&1; then
+            echo "mode=in-place-update" >> "$GITHUB_OUTPUT"
+          elif grep -Fq "Signing certificate mismatch" apk-compatibility.txt; then
+            echo "mode=fresh-install" >> "$GITHUB_OUTPUT"
+            echo "Candidate signer differs; this release must be clearly labelled as a fresh installation." >> apk-compatibility.txt
+          else
+            cat apk-compatibility.txt
+            exit 1
+          fi
+          cat apk-compatibility.txt
+
+      - name: Verify the published website has the exact candidate assets
+        env:
+          RELEASE_NUMBER: ${{ steps.version.outputs.number }}
+        run: python3 android-app/verify_live_assets.py TechPomoshnik.apk --release "$RELEASE_NUMBER"
+
+      - name: Smoke-test the installed APK in an Android emulator
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          CHECK_SHELL_VERSION="$(sed -n 's/^const CACHE_NAME =.*v\([0-9][0-9]*\)`;.*/\1/p' service-worker.js)"
+          test -n "$CHECK_SHELL_VERSION"
+          export CHECK_SHELL_VERSION
+          bash android-app/qa/run_native_readability.sh TechPomoshnik.apk "$RELEASE_VERSION"
+
+      - name: Publish verified APK and migration instructions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+          RELEASE_MODE: ${{ steps.compatibility.outputs.mode }}
+        run: |
+          set -euo pipefail
+          if [ "$RELEASE_MODE" = "fresh-install" ]; then
+            title="Техпомощник $RELEASE_VERSION для Android — требуется новая установка"
+            notes=$(cat <<'NOTES'
+          **Важно: это новая установка, не обновление поверх предыдущей версии.** Android не сможет установить APK поверх старого приложения из-за другой цифровой подписи.
+
+          Перед удалением старой версии откройте в ней **Ещё → Конфиденциальность → Резервная копия** и сохраните копию заметок и избранного вне приложения. Удаление приложения стирает его локальные данные. После установки новой версии восстановите совместимую копию. Не удаляйте старое приложение, пока не убедились, что резервная копия сохранена и открывается.
+
+          APK собран из той же ревизии, что и опубликованный сайт; совместимость файлов сайта проверена. Установку поверх старой версии проверяйте по предупреждениям Android.
+          NOTES
+            )
+          else
+            title="Техпомощник $RELEASE_VERSION для Android"
+            notes=$(cat <<'NOTES'
+          APK собран из той же ревизии, что и опубликованный сайт. Подпись, идентификатор приложения и возрастающий код версии проверены; APK установлен и запущен в эмуляторе. Сохраните резервную копию важных локальных данных перед обновлением.
+          NOTES
+            )
+          fi
+          gh release create "$RELEASE_TAG" TechPomoshnik.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$title" \
+            --notes "$notes"
