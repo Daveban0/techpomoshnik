@@ -478,8 +478,8 @@ function render(){
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");document.querySelectorAll(".filters .filter").forEach(item=>item.setAttribute("aria-pressed",String(item===b)));category=b.dataset.filter;render();}));
 search.addEventListener("input",render);document.getElementById("clearGuideSearch").addEventListener("click",()=>{search.value="";render();search.focus();});document.getElementById("searchForm").addEventListener("submit",event=>{event.preventDefault();render();if(!grid.children.length&&!toolsFound.length&&!document.getElementById("guideSearchAssist").hidden){search.focus();return;}window.scrollGuideResults();});
-window.addEventListener("hashchange",()=>{
-  if(!window.localGuideSearch.isSearch(window.location))return;
+window.addEventListener("hashchange",event=>{
+  if(event.newURL!==window.location.href||!window.localGuideSearch.isSearch(window.location))return;
   search.value=window.localGuideSearch.read(window.location);
   render();if(!grid.children.length&&!toolsFound.length&&!document.getElementById("guideSearchAssist").hidden)return;window.scrollGuideResults();
 });

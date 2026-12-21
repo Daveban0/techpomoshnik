@@ -37,9 +37,13 @@ const server=http.createServer((req,res)=>{
     await page.click(".mobile-nav-toggle");
     assert.equal(await page.$eval(".mobile-nav-toggle",n=>n.getAttribute("aria-expanded")),"true");
     await page.keyboard.press("Escape");assert.equal(await page.$eval(".mobile-nav-toggle",n=>n.getAttribute("aria-expanded")),"false");
+    const beforeJump=page.url();
     await page.click(".site-nav-search-jump"); assert.equal(await page.$eval(search,n=>document.activeElement===n),true);
+    assert.equal(page.url(),beforeJump,"Search shortcut should focus without fragment navigation");
    }
-   await page.type(search,locale?"phone battery drains fast":"телефон быстро садится");
+   const expectedQuery=locale?"phone battery drains fast":"телефон быстро садится";
+   await page.type(search,expectedQuery);
+   assert.equal(await page.$eval(search,n=>n.value),expectedQuery,"Search input must retain the full typed query");
    const links=await page.$$eval("#grid article a",els=>els.map(e=>e.getAttribute("href")));
    assert.deepEqual(links,["guide-02.html","guide-67.html"]);
    await page.focus("#grid article a");

@@ -35,6 +35,17 @@ for (const type of ["pageswap", "pagereveal"]) {
     return url;
   };
   window.localGuideSearch = { read, write, isSearch };
+  // Move focus without creating another fragment navigation while a user types.
+  document.addEventListener("click", event => {
+    const link = event.target.closest?.(".site-nav-search-jump");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const href = link.getAttribute("href") || "";
+    const field = href.startsWith("#") && document.getElementById(href.slice(1));
+    if (!field) return;
+    event.preventDefault();
+    field.focus();
+  });
   document.addEventListener("submit", event => {
     const form = event.target;
     if (!form.matches?.("form.site-nav-search")) return;
