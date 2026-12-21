@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 101; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v127`;
+const CACHE_NAME = `${CACHE_PREFIX}v128`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
@@ -32,7 +32,7 @@ const CORE_FILES = [
   "tools-directory.js", "cases.html", "en/cases.html", "offline-recovery.css", "offline-recovery.js", "site-status.js",
   "connection-help.html", "en/connection-help.html", "connection-help.css", "connection-help.js", "contact.html", "en/contact.html",
   "privacy.html", "en/privacy.html", "about.html", "en/about.html", "diagnostics.html", "en/diagnostics.html",
-  "site.css", "site-theme.js", "cases.css", "case-store.js", "case-draft.js", "cases.js",
+  "site.css", "site-theme.js", "frame-guard.js", "cases.css", "case-store.js", "case-draft.js", "cases.js",
   "privacy-controls.js", "privacy-controls.css", "privacy-backup.js", "privacy-backup.css", "motion.js", "site-favorites.js",
   "smart-search.js", "app-search.js", "related-guides.js", "stereo-check.js", "keyboard-check.js", "screen-check.js",
   "frame-check.js", "input-check.js", "input-check.css", "microphone-check.js", "microphone-check.css", "camera-check.js",
@@ -55,35 +55,35 @@ const VISITED_PAGE_ASSETS = {
 };
 // BEGIN OPTIONAL OFFLINE REVISIONS
 const OPTIONAL_OFFLINE_REVISIONS = {
-  "android-guides.html": [18235, "864df5297988a185738f700e1b1e2b27406280214eff54c52b1bbd89c48a8dc9"],
+  "android-guides.html": [18273, "b5ead78ef7c3eacefe0e7939edfc4e44df9de3796b6c7f1c5f83e4e88fd681a9"],
   "app-search.js": [5668, "f1bad7290f803ebf117e35531a9a429390351e8de1b999c501b6d8a07ad9a340"],
-  "apps.html": [30242, "14af442c172400afd57cc55dcddd5da84ec1e208eecefc5b493a2d77e89612e1"],
+  "apps.html": [30281, "b5a67c2cced7ff9cd78f12e271ef63e8a2e3d574ce05117d3849267d0518bf1c"],
   "battery-tools.css": [2080, "91d83fba3148a80d1c6d8e5cfbce0c5ee2598ef3a9bbde201f31127a8cfb8a4e"],
-  "battery-tools.html": [9205, "0799e663eea84333917700b8d636c768dc900544d6d392384b2cd45baf6c4afe"],
+  "battery-tools.html": [9244, "069592b7a33b5d83e60cc0eb48f0049efdbb13ad81dc001063253ba70aec453d"],
   "battery-tools.js": [9666, "3303fbd5076b6c94a62b11ca58a41c52633a5a6c0cd5be69552671f528f18f22"],
   "board-help.css": [2506, "f73a9013dc5d0f202b4b2bc488bcf8bc53dda6dc1a316bd699104cc0d0c4a374"],
-  "board-help.html": [12890, "699583dac8ba5e83f1538b3d1ce0093ee8a6e71b9c277dfc28095d5e248bfebd"],
+  "board-help.html": [12929, "1f566ceb9dea797d06582f40f97647eb4feda8596ac6b423b6a98d4c519b6bd9"],
   "board-help.js": [4374, "f6a122bb8ab1a1e8ecbfd90e54cf9ece929677f5e563aa50423adb88fd24a769"],
   "device-compare-link.js": [820, "3a89adee9d423a4f7032ac1b4caca37987f1428d359ec3b88a5eb305d7f33882"],
-  "devices.html": [42445, "50e413b9f8a4c7fc14fc57d3156da52e6cc5a36980e5a258b99e946d533e3e2f"],
-  "en/android-guides.html": [13029, "da2bb9e3d71348ba9808a0d39b23abfb4eafcc663b887cbe9a4d40b42406258b"],
-  "en/apps.html": [25296, "0cdb4f3c2a85ff3b1744c8a014814be5d0230fcf0746e68e5381616c9d664c19"],
-  "en/battery-tools.html": [7812, "50b2af54dc9119442ab6f23f2c4d8dfaa7697a324800f8a227dc054a1d761686"],
-  "en/board-help.html": [9861, "33d8326e5e4b3dded40e22a63d3d7d94f382c922010346773bf8f892b975503f"],
-  "en/devices.html": [31996, "498cd5aef47a6bd495bbe6c8ac84c21d83cba203d816d933287bcb58421c2ecb"],
-  "en/file-tools.html": [15129, "7c85444635c313309738b84270b365be4f28be536210ae42ec2e0d2b80a5dde9"],
-  "en/prep.html": [10881, "a82f0880d33b383364a29bf78c23a4c38f8a1b00e8570265055018677270c29d"],
-  "en/smartwatch-guides.html": [9505, "559fca937264adb0fb6afbe8f51c1fe464183d0863d18715b7665496230ab172"],
-  "en/windows-guides.html": [13558, "96f7a526688403bdd987fa24a46eb2944fa35c8e6f1343cb45d6eb905c38db9b"],
+  "devices.html": [42484, "d7b45d550654e5015a579b62454d531a381e93756fb80b4e5eabce54d71066d6"],
+  "en/android-guides.html": [13070, "242efd9cc5714f45c87630e4f9ff2cea24e98b5061b3476ab28a5f2be1584a8a"],
+  "en/apps.html": [25338, "eed876ff7dfd6000d569d94cefbaaebc8538f88b3b96d58bd9c4c747171e1c44"],
+  "en/battery-tools.html": [7854, "426292d55b3003ddf0b8b217bb80bc4df29bc4356fc5d63a3db50f5f57bdb1d8"],
+  "en/board-help.html": [9903, "7fb05ad5e936a00fa570ed4078847d057fc03af55b5148fa1da3867d3590c125"],
+  "en/devices.html": [32038, "9d4d07293332b85e90684b20de469c1f82b83d669e0036624c254441508b7f60"],
+  "en/file-tools.html": [15171, "5a8d0e92b118509bc188bf7b56ced3539505de8299cc3262454801ab3ecb8659"],
+  "en/prep.html": [10923, "0ed65ccc65a6700332ebb24d94c5d9a9d9e025b9fc570d2b14f17e6195d7bcd3"],
+  "en/smartwatch-guides.html": [9546, "ae9025ef3f2e43c6440d0b8406a535ea0edfba01fce0fda383d061497d9b2f2b"],
+  "en/windows-guides.html": [13599, "3b5ab16e165a9a16e93d7d1a4307d8d245499896ff8521b7fa91fa66b5b9a578"],
   "file-tools.css": [8376, "324fa81a86073964b9f99878794a733144ccd38b74b800ff108b6eba2b61ed8a"],
-  "file-tools.html": [18350, "a14283704cfd8212bed97d7fbb2ce3ff1f31a7091fc0a0301e47ff02bfd9c694"],
+  "file-tools.html": [18389, "42b08c9023b149708196d19bc779d4946afcaac949a593ceab05f070da01ce83"],
   "file-tools.js": [24813, "23ee9e7f83eca28c5679697c0616a156522a0769883f606950b561b369f7beb9"],
   "platform-search.js": [2789, "1e9386c8d0f4ee75c1238ddaf7535520ab077bc59691d9217e6c01292d951217"],
   "port-chooser.js": [1739, "8d70a5f8eaddc7df02b39980bcd49638b433c4e28e654bc8f733ad72cffe37c1"],
-  "prep.html": [13741, "6972d504f6e34437cf4b06f4eb3cec26c214c0e16f720d6157b368ea7e9b42c0"],
+  "prep.html": [13780, "168bcdb0a0cc4e9729a6656fdfb628c23f4ba56ac65ab27f197701136186cd1c"],
   "prep.js": [4166, "8fc11e46d568dd6b6f1722a13a072b3ce93f1b4f05ff266284bb4609c5dab037"],
-  "smartwatch-guides.html": [13023, "f69f8534589930dfb68b82817f50cb4d96b55cbb05f7e264a1a9b7d0fb841651"],
-  "windows-guides.html": [18859, "45720b2b206bb7044f359a20d319fc21c246f71f8bc4a3c68e845c12c76b8c70"]
+  "smartwatch-guides.html": [13061, "720bd96b299c16966ffd56bcb259693cbb68033ea205ab9ca49a132ebbdb1cb0"],
+  "windows-guides.html": [18897, "63158a12742d3ab7e1abde326fe331d3da18af3235bd588a3d49966e8e328fa2"]
 };
 // END OPTIONAL OFFLINE REVISIONS
 const PRECACHE_CONCURRENCY = 6;

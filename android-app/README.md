@@ -23,9 +23,11 @@ The GitHub Actions workflow builds the same APK and uploads it as the `TechPomos
 
 ## Release cadence
 
-Publish the app and website for the **same checked source revision**, without waiting for several website releases. Run both CI workflows on the preflight branch, verify the exported APK against that revision with `python3 android-app/sync_site.py --check-apk TechPomoshnik.apk`, and publish the verified APK first. After checking that the public download matches, fast-forward `main` to that exact source and verify the live site. CI compares the shipped tag with `main`; it checks all packaged sources, including the service worker and the Android manifest. Docs, test files and site-ownership verification are not product changes. The public tag, not a workflow artifact, is the source of truth.
+The website and APK must contain the **same checked source revision**. The workflow `.github/workflows/release-android-apk.yml` is manually dispatched only after the matching website revision is on `main` and GitHub Pages has deployed it. It selects the next Android version, builds the APK, compares its packaged assets with the live website, checks the package/version/signing identity against the latest public APK, runs an Android emulator smoke test, then publishes a GitHub release.
 
-Prefer a verified in-place update using a stable key under the owner's control. Test that path in an emulator with a saved note and a favorite. If the owner accepts a fresh installation and the certificates differ, publish only a verified APK marked as a **fresh installation**, not an in-place update. Warn users to preserve notes and favorites outside the app before removing an older version. Do not send signing keys or passwords through chat, upload them as artifacts, or commit them.
+If the signing certificate matches and the version code increases, the release is labelled as an update. If only the certificate differs, the workflow labels the release **fresh installation required** and warns that uninstalling the old app erases its local data. Export notes and favorites outside the app before uninstalling. A matching certificate is not a substitute for a stable owner-controlled release key; this repository does not contain signing secrets. Never send signing keys or passwords through chat, upload them as artifacts, or commit them.
+
+The published GitHub release, not a test artifact, is the public APK. After release, run the regular APK workflow on `main` to confirm its release-cadence gate passes.
 
 ### Check a candidate before any publication
 

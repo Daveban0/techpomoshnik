@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 META = re.compile(r'<meta\s+http-equiv=["\']Content-Security-Policy["\']\s+content="[^"]*"\s*>', re.I)
+FRAME_GUARD = re.compile(r'<script\s+src=["\'](?:\.\./)?frame-guard\.js["\'][^>]*>\s*</script\s*>', re.I)
 CHARSET = re.compile(r'<meta\s+charset\s*=\s*["\']utf-8["\'][^>]*>', re.I)
 DATA_SCRIPT_TYPES = {"application/ld+json", "application/json"}
 
@@ -58,8 +59,8 @@ def secure_html(html, name="HTML"):
     match = CHARSET.search(html)
     if not match:
         raise ValueError(f"{name}: missing UTF-8 declaration before CSP")
-    # Replace the previously generated policy, including the two legacy policies.
-    clean = META.sub("", html)
+    # Replace generated CSP and frame-guard tags so repeated syncs remain idempotent.
+    clean = FRAME_GUARD.sub("", META.sub("", html))
     match = CHARSET.search(clean)
     parser = Scripts()
     parser.feed(clean)
@@ -75,8 +76,10 @@ def secure_html(html, name="HTML"):
         "frame-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'self'",
     ))
     tag = '<meta http-equiv="Content-Security-Policy" content="' + escape(policy, quote=False) + '">'
+    prefix = "../" if Path(name).parent.name == "en" else ""
+    frame_guard = f'<script src="{prefix}frame-guard.js"></script>'
     end = match.end()
-    return clean[:end] + tag + clean[end:]
+    return clean[:end] + tag + frame_guard + clean[end:]
 
 
 def main():

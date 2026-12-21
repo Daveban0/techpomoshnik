@@ -9,7 +9,7 @@ const init = pathname => {
   const dom = new JSDOM(html, {url: "https://test.invalid" + pathname});
   const document = dom.window.document;
   const destinations = [];
-  const script = document.querySelector("script").textContent;
+  const script = document.querySelector("script:not([src])").textContent;
   vm.runInNewContext(script, {document, location:{pathname,assign: url=>destinations.push(url)}, URLSearchParams});
   assert.equal(destinations.length,0,"Must not auto-redirect");
   return {dom,document,destinations,content:document.querySelector("#ru-content:not([hidden]),#en-content:not([hidden])")};
