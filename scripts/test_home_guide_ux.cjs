@@ -16,8 +16,10 @@ const server=http.createServer((req,res)=>{
  const origin="http://127.0.0.1:"+server.address().port;
  let browser;
  try{
-  browser=await puppeteer.launch({executablePath:process.env.CHROME_BIN||await chromium.executablePath(),headless:true,
-   args:[...chromium.args.filter(a=>a!=="--single-process"),"--disable-background-networking"]});
+  const installedChrome=process.env.CHROME_BIN;
+  const args=installedChrome?["--no-sandbox","--disable-dev-shm-usage"]:chromium.args.filter(a=>a!=="--single-process");
+  browser=await puppeteer.launch({executablePath:installedChrome||await chromium.executablePath(),headless:true,
+   args:[...args,"--disable-background-networking"]});
   for(const [env,locale,width,theme] of [["web","",390,"light"],["web","en/",390,"dark"],["web","",1280,"dark"],["web","en/",1280,"light"],["apk","",390,"dark"],["apk","en/",390,"light"]]){
    const context=await browser.createBrowserContext(),page=await context.newPage();
    const errors=[];page.on("pageerror",error=>errors.push(error.message));
