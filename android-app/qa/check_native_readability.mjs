@@ -131,7 +131,11 @@ try {
         const prefix=language==="en"?"en/":"";
         const base="https://appassets.androidplatform.net/assets/site/"+prefix;
         await evalWeb(`location.assign(${JSON.stringify(base+"index.html")});null`);
-        await waitFor(`location.href===${JSON.stringify(base+"index.html")} && document.querySelector("#grid a")`);
+        // The HTML includes a full static grid. Wait for the initialized pager,
+        // not just a pre-rendered link, before sending input on slower WebViews.
+        await waitFor(`location.href===${JSON.stringify(base+"index.html")} &&
+          document.querySelectorAll("#grid article").length===12 &&
+          document.querySelector("[data-guide-pager]")?.hidden===false`);
         const code=await evalWeb(`(()=>{
           const field=document.querySelector("#searchForm input");
           field.value="80070070";
