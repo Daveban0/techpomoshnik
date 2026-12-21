@@ -11,6 +11,8 @@ import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
+from sync_content_security_policy import secure_html
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://daveban0.github.io/techpomoshnik/"
 STEMS = {
@@ -149,7 +151,10 @@ def catalog_changes(entries):
                       "icon":item["icon"],"url":f"guide-{item['id']:02d}.html"})
     en=en[:a]+json.dumps(items,ensure_ascii=False,separators=(",",":"))+en[a+end:]
     en=re.sub(r'\b\d+ practical troubleshooting guides\b',f'{len(items)} practical troubleshooting guides',en)
-    return {"index.html": latest_guides(ru, entries, "ru"), "en/index.html": latest_guides(en, entries, "en")}
+    return {
+        "index.html": secure_html(latest_guides(ru, entries, "ru"), "index.html"),
+        "en/index.html": secure_html(latest_guides(en, entries, "en"), "en/index.html"),
+    }
 
 def latest_guides(content, entries, lang):
     start, end = " <!-- BEGIN LATEST GUIDE LINKS -->", " <!-- END LATEST GUIDE LINKS -->"
@@ -211,7 +216,7 @@ def main():
     for entry in entries:
         for lang in ("ru","en"):
             key=("en/" if lang=="en" else "")+f"guide-{entry['id']:02d}.html"
-            outputs[key]=guide(entry,lang)
+            outputs[key]=secure_html(guide(entry,lang),key)
     for name in ("service-worker.js","404.html","privacy-backup.js","privacy-controls.js","site-favorites.js","pwa.js"):
         s,n=re.subn(r"(const GUIDE_TOTAL = )\d+(; // synced with guide inventory)",lambda m:m[1]+str(50+len(entries))+m[2],text(name),count=1)
         if n!=1:

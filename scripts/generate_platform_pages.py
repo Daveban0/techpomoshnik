@@ -7,6 +7,8 @@ from pathlib import Path
 import json
 import re
 
+from sync_content_security_policy import secure_html
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://daveban0.github.io/techpomoshnik/"
 CATALOGS = {
@@ -214,7 +216,7 @@ def main():
     for slug in CATALOGS:
         for lang in ("ru","en"):
             page=ROOT/("en" if lang=="en" else "")/(slug+".html")
-            content=render(slug,lang)
+            content=secure_html(render(slug,lang),str(page))
             if options.check:
                 if not page.exists() or page.read_text()!=content:
                     errors.append(str(page.relative_to(ROOT)))

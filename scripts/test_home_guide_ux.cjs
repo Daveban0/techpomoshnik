@@ -73,6 +73,19 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(()=>document.querySelectorAll("#grid article").length===2,{timeout:8000});
     assert.deepEqual(await page.$$eval("#grid article a",els=>els.map(e=>e.getAttribute("href"))),links);
    }
+   await page.goto(base+"index.html",{waitUntil:"load"});
+   const typeAndCheck=async(query,urls)=>{
+    await page.focus(search);
+    await page.keyboard.down("Control");
+    await page.keyboard.press("a");
+    await page.keyboard.up("Control");
+    await page.keyboard.press("Backspace");
+    await page.type(search,query);
+    assert.deepEqual(await page.$$eval("#grid article a",els=>els.map(e=>e.getAttribute("href"))),urls,query);
+   };
+   await typeAndCheck(locale?"laptop battery drains fast":"ноутбук быстро разряжается",["guide-95.html"]);
+   await typeAndCheck(locale?"windows cannot see wifi":"винда не видит вайфай",["guide-56.html"]);
+   await typeAndCheck("!!!",[]);
    assert.deepEqual(errors,[]);
    console.log(env,locale||"ru",width,theme,"2 on-topic results; first step at",order.first,"px");
    await context.close();

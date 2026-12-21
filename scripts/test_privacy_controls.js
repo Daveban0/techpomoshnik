@@ -31,6 +31,13 @@ for (const locale of ["", "en/"]) {
   fill(session,[...diag,draftKey,"unrelated-session"]);
   window.eval(code);
   assert.equal(controls.hidden,false);
+  const optout=doc.querySelector("[data-history-optout]");
+  const key="techpomoshnik-recent-disabled-v1";
+  assert.equal(optout.checked,false);
+  optout.click();
+  assert.equal(local.getItem(key),"1");
+  assert.equal(local.getItem(history),value,"Turning off recording must preserve existing history");
+  assert.match(status.textContent,locale?/will not be recorded/:/не будут записываться/);
   assert.equal(button.disabled,true,"Nothing is preselected");
   form.dispatchEvent(new window.Event("submit",{bubbles:true,cancelable:true}));
   assert.equal(local.getItem(history),value,"An empty submit does nothing");
@@ -58,6 +65,12 @@ for (const locale of ["", "en/"]) {
   checked[0].click();
   button.click();
   assert.match(status.textContent,locale?/no saved data/:/не было/);
+  assert.equal(optout.checked,true,"Data deletion does not change the separate privacy setting");
+  optout.click();
+  assert.equal(local.getItem(key),null);
+  local.setItem(key,"1");
+  window.dispatchEvent(new window.StorageEvent("storage",{key}));
+  assert.equal(optout.checked,true);
   Object.defineProperty(window,"localStorage",{get(){throw new Error("blocked")}});
   checked[1].click();
   button.click();

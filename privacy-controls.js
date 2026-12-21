@@ -60,6 +60,30 @@
     refresh();
     if (focusButton) checks[0]?.focus();
   });
+  const historyOptout = controls.querySelector("[data-history-optout]");
+  if (historyOptout) {
+    const key = "techpomoshnik-recent-disabled-v1";
+    const syncHistory = () => {
+      try { historyOptout.checked = window.localStorage.getItem(key) === "1"; }
+      catch (_) { historyOptout.checked = true; historyOptout.disabled = true; }
+    };
+    historyOptout.addEventListener("change", () => {
+      try {
+        if (historyOptout.checked) window.localStorage.setItem(key, "1");
+        else window.localStorage.removeItem(key);
+        status.textContent = historyOptout.checked
+          ? (en ? "New visits will not be recorded." : "Новые посещения не будут записываться.")
+          : (en ? "Recording new visits is enabled." : "Запись новых посещений включена.");
+      } catch (_) {
+        syncHistory();
+        status.textContent = en ? "Could not save this setting." : "Не удалось сохранить настройку.";
+      }
+    });
+    window.addEventListener("storage", event => {
+      if (event.key === key || event.key === null) syncHistory();
+    });
+    syncHistory();
+  }
   controls.hidden = false;
   refresh();
 })();

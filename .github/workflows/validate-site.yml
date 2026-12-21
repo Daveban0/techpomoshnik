@@ -120,6 +120,13 @@ jobs:
       - name: Check inline JavaScript syntax
         run: python scripts/check_inline_js.py
 
+      - name: Verify the static content security policy
+        run: |
+          python scripts/sync_content_security_policy.py --check
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROME_BIN"
+          CHROME_BIN="$CHROME_BIN" node scripts/test_csp_browser.cjs
+
       - name: Check that public pages do not embed trackers or submit external forms
         run: python scripts/audit_privacy_surface.py
 

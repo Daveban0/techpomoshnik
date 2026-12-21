@@ -2,7 +2,7 @@
 "use strict";
 const GUIDE_TOTAL = 101; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v126`;
+const CACHE_NAME = `${CACHE_PREFIX}v127`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
@@ -55,35 +55,35 @@ const VISITED_PAGE_ASSETS = {
 };
 // BEGIN OPTIONAL OFFLINE REVISIONS
 const OPTIONAL_OFFLINE_REVISIONS = {
-  "android-guides.html": [17910, "798ae037cccff1ce3f0b0bc575e27bfddd64f047eb7738445bf5ca93f3e7f38b"],
+  "android-guides.html": [18235, "864df5297988a185738f700e1b1e2b27406280214eff54c52b1bbd89c48a8dc9"],
   "app-search.js": [5668, "f1bad7290f803ebf117e35531a9a429390351e8de1b999c501b6d8a07ad9a340"],
-  "apps.html": [29863, "678591571dcf8eb37656b63ece4cb5c367610547ceef1afbc347cfe6fe82ca5b"],
+  "apps.html": [30242, "14af442c172400afd57cc55dcddd5da84ec1e208eecefc5b493a2d77e89612e1"],
   "battery-tools.css": [2080, "91d83fba3148a80d1c6d8e5cfbce0c5ee2598ef3a9bbde201f31127a8cfb8a4e"],
-  "battery-tools.html": [8880, "8f21dec733da20658b49d377da0657e63d66413df3805bdf137bc3ccf61d3ff6"],
+  "battery-tools.html": [9205, "0799e663eea84333917700b8d636c768dc900544d6d392384b2cd45baf6c4afe"],
   "battery-tools.js": [9666, "3303fbd5076b6c94a62b11ca58a41c52633a5a6c0cd5be69552671f528f18f22"],
   "board-help.css": [2506, "f73a9013dc5d0f202b4b2bc488bcf8bc53dda6dc1a316bd699104cc0d0c4a374"],
-  "board-help.html": [12565, "022df4cb1f28be1fd5489689cb3506f75a7b768b634dbc7fee102802139710ef"],
+  "board-help.html": [12890, "699583dac8ba5e83f1538b3d1ce0093ee8a6e71b9c277dfc28095d5e248bfebd"],
   "board-help.js": [4374, "f6a122bb8ab1a1e8ecbfd90e54cf9ece929677f5e563aa50423adb88fd24a769"],
   "device-compare-link.js": [820, "3a89adee9d423a4f7032ac1b4caca37987f1428d359ec3b88a5eb305d7f33882"],
-  "devices.html": [42066, "4b274e551814905f86ddb8365054df0c4148a41c74c2d17cec1ca53c78b33613"],
-  "en/android-guides.html": [12704, "8b75dac1ca072e1b5dfaab06ec5b7431166828e701a09e636381d60c04b27644"],
-  "en/apps.html": [24917, "169d60d4d735d6cad07c3ad40bc92bc65d74dfcfa6fd3d7d7e210d9c63a03d31"],
-  "en/battery-tools.html": [7487, "c7b094865e027cefefd4c552e28aed218d0eaf50cc10fdd09ee42faeba19dcfb"],
-  "en/board-help.html": [9536, "f878abec832d443c05931311de58e08aa8896a8a1ce01803d96e1977aacf9d0d"],
-  "en/devices.html": [31617, "bde717c0fb40928bc36d53743cc43d5ec30c14deec98c2358f6b96a68dc6775c"],
-  "en/file-tools.html": [15025, "0f636aa918b2a54376cbb033e4782bb98a93cfc68886be23651790f354bef429"],
-  "en/prep.html": [10556, "1e029a70929dac4e90d33b5a088ab5bf1830ca5e15be4cf47646a7642b03c797"],
-  "en/smartwatch-guides.html": [9180, "c10568831d5b31662358d8c7f7bd1c1fa6417fdef8275ac1f9d4d721c436eeaa"],
-  "en/windows-guides.html": [13233, "32f1e7d983c2c24cb9afc67472af36fdce5dd8a2251ad9cfb48c019ccff04972"],
+  "devices.html": [42445, "50e413b9f8a4c7fc14fc57d3156da52e6cc5a36980e5a258b99e946d533e3e2f"],
+  "en/android-guides.html": [13029, "da2bb9e3d71348ba9808a0d39b23abfb4eafcc663b887cbe9a4d40b42406258b"],
+  "en/apps.html": [25296, "0cdb4f3c2a85ff3b1744c8a014814be5d0230fcf0746e68e5381616c9d664c19"],
+  "en/battery-tools.html": [7812, "50b2af54dc9119442ab6f23f2c4d8dfaa7697a324800f8a227dc054a1d761686"],
+  "en/board-help.html": [9861, "33d8326e5e4b3dded40e22a63d3d7d94f382c922010346773bf8f892b975503f"],
+  "en/devices.html": [31996, "498cd5aef47a6bd495bbe6c8ac84c21d83cba203d816d933287bcb58421c2ecb"],
+  "en/file-tools.html": [15129, "7c85444635c313309738b84270b365be4f28be536210ae42ec2e0d2b80a5dde9"],
+  "en/prep.html": [10881, "a82f0880d33b383364a29bf78c23a4c38f8a1b00e8570265055018677270c29d"],
+  "en/smartwatch-guides.html": [9505, "559fca937264adb0fb6afbe8f51c1fe464183d0863d18715b7665496230ab172"],
+  "en/windows-guides.html": [13558, "96f7a526688403bdd987fa24a46eb2944fa35c8e6f1343cb45d6eb905c38db9b"],
   "file-tools.css": [8376, "324fa81a86073964b9f99878794a733144ccd38b74b800ff108b6eba2b61ed8a"],
-  "file-tools.html": [18246, "eb86b2b1cd0604bcf455841c5b934ccbd2014529716d72667bba2e2feef18188"],
+  "file-tools.html": [18350, "a14283704cfd8212bed97d7fbb2ce3ff1f31a7091fc0a0301e47ff02bfd9c694"],
   "file-tools.js": [24813, "23ee9e7f83eca28c5679697c0616a156522a0769883f606950b561b369f7beb9"],
   "platform-search.js": [2789, "1e9386c8d0f4ee75c1238ddaf7535520ab077bc59691d9217e6c01292d951217"],
   "port-chooser.js": [1739, "8d70a5f8eaddc7df02b39980bcd49638b433c4e28e654bc8f733ad72cffe37c1"],
-  "prep.html": [13416, "efea7dd0180648db811d3b073c0d59ff2c7d1778771fbc783f458e69d95432f5"],
+  "prep.html": [13741, "6972d504f6e34437cf4b06f4eb3cec26c214c0e16f720d6157b368ea7e9b42c0"],
   "prep.js": [4166, "8fc11e46d568dd6b6f1722a13a072b3ce93f1b4f05ff266284bb4609c5dab037"],
-  "smartwatch-guides.html": [12698, "a844ed68449606b9eadf144d46e7130cb7eaf14f63c5fa35f71c8c36ed42741a"],
-  "windows-guides.html": [18534, "e86af2dd2396acb8e8f65c486215e52b8f607ec3c00a476b6f2cc25fa752936a"]
+  "smartwatch-guides.html": [13023, "f69f8534589930dfb68b82817f50cb4d96b55cbb05f7e264a1a9b7d0fb841651"],
+  "windows-guides.html": [18859, "45720b2b206bb7044f359a20d319fc21c246f71f8bc4a3c68e845c12c76b8c70"]
 };
 // END OPTIONAL OFFLINE REVISIONS
 const PRECACHE_CONCURRENCY = 6;

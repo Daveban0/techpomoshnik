@@ -42,6 +42,14 @@ assert.deepEqual(JSON.parse(home.window.localStorage.getItem("techpomoshnik-rece
 assert.equal(home.window.document.querySelector("[data-recent-empty]").hidden, false);
 assert.equal(home.window.document.querySelector("[data-recent-status]").textContent, "Recently opened guides were cleared.");
 
+const optout=new JSDOM(guide.serialize(),{url:"https://example.test/guide-03.html",runScripts:"outside-only"});
+const privateStorage=optout.window.localStorage;
+privateStorage.setItem("techpomoshnik-recent-disabled-v1","1");
+optout.window.eval(script);
+assert.equal(privateStorage.getItem("techpomoshnik-recent-guides"),null,"Opt-out must stop recording visits");
+optout.window.document.querySelector("[data-guide-favorite]").click();
+assert.equal(JSON.parse(privateStorage.getItem("techpomoshnik-saved-guides"))[0].id,3,"Opt-out does not disable saving");
+optout.window.close();
 guide.window.close();
 home.window.close();
 console.log("Recent guide history: tracking, localized homepage link, and clear action passed.");

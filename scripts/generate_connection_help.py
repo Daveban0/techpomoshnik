@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 
+from sync_content_security_policy import secure_html
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://daveban0.github.io/techpomoshnik/"
 TEXT = {
@@ -185,7 +187,7 @@ if __name__ == "__main__":
         raise SystemExit("Connection routes must match the bilingual result catalogue.")
     for lang in TEXT:
         file=ROOT/("en/connection-help.html" if lang=="en" else "connection-help.html")
-        content=render(lang,data)
+        content=secure_html(render(lang,data),str(file))
         if args.check:
             if file.read_text()!=content:
                 raise SystemExit("Regenerate "+str(file))

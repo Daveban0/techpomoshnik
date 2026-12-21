@@ -258,15 +258,54 @@ function phoneDrainGuide(item,title,language){
   (language==="en"?/\b(?:battery (?:life|drain\w*)|drains? (?:fast|quickly)|power consumption)\b/u:
    /батаре[а-я]* (?:быстро|сад[ия]|разряж)|разряж[а-я]*|расход[а-я]* (?:заряд|энерги|батаре)/u).test(title));
 }
+// Narrow high-confidence device + symptom combinations before fuzzy ranking.
+function scopedGuideIntent(query,language){
+ const en=language==="en";
+ const windows=(en?/\b(?:windows|win(?:10|11)|laptops?|pcs?|computers?)\b/u:/(?:^| )(?:windows|винд[а-я]*|ноут[а-я]*|пк|комп(?:ьютер)?[а-я]*)(?: |$)/u).test(query);
+ const watch=(en?/\b(?:watch(?:es)?|smartwatch(?:es)?|wear os)\b/u:/(?:^| )(?:час(?:ы|ах|ов|ам|ами)|смарт часы|wear os)(?: |$)/u).test(query);
+ const android=(en?/\b(?:android|phones?|smartphones?|pixel|galaxy|samsung)\b/u:/(?:^| )(?:android|андр(?:оид|ойд)[а-я]*|телефон[а-я]*|смартфон[а-я]*|самсунг[а-я]*|пиксел[а-я]*)(?: |$)/u).test(query);
+ const unsupported=(en?/\b(?:iphone|ipad|ios|macbook|macos|linux|apple watch)\b/u:/(?:^| )(?:iphone|ipad|ios|айфон[а-я]*|айпад[а-я]*|macbook|макбук[а-я]*|macos|linux|линукс[а-я]*|apple watch|эпл вотч)(?: |$)/u).test(query);
+ const drain=en
+  ? /\b(?:battery|charge)\b/u.test(query)&&/\b(?:drain\w*|dies|dead|runs? out|los(?:es|ing) charge|battery life)\b/u.test(query)
+  : /(?:^| )(?:разряж[а-я]*|сад[ия][а-я]*|сел(?:а|и)?|расход[а-я]* (?:заряд|батаре)[а-я]*)(?: |$)/u.test(query);
+ if(drain&&!/экран|диспле|монитор|\b(?:screen|display|monitor)\b/u.test(query)){
+  if(unsupported&&!/\b(?:android|windows|wear os)\b|андр(?:оид|ойд)|винд/u.test(query))return [];
+  if(!unsupported&&windows&&!watch&&!android)return ["95"];
+  if(!unsupported&&watch&&!windows&&!android)return ["42","26"];
+ }
+ if(Number(windows)+Number(watch)+Number(android)!==1||unsupported)return null;
+ const wifi=(en?/\b(?:wifi|wireless network)\b/u:/(?:^| )(?:wifi|вайфа(?:й|я|ю|ем|е)|беспровод[а-я]* сет[а-я]*)(?: |$)/u).test(query);
+ const connectionProblem=(en?/\b(?:cannot|cant|wont|not|doesnt|no wifi|no internet|disconnect\w*|drops?|missing|vanished|gone)\b/u:/(?:^| )(?:не|нет|пропал[а-я]*|отвалил[а-я]*|отключа[а-я]*|без интернет[а-я]*)(?: |$)/u).test(query);
+ if(wifi&&connectionProblem&&!/hotspot|tethering|разда[а-я]* интернет|точк[а-я]* доступ[а-я]*|хотспот/u.test(query)){
+  if(windows)return ["56"];
+  if(watch)return ["86"];
+  const androidNoInternet=en?/\b(?:no internet|without internet|internet (?:doesnt|wont|not) work)\b/u:/нет интернет[а-я]*|без интернет[а-я]*|интернет[а-я]* не работа[а-я]*/u;
+  return androidNoInternet.test(query)?["77"]:["03"];
+ }
+ const mic=(en?/\b(?:microphones?|mics?)\b/u:/микрофон[а-я]*/u).test(query);
+ const audioProblem=(en?/\b(?:no|quiet|silent|not|doesnt|wont|cant|cannot|stopped)\b/u:/не работа[а-я]*|не слыш[а-я]*|нет звука|тихи[йе]|тихо/u).test(query);
+ if(windows&&mic&&audioProblem&&!/\bbrowser\b|браузер/u.test(query))return ["64"];
+ return null;
+}
 window.rankGuideSearch=function(items,query,category,language){
- const q=normalize(query);
+ const raw=String(query??"").slice(0,180);
+ const q=normalize(raw);
  const ignored=stopWords[language]||new Set();
  const tokens=q.split(" ").filter(token=>token.length>1&&!ignored.has(token));
  const inCategory=item=>!category||category==="Все"||category==="All"||item.cat===category;
- if(!q)return items.filter(inCategory);
+ if(!q)return raw.trim()?[]:items.filter(inCategory);
  if(q.length>=4){
   const exactTitles=items.filter(item=>inCategory(item)&&guideIndex(item).title.includes(q));
   if(exactTitles.length)return exactTitles;
+ }
+ // The scenario picker shares this ranker but doesn't use the guide catalogue.
+ if(items.some(item=>item.url==="guide-02.html")){
+  const intent=scopedGuideIntent(q,language);
+  if(intent){
+   if(!intent.length)return [];
+   const direct=intent.map(id=>items.find(item=>item.url==="guide-"+id+".html")).filter(Boolean);
+   if(direct.length)return direct.filter(inCategory);
+  }
  }
  const drain=phoneDrainQuery(q,language);
  const batteryMatches=drain?items.filter(item=>phoneDrainGuide(item,guideIndex(item).title,language)):[];

@@ -192,3 +192,33 @@ for (const [locale,cat,queries] of [
 ]) {
  for (const [i,query] of queries.entries()) assert.equal(rank(cat,query,"",locale)[0]?.url,`guide-${96+i}.html`,query);
 }
+
+const scopedGuideCases = [
+  ["ru", ruCatalog, [
+    ["ноут быстро садится", ["95"]], ["ноутбук быстро разряжается", ["95"]],
+    ["села батарейка на часах", ["42", "26"]], ["айфон быстро садится", []],
+    ["телефон быстро садится", ["02", "67"]], ["быстро разряжается самсунг", ["02", "67"]],
+    ["винда не видит вайфай", ["56"]], ["андройд не видит вайфай", ["03"]],
+    ["телефон не видит вайфай", ["03"]], ["андроид подключен к вайфаю но нет интернета", ["77"]],
+    ["wear os не подключается к вайфаю", ["86"]], ["микрофон на ноуте не работает", ["64"]],
+    ["!!!", []], ["😅", []], ["—", []]
+  ]],
+  ["en", homepageGuides, [
+    ["laptop battery drains fast", ["95"]], ["watch battery drains fast", ["42", "26"]],
+    ["my iphone battery dies fast", []], ["phone battery drains fast", ["02", "67"]],
+    ["windows cannot see wifi", ["56"]], ["wifi disconnects after sleep on windows", ["56"]],
+    ["wifi disconnects on samsung", ["03"]], ["android connected to Wi-Fi but no internet", ["77"]],
+    ["my wear os watch wont connect to wi-fi", ["86"]], ["windows mic is not working", ["64"]],
+    ["!!!", []], ["😅", []], ["—", []]
+  ]]
+];
+for (const [locale, catalog, queries] of scopedGuideCases) {
+  for (const [query, expected] of queries) {
+    assert.deepEqual(Array.from(rank(catalog, query, "", locale), item=>item.url),
+      expected.map(id=>"guide-"+id+".html"), query);
+  }
+  assert.equal(rank(catalog, " \t ", "", locale).length, catalog.length);
+  assert.equal(rank(catalog, "9".repeat(240), "", locale).length, 0);
+  assert.equal(rank(catalog, locale==="en"?"laptop battery drains fast":"ноут быстро садится", "Android", locale).length, 0);
+}
+console.log("Bilingual device/symptom routing, explicit filters, unsupported platform and malformed query cases passed.");

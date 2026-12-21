@@ -5,6 +5,8 @@ from html import escape as h
 from pathlib import Path
 import re
 
+from sync_content_security_policy import secure_html
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://daveban0.github.io/techpomoshnik/"
 ARDUINO = "https://support.arduino.cc/hc/en-us/articles/"
@@ -147,7 +149,7 @@ if __name__=="__main__":
     p=ArgumentParser(description=__doc__);p.add_argument("--check",action="store_true");args=p.parse_args()
     for lang in ("ru","en"):
         path=ROOT / ("en/board-help.html" if lang=="en" else "board-help.html")
-        content=make(lang)
+        content=secure_html(make(lang),str(path))
         if args.check:
             if not path.is_file() or path.read_text()!=content:
                 raise SystemExit(f"Run python scripts/generate_board_help.py: {path.name}")
