@@ -11,7 +11,7 @@ const puppeteer = require("puppeteer-core");
 const root = path.resolve(__dirname, "..");
 const bundled = path.join(root, "android-app/app/src/main/assets/site");
 const mime = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
-const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "connection-help.html", "guide-06.html", "guide-16.html", "guide-33.html", "guide-74.html", "guide-75.html", "guide-76.html", "guide-77.html", "guide-78.html", "guide-79.html"];
+const pages = ["index.html", "diagnostics.html", "devices.html", "apps.html", "about.html", "tools.html", "cases.html", "file-tools.html", "privacy.html", "battery-tools.html", "connection-help.html", "board-help.html", "guide-06.html", "guide-16.html", "guide-33.html", "guide-74.html", "guide-75.html", "guide-76.html", "guide-77.html", "guide-78.html", "guide-79.html"];
 const minimum = 4.5;
 
 function serve() {
@@ -82,6 +82,16 @@ async function auditPage(page, url, name, platform, mobile) {
   const result = await page.goto(url + name, { waitUntil: "load" });
   assert.equal(result.status(), 200, name);
   await auditVisible(page, name);
+  if (name === "battery-tools.html") {
+    const form="[data-battery-capacity]";
+    await page.waitForSelector(form,{visible:true});
+    await page.$eval("#battery-capacity [data-capacity-example]",e=>e.click());
+    await auditVisible(page,"battery capacity result");
+    await page.$eval("[data-capacity-design]",e=>{e.value="0";});
+    await page.$eval(form+" button[type=submit]",e=>e.click());
+    assert.equal(await page.$eval("[data-capacity-design]",e=>e.getAttribute("aria-invalid")),"true");
+    await auditVisible(page,"battery capacity validation error");
+  }
   if (name === "file-tools.html") {
     const form="[data-file-capacity-form]";
     await page.waitForSelector(form,{visible:true});
@@ -98,6 +108,18 @@ async function auditPage(page, url, name, platform, mobile) {
     assert.equal(await page.$eval("[data-capacity-summary]",e=>e.dataset.result),"different");
     assert.ok(await page.$$eval(form+" button",es=>es.filter(e=>!e.hidden).every(e=>e.getBoundingClientRect().height>=44)));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Storage form fits the viewport");
+  }
+  if (name === "board-help.html") {
+    const input="[data-board-line]", submit='[data-board-form] button[type="submit"]', current='[data-board-choose="chip"]';
+    await page.waitForSelector(submit,{visible:true});
+    await page.$eval(input,e=>{ e.value="Wrong chip argument"; });
+    await page.focus(submit);
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#board-chip",{visible:true});
+    assert.equal(await page.$eval("#board-chip h2",e=>document.activeElement===e),true);
+    assert.equal(await page.$eval(current,e=>e.getAttribute("aria-current")),"true");
+    assert.ok(await page.$$eval(submit+","+current,es=>es.every(e=>e.getBoundingClientRect().height>=44)));
+    await auditVisible(page,"board upload result and active stage");
   }
   if (name === "connection-help.html") {
     assert.match(await page.$eval("body",el=>getComputedStyle(el).fontFamily),/system-ui/,"Tools use the same readable type as the guides");
@@ -135,7 +157,7 @@ async function auditPage(page, url, name, platform, mobile) {
         assert.fail("Back must restore focus to the selected answer: "+JSON.stringify(state));
       });
   }
-  if (mobile && /^guide-\d{2}\.html$/.test(name)) {
+  if (mobile && /^guide-(?:\d{2}|[1-9]\d{2})\.html$/.test(name)) {
     const view=await page.evaluate(()=>{
       const heading=document.querySelector("main article h1");
       const steps=document.querySelector("main article .guide-step-progress");
@@ -265,6 +287,92 @@ async function checkReadingSettings(browser, origin) {
   }
 }
 
+async function checkForcedPalette(browser, origin) {
+  for (const [platform, lang, scheme, width] of [
+    ["site", "", "light", 393], ["site", "en/", "dark", 1024],
+    ["apk", "", "dark", 320], ["apk", "en/", "light", 393]
+  ]) {
+    const context=await browser.createBrowserContext();
+    try {
+      const p=await context.newPage();p.setDefaultTimeout(6000);
+      await p.setViewport({width,height:830,isMobile:width<500,hasTouch:width<500});
+      const cdp=await p.createCDPSession();
+      await cdp.send("Emulation.setEmulatedMedia",{features:[
+        {name:"forced-colors",value:"active"},
+        {name:"prefers-color-scheme",value:scheme},
+        {name:"prefers-reduced-motion",value:"reduce"}
+      ]});
+      const go=async name=>{
+        const response=await p.goto(`${origin}/${platform}/${lang}${name}`,{waitUntil:"load"});
+        assert.ok(response.ok(),name);
+        assert.ok(await p.evaluate(()=>matchMedia("(forced-colors: active)").matches));
+      };
+      // Derive concrete system colors from the actual palette used by this browser.
+      const colors=()=>p.evaluate(()=>{
+        const e=document.createElement("span");document.body.append(e);
+        e.style.forcedColorAdjust="none";
+        const pairs=["Canvas","CanvasText","LinkText","ButtonText","Highlight"].map(name=>{
+          e.style.color=name;return [name,getComputedStyle(e).color];
+        });e.remove();return Object.fromEntries(pairs);
+      });
+      const style=(selector,...props)=>p.$eval(selector,(e,props)=>{
+        const s=getComputedStyle(e);return Object.fromEntries(props.map(x=>[x,s[x]]));
+      },props);
+      await go("index.html");
+      const system=await colors();
+      assert.notEqual(system.Canvas,system.CanvasText);
+      await p.keyboard.press("Tab");
+      const shortcut=".hero-platforms a:not(.hero-web-offline)";
+      await p.focus(shortcut);
+      const focus=await style(shortcut,"outlineColor","outlineWidth","outlineStyle","borderTopColor");
+      assert.equal(focus.outlineColor,system.Highlight,"Shortcuts stay visibly focused when theme colors are replaced");
+      assert.ok(parseFloat(focus.outlineWidth)>=2);assert.equal(focus.outlineStyle,"solid");
+      assert.equal(focus.borderTopColor,system.LinkText);
+      assert.equal((await style(".case-entry-point>a","borderTopWidth")).borderTopWidth,"1px");
+      if(platform==="apk") {
+        await p.waitForSelector('.app-tab[aria-current="page"]',{visible:true});
+        assert.equal((await style('.app-tab[aria-current="page"] span',"textDecorationLine")).textDecorationLine,"underline");
+        assert.equal((await style('.app-tab:not([aria-current]) span',"textDecorationLine")).textDecorationLine,"none");
+      }
+
+      await go("board-help.html");
+      const selected='[data-board-choose="chip"]';
+      const standby='[data-board-choose="port"]';
+      await p.focus(selected);await p.keyboard.press("Enter");
+      await p.waitForSelector("#board-chip",{visible:true});
+      assert.equal(await p.$eval(selected,e=>e.getAttribute("aria-current")),"true");
+      assert.equal((await style(selected,"textDecorationLine")).textDecorationLine,"underline");
+      assert.equal((await style(standby,"textDecorationLine")).textDecorationLine,"none");
+      assert.equal((await style("#board-chip h2","outlineColor")).outlineColor,system.Highlight);
+      assert.equal(await p.$eval("#board-chip h2",e=>e===document.activeElement),true);
+
+      await go("connection-help.html#usb");
+      await p.waitForSelector("[data-connection-result=usb-drive]",{visible:true});
+      await p.focus("[data-connection-result=usb-drive]");
+      await p.keyboard.press("Enter");
+      const route="[data-connection-card=usb-drive] .usb-route";
+      await p.waitForSelector(route,{visible:true});
+      assert.equal((await style(route+" .usb-track","stroke")).stroke,system.CanvasText);
+      assert.equal((await style(route+" .usb-trace","stroke","animationName")).stroke,system.Highlight);
+      assert.equal((await style(route+" .usb-trace","animationName")).animationName,"none");
+      assert.equal(await p.$$eval(route+" .usb-labels span",xs=>xs.length),3);
+
+      await go("diagnostics.html#screen-test");
+      await p.focus("[data-screen-start]");await p.keyboard.press("Enter");
+      const red='[data-screen-color="red"]';
+      await p.waitForSelector(red,{visible:true});
+      await p.focus(red);await p.keyboard.press("Enter");
+      assert.equal(await p.$eval(red,e=>e.getAttribute("aria-pressed")),"true");
+      assert.equal((await style(".screen-check-view","forcedColorAdjust")).forcedColorAdjust,"none");
+      assert.equal((await style("[data-screen-panel]","forcedColorAdjust")).forcedColorAdjust,"auto");
+      const sample=(await style(".screen-check-view","backgroundColor")).backgroundColor;
+      const [r,g,b]=sample.match(/\d+/g).map(Number);
+      assert.ok(r>200 && g<50 && b<50,`Display diagnosis keeps the actual red sample, got ${sample}`);
+    } finally {await context.close();}
+  }
+  console.log("PASS: four forced-color views keep keyboard focus, selections and the literal display-test colors.");
+}
+
 async function main() {
   assert.ok(fs.existsSync(path.join(bundled, "index.html")), "Run python android-app/sync_site.py first");
   const server = await serve();
@@ -280,6 +388,8 @@ async function main() {
       dumpio: process.env.CHROME_DEBUG === "1",
       headless: true
     });
+    await checkForcedPalette(browser, origin);
+    if (process.env.TP_FORCED_ONLY === "1") return;
     const jobs = [];
     for (const platform of ["site", "apk"]) {
       for (const theme of ["light", "dark"]) {

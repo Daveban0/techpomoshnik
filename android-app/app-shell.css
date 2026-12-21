@@ -1,7 +1,7 @@
 /* Native-feeling Android shell inspired by the supplied screenshot. */
 :root{--app-bg:#080e1c;--app-surface:#121c30;--app-surface-2:#18243a;--app-ink:#f4f7ff;--app-muted:#a7b2c7;--app-blue:#4d7fff;--app-line:#283651;--app-link:#a8c9ff}
 html.app-shell{width:100%;max-width:100%;overflow-x:hidden!important;background:var(--app-bg)!important;color-scheme:dark!important;scroll-padding-top:90px;scroll-padding-bottom:110px}
-html.app-shell body{width:100%;max-width:100%;overflow-x:hidden!important;min-height:100vh;background:var(--app-bg)!important;color:var(--app-ink)!important;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+html.app-shell body{box-sizing:border-box;width:100%;max-width:100%;margin:0;overflow-x:hidden!important;min-height:100vh;background:var(--app-bg)!important;color:var(--app-ink)!important;padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 html.app-shell body>header{position:relative;background:linear-gradient(145deg,#0a142c 0%,#102148 100%)!important;color:var(--app-ink)!important;border-radius:0 0 24px 24px;padding:18px 0!important;margin:0!important;overflow:hidden}
 html.app-shell body>header .top{display:none!important}
 html.app-shell body.app-home>header{border-radius:0 0 42px 42px;padding:150px 0 42px!important}
@@ -273,3 +273,11 @@ html.app-shell.native-bottom-nav .app-more-panel{bottom:calc(74px + env(safe-are
 html.app-shell body.app-guide>header{padding:5px 0!important;border-radius:0 0 16px 16px}
 html.app-shell body.app-guide .app-topbar{min-height:52px;padding:8px 5vw 6px}
 html.app-shell body.app-guide main.wrap{padding-top:17px!important}
+
+@media (forced-colors:active) {
+  html.app-shell .app-bottom-nav { border-top-color:CanvasText }
+  html.app-shell .app-tab[aria-current="page"] span {
+    text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.1em;padding-bottom:2px
+  }
+  html.app-shell :is(.app-tab,.app-more-item):focus-visible { outline:2px solid Highlight;outline-offset:-3px }
+}

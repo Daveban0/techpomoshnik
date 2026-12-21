@@ -49,6 +49,13 @@ jobs:
       - name: Test Android touch, Bluetooth audio and watch-workout diagnostic routes
         run: node scripts/test_diagnostics_new_problems.js
 
+      - name: Check physical mobile width across both themes and Android shell
+        run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_mobile_reflow_browser.cjs
+
+      - name: Test offline board upload helper
+        run: node scripts/test_board_help.js
+      - name: Check board upload helper on narrow screens and offline
+        run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_board_help_browser.cjs
       - name: Check new board, Android and Wear OS guides from real search and offline
         run: CHROME_BIN="$(command -v google-chrome || command -v chromium)" node scripts/test_overnight_guides_browser.cjs
 
@@ -101,11 +108,24 @@ jobs:
       - name: Verify static platform libraries match their guides
         run: python scripts/generate_platform_pages.py --check
 
+      - name: Verify homepage and interior search and reading in Chromium
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROME_BIN"
+          CHROME_BIN="$CHROME_BIN" node scripts/test_home_guide_ux.cjs
+
       - name: Test quick filtering of platform guides
         run: node scripts/test_platform_search.js
 
       - name: Check inline JavaScript syntax
         run: python scripts/check_inline_js.py
+
+      - name: Verify the static content security policy
+        run: |
+          python scripts/sync_content_security_policy.py --check
+          CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROME_BIN"
+          CHROME_BIN="$CHROME_BIN" node scripts/test_csp_browser.cjs
 
       - name: Check that public pages do not embed trackers or submit external forms
         run: python scripts/audit_privacy_surface.py

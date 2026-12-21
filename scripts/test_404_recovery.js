@@ -16,11 +16,13 @@ const init = pathname => {
 };
 for (const [pathname,expected,language] of [
   ["/techpomoshnik/moved/guide_3.htm","/techpomoshnik/guide-03.html","ru"],
+  ["/techpomoshnik/en/archive/guide_100.htm","/techpomoshnik/en/guide-100.html","en"],
+  ["/techpomoshnik/en/guide-999.html",null,"en"],
   ["/techpomoshnik/en/archive/Guide50","/techpomoshnik/en/guide-50.html","en"],
   ["/techpomoshnik/en/guide-06/","/techpomoshnik/en/guide-06.html","en"],
   ["/techpomoshnik/en/guide-06.html",null,"en"],
   ["/techpomoshnik/guide-00.html",null,"ru"],
-  ["/techpomoshnik/en/guide-99.html",null,"en"],
+  ["/techpomoshnik/en/guide-00.html",null,"en"],
   ["/techpomoshnik/guide-006.html",null,"ru"],
   ["/techpomoshnik/xguide-06.html",null,"ru"],
   ["/techpomoshnik/x/guide-06.html.js",null,"ru"],

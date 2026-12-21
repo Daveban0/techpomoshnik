@@ -9,6 +9,9 @@ import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
+
+from sync_content_security_policy import secure_html
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://daveban0.github.io/techpomoshnik/"
@@ -23,8 +26,8 @@ END_MARKER = "// END EXTRA GUIDES"
 def data():
     entries=json.loads((ROOT/"scripts/extra_guides.json").read_text())
     ids=[entry["id"] for entry in entries]
-    if ids!=list(range(51,51+len(ids))) or max(ids,default=50)>99:
-        raise ValueError("Extended guide IDs must be consecutive between 51 and 99")
+    if ids!=list(range(51,51+len(ids))) or max(ids,default=50)>999:
+        raise ValueError("Extended guide IDs must be consecutive between 51 and 999")
     return entries
 
 def text(name):
@@ -44,7 +47,8 @@ def guide(item, language):
     category=cat_en if en else cat_ru
     source_template=text(folder+"guide-36.html")
     css=re.search(r'<style>.*?</style>',source_template,re.S)[0]
-    nav=re.search(r'<nav class="site-nav".*?</nav>',text(folder+"index.html"),re.S)[0].replace(' aria-current="page"','')
+    # The homepage has a local search jump; guides need the interior search form.
+    nav=re.search(r'<nav class="site-nav".*?</nav>',source_template,re.S)[0].replace(' aria-current="page"','')
     title=escape(d["title"])
     desc=escape(d["description"])
     canonical=BASE+folder+file
@@ -54,6 +58,27 @@ def guide(item, language):
       for i,(name,body) in enumerate(d["steps"],1))
     checks='\n'.join(f'<li><strong>{escape(name)}.</strong> {escape(body)}</li>' for name,body in d["checks"])
     source=escape(item["source"],quote=True)
+    default_source_label="Official support" if en else "Официальная справка"
+    source_label=escape(item.get("source_labels",{}).get(language,default_source_label))
+
+    providers={"support.google.com","support.microsoft.com","learn.microsoft.com","developer.android.com",
+               "support.arduino.cc","docs.espressif.com","www.samsung.com"}
+    follow_up=item.get("further_reading",[])
+    if not isinstance(follow_up,list) or len(follow_up)>3:
+        raise ValueError(f"{file}: expected up to three further reading links")
+    secondary=[]
+    seen={item["source"]}
+    for reading in follow_up:
+        href=reading["url"]
+        url=urlsplit(href)
+        name=reading[language]
+        if (href in seen or url.scheme!="https" or url.netloc not in providers or
+                not url.path.startswith("/") or not isinstance(name,str) or not 4<=len(name)<=120):
+            raise ValueError(f"{file}: invalid or duplicate official support link")
+        seen.add(href)
+        secondary.append(f'<a href="{escape(href,quote=True)}">{escape(name)}</a>')
+    more_sources=(" · "+" · ".join(secondary)) if secondary else ""
+
     diagnostic=item["diagnostic"]
     if en:
         diagnostic=diagnostic.replace("%D0%A3%D0%BC%D0%BD%D1%8B%D0%B5+%D1%87%D0%B0%D1%81%D1%8B","Smartwatches")
@@ -64,6 +89,13 @@ def guide(item, language):
         capacity_note=(f'<section class="file-capacity-guide" aria-labelledby="file-capacity-guide-title">'
             f'<h2 id="file-capacity-guide-title">{title_capacity}</h2><p>{escape(d["capacity_note"])}</p>'
             f'<p><a href="file-tools.html#file-capacity">{link_capacity}</a></p></section>\n')
+    if item.get("battery_calculator"):
+        calculator_title = "Calculate estimated battery capacity" if en else "Рассчитать остаточную ёмкость"
+        calculator_note = ("Use just the two numbers in the report. The calculator reads no files and works offline after loading."
+                           if en else "Введи только два числа из отчёта. Калькулятор не читает файлы и после загрузки работает офлайн.")
+        capacity_note += (f'<section class="file-capacity-guide" aria-labelledby="battery-capacity-guide-title">'
+                          f'<h2 id="battery-capacity-guide-title">{calculator_title}</h2><p>{calculator_note}</p>'
+                          f'<p><a href="battery-tools.html#battery-capacity">{calculator_title}</a></p></section>\n')
     return f'''<!doctype html>
 <html lang="{language}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -86,7 +118,7 @@ def guide(item, language):
 {steps}
 <div class="notice"><strong>{'Safety:' if en else 'Важно:'}</strong> {escape(d["safe"])}</div>
 <section class="guide-details" id="more-checks" aria-labelledby="guide-details-title"><h2 id="guide-details-title">{'What else to check' if en else 'Что ещё проверить'}</h2>
-<ul>{checks}</ul><p class="guide-details-source"><a href="{source}">{'Official support' if en else 'Официальная справка'}</a> · <a href="{escape(diagnostic,quote=True)}">{'Related checks on Tech Helper' if en else 'Подходящие проверки в Техпомощнике'}</a></p></section>
+<ul>{checks}</ul><p class="guide-details-source"><a href="{source}">{source_label}</a>{more_sources} · <a href="{escape(diagnostic,quote=True)}">{'Related checks on Tech Helper' if en else 'Подходящие проверки в Техпомощнике'}</a></p></section>
 <button class="guide-favorite" type="button" data-guide-favorite data-guide-id="{item['id']}" data-ru-title="{escape(ru,quote=True)}" data-en-title="{escape(en_title,quote=True)}" aria-pressed="false">{'☆ Save guide' if en else '☆ Сохранить инструкцию'}</button>
 <a class="back" href="{platform_link}">← {'Back to platform guides' if en else 'К инструкциям по устройству'}</a>
 {capacity_note}</article></main>
@@ -119,7 +151,10 @@ def catalog_changes(entries):
                       "icon":item["icon"],"url":f"guide-{item['id']:02d}.html"})
     en=en[:a]+json.dumps(items,ensure_ascii=False,separators=(",",":"))+en[a+end:]
     en=re.sub(r'\b\d+ practical troubleshooting guides\b',f'{len(items)} practical troubleshooting guides',en)
-    return {"index.html": latest_guides(ru, entries, "ru"), "en/index.html": latest_guides(en, entries, "en")}
+    return {
+        "index.html": secure_html(latest_guides(ru, entries, "ru"), "index.html"),
+        "en/index.html": secure_html(latest_guides(en, entries, "en"), "en/index.html"),
+    }
 
 def latest_guides(content, entries, lang):
     start, end = " <!-- BEGIN LATEST GUIDE LINKS -->", " <!-- END LATEST GUIDE LINKS -->"
@@ -181,7 +216,7 @@ def main():
     for entry in entries:
         for lang in ("ru","en"):
             key=("en/" if lang=="en" else "")+f"guide-{entry['id']:02d}.html"
-            outputs[key]=guide(entry,lang)
+            outputs[key]=secure_html(guide(entry,lang),key)
     for name in ("service-worker.js","404.html","privacy-backup.js","privacy-controls.js","site-favorites.js","pwa.js"):
         s,n=re.subn(r"(const GUIDE_TOTAL = )\d+(; // synced with guide inventory)",lambda m:m[1]+str(50+len(entries))+m[2],text(name),count=1)
         if n!=1:

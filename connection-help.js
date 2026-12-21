@@ -136,6 +136,8 @@
     for(const entry of cards.values()){
       entry.hidden=!showAll&&entry!==card;
       const active=entry===card&&!showAll;
+      const route=entry.querySelector("[data-usb-route]");
+      if(route)route.classList.toggle("usb-route-active",active);
       get("check-label",entry).hidden=!active;
       get("card-actions",entry).hidden=!active;
       for(const check of entry.querySelectorAll("[data-connection-step]"))check.hidden=check.disabled=!active;

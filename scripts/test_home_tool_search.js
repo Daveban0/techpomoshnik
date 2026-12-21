@@ -165,7 +165,7 @@ for(const locale of ["","en/"]){
  const grid=doc.getElementById("grid"),pager=doc.querySelector("[data-guide-pager]");
  const more=pager.querySelector("button"),status=pager.querySelector("[role=status]");
  const visible=()=>[...grid.querySelectorAll("a")].map(link=>link.getAttribute("href"));
- const inventory=readdirSync(path.join(root,locale)).filter(file=>/^guide-\d{2}\.html$/.test(file)).length;
+ const inventory=readdirSync(path.join(root,locale)).filter(file=>/^guide-(?:\d{2}|[1-9]\d{2})\.html$/.test(file)).length;
  assert.equal(visible().length,12,"The first batch stays compact");
  assert.equal(pager.hidden,false);
  assert.match(status.textContent,new RegExp(`12.*${inventory}`));
@@ -294,3 +294,28 @@ for (const locale of ["", "en/"]) {
   }
 }
 console.log("Search recovery examples, keyboard shortcuts, focus, and category preservation pass in both languages and Android mode.");
+
+for(const locale of ["","en/"]){
+ const en=!!locale;
+ for(const native of [false,true]){
+  const {doc,type,window}=page(locale,{native});
+  const route=()=>[...doc.querySelectorAll("#toolSearchList a")].map(e=>e.getAttribute("href"));
+  type(en?"USB cable checks":"проверка USB кабеля");
+  assert.ok(route().includes("connection-help.html#usb"),"USB triage is searchable");
+  type(en?"phone only charges":"по кабелю телефон только заряжается");
+  assert.equal(doc.querySelector("#grid .card a")?.getAttribute("href"),"guide-51.html");
+  assert.ok(!route().includes("connection-help.html#usb"),"Do not replace an exact symptom with a general tool");
+  type(en?"USB-C dock laptop monitor":"док-станция USB-C для ноутбука");
+  assert.ok(route().includes("devices.html#usb-c-dock"),"The dock-specific capability checklist is searchable");
+  type(en?"Android USB cable file transfer":"передача файлов USB с телефона");
+  assert.ok(!route().includes("devices.html#usb-c-dock"),"A plain file transfer does not trigger the dock checklist");
+  type(en?"windows laptop battery health calculator":"калькулятор ёмкости батареи ноутбука windows");
+  assert.ok(route().includes("battery-tools.html#battery-capacity"),"The calculator has a direct search result");
+  type(en?"Android phone battery calculator":"калькулятор расхода батареи android");
+  assert.ok(!route().includes("battery-tools.html#battery-capacity"),"Do not confuse phone battery drain with a Windows report");
+  type(en?"Arduino USB diagnostic":"диагностика USB Arduino");
+  assert.ok(route().includes("board-help.html"));assert.ok(!route().includes("connection-help.html#usb"));
+  window.close();
+ }
+}
+console.log("USB tools search keeps cable checks, exact phone guides and board errors separate in both builds.");

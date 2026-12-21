@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 86; // synced with guide inventory
+  const GUIDE_TOTAL = 101; // synced with guide inventory
   const storageKey = "techpomoshnik-saved-guides";
   const recentKey = "techpomoshnik-recent-guides";
   const lang = document.documentElement.lang === "en" ? "en" : "ru";
@@ -225,9 +225,14 @@
   const currentButton = document.querySelector("[data-guide-favorite]");
   if (currentButton) {
     const currentId = Number(currentButton.dataset.guideId);
-    const recent = readRecent().filter(item => item.id !== currentId);
-    recent.unshift({ id: currentId, ruTitle: currentButton.dataset.ruTitle, enTitle: currentButton.dataset.enTitle, openedAt: Date.now() });
-    writeRecent(recent);
+    let keepRecent = false;
+    try { keepRecent = window.localStorage.getItem("techpomoshnik-recent-disabled-v1") !== "1"; }
+    catch (_) {}
+    if (keepRecent) {
+      const recent = readRecent().filter(item => item.id !== currentId);
+      recent.unshift({ id: currentId, ruTitle: currentButton.dataset.ruTitle, enTitle: currentButton.dataset.enTitle, openedAt: Date.now() });
+      writeRecent(recent);
+    }
 
     updateGuideButton(currentButton, readSaved().some(item => item.id === currentId));
     currentButton.addEventListener("click", () => {

@@ -17,6 +17,6 @@
     "@sparticuz/chromium": "131.0.1",
     "axe-core": "^4.14.1",
     "jsdom": "^31.1.0",
-    "puppeteer-core": "23.11.1"
+    "puppeteer-core": "26.3.0"
   }
 }

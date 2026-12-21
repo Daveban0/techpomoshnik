@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const match = window.location.pathname.match(/guide-(\d{2})\.html$/i);
+  const match = window.location.pathname.match(/guide-(\d{2}|[1-9]\d{2})\.html$/i);
   if (!match) return;
   // Ensure every guide page uses the site's browser-tab icon.
   if (!document.querySelector('link[rel~="icon"]')) {
@@ -48,9 +48,7 @@
       list.append(item);
       return link;
     });
-    let position = headingTargets[0];
-    if (position.parentElement !== article) position = position.parentElement;
-    position.before(nav);
+    article.append(nav);
     const hashId = () => {
       try { return decodeURIComponent(window.location.hash.slice(1)); }
       catch (_) { return ""; }
@@ -120,13 +118,7 @@
     details.append(title,form);
     const contents=article.querySelector(".guide-contents");
     if (contents) contents.after(details);
-    else {
-      let insertBefore = parts[0];
-      // The first searchable passage may be an ordered-list item. Keep the
-      // search beside the top-level list or section, never inside list markup.
-      while (insertBefore.parentElement && insertBefore.parentElement !== article) insertBefore = insertBefore.parentElement;
-      insertBefore.before(details);
-    }
+    else article.append(details);
     const norm=value=>value.toLocaleLowerCase().replace(/ё/g,"е");
     function renderFind() {
       const phrase=field.value.trim();
@@ -421,7 +413,14 @@
     actions.append(focusToggle,nextStep,resetSteps);
     stepProgress.append(stepTitle, stepMeter, stepStatus, actions);
     const firstStep=stepItems[0];
-    (firstStep.tagName==="LI"?firstStep.parentElement:firstStep).before(stepProgress,focusMode);
+    (firstStep.tagName==="LI"?firstStep.parentElement:firstStep).before(focusMode);
+    const lastStep=stepItems[stepItems.length-1];
+    const lastBlock=lastStep.tagName==="LI"?lastStep.parentElement:lastStep;
+    lastBlock.after(stepProgress);
+    // Keep general menu-version advice and the optional alternate checklist
+    // out of the way of the first step; authored safety warnings stay put.
+    const extraTools=[article.querySelector(":scope > .version-note"),article.querySelector(":scope > .guide-diagnostic-link")].filter(Boolean);
+    if(extraTools.length)stepProgress.after(...extraTools);
     function followProgressLink() {
       const hash=window.location.hash;
       if (hash !== "#guide-checklist" && hash !== "#continue-checks") return;
@@ -739,8 +738,7 @@
     });
     audioActions.append(toggleAudio, stopAudio);
     audioSection.append(audioTitle, audioDescription, audioActions, audioStatus);
-    const titleNode = article.querySelector("h1");
-    if (titleNode) titleNode.insertAdjacentElement("afterend", audioSection);
+    noteSection.before(audioSection);
     window.addEventListener("pagehide", () => speech.cancel(), { once: true });
   }
   const share = document.createElement("section");
@@ -917,7 +915,22 @@
     83:[84,51,54],
     84:[83,18,51],
     85:[71,74,58],
-    86:[79,45,43]
+    86:[79,45,43],
+    87:[11,4,63],
+    88:[89,33,81],
+    89:[88,31,50],
+    90:[17,49,60],
+    91:[52,72,75],
+    92:[2,4,54],
+    93:[5,75,81],
+    94:[14,21,48],
+    95:[5,81,93],
+    96:[14,77,56],
+    97:[52,88,91],
+    98:[79,86,8],
+    99:[21,22,68],
+    100:[36,70,93],
+    101:[11,38,61]
     // END EXTENDED GUIDE LINKS
   };
   // BEGIN RELATED GUIDE PREVIEWS
@@ -933,6 +946,8 @@
       8: ["Часы не получают уведомления", "Проверь соединение с телефоном, разрешения приложения-компаньона и настройки уведомлений."],
       9: ["Часы не подключаются к телефону", "Проверь Bluetooth, заряд, расстояние и официальное приложение часов."],
       10: ["Как проверить подозрительное приложение", "Проверь источник установки, разработчика, отзывы и запрашиваемые разрешения."],
+      100: ["Сбиваются дата, время или часовой пояс в Windows", "Отличи неверный часовой пояс от сбоя синхронизации и сброса часов после выключения."],
+      101: ["На Android не появляется экранная клавиатура Gboard", "Восстанови ввод без сброса телефона и не перепутай ошибку одного приложения с общей."],
       11: ["Приложение постоянно закрывается", "Проверь обновления, свободное место, кэш и совместимость приложения."],
       12: ["Камера не запускается", "Проверь разрешения и не занято ли приложение камеры другим приложением."],
       13: ["Микрофон не работает в приложении", "Проверь системное разрешение и настройки самого приложения."],
@@ -1009,6 +1024,19 @@
       84: ["ESP32 вместо ESP32-S2: ошибка Wrong chip argument", "Узнай, почему esptool видит другой чип, и выбери точное семейство платы в Arduino IDE."],
       85: ["На Android не работает автоповорот экрана", "Проверь блокировку ориентации и отличи ограничение одного приложения от сбоя поворота во всей системе."],
       86: ["Часы Wear OS не подключаются к Wi-Fi без телефона", "Отличи связь с телефоном по Bluetooth от собственного подключения часов к Wi-Fi. Проверь сохранённую сеть без сброса."],
+      87: ["Android перезагружается сам или застрял на логотипе", "Отличи сбой приложения, зажатую кнопку и цикл на логотипе. Начни с действий, которые не стирают файлы."],
+      88: ["Windows 11 не загружается: «Автоматическое восстановление»", "Узнай, когда уместно «Восстановление при загрузке» и что делать, если Windows просит ключ BitLocker."],
+      89: ["Windows просит ключ восстановления BitLocker", "Отличи идентификатор от 48-значного ключа, найди свою копию и не рискуй зашифрованными файлами."],
+      90: ["APK не устанавливается: конфликт пакета или ошибка обновления", "Отличи несовместимую подпись, старую версию и повреждённую загрузку. Сохрани данные до удаления."],
+      91: ["Монитор в Windows 11 работает на 60 Гц вместо 120 или 144 Гц", "Проверь частоту выбранного экрана в Windows. Отличи настройку монитора от FPS игры или браузера."],
+      92: ["Android обнаружил влагу в USB-C и не заряжается", "Что делать при значке капли или сообщении «Жидкость или мусор в USB-порту». Не пытайся обойти блокировку."],
+      93: ["Windows сам выходит из сна: как найти причину пробуждения", "Отличи пробуждение от мыши, док-станции или таймера обслуживания. Сначала собери факты, потом меняй одну настройку."],
+      94: ["На Android не отправляются SMS или зависают RCS-сообщения", "Отличи отказ обычных SMS от проблемы RCS и не потеряй переписку при проверке."],
+      95: ["Как проверить износ батареи ноутбука Windows 11", "Создай локальный battery report и отличи уменьшение ёмкости от высокого расхода энергии."],
+      96: ["Точка доступа Android подключается, но интернета нет", "Проверь мобильные данные, ограничения оператора и настройки ноутбука без сброса сети."],
+      97: ["После входа в Windows чёрный экран и виден курсор", "Отличи зависший рабочий стол от проблемы дисплея до сбросов и переустановки."],
+      98: ["На Wear OS не работает голосовой ввод или микрофон", "Сравни диктовку, голосового помощника и звонки, не сбрасывая часы."],
+      99: ["Приложение Android не видит фото: доступ только к выбранным", "Открой нужное фото через системный выбор, не выдавая доступ ко всей галерее."],
     },
     en: {
       1: ["Android notifications are not showing", "Check app permissions, notification channels, Do Not Disturb and background battery limits."],
@@ -1021,6 +1049,8 @@
       8: ["Smartwatch notifications are missing", "Check the phone connection, companion-app permissions and notification settings."],
       9: ["Smartwatch will not pair with a phone", "Check Bluetooth, battery, distance and the watch maker's official companion app."],
       10: ["How to spot a suspicious app", "Review the installation source, developer, reviews and requested permissions."],
+      100: ["Windows shows the wrong time, date or time zone", "Distinguish a wrong time zone from failed syncing and a clock that resets after shutdown."],
+      101: ["Gboard or the on-screen keyboard does not appear on Android", "Recover typing without resetting the phone and separate one app’s failure from a system-wide one."],
       11: ["Apps keep crashing on Android", "Check updates, available storage, cache and app compatibility."],
       12: ["Fix an Android camera that will not open", "Check camera permissions and whether another app may be using the camera."],
       13: ["Fix microphone access in an Android app", "Check the app's microphone permission and its own audio settings."],
@@ -1097,6 +1127,19 @@
       84: ["ESP32 instead of ESP32-S2: Wrong chip argument", "Work out why esptool identifies a different chip and select the correct board family in Arduino IDE."],
       85: ["Android screen does not auto-rotate", "Check orientation lock and distinguish a single app’s orientation from a system-wide rotation problem."],
       86: ["Wear OS watch will not join Wi-Fi without its phone", "Separate the Bluetooth phone connection from the watch’s own Wi-Fi. Check a saved network without a reset."],
+      87: ["Android keeps restarting or stays on the boot logo", "Distinguish an app crash from a stuck button or a boot loop. Start without erasing any files."],
+      88: ["Windows 11 will not start: Automatic Repair", "Find Startup Repair and know when to stop for a BitLocker recovery key rather than resetting."],
+      89: ["Windows asks for a BitLocker recovery key", "Distinguish the key ID from the 48-digit recovery key, look for your copy, and protect encrypted files."],
+      90: ["Android APK will not install: package conflict or failed update", "Distinguish a signing mismatch, older version or bad download. Keep your data before removing any app."],
+      91: ["A Windows 11 monitor is stuck at 60 Hz instead of 120 or 144 Hz", "Check the selected display in Windows and distinguish refresh rate from a game or browser frame rate."],
+      92: ["Android detects liquid in the USB-C port and will not charge", "Respond safely to a water drop icon or a USB liquid or debris alert. Do not override the warning."],
+      93: ["Windows wakes from sleep on its own: find the wake source", "Distinguish a mouse, dock or scheduled wake timer. Collect evidence before changing one setting at a time."],
+      94: ["Android cannot send SMS or RCS messages are stuck", "Tell an ordinary SMS failure from an RCS problem without deleting conversations."],
+      95: ["How to check laptop battery wear in Windows 11", "Generate a local battery report and separate lost capacity from heavy power use."],
+      96: ["Android hotspot connects but has no internet", "Separate a mobile data or plan problem from a hotspot or computer problem without resetting the network."],
+      97: ["Windows shows a black screen with a cursor after sign-in", "Separate a stalled desktop from a display problem before considering a reset."],
+      98: ["Wear OS voice typing or microphone does not work", "Compare dictation, the assistant and calls without resetting the watch."],
+      99: ["Android app cannot see photos with selected access", "Choose the photo through the system picker without giving an app your whole gallery."],
     },
   };
   // END RELATED GUIDE PREVIEWS

@@ -16,3 +16,10 @@
 .battery-page .battery-timer-note{font-size:.87em;margin-block-start:.45rem}
 .battery-panel [data-battery-timer-status]:empty{display:none!important}
 .battery-timer button[disabled]{opacity:.65;cursor:default}
+
+.battery-capacity{margin-block:1.1rem;min-width:0;scroll-margin-block-start:6rem}
+.battery-capacity h2{font-size:clamp(1.13rem,2.4vw,1.42rem);margin:0 0 .5rem;color:var(--prep-ink)}
+.battery-capacity .battery-fields>div:last-child{grid-column:auto}
+.battery-capacity .battery-fields input[aria-invalid="true"]{border:2px dashed currentColor}
+.battery-capacity .battery-capacity-guide a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:440px){.battery-capacity .battery-fields{grid-template-columns:minmax(0,1fr)}}

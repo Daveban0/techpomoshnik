@@ -27,7 +27,10 @@
       "ids": [
         "mobile-no-signal",
         "mobile-data-off",
-        "one-app"
+        "one-app",
+        "hotspot-invisible",
+        "hotspot-client",
+        "hotspot-carrier"
       ]
     },
     {
@@ -45,6 +48,21 @@
         "bt-watch",
         "bt-watch-drops",
         "bt-drops"
+      ]
+    },
+    {
+      "id": "usb",
+      "ru": "USB и кабели",
+      "en": "USB and cables",
+      "prompt": {
+        "ru": "Что подключено по кабелю?",
+        "en": "What did you connect by cable?"
+      },
+      "ids": [
+        "usb-android",
+        "usb-drive",
+        "usb-monitor",
+        "usb-drops"
       ]
     }
   ],
@@ -449,6 +467,223 @@
           "Try the same pair somewhere else or the same accessory on another known device. Note which change affected the dropouts."
         ],
         "avoid": "Try a comparison before resetting all Bluetooth settings."
+      }
+    },
+    {
+      "id": "usb-android",
+      "device": "android",
+      "links": [
+        "guide-51.html",
+        "guide-22.html"
+      ],
+      "source": "https://support.google.com/android/answer/9064445",
+      "ru": {
+        "label": "Телефон только заряжается",
+        "title": "Разреши передачу файлов и проверь кабель",
+        "reason": "Зарядка не доказывает, что кабель передаёт данные. На Android отдельное разрешение USB может быть скрыто, пока экран заблокирован.",
+        "steps": [
+          "Разблокируй телефон и подключи к своему компьютеру напрямую известным кабелем передачи данных, не через хаб.",
+          "На телефоне открой уведомление USB и выбери «Передача файлов». Если уведомления нет, проверь другой порт и другой кабель передачи данных.",
+          "Если появился список папок, скопируй один небольшой файл и открой копию на компьютере. Оригинал пока не удаляй."
+        ],
+        "avoid": "Не включай отладку по USB ради обычного копирования и не разрешай доступ чужому компьютеру."
+      },
+      "en": {
+        "label": "The phone only charges",
+        "title": "Allow file transfer and check the cable",
+        "reason": "Power does not prove that the cable carries data. Android’s USB choice may be unavailable while the screen is locked.",
+        "steps": [
+          "Unlock the phone and connect it straight to your own computer with a known data cable, without a hub.",
+          "Open the USB notification on Android and choose File transfer. If no notification appears, try another port and a known data cable.",
+          "If your folders appear, copy one small file and open the copy on the computer before deleting anything."
+        ],
+        "avoid": "Do not turn on USB debugging for ordinary copies or grant access to someone else’s computer."
+      }
+    },
+    {
+      "id": "usb-drive",
+      "device": "windows",
+      "links": [
+        "guide-54.html",
+        "guide-37.html"
+      ],
+      "source": "https://learn.microsoft.com/windows-server/storage/disk-management/troubleshooting-disk-management",
+      "ru": {
+        "label": "Флешки нет или Windows просит форматирование",
+        "title": "Посмотри, видит ли Windows накопитель, не записывая на него",
+        "reason": "Если Windows пишет RAW или просит форматирование, это не означает, что накопитель пуст. Сначала очень важно не менять его содержимое.",
+        "steps": [
+          "Отмени приглашение отформатировать или инициализировать накопитель. Не запускай исправление, если на нём единственная копия важных файлов.",
+          "Открой «Управление дисками» и сравни список до и после подключения исправного накопителя. Для проблемного диска запиши только его размер и статус, не подтверждая предлагаемые действия.",
+          "Если порт и кабель исправны, диск всё равно не читается, а данные важны, остановись и выбери помощь по восстановлению. Если диск издаёт необычные звуки, не подключай его снова для этой проверки."
+        ],
+        "avoid": "Не меняй разделы, не форматируй и не записывай восстановленные файлы на исходный носитель."
+      },
+      "en": {
+        "label": "A drive is missing or asks to be formatted",
+        "title": "See whether Windows detects the drive without writing to it",
+        "reason": "If Windows says RAW or offers to format a drive, that does not mean it is empty. Preserve what is already on it.",
+        "steps": [
+          "Cancel any prompt to format or initialize. Do not start a repair if this is the only copy of important files.",
+          "Use Disk Management to identify a known good drive as it is connected. For the problematic drive, note its capacity and status without accepting any proposed operation.",
+          "If the port and cable work but the files still cannot be read, stop and get recovery help if they matter. If the drive makes unusual noises, do not reconnect it for this test."
+        ],
+        "avoid": "Do not change partitions, format the drive, or write recovered files back to the original."
+      }
+    },
+    {
+      "id": "usb-monitor",
+      "device": "windows",
+      "links": [
+        "guide-52.html",
+        "guide-18.html"
+      ],
+      "source": "https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows",
+      "ru": {
+        "label": "Монитор через USB-C без изображения",
+        "title": "Сверь возможности порта, кабеля и монитора",
+        "reason": "Два одинаковых разъёма USB-C не обязательно передают видео. Зарядка от монитора или работа устройств в доке ещё не доказывает поддержку видеовыхода.",
+        "steps": [
+          "На мониторе проверь питание и выбери вход, к которому подключён кабель. Если есть рабочий прямой видеокабель, сначала исключи док.",
+          "По документации ноутбука, монитора и кабеля проверь поддержку нужного видеорежима для выбранного разъёма.",
+          "Если подключение поддерживается, попробуй заведомо подходящий кабель и в Windows проверь «Параметры → Система → Дисплей». Если доступен рабочий HDMI, сравни с ним."
+        ],
+        "avoid": "Не покупай новый переходник, пока не знаешь, умеет ли выбранный USB-C порт выводить видео."
+      },
+      "en": {
+        "label": "A USB-C monitor shows no picture",
+        "title": "Check video support on the port, cable and display",
+        "reason": "Matching USB-C connectors do not guarantee video support. Charging or working USB accessories at a dock does not prove video output works.",
+        "steps": [
+          "Check monitor power and select the input you actually plugged into. If you have a known good direct video connection, rule out the dock.",
+          "Check the manufacturer’s documentation for the required video mode on that port, cable and display.",
+          "If the connection is supported, try a suitable known good cable and check Settings → System → Display. Compare with a known good HDMI connection if one is available."
+        ],
+        "avoid": "Do not buy an adapter until you know whether the selected USB-C port supports video."
+      }
+    },
+    {
+      "id": "usb-drops",
+      "device": "windows",
+      "links": [
+        "guide-51.html",
+        "guide-54.html"
+      ],
+      "source": "https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows",
+      "ru": {
+        "label": "USB подключается и сразу пропадает",
+        "title": "Меняй по одной части, не рискуя файлами",
+        "reason": "Повторный звук подключения может указывать на кабель, разъём, питание хаба или устройство. По одному звуку причину определить нельзя.",
+        "steps": [
+          "Заверши перенос файлов и извлеки съёмный накопитель, если Windows позволяет. Не расшатывай штекер во время записи.",
+          "Подключи устройство напрямую, без удлинителя и хаба. С тем же устройством поменяй только порт, затем только кабель, и сравни, удерживается ли подключение.",
+          "Если проблема повторяется только с одним устройством, запиши модель и сообщение Windows. При нагреве, повреждении или запахе отключи питание и прекрати проверку."
+        ],
+        "avoid": "Не меняй драйверы пакетами и не повторяй перенос важных файлов через соединение, которое обрывается."
+      },
+      "en": {
+        "label": "USB connects and keeps dropping",
+        "title": "Change one part at a time without risking files",
+        "reason": "Repeated connection sounds can come from the cable, port, hub power or device. A sound alone does not identify the cause.",
+        "steps": [
+          "Stop file transfers and eject removable storage if Windows offers that option. Do not wiggle a connector during a write.",
+          "Connect directly without a hub or extension. With the same device, try changing only the port and then only the cable. Compare whether it stays connected.",
+          "If only one device behaves this way, record its model and any Windows message. If there is damage, unusual heat or a smell, unplug and stop."
+        ],
+        "avoid": "Do not install bulk driver packs or repeatedly transfer important files through an unstable link."
+      }
+    },
+    {
+      "id": "hotspot-invisible",
+      "device": "android",
+      "links": [
+        "guide-96.html",
+        "guide-56.html"
+      ],
+      "source": "https://support.google.com/android/answer/9059108",
+      "ru": {
+        "label": "Ноутбук не видит точку доступа Android",
+        "title": "Сначала проверь видимость сети, а не мобильный интернет",
+        "reason": "Если ноутбук вообще не видит имя сети, наличие интернета у телефона пока не объясняет сбой.",
+        "steps": [
+          "Открой настройки точки доступа и проверь, что она включена. Сверь имя сети с тем, которое ищешь на ноутбуке.",
+          "Проверь видимость этой же сети на втором устройстве рядом с телефоном. Если её не видит только ноутбук, проверь Wi‑Fi на ноутбуке.",
+          "Если телефон предлагает режим совместимости или 2,4 ГГц, попробуй его и снова сравни приём. Оставь пароль включённым."
+        ],
+        "avoid": "Не включай открытую сеть и не сбрасывай все настройки связи ради одной попытки."
+      },
+      "en": {
+        "label": "Laptop cannot see the Android hotspot",
+        "title": "Check network visibility before troubleshooting internet access",
+        "reason": "If the laptop cannot see the network name, phone internet access does not yet explain the failure.",
+        "steps": [
+          "Open hotspot settings and make sure the hotspot is on. Compare its displayed network name with the one you are looking for.",
+          "Look for the same network on a second device near the phone. If only the laptop cannot see it, check Wi-Fi on that laptop.",
+          "If the phone offers a compatibility setting or the 2.4 GHz band, try it and compare again. Keep the hotspot password enabled."
+        ],
+        "avoid": "Do not make the hotspot open or reset all network settings to test one connection."
+      }
+    },
+    {
+      "id": "hotspot-client",
+      "device": "android",
+      "links": [
+        "guide-96.html",
+        "guide-77.html"
+      ],
+      "source": "https://support.google.com/android/answer/9059108",
+      "ru": {
+        "label": "К точке доступа подключился один ноутбук, но интернета нет",
+        "title": "Сравни один ноутбук с телефоном и вторым клиентом",
+        "reason": "Так проще выяснить, проблема на ноутбуке или на участке общей связи.",
+        "steps": [
+          "Отключи Wi-Fi на телефоне на минуту и проверь знакомый сайт через мобильные данные.",
+          "Если на телефоне сайт открылся, подключи к его точке другое устройство, если оно под рукой. Если второй клиент работает, проблема скорее на первом.",
+          "На первом устройстве переподключись к этой сети и снова проверь две страницы. Не удаляй старый профиль подключения, не зная пароля точки."
+        ],
+        "avoid": "Не переключай служебные VPN и сетевые настройки без администратора."
+      },
+      "en": {
+        "label": "One laptop joins the hotspot but has no internet",
+        "title": "Compare the laptop with your phone and another client",
+        "reason": "This separates a problem on the laptop from a shared connection issue.",
+        "steps": [
+          "Turn off Wi-Fi on the phone briefly and open a familiar website over mobile data.",
+          "If it opens on the phone, try a second device on its hotspot if one is available. If the second device works, focus on the first.",
+          "Reconnect the first device to this specific hotspot and try two websites. Do not remove the saved network until you know its password."
+        ],
+        "avoid": "Do not change a managed VPN or network setting without your administrator."
+      }
+    },
+    {
+      "id": "hotspot-carrier",
+      "device": "android",
+      "links": [
+        "guide-96.html",
+        "guide-14.html"
+      ],
+      "source": "https://support.google.com/android/answer/9059108",
+      "ru": {
+        "label": "Ни у одного подключённого устройства нет интернета",
+        "title": "Проверь линию и условия раздачи",
+        "reason": "Когда два клиента не выходят в интернет, причина чаще общая. Отдели мобильную связь от самой раздачи.",
+        "steps": [
+          "Проверь два знакомых сайта на телефоне с выключенным Wi-Fi. Если оба не открываются, проверь мобильные данные, SIM и покрытие.",
+          "Если телефон сам в интернете, проверь ограничения раздачи или остаток трафика у оператора. Разрешение Wi-Fi-подключения не гарантирует, что тариф разрешает раздачу.",
+          "Если оператор подтверждает, что раздача разрешена, а проблема есть у нескольких клиентов, сравни с USB-модемом на совместимом компьютере. Кабель должен передавать данные."
+        ],
+        "avoid": "Не меняй параметры APN по случайной инструкции и не отключай защиту точки доступа."
+      },
+      "en": {
+        "label": "No device gets internet from the hotspot",
+        "title": "Check the mobile connection and plan’s tethering terms",
+        "reason": "When two hotspot clients cannot browse, look for a common cause. Separate mobile service from sharing.",
+        "steps": [
+          "Try two familiar websites on the phone with Wi-Fi turned off. If neither opens, check mobile data, the data SIM and coverage.",
+          "If the phone can browse, ask the carrier about tethering and available data. Joining the hotspot does not establish that the plan allows sharing.",
+          "If the carrier confirms sharing and multiple clients are still affected, compare with USB tethering on a compatible computer and a data-capable cable."
+        ],
+        "avoid": "Do not copy random APN settings or disable hotspot security."
       }
     }
   ]

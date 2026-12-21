@@ -149,3 +149,76 @@ for(const [locale, catalog, queries] of [
   }
 }
 console.log("COM-port vs chip mismatch, auto-rotate and watch Wi-Fi intents, on both languages, with unrelated nearby queries.");
+
+for (const [locale,catalog,tests] of [
+ ["ru",ruCatalog,[["телефон завис на логотипе","87"],["андроид постоянно перезагружается","87"],["windows 11 не загружается","88"],["автоматическое восстановление","88"],["виндовс просит ключ битлокер","89"]]],
+ ["en",homepageGuides,[["android stuck on its boot logo","87"],["phone keeps restarting","87"],["windows 11 wont boot","88"],["automatic repair","88"],["windows bitlocker recovery key","89"]]]
+]) {
+  for(const [query,id] of tests) assert.equal(rank(catalog,query,"",locale)[0]?.url,"guide-"+id+".html",query);
+}
+console.log("Search distinguishes a restarting Android phone, Windows Startup Repair and BitLocker recovery.");
+
+for(const [locale,cat,queries] of [
+ ["ru",ruCatalog,["апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц"]],
+ ["en",homepageGuides,["apk wont install package conflict","windows monitor stuck at 60 hz"]]
+]){
+ assert.equal(rank(cat,queries[0],"",locale)[0]?.url,"guide-90.html");
+ assert.equal(rank(cat,queries[1],"",locale)[0]?.url,"guide-91.html");
+}
+console.log("Search distinguishes APK package conflicts from Windows monitor refresh-rate problems.");
+
+for (const [locale,cat,queries] of [
+ ["ru",ruCatalog,['влага в usb порту телефон не заряжается', 'windows сам просыпается из сна ночью']],
+ ["en",homepageGuides,['android liquid or debris in usb port', 'windows wakes up by itself at night']]
+]) {
+ for (const [i,query] of queries.entries()) assert.equal(rank(cat,query,"",locale)[0]?.url,`guide-${92+i}.html`);
+}
+console.log("Search prioritizes USB-C moisture and unsolicited Windows wakes.");
+
+for (const [locale,cat,queries] of [
+ ["ru",ruCatalog,['на андроид не отправляются смс', 'как проверить износ батареи ноутбука windows', 'rcs зависла отправка']],
+ ["en",homepageGuides,['android wont send sms', 'windows laptop battery health', 'RCS message stuck pending']]
+]) {
+ for (const [i,query] of queries.entries()) assert.equal(rank(cat,query,"",locale)[0]?.url,`guide-${[94,95,94][i]}.html`);
+}
+assert.equal(rank(homepageGuides,"batteryreport","All","en")[0]?.url,"guide-95.html");
+assert.notEqual(rank(ruCatalog,"не приходит смс код подтверждения","Все","ru")[0]?.url,"guide-94.html");
+assert.notEqual(rank(homepageGuides,"android battery health","All","en")[0]?.url,"guide-95.html");
+console.log("Search identifies SMS/RCS delivery and Windows capacity checks without hijacking verification codes or Android battery searches.");
+
+for (const [locale,cat,queries] of [
+ ["ru",ruCatalog,["раздача интернета android подключено но нет интернета", "черный экран windows после входа курсор", "часы wear os не работает диктовка", "приложение андроид не видит фото"]],
+ ["en",homepageGuides,["android hotspot connected no internet", "windows black screen with cursor after login", "wear os watch microphone not working", "android app cant see photos"]]
+]) {
+ for (const [i,query] of queries.entries()) assert.equal(rank(cat,query,"",locale)[0]?.url,`guide-${96+i}.html`,query);
+}
+
+const scopedGuideCases = [
+  ["ru", ruCatalog, [
+    ["ноут быстро садится", ["95"]], ["ноутбук быстро разряжается", ["95"]],
+    ["села батарейка на часах", ["42", "26"]], ["айфон быстро садится", []],
+    ["телефон быстро садится", ["02", "67"]], ["быстро разряжается самсунг", ["02", "67"]],
+    ["винда не видит вайфай", ["56"]], ["андройд не видит вайфай", ["03"]],
+    ["телефон не видит вайфай", ["03"]], ["андроид подключен к вайфаю но нет интернета", ["77"]],
+    ["wear os не подключается к вайфаю", ["86"]], ["микрофон на ноуте не работает", ["64"]],
+    ["!!!", []], ["😅", []], ["—", []]
+  ]],
+  ["en", homepageGuides, [
+    ["laptop battery drains fast", ["95"]], ["watch battery drains fast", ["42", "26"]],
+    ["my iphone battery dies fast", []], ["phone battery drains fast", ["02", "67"]],
+    ["windows cannot see wifi", ["56"]], ["wifi disconnects after sleep on windows", ["56"]],
+    ["wifi disconnects on samsung", ["03"]], ["android connected to Wi-Fi but no internet", ["77"]],
+    ["my wear os watch wont connect to wi-fi", ["86"]], ["windows mic is not working", ["64"]],
+    ["!!!", []], ["😅", []], ["—", []]
+  ]]
+];
+for (const [locale, catalog, queries] of scopedGuideCases) {
+  for (const [query, expected] of queries) {
+    assert.deepEqual(Array.from(rank(catalog, query, "", locale), item=>item.url),
+      expected.map(id=>"guide-"+id+".html"), query);
+  }
+  assert.equal(rank(catalog, " \t ", "", locale).length, catalog.length);
+  assert.equal(rank(catalog, "9".repeat(240), "", locale).length, 0);
+  assert.equal(rank(catalog, locale==="en"?"laptop battery drains fast":"ноут быстро садится", "Android", locale).length, 0);
+}
+console.log("Bilingual device/symptom routing, explicit filters, unsupported platform and malformed query cases passed.");

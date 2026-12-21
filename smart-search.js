@@ -159,12 +159,42 @@ const guideIntents=[
  ["61", [/плей ?маркет|\bgoogle play\b/u,/груз[а-я]*|кач[а-я]*|ожида[а-я]*|завис[а-я]*/u],
         [/\b(?:play store|google play)\b/u,/\b(?:pend\w*|load\w*|spin\w*|download\w*|stuck)\b/u]],
  ["58", [/экран[а-я]*|тачскрин[а-я]*|сенсор[а-я]*/u, /(?:телефон[а-я]*|смартфон[а-я]*|андроид[а-я]*|android)/u,/не слуша[а-я]*|не реагиру[а-я]*|сам нажима[а-я]*|фантомн[а-я]*/u],
-        [/\b(?:screen|touchscreen|touch)\b/u,/\b(?:android|phone)\b/u,/\b(?:unresponsive|doesnt respond|ghost touches|misses taps)\b/u]]
+        [/\b(?:screen|touchscreen|touch)\b/u,/\b(?:android|phone)\b/u,/\b(?:unresponsive|doesnt respond|ghost touches|misses taps)\b/u]],
+ ["89", [/bitlocker|битлок[еэ]р/u,/ключ|код восстановления|запрашива[а-я]*|прос[а-я]*|recovery/u,/^(?!.*(?:отключить|обход|удалить|взломать)).*$/u],
+        [/\bbitlocker\b/u,/\b(?:recovery|key|48 digit|asking|asks|prompt)\b/u,/^(?!.*\b(?:disable|bypass|crack|remove)\b).*$/u]],
+ ["88", [/автоматическ[а-я]* восстанов[а-я]*|восстанов[а-я]* при загруз[а-я]*|(?:windows|винд[а-я]*).*не (?:груз[а-я]*|загружа[а-я]*|запуска[а-я]*)/u,/^(?!.*(?:установ[а-я]* обнов|не запуска[а-я]* обнов|не запуска[а-я]* прилож|нет сигнал|не включа[а-я]* пк)).*$/u],
+        [/\b(?:automatic repair|startup repair|windows(?: 11)? (?:wont|cant|will not|doesnt) (?:start|boot))\b/u,/^(?!.*\b(?:app|update|password|no power)\b).*$/u]],
+ ["87", [/(?:android|андроид|телефон|смартфон)/u,/перезагружа[а-я]*|перезапуска[а-я]*|(?:завис|застрял)[а-я]* на логотип[а-я]*|циклич[а-я]* загруз[а-я]*/u,/^(?!.*(?:как перезагрузить|по расписанию|айфон|iphone|wi ?fi|вайфай)).*$/u],
+        [/\b(?:android|phone|smartphone)\b/u,/\b(?:keeps? (?:restarting|rebooting)|boot ?loop|stuck on (?:the |its )?(?:boot )?logo|restarts? itself)\b/u,/^(?!.*\b(?:iphone|ipad|simulator|how to restart|wifi)\b).*$/u]],
+ ["90", [/install failed update incompatible|конфликт пакет[а-я]*|(?:apk|апк).*(?:не став[а-я]*|не устан[а-я]*|не обнов[а-я]*|подпис[а-я]*|конфликт[а-я]*)|(?:не став[а-я]*|не устан[а-я]*|не обнов[а-я]*).*(?:apk|апк)/u],
+        [/\b(?:install failed update incompatible|package conflict)\b|\bapk\b.*(?:wont install|not installed|doesnt install|signature mismatch|update failed|cant update)|(?:cant install|wont install).*\bapk\b/u],62],
+ ["91", [/\bwindows\b|винд|пк|монитор|ноут[а-я]*/u,/герц|частот[а-я]* обнов[а-я]*|(?:60|120|144|165|240)\s*(?:гц|hz)/u],
+        [/\b(?:windows|pc|laptop|monitor|display)\b/u,/\brefresh rate\b|\b(?:60|120|144|165|240) ?hz\b/u],61],
+ ["92", [/влаг[а-я]*|жидкост[а-я]*|мусор[а-я]*|знач[а-я]* капл[а-я]*/u, /usb|заряд[а-я]*|разъем[а-я]*|порт|телефон|самсунг|пиксел/u],
+        [/\b(?:liquid|moisture|debris|water drop|unplug charger)\b/u, /\b(?:usb|charging|charger|port|android|phone|galaxy|pixel)\b/u],70],
+ ["93", [/windows|винд|пк|ноут[а-я]*|компьютер[а-я]*|powercfg/u,/выходит из сна|просыпа[а-я]*|пробужда[а-я]*|пробужден[а-я]*|lastwake|waketimers/u,/^(?!.*(?:не просыпа|не пробужда|не выходит из сна)).*$/u],
+        [/\b(?:windows|pc|computer|laptop|powercfg)\b/u,/\b(?:wakes? (?:up |from sleep )?(?:on its own|by itself|unexpectedly)|wakes? (?:up )?from sleep|lastwake|waketimers)\b/u,/^(?!.*\b(?:wont|doesnt|cant|cannot|will not) wake\b).*$/u],70],
+ ["94", [/\b(?:sms|rcs)\b|смс|ркс/u,/не (?:отправ[а-я]*|приход[а-я]*|достав[а-я]*|работа[а-я]*)|завис[а-я]*|не уда[а-я]*|ошибк[а-я]*/u,/^(?!.*(?:мошенн|фишинг|подозрит|подтвержд|вход в аккаунт|код входа|проверочн)).*$/u],
+        [/\b(?:sms|rcs)\b/u,/\b(?:wont|doesnt|not|cannot|cant|stuck|failed|failure|fails|pending)\b/u,/^(?!.*\b(?:scam|phishing|suspicious|login|verification code|2fa)\b).*$/u],71],
+ ["95", [/batteryreport|износ[а-я]* (?:батар[а-я]*|аккумулятор[а-я]*)|емкост[а-я]* (?:батар[а-я]*|аккумулятор[а-я]*)|отчет[а-я]* о батар[а-я]*/u,/batteryreport|windows|винд|ноут[а-я]*|powercfg/u,/^(?!.*(?:андроид|android|айфон|iphone)).*$/u],
+        [/\b(?:batteryreport|battery health|battery wear|battery report|battery capacity|full charge capacity)\b/u,/\b(?:batteryreport|windows|laptop|powercfg)\b/u,/^(?!.*\b(?:android|iphone|macbook)\b).*$/u],71],
+ ["96", [/точк[а-я]* доступ[а-я]*|разда[а-я]* интернет[а-я]*|usb модем|хотспот/u,/не работ[а-я]*|нет интернет[а-я]*|без интернет[а-я]*|подключ[а-я]*|не вид[а-я]*|не находит/u],
+        [/\b(?:hotspot|tethering)\b/u,/\b(?:no internet|connected|wont connect|not working|not visible|not showing|cant see)\b/u,/^(?!.*\b(?:iphone|ipad)\b).*$/u],76],
+ ["97", [/windows|винд[а-я]*|ноут[а-я]*|пк/u,/черн[а-я]* экран|пуст[а-я]* экран|пуст[а-я]* рабоч[а-я]* стол/u,/после вход[а-я]*|после парол[а-я]*|курс[а-я]*|вид[а-я]* мыш[а-я]*/u],
+        [/\b(?:windows|pc|laptop)\b/u,/\b(?:black screen|blank screen|blank desktop)\b/u,/\b(?:after sign in|after signing in|after login|after password|cursor|pointer)\b/u],78],
+ ["98", [/wear os|(?:^| )час(?:ы|ах|ов)(?: |$)/u,/микрофон|диктов[а-я]*|голос[а-я]* ввод|помощник не слыш[а-я]*/u],
+        [/\b(?:wear os|watch|smartwatch)\b/u,/\b(?:microphone|voice typing|dictation|assistant cannot hear|assistant cant hear)\b/u],76],
+ ["99", [/андроид|android|прилож[а-я]*/u,/фото[а-я]*|галере[а-я]*|сним[а-я]*/u,/не вид[а-я]*|не показыва[а-я]*|доступ[а-я]*|только выбран[а-я]*/u],
+        [/\b(?:android|app)\b/u,/\b(?:photos|photo library|gallery|pictures)\b/u,/\b(?:cant see|cannot see|doesnt see|not showing|access|selected|missing)\b/u],75],
+ ["100", [/windows|винд[а-я]*|ноут[а-я]*|пк/u,/сбива[а-я]* (?:время|дат[а-я]*)|неверн[а-я]* (?:время|дат[а-я]*)|часов[а-я]* пояс/u],
+         [/\b(?:windows|pc|laptop)\b/u,/\b(?:wrong time|wrong date|time zone|clock resets?|clock is wrong|date resets?)\b/u],75],
+ ["101", [/gboard|андроид|android|телефон[а-я]*/u,/клавиатур[а-я]*/u,/не появ[а-я]*|не открыв[а-я]*|пропал[а-я]*|не показыва[а-я]*/u],
+         [/\b(?:gboard|android|phone)\b/u,/\b(?:keyboard|gboard)\b/u,/\b(?:missing|disappears?|wont appear|doesnt appear|not showing|gone)\b/u],76]
 ];
 function contextualGuideWeights(query,language){
  const slot=language==="en"?1:0, weights=new Map();
- guideIntents.forEach(([id,...sets],index)=>{
-  if(sets[slot].every(condition=>condition.test(query)))weights.set("guide-"+id+".html",80-index*3);
+ guideIntents.forEach(([id,ru,en,weight],index)=>{
+  if((slot?en:ru).every(condition=>condition.test(query)))weights.set("guide-"+id+".html",weight??80-index*3);
  });
  return weights;
 }
@@ -212,15 +242,76 @@ function guideTermScore(entry,term){
  entry.scores.set(term,best);
  return best;
 }
+// Generic words such as “quickly” or “phone” are not evidence of battery drain.
+function phoneDrainQuery(query,language){
+ if(language==="en"){
+  return /\b(?:android|phone|smartphone|pixel|galaxy)\b/u.test(query)&&
+   /\b(?:drain\w*|dies (?:fast|quickly)|runs? out (?:fast|quickly)|los(?:es|ing) charge)\b/u.test(query)&&
+   !/\b(?:iphone|ipad|ios|windows|laptop|computer|pc|watch|smartwatch|wear os)\b/u.test(query);
+ }
+ return /(?:^| )(?:android|андроид[а-я]*|телефон[а-я]*|смартфон[а-я]*|самсунг[а-я]*|пиксел[а-я]*)(?: |$)/u.test(query)&&
+  /(?:^| )(?:сад[ия][а-я]*|сели|разряж[а-я]*|теря[а-я]* заряд|быстро расход[а-я]* заряд)(?: |$)/u.test(query)&&
+  !/(?:^| )(?:iphone|ipad|ios|айфон[а-я]*|айпад[а-я]*|windows|винд[а-я]*|ноут[а-я]*|компьютер[а-я]*|пк|час(?:ы|ах|ов|ам)|wear os)(?: |$)/u.test(query);
+}
+function phoneDrainGuide(item,title,language){
+ return item.cat==="Android"&&(item.url==="guide-02.html"||
+  (language==="en"?/\b(?:battery (?:life|drain\w*)|drains? (?:fast|quickly)|power consumption)\b/u:
+   /батаре[а-я]* (?:быстро|сад[ия]|разряж)|разряж[а-я]*|расход[а-я]* (?:заряд|энерги|батаре)/u).test(title));
+}
+// Narrow high-confidence device + symptom combinations before fuzzy ranking.
+function scopedGuideIntent(query,language){
+ const en=language==="en";
+ const windows=(en?/\b(?:windows|win(?:10|11)|laptops?|pcs?|computers?)\b/u:/(?:^| )(?:windows|винд[а-я]*|ноут[а-я]*|пк|комп(?:ьютер)?[а-я]*)(?: |$)/u).test(query);
+ const watch=(en?/\b(?:watch(?:es)?|smartwatch(?:es)?|wear os)\b/u:/(?:^| )(?:час(?:ы|ах|ов|ам|ами)|смарт часы|wear os)(?: |$)/u).test(query);
+ const android=(en?/\b(?:android|phones?|smartphones?|pixel|galaxy|samsung)\b/u:/(?:^| )(?:android|андр(?:оид|ойд)[а-я]*|телефон[а-я]*|смартфон[а-я]*|самсунг[а-я]*|пиксел[а-я]*)(?: |$)/u).test(query);
+ const unsupported=(en?/\b(?:iphone|ipad|ios|macbook|macos|linux|apple watch)\b/u:/(?:^| )(?:iphone|ipad|ios|айфон[а-я]*|айпад[а-я]*|macbook|макбук[а-я]*|macos|linux|линукс[а-я]*|apple watch|эпл вотч)(?: |$)/u).test(query);
+ const drain=en
+  ? /\b(?:battery|charge)\b/u.test(query)&&/\b(?:drain\w*|dies|dead|runs? out|los(?:es|ing) charge|battery life)\b/u.test(query)
+  : /(?:^| )(?:разряж[а-я]*|сад[ия][а-я]*|сел(?:а|и)?|расход[а-я]* (?:заряд|батаре)[а-я]*)(?: |$)/u.test(query);
+ if(drain&&!/экран|диспле|монитор|\b(?:screen|display|monitor)\b/u.test(query)){
+  if(unsupported&&!/\b(?:android|windows|wear os)\b|андр(?:оид|ойд)|винд/u.test(query))return [];
+  if(!unsupported&&windows&&!watch&&!android)return ["95"];
+  if(!unsupported&&watch&&!windows&&!android)return ["42","26"];
+ }
+ if(Number(windows)+Number(watch)+Number(android)!==1||unsupported)return null;
+ const wifi=(en?/\b(?:wifi|wireless network)\b/u:/(?:^| )(?:wifi|вайфа(?:й|я|ю|ем|е)|беспровод[а-я]* сет[а-я]*)(?: |$)/u).test(query);
+ const connectionProblem=(en?/\b(?:cannot|cant|wont|not|doesnt|no wifi|no internet|disconnect\w*|drops?|missing|vanished|gone)\b/u:/(?:^| )(?:не|нет|пропал[а-я]*|отвалил[а-я]*|отключа[а-я]*|без интернет[а-я]*)(?: |$)/u).test(query);
+ if(wifi&&connectionProblem&&!/hotspot|tethering|разда[а-я]* интернет|точк[а-я]* доступ[а-я]*|хотспот/u.test(query)){
+  if(windows)return ["56"];
+  if(watch)return ["86"];
+  const androidNoInternet=en?/\b(?:no internet|without internet|internet (?:doesnt|wont|not) work)\b/u:/нет интернет[а-я]*|без интернет[а-я]*|интернет[а-я]* не работа[а-я]*/u;
+  return androidNoInternet.test(query)?["77"]:["03"];
+ }
+ const mic=(en?/\b(?:microphones?|mics?)\b/u:/микрофон[а-я]*/u).test(query);
+ const audioProblem=(en?/\b(?:no|quiet|silent|not|doesnt|wont|cant|cannot|stopped)\b/u:/не работа[а-я]*|не слыш[а-я]*|нет звука|тихи[йе]|тихо/u).test(query);
+ if(windows&&mic&&audioProblem&&!/\bbrowser\b|браузер/u.test(query))return ["64"];
+ return null;
+}
 window.rankGuideSearch=function(items,query,category,language){
- const q=normalize(query);
+ const raw=String(query??"").slice(0,180);
+ const q=normalize(raw);
  const ignored=stopWords[language]||new Set();
  const tokens=q.split(" ").filter(token=>token.length>1&&!ignored.has(token));
  const inCategory=item=>!category||category==="Все"||category==="All"||item.cat===category;
- if(!q)return items.filter(inCategory);
+ if(!q)return raw.trim()?[]:items.filter(inCategory);
  if(q.length>=4){
   const exactTitles=items.filter(item=>inCategory(item)&&guideIndex(item).title.includes(q));
   if(exactTitles.length)return exactTitles;
+ }
+ // The scenario picker shares this ranker but doesn't use the guide catalogue.
+ if(items.some(item=>item.url==="guide-02.html")){
+  const intent=scopedGuideIntent(q,language);
+  if(intent){
+   if(!intent.length)return [];
+   const direct=intent.map(id=>items.find(item=>item.url==="guide-"+id+".html")).filter(Boolean);
+   if(direct.length)return direct.filter(inCategory);
+  }
+ }
+ const drain=phoneDrainQuery(q,language);
+ const batteryMatches=drain?items.filter(item=>phoneDrainGuide(item,guideIndex(item).title,language)):[];
+ if(batteryMatches.length){
+  // Let explicit filters win; an incompatible filter can offer the standard “All” recovery.
+  return batteryMatches.filter(inCategory).sort((a,b)=>Number(b.url==="guide-02.html")-Number(a.url==="guide-02.html"));
  }
  const groups=synonymIndex(language);
  const exactAliasGroup=groups.find(group=>group.aliases.includes(q));
@@ -259,6 +350,27 @@ function alternateLayout(query){
  return [...text].map(letter=>{const index=from.indexOf(letter);return index<0?letter:to[index];}).join("");
 }
 const toolDefs = [
+ {url:"devices.html#usb-c-dock",
+  ru:{title:"Подключение док-станции USB‑C",desc:"Сверь питание, видео и данные отдельно, а затем сравни с прямым подключением.",
+      terms:/^(?:usb|юсб|type)$/u,require:/^(?:док|докстанци[а-я]*|станци[а-я]*|хаб[а-я]*)$/u,
+      skip:/^(?:arduino|esp32|esp8266|ардуин[а-я]*|sha256|документ[а-я]*|уязвим[а-я]*)$/u},
+  en:{title:"USB-C dock or hub checks",desc:"Check power, video and data separately and compare with a direct connection.",
+      terms:/^(?:usb|type)$/u,require:/^(?:dock|docks|docking|hub|hubs)$/u,
+      skip:/^(?:arduino|esp32|esp8266|sha256|exploit|vulnerability)$/u}},
+ {url:"connection-help.html#usb",
+  ru:{title:"Проверка USB и кабелей",desc:"Начни с безопасной проверки телефона, флешки или USB-C монитора.",
+      terms:/^(?:usb|юсб|кабел[а-я]*|провод[а-я]*)$/u,
+      require:/^(?:диагност[а-я]*|помощник[а-я]*|провер[а-я]*)$/u,
+      skip:/^(?:arduino|esp32|esp8266|ардуин[а-я]*|скорост[а-я]*|врем[а-я]*|sha256)$/u},
+  en:{title:"USB and cable checks",desc:"Start with safe checks for a phone, drive or USB-C display.",
+      terms:/^(?:usb|cables?|wired)$/u,require:/^(?:diagnose|diagnostic|helper|test|checks?)$/u,
+      skip:/^(?:arduino|esp32|esp8266|speed|time|sha256)$/u}},
+ {url:"board-help.html",
+  ru:{title:"Разбор ошибки Arduino или ESP",desc:"Определи, где остановилась загрузка: сборка, COM-порт, модель платы или передача.",
+      terms:/^(?:arduino|arduina|\u0430\u0440\u0434\u0443\u0438\u043d[а-я]*|esp(?:32|8266)|esptool)$/u,
+      require:/^(?:разбор[а-я]*|разобр[а-я]*|помощник[а-я]*|диагност[а-я]*)$/u},
+  en:{title:"Arduino and ESP error helper",desc:"Distinguish build, serial port, board selection and transfer errors.",
+      terms:/^(?:arduino|esp(?:32|8266)|esptool)$/u,require:/^(?:diagnose|diagnostic|helper|analy[sz]e|troubleshoot)$/u}},
  {url:"file-tools.html#file-checksum",
   ru:{title:"Сверка SHA-256",desc:"Сравни контрольную сумму файла с той, которую опубликовал издатель.",
       terms:/^(?:sha256|sha|хеш[а-я]*|контрольн[а-я]*)$/u,
@@ -288,6 +400,13 @@ const toolDefs = [
       terms:/^(?:space|storage|fat32|fit|drive)$/u,
       require:/^(?:enough|fit|fat32|calculator|calculate|capacity)$/u,
       condition:/^(?:files?|space|storage|g(?:i)?b|fat32|archive|drive)$/u,skip:/^(?:ram|clear|cleanup|cleaner)$/u}},
+ {url:"battery-tools.html#battery-capacity",
+  ru:{title:"Рассчитать остаточную ёмкость батареи",desc:"Сравни два числа из отчёта Windows, не загружая сам файл.",
+      terms:/^(?:батаре[а-я]*|аккумулятор[а-я]*|batteryreport)$/u,require:/^(?:калькулятор[а-я]*|расчет[а-я]*|рассчита[а-я]*|посчита[а-я]*)$/u,
+      condition:/^(?:windows|винд[а-я]*|ноут[а-я]*|batteryreport)$/u,skip:/^(?:android|телефон[а-я]*|смартфон[а-я]*|айфон[а-я]*)$/u},
+  en:{title:"Calculate laptop battery capacity",desc:"Compare two values from the Windows report without uploading the report.",
+      terms:/^(?:battery|batteryreport)$/u,require:/^(?:calculate|calculator|ratio|compare)$/u,
+      condition:/^(?:windows|laptop|batteryreport)$/u,skip:/^(?:android|phones?|iphone|macbook)$/u}},
  {url:"battery-tools.html",
   ru:{title:"Сравнение расхода батареи",desc:"Сравни два ручных замера или засеки время одного замера.",
       terms:/^(?:батаре|аккумулятор|заряд)[а-я]*$/u,

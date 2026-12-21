@@ -1,0 +1,37 @@
+name: Audit npm dependencies
+
+on:
+  pull_request:
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/dependency-audit.yml
+  push:
+    branches:
+      - main
+      - qa/preflight-release
+    paths:
+      - package.json
+      - package-lock.json
+      - .github/workflows/dependency-audit.yml
+  schedule:
+    - cron: '29 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit the locked npm dependencies (including test tooling)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # No npm install is needed: audit resolves findings from the checked-in lockfile.
+      - run: npm audit --include=dev --audit-level=high --ignore-scripts --registry=https://registry.npmjs.org

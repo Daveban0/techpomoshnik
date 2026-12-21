@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android APK will not install: package conflict or failed update — Tech Helper</title><meta name="description" content="Distinguish a signing mismatch, older version or bad download. Keep your data before removing any app.">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/en/guide-90.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-90.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-90.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-90.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Android APK will not install: package conflict or failed update — Tech Helper"><meta property="og:description" content="Distinguish a signing mismatch, older version or bad download. Keep your data before removing any app."><meta property="og:url" content="https://daveban0.github.io/techpomoshnik/en/guide-90.html">
+<link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><link rel="stylesheet" href="../site.css">
+<style>
+body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#10234c,#2563eb);color:white;padding:18px 0}
+.wrap{max-width:900px;margin:auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-weight:800;font-size:20px}.top nav a{color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px}
+main{padding:28px 0 50px}.crumb{font-size:14px;color:#64748b}.crumb a{color:#1d4ed8}
+article{background:white;border:1px solid #e4eaf2;border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 5px 18px #1c31500a}
+.category{font-size:12px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.15;margin:8px 0 12px}.lead{color:#52627a;font-size:17px;margin:0 0 26px}
+h2{font-size:19px;margin:22px 0 6px}.step p{margin:0;color:#334155}
+.notice{margin-top:25px;padding:15px 17px;border-radius:13px;background:#fff7e6;border:1px solid #f5dfad;color:#684b10}
+.resource{margin-top:18px}.resource a{color:#1d4ed8}.back{display:inline-block;margin-top:22px;color:#1d4ed8;font-weight:700;text-decoration:none}
+</style><script src="../site-theme.js"></script>
+<link rel="manifest" href="../site-en.webmanifest">
+<link rel="apple-touch-icon" href="../icons/app-192.png"><meta name="theme-color" content="#10234c">
+<script src="../pwa.js" defer></script></head><body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header><div class="wrap top"><a class="logo" href="index.html">⚡ Tech Helper</a><nav aria-label="Page language"><a href="../guide-90.html" lang="ru" hreflang="ru">Русский</a></nav></div></header>
+<nav class="site-nav" aria-label="Main navigation"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Search all guides</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Search guides…" autocomplete="off"><button type="submit">Search</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark theme" data-dark-label="Dark theme" data-dark-aria-label="Dark theme">Dark theme</button><a href="index.html">Home</a><a href="index.html#topics">Guides</a><a href="index.html#saved-guides">Saved</a><a href="diagnostics.html">Diagnostics</a><a href="apps.html">Apps</a><a href="devices.html">Devices</a><a href="about.html">About</a></div></nav>
+<main id="main-content" tabindex="-1" class="wrap"><p class="crumb"><a href="index.html">Home</a> / <a href="android-guides.html">Android</a></p><article>
+<div class="category">Android · Guide 90</div>
+<h1>Android APK will not install: package conflict or failed update</h1><p class="lead">An App not installed message does not always identify the cause. Check whether the app is already on the device and where the new file came from.</p>
+<p class="version-note">Settings can vary. These steps are for your own Android device and an APK from a trusted publisher.</p>
+<h2>Step-by-step instructions</h2>
+<section class="step"><h2>1. Check the file and publisher</h2><p>Open the publisher’s official release page and compare the file name and version. If the publisher gives a SHA-256 checksum, compare it with your download. A ZIP or Android App Bundle is not an ordinary installable APK.</p></section>
+<section class="step"><h2>2. Check the supported update path if the app is already installed</h2><p>Android checks the application ID, compatible signing certificate and version. A differently signed APK cannot simply replace an installed copy. If the app came from a store, update there unless its publisher documents another supported path.</p></section>
+<section class="step"><h2>3. Verify a backup before uninstalling</h2><p>Uninstalling can erase the app’s local data. In Tech Helper, use More → Backup to save a file outside the app. Include the problem journal if you need it, and verify that the file appears in Downloads.</p></section>
+<section class="step"><h2>4. Only then decide whether a fresh install is needed</h2><p>If the official release requires a fresh install and your backup is present and readable, follow the publisher’s directions. If important data cannot be exported, leave the old copy installed.</p></section>
+<div class="notice"><strong>Safety:</strong> Do not disable Play Protect, re-sign someone else’s APK or remove the installed copy before protecting your data.</div>
+<section class="guide-details" id="more-checks" aria-labelledby="guide-details-title"><h2 id="guide-details-title">What else to check</h2>
+<ul><li><strong>The file has never installed.</strong> Look up the required Android version and file type in the official release information. If the download was interrupted, try the same trusted source again.</li>
+<li><strong>Internal storage is low.</strong> Check available device space before retrying. Do not clear an important app’s data blindly.</li>
+<li><strong>It is a work or school device.</strong> An administrator may block installs outside the store. Contact the administrator rather than trying to bypass the restriction.</li></ul><p class="guide-details-source"><a href="https://developer.android.com/google/play/app-updates">Official support</a> · <a href="https://support.google.com/android/answer/2812853">Android: how Play Protect works</a> · <a href="privacy.html#app-migration">Related checks on Tech Helper</a></p></section>
+<button class="guide-favorite" type="button" data-guide-favorite data-guide-id="90" data-ru-title="APK не устанавливается: конфликт пакета или ошибка обновления" data-en-title="Android APK will not install: package conflict or failed update" aria-pressed="false">☆ Save guide</button>
+<a class="back" href="android-guides.html">← Back to platform guides</a>
+</article></main>
+<script src="../related-guides.js" defer></script><script src="../site-favorites.js" defer></script>
+</body></html>

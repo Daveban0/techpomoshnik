@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const GUIDE_TOTAL = 86; // synced with guide inventory
+  const GUIDE_TOTAL = 101; // synced with guide inventory
   const controls = document.querySelector("[data-privacy-controls]");
   if (!controls) return;
   const form = controls.querySelector("form");
@@ -11,7 +11,7 @@
   const scopes = {
     history: /^techpomoshnik-recent-guides$/,
     saved: /^techpomoshnik-(?:saved-guides|apps-shortlist-v1)$/,
-    work: { test(key) { const m = /^techpomoshnik-guide-(?:notes|progress)-([1-9][0-9]?)$/.exec(key); return Boolean(m && Number(m[1]) <= GUIDE_TOTAL); } },
+    work: { test(key) { const m = /^techpomoshnik-guide-(?:notes|progress)-([1-9][0-9]{0,2})$/.exec(key); return Boolean(m && Number(m[1]) <= GUIDE_TOTAL); } },
     settings: /^techpomoshnik-(?:theme|text-size)$/,
     cases: /^techpomoshnik-cases-v1$/,
     preparation: /^techpomoshnik-prep-v1$/
@@ -60,6 +60,30 @@
     refresh();
     if (focusButton) checks[0]?.focus();
   });
+  const historyOptout = controls.querySelector("[data-history-optout]");
+  if (historyOptout) {
+    const key = "techpomoshnik-recent-disabled-v1";
+    const syncHistory = () => {
+      try { historyOptout.checked = window.localStorage.getItem(key) === "1"; }
+      catch (_) { historyOptout.checked = true; historyOptout.disabled = true; }
+    };
+    historyOptout.addEventListener("change", () => {
+      try {
+        if (historyOptout.checked) window.localStorage.setItem(key, "1");
+        else window.localStorage.removeItem(key);
+        status.textContent = historyOptout.checked
+          ? (en ? "New visits will not be recorded." : "Новые посещения не будут записываться.")
+          : (en ? "Recording new visits is enabled." : "Запись новых посещений включена.");
+      } catch (_) {
+        syncHistory();
+        status.textContent = en ? "Could not save this setting." : "Не удалось сохранить настройку.";
+      }
+    });
+    window.addEventListener("storage", event => {
+      if (event.key === key || event.key === null) syncHistory();
+    });
+    syncHistory();
+  }
   controls.hidden = false;
   refresh();
 })();

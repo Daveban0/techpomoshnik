@@ -7,6 +7,8 @@ from pathlib import Path
 import json
 import re
 
+from sync_content_security_policy import secure_html
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://daveban0.github.io/techpomoshnik/"
 CATALOGS = {
@@ -27,11 +29,12 @@ CATALOGS = {
             ("diagnostics.html?device=Android&issue=network", "Нет интернета", "No internet")
         ],
         "groups": [
-            ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,77,14,80,20,24,16,51]),
-            ("Приложения и уведомления", "Apps and notifications", [1,15,11,12,13,21,17,55,58,61]),
+            ("Связь, Bluetooth и геолокация", "Wi-Fi, Bluetooth and location", [3,77,14,96,80,20,24,16,51]),
+            ("Приложения и уведомления", "Apps and notifications", [1,15,94,11,12,13,21,99,101,17,55,58,61]),
             ("Экран телефона", "Phone display", [71,74,85]),
-            ("Батарея, память и обновления", "Battery, storage and updates", [2,4,22,25,23,63,67,68]),
-            ("Безопасность телефона и аккаунта", "Phone and account safety", [10,29,47,48,50])
+            ("Включение и перезапуски", "Startup and restarts", [87,63]),
+            ("Батарея, память и обновления", "Battery, storage and updates", [92,2,4,22,25,23,67,68]),
+            ("Безопасность телефона и аккаунта", "Phone and account safety", [90,10,29,47,48,50])
         ]
     },
     "windows-guides": {
@@ -50,12 +53,14 @@ CATALOGS = {
             ("diagnostics.html?device=Windows&issue=pc-audio","Пропал звук","No sound"),
             ("diagnostics.html?device=Windows&issue=external-display","Второй экран не работает","External display won’t work"),
             ("file-tools.html#file-checksum", "Сверить скачанный файл", "Verify a downloaded file"),
-            ("windows-errors.html", "Найти код ошибки обновления", "Look up an update error code")
+            ("windows-errors.html", "Найти код ошибки обновления", "Look up an update error code"),
+            ("board-help.html", "Разобрать ошибку платы", "Identify a board upload error")
         ],
         "groups": [
-            ("Скорость, место и обновления", "Speed, storage and updates", [5,18,81,34,7,33]),
+            ("Скорость, место и обновления", "Speed, storage and updates", [5,18,95,81,34,7,33]),
             ("Звук, печать и подключение", "Sound, printing and connectivity", [6,19,20,36,38,52,55,56,57,78,62,64,66,69]),
-            ("Экран и спящий режим", "Display and sleep", [72,75]),
+            ("Экран и спящий режим", "Display and sleep", [72,75,91,93,100]),
+            ("Запуск и восстановление", "Startup and recovery", [88,97,89]),
             ("Файлы и накопители", "Files and drives", [31,37,39,54,60]),
             ("Платы и COM-порты", "Boards and COM ports", [83,84]),
             ("Безопасность и поддержка", "Security and support", [35,32,30,49,50])
@@ -79,7 +84,7 @@ CATALOGS = {
         ],
         "groups": [
             ("Подключение и синхронизация", "Pairing and sync", [9,79,86,41,45,59,70]),
-            ("Уведомления и приложения", "Notifications and apps", [8,40,27,44,65]),
+            ("Уведомления и приложения", "Notifications and apps", [8,40,98,27,44,65]),
             ("Циферблат и экран", "Watch face and display", [73,76,82]),
             ("Батарея, обновления и уход", "Battery, updates and care", [26,42,28,43,46,53])
         ]
@@ -130,10 +135,12 @@ def render(slug, lang):
     heading = data["headline"][lang]
     desc = data["description"][lang]
     intro = data["intro"][lang]
-    home_src = (ROOT / folder / "index.html").read_text()
-    nav = re.search(r'<nav class="site-nav".*?</nav>', home_src, re.S)
+    # Reuse the interior search form, not the homepage's same-page shortcut.
+    interior_src = (ROOT / folder / "guide-36.html").read_text(encoding="utf-8")
+    nav = re.search(r'<nav class="site-nav".*?</nav>', interior_src, re.S)
     if not nav:
-        raise ValueError("Missing shared site navigation")
+        raise ValueError("Missing interior site navigation")
+    nav_html = nav[0].replace(' aria-current="page"', '')
     articles = []
     for index,(ru,en,ids) in enumerate(data["groups"],1):
         links = []
@@ -185,7 +192,7 @@ def render(slug, lang):
 <div class="library-brand"><a class="logo" href="index.html">⚡ {brand}</a><a href="{lang_link}" lang="{'ru' if english else 'en'}" hreflang="{'ru' if english else 'en'}">{lang_label}</a></div>
 <nav class="library-crumb" aria-label="{breadcrumb}"><a href="index.html">{home}</a><span aria-hidden="true"> / </span><span>{escape(data["name"][lang])}</span></nav>
 <h1>{escape(heading)}</h1><p>{escape(intro)}</p></div></header>
-{nav[0]}
+{nav_html}
 <main class="library-wrap" id="main-content">
 <section class="library-quick" aria-labelledby="library-quick-title"><h2 id="library-quick-title">{quick_label}</h2><div class="library-shortcuts">{"".join(quick)}</div></section>
 <div class="library-search" data-platform-search role="search" aria-label="{'Find a platform guide' if english else 'Поиск по инструкциям для платформы'}" hidden>
@@ -209,7 +216,7 @@ def main():
     for slug in CATALOGS:
         for lang in ("ru","en"):
             page=ROOT/("en" if lang=="en" else "")/(slug+".html")
-            content=render(slug,lang)
+            content=secure_html(render(slug,lang),str(page))
             if options.check:
                 if not page.exists() or page.read_text()!=content:
                     errors.append(str(page.relative_to(ROOT)))

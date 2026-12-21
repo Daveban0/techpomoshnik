@@ -37,3 +37,39 @@ for(const locale of ["","en/"]){
  w.close();
 }
 console.log("Battery math, precision cautions, reset, elapsed time, timer exclusivity and no network/storage pass in both languages.");
+
+for(const prefix of ["","en/"]){
+  const {window:w}=new JSDOM(read(prefix+"battery-tools.html"),{
+    url:"https://example.test/techpomoshnik/"+prefix+"battery-tools.html#battery-capacity",runScripts:"outside-only"
+  });
+  const q=s=>w.document.querySelector(s);
+  const form=q("[data-battery-capacity]"), d=q("[data-capacity-design]"), full=q("[data-capacity-full]");
+  const output=q("[data-capacity-result]");
+  const submit=()=>form.dispatchEvent(new w.Event("submit",{cancelable:true,bubbles:true}));
+  assert.equal(form.hidden,true);
+  assert.ok(q("#battery-capacity p").textContent.length>40,"The manual calculation remains readable without JavaScript");
+  assert.match(q("#battery-capacity > p:nth-of-type(2)").textContent,/80%/);
+  w.fetch=()=>{throw Error("Unexpected external request");};
+  w.eval(read("battery-tools.js"));
+  assert.equal(form.hidden,false);
+  q("[data-capacity-example]").click();
+  assert.match(output.textContent,/80[\s\u00a0]*%/);
+  d.value="50\u202f000";full.value="40,000";submit();
+  assert.match(output.textContent,/80[\s\u00a0]*%/);
+  full.value="51 000";submit();
+  assert.match(output.textContent,/102[\s\u00a0]*%/);
+  assert.match(output.textContent,prefix?/Above 100%/u:/Выше 100%/u);
+  d.value="0";full.value="40,5";submit();
+  assert.equal(d.getAttribute("aria-invalid"),"true");
+  assert.equal(full.getAttribute("aria-invalid"),"true");
+  assert.equal(w.document.activeElement,d);
+  assert.doesNotMatch(output.textContent,/102/);
+  d.value="50000";d.dispatchEvent(new w.Event("input",{bubbles:true}));
+  assert.equal(output.textContent,"");
+  w.dispatchEvent(new w.Event("pagehide"));
+  assert.equal(d.value,"");assert.equal(full.value,"");assert.equal(output.textContent,"");
+  assert.equal(w.localStorage.length,0);
+  assert.equal(w.location.search,"");
+  w.close();
+}
+console.log("Battery capacity tool handles pasted grouping, zero/invalid numbers, above 100%, and clears without transmission or storage.");

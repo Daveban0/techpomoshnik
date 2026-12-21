@@ -792,6 +792,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/connection-help.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/connection-help.html" />
   </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/board-help.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/board-help.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/board-help.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/board-help.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/board-help.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/board-help.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/board-help.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/board-help.html" />
+  </url>
   <!-- extended guides -->
   <url>
     <loc>https://daveban0.github.io/techpomoshnik/guide-51.html</loc>
@@ -1224,6 +1236,186 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-86.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-86.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-86.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-87.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-87.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-87.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-87.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-87.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-87.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-87.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-87.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-88.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-88.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-88.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-88.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-88.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-88.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-88.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-88.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-89.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-89.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-89.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-89.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-89.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-89.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-89.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-89.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-90.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-90.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-90.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-90.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-90.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-90.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-90.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-90.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-91.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-91.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-91.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-91.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-91.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-91.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-91.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-91.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-92.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-92.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-92.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-92.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-92.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-92.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-92.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-92.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-93.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-93.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-93.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-93.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-93.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-93.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-93.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-93.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-94.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-94.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-94.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-94.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-94.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-94.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-94.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-94.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-95.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-95.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-95.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-95.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-95.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-95.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-95.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-95.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-96.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-96.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-96.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-96.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-96.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-96.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-96.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-96.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-97.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-97.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-97.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-97.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-97.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-97.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-97.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-97.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-98.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-98.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-98.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-98.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-98.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-98.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-98.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-98.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-99.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-99.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-99.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-99.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-99.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-99.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-99.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-99.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-100.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-100.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-100.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-100.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-100.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-100.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-100.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-100.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/guide-101.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-101.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-101.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-101.html" />
+  </url>
+  <url>
+    <loc>https://daveban0.github.io/techpomoshnik/en/guide-101.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-101.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-101.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-101.html" />
   </url>
   <!-- end extended guides -->
 </urlset>

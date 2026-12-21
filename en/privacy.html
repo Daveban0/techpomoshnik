@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon">
-  <meta charset="utf-8">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Notice — Tech Helper</title>
   <meta name="description" content="How the website handles data, what stays in your browser and how to delete saved entries.">
@@ -51,6 +51,8 @@
   <h2 id="local-data-title">Manage data on this device</h2>
   <p>This site does not set its own cookies for sign-in, analytics or advertising. Settings and personal entries use browser storage; pages saved for offline reading use the cache. There are no third-party analytics or advertising scripts.</p>
   <div data-privacy-controls hidden>
+    <p><label><input type="checkbox" data-history-optout aria-describedby="history-optout-help"> Do not record newly opened guides</label></p>
+    <p id="history-optout-help">Existing history remains until you delete it below. This setting applies only to this browser or app.</p>
     <p>Before deleting items, you can <a href="#guide-backup">back up your notes and saved guides</a>. The website and installed APK store their data separately.</p>
     <p id="privacy-erase-warning">Choose what to delete. Deleted notes cannot be recovered here. Copy any notes you want to keep and close other Tech Helper tabs before deleting, so they cannot save old data again.</p>
     <form method="get" action="#local-data">

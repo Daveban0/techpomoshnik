@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Где пропала связь? · Техпомощник</title><meta name="description" content="Выбери симптом и получи безопасные первые проверки Wi‑Fi, мобильного интернета или Bluetooth. Помощник работает офлайн.">
+<html lang="ru"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Где пропала связь? · Техпомощник</title><meta name="description" content="Выбери симптом и получи безопасные первые проверки Wi‑Fi, мобильного интернета, Bluetooth или USB. Помощник работает офлайн.">
 <link rel="canonical" href="https://daveban0.github.io/techpomoshnik/connection-help.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/connection-help.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/connection-help.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/connection-help.html">
 <link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><meta name="theme-color" content="#10234c"><link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="prep.css"><link rel="stylesheet" href="connection-help.css">
@@ -14,9 +14,10 @@
 <nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
 <main class="prep-wrap" id="main-content" tabindex="-1" data-connection-help>
 <p class="prep-privacy">Помощник не измеряет скорость и не сканирует сеть. Он работает по твоим ответам, не отправляет их и не сохраняет отметки после закрытия страницы.</p>
+<p class="connection-usb-shortcut"><a href="devices.html#usb-c-check">Не уверен, что поддерживают порт и кабель? Подобрать подключение USB-C →</a></p>
 <section class="prep-card connection-wizard" data-connection-wizard hidden aria-labelledby="connection-choose">
-<div data-connection-start><h2 id="connection-choose" tabindex="-1">Что не работает?</h2><div class="connection-type-grid"><a href="#wifi" data-connection-group="wifi" class="connection-choice"><span aria-hidden="true">01</span>Wi‑Fi<b aria-hidden="true">→</b></a><a href="#mobile" data-connection-group="mobile" class="connection-choice"><span aria-hidden="true">02</span>Мобильный интернет<b aria-hidden="true">→</b></a><a href="#bluetooth" data-connection-group="bluetooth" class="connection-choice"><span aria-hidden="true">03</span>Bluetooth<b aria-hidden="true">→</b></a></div></div>
-<section id="wifi" data-connection-question="wifi" aria-labelledby="question-wifi" hidden><h2 tabindex="-1" id="question-wifi">Что происходит на этой сети?</h2><ul class="connection-answers"><li><button type="button" class="connection-choice" data-connection-result="wifi-everywhere">Не работает на нескольких устройствах <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="wifi-android">Только телефон Android <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="wifi-windows">Только компьютер Windows <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="one-app">Не работает один сайт или приложение <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="wifi-unknown">Пока не с чем сравнить <b aria-hidden="true">→</b></button></li></ul></section><section id="mobile" data-connection-question="mobile" aria-labelledby="question-mobile" hidden><h2 tabindex="-1" id="question-mobile">Что видно на Android?</h2><ul class="connection-answers"><li><button type="button" class="connection-choice" data-connection-result="mobile-no-signal">Нет сигнала сети или телефон не видит SIM <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="mobile-data-off">Сигнал есть, но интернета через SIM нет <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="one-app">Не работает один сайт или приложение <b aria-hidden="true">→</b></button></li></ul></section><section id="bluetooth" data-connection-question="bluetooth" aria-labelledby="question-bluetooth" hidden><h2 tabindex="-1" id="question-bluetooth">Где именно обрывается проверка?</h2><ul class="connection-answers"><li><button type="button" class="connection-choice" data-connection-result="bt-pair">Наушники не появляются или не подключаются <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-audio">Наушники подключены к Windows, но звука нет <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-call">Звук в наушниках портится только во время звонка <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-watch">Телефон не видит часы Wear OS <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-watch-drops">Часы находят телефон, но связь обрывается <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-drops">Bluetooth периодически отключается <b aria-hidden="true">→</b></button></li></ul></section>
+<div data-connection-start><h2 id="connection-choose" tabindex="-1">Что не работает?</h2><div class="connection-type-grid"><a href="#wifi" data-connection-group="wifi" class="connection-choice"><span aria-hidden="true">01</span>Wi‑Fi<b aria-hidden="true">→</b></a><a href="#mobile" data-connection-group="mobile" class="connection-choice"><span aria-hidden="true">02</span>Мобильный интернет<b aria-hidden="true">→</b></a><a href="#bluetooth" data-connection-group="bluetooth" class="connection-choice"><span aria-hidden="true">03</span>Bluetooth<b aria-hidden="true">→</b></a><a href="#usb" data-connection-group="usb" class="connection-choice"><span aria-hidden="true">04</span>USB и кабели<b aria-hidden="true">→</b></a></div></div>
+<section id="wifi" data-connection-question="wifi" aria-labelledby="question-wifi" hidden><h2 tabindex="-1" id="question-wifi">Что происходит на этой сети?</h2><ul class="connection-answers"><li><button type="button" class="connection-choice" data-connection-result="wifi-everywhere">Не работает на нескольких устройствах <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="wifi-android">Только телефон Android <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="wifi-windows">Только компьютер Windows <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="one-app">Не работает один сайт или приложение <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="wifi-unknown">Пока не с чем сравнить <b aria-hidden="true">→</b></button></li></ul></section><section id="mobile" data-connection-question="mobile" aria-labelledby="question-mobile" hidden><h2 tabindex="-1" id="question-mobile">Что видно на Android?</h2><ul class="connection-answers"><li><button type="button" class="connection-choice" data-connection-result="mobile-no-signal">Нет сигнала сети или телефон не видит SIM <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="mobile-data-off">Сигнал есть, но интернета через SIM нет <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="one-app">Не работает один сайт или приложение <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="hotspot-invisible">Ноутбук не видит точку доступа Android <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="hotspot-client">К точке доступа подключился один ноутбук, но интернета нет <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="hotspot-carrier">Ни у одного подключённого устройства нет интернета <b aria-hidden="true">→</b></button></li></ul></section><section id="bluetooth" data-connection-question="bluetooth" aria-labelledby="question-bluetooth" hidden><h2 tabindex="-1" id="question-bluetooth">Где именно обрывается проверка?</h2><ul class="connection-answers"><li><button type="button" class="connection-choice" data-connection-result="bt-pair">Наушники не появляются или не подключаются <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-audio">Наушники подключены к Windows, но звука нет <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-call">Звук в наушниках портится только во время звонка <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-watch">Телефон не видит часы Wear OS <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-watch-drops">Часы находят телефон, но связь обрывается <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="bt-drops">Bluetooth периодически отключается <b aria-hidden="true">→</b></button></li></ul></section><section id="usb" data-connection-question="usb" aria-labelledby="question-usb" hidden><h2 tabindex="-1" id="question-usb">Что подключено по кабелю?</h2><ul class="connection-answers"><li><button type="button" class="connection-choice" data-connection-result="usb-android">Телефон только заряжается <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="usb-drive">Флешки нет или Windows просит форматирование <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="usb-monitor">Монитор через USB-C без изображения <b aria-hidden="true">→</b></button></li><li><button type="button" class="connection-choice" data-connection-result="usb-drops">USB подключается и сразу пропадает <b aria-hidden="true">→</b></button></li></ul></section>
 <div class="connection-actions prep-actions">
 <button type="button" data-connection-back hidden>Назад</button>
 <button type="button" data-connection-reset hidden>Начать заново</button>
@@ -30,6 +31,7 @@
 <article class="prep-card connection-card" id="wifi-everywhere" data-connection-card="wifi-everywhere" data-device="other">
 <h3 tabindex="-1" data-connection-title>Сравни роутер и интернет сразу на двух устройствах</h3>
 <p data-connection-reason>Если обе проверки не проходят в одной сети, сбрасывать отдельный телефон или ноутбук рано. Сначала отдели общую сеть от одного приложения.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Убедись, что оба устройства подключены к одному Wi‑Fi. На телефоне на время сравнения отключи мобильные данные, затем верни их.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Открой два разных знакомых сайта. Если недоступен один сайт, перейди к проверке для одного сайта или приложения.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если сайты не открываются на обоих устройствах, проверь питание и индикаторы своего роутера. Если ты управляешь сетью, сделай обычную перезагрузку и дождись подключения. Если не помогло, проверь статус у провайдера.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не удерживай кнопку Reset на роутере. В чужой сети спроси администратора.</p>
@@ -45,6 +47,7 @@
 </article><article class="prep-card connection-card" id="wifi-android" data-connection-card="wifi-android" data-device="android">
 <h3 tabindex="-1" data-connection-title>Проверь, к чему подключён телефон</h3>
 <p data-connection-reason>Другое устройство работает в той же сети. Полезно сравнить Wi‑Fi на телефоне с другой знакомой сетью, не меняя настройки роутера.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Проверь название сети и сигнал рядом с роутером. Убедись, что Wi‑Fi включён: значок мобильной связи этого не показывает.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Выключи и включи Wi‑Fi, выбери сеть снова. На гостевой сети проверь системное предложение входа, не игнорируя предупреждения браузера.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если есть доступ к другой знакомой Wi‑Fi сети, сравни её. Проблема в одной сети и проблема во всех сетях требуют разных следующих шагов.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не отключай защиту и не забывай сеть, пока не знаешь её пароль.</p>
@@ -60,6 +63,7 @@
 </article><article class="prep-card connection-card" id="wifi-windows" data-connection-card="wifi-windows" data-device="windows">
 <h3 tabindex="-1" data-connection-title>Отличи отключённый Wi‑Fi от сбоя интернета</h3>
 <p data-connection-reason>Сначала проверь статус подключения в Windows. Подключение к роутеру само по себе не означает, что интернет работает.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Открой список сетей на панели задач. Проверь, что Wi‑Fi включён, режим полёта выключен, а выбрана правильная сеть.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если Windows пишет «Нет Интернета», попробуй два знакомых сайта и сравни с телефоном на том же Wi‑Fi без мобильных данных.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если проблема только на ПК, проверь доступность другой знакомой сети или кабеля. Затем используй встроенную диагностику сети Windows.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не скачивай драйверы из случайных источников и не отключай брандмауэр ради проверки.</p>
@@ -75,6 +79,7 @@
 </article><article class="prep-card connection-card" id="one-app" data-connection-card="one-app" data-device="other">
 <h3 tabindex="-1" data-connection-title>Проверь конкретный сайт или приложение</h3>
 <p data-connection-reason>Если другие сайты открываются по той же сети, сбой не обязательно связан с общим доступом в интернет.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Проверь адрес и точный текст ошибки. Если браузер предупреждает о сертификате, не обходи предупреждение.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Открой этот же знакомый сайт на другом устройстве или в другом браузере. Для приложения сравни его веб-версию, если она есть.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если проблема только в одной программе, полностью закрой и открой её снова. Проверь обновление в официальном магазине и наличие сообщений об общем сбое сервиса.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не стирай данные приложения и не переустанавливай его, пока не уверен, что нужное сохранено.</p>
@@ -90,6 +95,7 @@
 </article><article class="prep-card connection-card" id="wifi-unknown" data-connection-card="wifi-unknown" data-device="other">
 <h3 tabindex="-1" data-connection-title>Сделай одну проверку, которая сузит круг причин</h3>
 <p data-connection-reason>Без сравнения нельзя уверенно сказать, где сбой. Одно наблюдение уже поможет выбрать нужную ветку.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Проверь, отображается ли верное имя Wi‑Fi сети и показывает ли устройство, что оно подключено.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Попробуй два знакомых сайта. Если не работает только один из них, выбери ветку одного сайта.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если позже доступно другое устройство, подключи его к тому же Wi‑Fi без мобильных данных и сравни. Если доступа к второму устройству нет, сравни другую знакомую сеть.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Пока ничего не сбрасывай. Запиши, что получилось, и что устройство пишет о подключении.</p>
@@ -105,6 +111,7 @@
 </article><article class="prep-card connection-card" id="mobile-no-signal" data-connection-card="mobile-no-signal" data-device="android">
 <h3 tabindex="-1" data-connection-title>Проверь, видит ли Android мобильную сеть</h3>
 <p data-connection-reason>Если телефон не зарегистрирован в сети, настройка браузера ничего не исправит. Начни с SIM и покрытия.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Убедись, что авиарежим выключен, а нужная SIM или eSIM включена в настройках.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Сравни сигнал в другом месте, например у окна. Если другие телефоны того же оператора тоже без сигнала, проверь статус оператора.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Перезапусти телефон обычным способом. Если SIM по-прежнему не определяется, запиши точное сообщение и обратись к оператору.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не удаляй eSIM для теста и не меняй незнакомые параметры APN.</p>
@@ -120,6 +127,7 @@
 </article><article class="prep-card connection-card" id="mobile-data-off" data-connection-card="mobile-data-off" data-device="android">
 <h3 tabindex="-1" data-connection-title>Отдели мобильный интернет от Wi‑Fi</h3>
 <p data-connection-reason>Телефон может показывать хороший сигнал для звонков, даже если мобильные данные выключены или ограничены тарифом.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>На время проверки отключи Wi‑Fi. Убедись, что мобильные данные включены и для них выбрана нужная SIM.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Посмотри, появляется ли значок 4G, LTE или 5G. Если нет, проверь покрытие в другом месте и ограничения тарифа.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Попробуй два знакомых сайта. Если не грузится только приложение, перейди в ветку отдельного приложения. После проверки верни прежний Wi‑Fi.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не включай роуминг вслепую: по тарифу он может стоить денег.</p>
@@ -135,6 +143,7 @@
 </article><article class="prep-card connection-card" id="bt-pair" data-connection-card="bt-pair" data-device="other">
 <h3 tabindex="-1" data-connection-title>Проверь доступность наушников для сопряжения</h3>
 <p data-connection-reason>Включённые наушники не всегда находятся в режиме поиска. Они также могут автоматически подключиться к другому телефону.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Заряди наушники и поднеси их к устройству. Включи режим сопряжения именно по инструкции производителя.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Проверь, не забрал ли подключение другой телефон поблизости. Для теста отключи на нём Bluetooth, если это твой телефон, а после верни.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>В Android или Windows открой список Bluetooth, дождись появления точной модели и выбери её. Не выбирай неизвестное устройство с похожим именем.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не сбрасывай наушники до заводских настроек до этой проверки.</p>
@@ -150,6 +159,7 @@
 </article><article class="prep-card connection-card" id="bt-audio" data-connection-card="bt-audio" data-device="windows">
 <h3 tabindex="-1" data-connection-title>Выбери наушники как выход звука</h3>
 <p data-connection-reason>Проверка сопряжения уже пройдена. Тишина может означать, что Windows или отдельное приложение выводит звук на другой динамик.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Открой выбор устройства вывода с панели задач и выбери нужные наушники. Начни на небольшой громкости.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Сравни системный звук и звук конкретного приложения. Если проблема только в одном приложении, проверь его громкость и выход в микшере.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если звука нет нигде, попробуй штатную проверку звука Windows и сравни с другим известным источником звука.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не увеличивай громкость резко и не устанавливай неподписанные пакеты драйверов.</p>
@@ -165,6 +175,7 @@
 </article><article class="prep-card connection-card" id="bt-call" data-connection-card="bt-call" data-device="windows">
 <h3 tabindex="-1" data-connection-title>Проверь, как микрофон влияет на звук</h3>
 <p data-connection-reason>Если музыка звучит нормально до звонка, сравни поведение с другим микрофоном, не меняя устройство вывода.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Включи знакомую запись до звонка, затем повтори проверку во время тестового звонка на той же громкости.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>В настройках приложения звонков оставь наушники для вывода и выбери встроенный микрофон компьютера как вход.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если звук улучшился, открой инструкцию про режим гарнитуры и варианты LE Audio: они зависят от устройств, драйверов и версии Windows.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не повышай громкость, чтобы компенсировать глухой звук, и не устанавливай драйвер-паки.</p>
@@ -180,6 +191,7 @@
 </article><article class="prep-card connection-card" id="bt-watch" data-connection-card="bt-watch" data-device="watch">
 <h3 tabindex="-1" data-connection-title>Проверь подключение через приложение часов</h3>
 <p data-connection-reason>Для первичного подключения часто нужно приложение производителя, а простого выбора часов в списке Bluetooth недостаточно.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Заряди часы и держи их рядом с телефоном. Проверь, включён ли Bluetooth и не включён ли авиарежим.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Открой приложение производителя на телефоне. Проверь совпадение кода на часах и телефоне, если мастер его показывает.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если часы раньше подключались к другому телефону, сначала выясни метод переноса именно для модели и проверь резервную копию.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не удаляй старое сопряжение и не сбрасывай часы, пока не сохранил нужные данные.</p>
@@ -195,6 +207,7 @@
 </article><article class="prep-card connection-card" id="bt-watch-drops" data-connection-card="bt-watch-drops" data-device="watch">
 <h3 tabindex="-1" data-connection-title>Отличи разрыв связи от задержки синхронизации</h3>
 <p data-connection-reason>Если сопряжение уже работает, удалять его для первой проверки не нужно.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>При сбое открой приложение-компаньон и проверь статус подключения. Если оно подключено, уточни, какие данные или уведомления не обновляются.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Повтори проверку рядом с телефоном и в месте, где теряется связь. Сравни заблокированный и разблокированный телефон.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если статус не восстанавливается, обычным способом перезапусти оба устройства, не разрывая сопряжение.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не сбрасывай часы, не проверив, какие данные сохранены и как перенести настройки.</p>
@@ -210,10 +223,123 @@
 </article><article class="prep-card connection-card" id="bt-drops" data-connection-card="bt-drops" data-device="other">
 <h3 tabindex="-1" data-connection-title>Сравни расстояние и источник сигнала</h3>
 <p data-connection-reason>Краткие обрывы и невозможность создать пару требуют разных проверок. Во время сравнения меняй по одному условию.</p>
+
 <p data-connection-check-label hidden>Отметь то, что уже проверил</p>
 <ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Проверь заряд аксессуара. На одну минуту положи его рядом с устройством без стен и металлических предметов между ними.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если аксессуар поддерживает несколько подключений сразу, проверь, не переключается ли звук на другой твой телефон или компьютер.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Сравни ту же пару в другом месте либо один аксессуар с другим знакомым устройством. Запомни, какое изменение повлияло на обрывы.</span></label></li></ol>
 <p class="connection-avoid"><strong>Чего не делать:</strong> Не сбрасывай все настройки Bluetooth до сравнения.</p>
 <p class="connection-card-links"><a href="guide-24.html" aria-label="Открыть подробную инструкцию: Улучшить стабильность Bluetooth">Открыть подробную инструкцию</a><a href="guide-20.html" aria-label="Открыть подробную инструкцию: Наушники не подключаются по Bluetooth">Ещё одна инструкция</a> <a href="https://support.microsoft.com/en-us/windows/hardware/bluetooth/bluetooth-keeps-disconnecting-in-windows">Официальная справка</a></p>
+<div class="prep-actions" data-connection-card-actions hidden>
+<button type="button" data-connection-answer-back>Вернуться к симптомам</button>
+<button type="button" data-connection-copy>Скопировать план</button>
+<button type="button" data-connection-share>Скопировать ссылку</button>
+<button type="button" data-connection-journal hidden>В журнал отмеченные шаги</button>
+</div>
+<p role="status" data-connection-card-status></p>
+<textarea data-connection-output readonly hidden rows="4" spellcheck="false" aria-label="План для копирования"></textarea>
+</article><article class="prep-card connection-card" id="usb-android" data-connection-card="usb-android" data-device="android">
+<h3 tabindex="-1" data-connection-title>Разреши передачу файлов и проверь кабель</h3>
+<p data-connection-reason>Зарядка не доказывает, что кабель передаёт данные. На Android отдельное разрешение USB может быть скрыто, пока экран заблокирован.</p>
+<figure class="usb-route" data-usb-route><svg viewBox="0 0 300 48" aria-hidden="true" focusable="false"><path class="usb-track" d="M36 23H264"/><path class="usb-trace" pathLength="100" d="M36 23H264"/><g class="usb-dots"><circle cx="36" cy="23" r="6"/><circle cx="150" cy="23" r="6"/><circle cx="264" cy="23" r="6"/></g><circle class="usb-target" cx="264" cy="23" r="11"/></svg><div class="usb-labels" aria-hidden="true"><span>Компьютер</span><span>USB-кабель</span><span>Телефон</span></div><figcaption>Схема подключения, а не результат измерения.</figcaption></figure>
+<p data-connection-check-label hidden>Отметь то, что уже проверил</p>
+<ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Разблокируй телефон и подключи к своему компьютеру напрямую известным кабелем передачи данных, не через хаб.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>На телефоне открой уведомление USB и выбери «Передача файлов». Если уведомления нет, проверь другой порт и другой кабель передачи данных.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если появился список папок, скопируй один небольшой файл и открой копию на компьютере. Оригинал пока не удаляй.</span></label></li></ol>
+<p class="connection-avoid"><strong>Чего не делать:</strong> Не включай отладку по USB ради обычного копирования и не разрешай доступ чужому компьютеру.</p>
+<p class="connection-card-links"><a href="guide-51.html" aria-label="Открыть подробную инструкцию: Компьютер не видит телефон по USB">Открыть подробную инструкцию</a><a href="guide-22.html" aria-label="Открыть подробную инструкцию: Перенести фотографии на новый телефон">Ещё одна инструкция</a> <a href="https://support.google.com/android/answer/9064445">Официальная справка</a></p>
+<div class="prep-actions" data-connection-card-actions hidden>
+<button type="button" data-connection-answer-back>Вернуться к симптомам</button>
+<button type="button" data-connection-copy>Скопировать план</button>
+<button type="button" data-connection-share>Скопировать ссылку</button>
+<button type="button" data-connection-journal hidden>В журнал отмеченные шаги</button>
+</div>
+<p role="status" data-connection-card-status></p>
+<textarea data-connection-output readonly hidden rows="4" spellcheck="false" aria-label="План для копирования"></textarea>
+</article><article class="prep-card connection-card" id="usb-drive" data-connection-card="usb-drive" data-device="windows">
+<h3 tabindex="-1" data-connection-title>Посмотри, видит ли Windows накопитель, не записывая на него</h3>
+<p data-connection-reason>Если Windows пишет RAW или просит форматирование, это не означает, что накопитель пуст. Сначала очень важно не менять его содержимое.</p>
+<figure class="usb-route" data-usb-route><svg viewBox="0 0 300 48" aria-hidden="true" focusable="false"><path class="usb-track" d="M36 23H264"/><path class="usb-trace" pathLength="100" d="M36 23H264"/><g class="usb-dots"><circle cx="36" cy="23" r="6"/><circle cx="150" cy="23" r="6"/><circle cx="264" cy="23" r="6"/></g><circle class="usb-target" cx="264" cy="23" r="11"/></svg><div class="usb-labels" aria-hidden="true"><span>Компьютер</span><span>USB-порт</span><span>Накопитель</span></div><figcaption>Схема подключения, а не результат измерения.</figcaption></figure>
+<p data-connection-check-label hidden>Отметь то, что уже проверил</p>
+<ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Отмени приглашение отформатировать или инициализировать накопитель. Не запускай исправление, если на нём единственная копия важных файлов.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Открой «Управление дисками» и сравни список до и после подключения исправного накопителя. Для проблемного диска запиши только его размер и статус, не подтверждая предлагаемые действия.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если порт и кабель исправны, диск всё равно не читается, а данные важны, остановись и выбери помощь по восстановлению. Если диск издаёт необычные звуки, не подключай его снова для этой проверки.</span></label></li></ol>
+<p class="connection-avoid"><strong>Чего не делать:</strong> Не меняй разделы, не форматируй и не записывай восстановленные файлы на исходный носитель.</p>
+<p class="connection-card-links"><a href="guide-54.html" aria-label="Открыть подробную инструкцию: Windows не видит флешку или просит её отформатировать">Открыть подробную инструкцию</a><a href="guide-37.html" aria-label="Открыть подробную инструкцию: Как безопасно извлечь USB-накопитель">Ещё одна инструкция</a> <a href="https://learn.microsoft.com/windows-server/storage/disk-management/troubleshooting-disk-management">Официальная справка</a></p>
+<div class="prep-actions" data-connection-card-actions hidden>
+<button type="button" data-connection-answer-back>Вернуться к симптомам</button>
+<button type="button" data-connection-copy>Скопировать план</button>
+<button type="button" data-connection-share>Скопировать ссылку</button>
+<button type="button" data-connection-journal hidden>В журнал отмеченные шаги</button>
+</div>
+<p role="status" data-connection-card-status></p>
+<textarea data-connection-output readonly hidden rows="4" spellcheck="false" aria-label="План для копирования"></textarea>
+</article><article class="prep-card connection-card" id="usb-monitor" data-connection-card="usb-monitor" data-device="windows">
+<h3 tabindex="-1" data-connection-title>Сверь возможности порта, кабеля и монитора</h3>
+<p data-connection-reason>Два одинаковых разъёма USB-C не обязательно передают видео. Зарядка от монитора или работа устройств в доке ещё не доказывает поддержку видеовыхода.</p>
+<figure class="usb-route" data-usb-route><svg viewBox="0 0 300 48" aria-hidden="true" focusable="false"><path class="usb-track" d="M36 23H264"/><path class="usb-trace" pathLength="100" d="M36 23H150"/><g class="usb-dots"><circle cx="36" cy="23" r="6"/><circle cx="150" cy="23" r="6"/><circle cx="264" cy="23" r="6"/></g><circle class="usb-target" cx="150" cy="23" r="11"/></svg><div class="usb-labels" aria-hidden="true"><span>Видеовыход</span><span>Кабель / док</span><span>Монитор</span></div><figcaption>Схема подключения, а не результат измерения.</figcaption></figure>
+<p data-connection-check-label hidden>Отметь то, что уже проверил</p>
+<ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>На мониторе проверь питание и выбери вход, к которому подключён кабель. Если есть рабочий прямой видеокабель, сначала исключи док.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>По документации ноутбука, монитора и кабеля проверь поддержку нужного видеорежима для выбранного разъёма.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если подключение поддерживается, попробуй заведомо подходящий кабель и в Windows проверь «Параметры → Система → Дисплей». Если доступен рабочий HDMI, сравни с ним.</span></label></li></ol>
+<p class="connection-avoid"><strong>Чего не делать:</strong> Не покупай новый переходник, пока не знаешь, умеет ли выбранный USB-C порт выводить видео.</p>
+<p class="connection-card-links"><a href="guide-52.html" aria-label="Открыть подробную инструкцию: Windows не видит второй монитор">Открыть подробную инструкцию</a><a href="guide-18.html" aria-label="Открыть подробную инструкцию: Как посмотреть характеристики компьютера">Ещё одна инструкция</a> <a href="https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows">Официальная справка</a></p>
+<div class="prep-actions" data-connection-card-actions hidden>
+<button type="button" data-connection-answer-back>Вернуться к симптомам</button>
+<button type="button" data-connection-copy>Скопировать план</button>
+<button type="button" data-connection-share>Скопировать ссылку</button>
+<button type="button" data-connection-journal hidden>В журнал отмеченные шаги</button>
+</div>
+<p role="status" data-connection-card-status></p>
+<textarea data-connection-output readonly hidden rows="4" spellcheck="false" aria-label="План для копирования"></textarea>
+</article><article class="prep-card connection-card" id="usb-drops" data-connection-card="usb-drops" data-device="windows">
+<h3 tabindex="-1" data-connection-title>Меняй по одной части, не рискуя файлами</h3>
+<p data-connection-reason>Повторный звук подключения может указывать на кабель, разъём, питание хаба или устройство. По одному звуку причину определить нельзя.</p>
+<figure class="usb-route" data-usb-route><svg viewBox="0 0 300 48" aria-hidden="true" focusable="false"><path class="usb-track" d="M36 23H264"/><path class="usb-trace" pathLength="100" d="M36 23H150"/><g class="usb-dots"><circle cx="36" cy="23" r="6"/><circle cx="150" cy="23" r="6"/><circle cx="264" cy="23" r="6"/></g><circle class="usb-target" cx="150" cy="23" r="11"/></svg><div class="usb-labels" aria-hidden="true"><span>Компьютер</span><span>Кабель / хаб</span><span>Устройство</span></div><figcaption>Схема подключения, а не результат измерения.</figcaption></figure>
+<p data-connection-check-label hidden>Отметь то, что уже проверил</p>
+<ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Заверши перенос файлов и извлеки съёмный накопитель, если Windows позволяет. Не расшатывай штекер во время записи.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Подключи устройство напрямую, без удлинителя и хаба. С тем же устройством поменяй только порт, затем только кабель, и сравни, удерживается ли подключение.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если проблема повторяется только с одним устройством, запиши модель и сообщение Windows. При нагреве, повреждении или запахе отключи питание и прекрати проверку.</span></label></li></ol>
+<p class="connection-avoid"><strong>Чего не делать:</strong> Не меняй драйверы пакетами и не повторяй перенос важных файлов через соединение, которое обрывается.</p>
+<p class="connection-card-links"><a href="guide-51.html" aria-label="Открыть подробную инструкцию: Компьютер не видит телефон по USB">Открыть подробную инструкцию</a><a href="guide-54.html" aria-label="Открыть подробную инструкцию: Windows не видит флешку или просит её отформатировать">Ещё одна инструкция</a> <a href="https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows">Официальная справка</a></p>
+<div class="prep-actions" data-connection-card-actions hidden>
+<button type="button" data-connection-answer-back>Вернуться к симптомам</button>
+<button type="button" data-connection-copy>Скопировать план</button>
+<button type="button" data-connection-share>Скопировать ссылку</button>
+<button type="button" data-connection-journal hidden>В журнал отмеченные шаги</button>
+</div>
+<p role="status" data-connection-card-status></p>
+<textarea data-connection-output readonly hidden rows="4" spellcheck="false" aria-label="План для копирования"></textarea>
+</article><article class="prep-card connection-card" id="hotspot-invisible" data-connection-card="hotspot-invisible" data-device="android">
+<h3 tabindex="-1" data-connection-title>Сначала проверь видимость сети, а не мобильный интернет</h3>
+<p data-connection-reason>Если ноутбук вообще не видит имя сети, наличие интернета у телефона пока не объясняет сбой.</p>
+
+<p data-connection-check-label hidden>Отметь то, что уже проверил</p>
+<ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Открой настройки точки доступа и проверь, что она включена. Сверь имя сети с тем, которое ищешь на ноутбуке.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Проверь видимость этой же сети на втором устройстве рядом с телефоном. Если её не видит только ноутбук, проверь Wi‑Fi на ноутбуке.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если телефон предлагает режим совместимости или 2,4 ГГц, попробуй его и снова сравни приём. Оставь пароль включённым.</span></label></li></ol>
+<p class="connection-avoid"><strong>Чего не делать:</strong> Не включай открытую сеть и не сбрасывай все настройки связи ради одной попытки.</p>
+<p class="connection-card-links"><a href="guide-96.html" aria-label="Открыть подробную инструкцию: Точка доступа Android подключается, но интернета нет">Открыть подробную инструкцию</a><a href="guide-56.html" aria-label="Открыть подробную инструкцию: На ноутбуке нет Wi-Fi, хотя телефон подключается">Ещё одна инструкция</a> <a href="https://support.google.com/android/answer/9059108">Официальная справка</a></p>
+<div class="prep-actions" data-connection-card-actions hidden>
+<button type="button" data-connection-answer-back>Вернуться к симптомам</button>
+<button type="button" data-connection-copy>Скопировать план</button>
+<button type="button" data-connection-share>Скопировать ссылку</button>
+<button type="button" data-connection-journal hidden>В журнал отмеченные шаги</button>
+</div>
+<p role="status" data-connection-card-status></p>
+<textarea data-connection-output readonly hidden rows="4" spellcheck="false" aria-label="План для копирования"></textarea>
+</article><article class="prep-card connection-card" id="hotspot-client" data-connection-card="hotspot-client" data-device="android">
+<h3 tabindex="-1" data-connection-title>Сравни один ноутбук с телефоном и вторым клиентом</h3>
+<p data-connection-reason>Так проще выяснить, проблема на ноутбуке или на участке общей связи.</p>
+
+<p data-connection-check-label hidden>Отметь то, что уже проверил</p>
+<ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Отключи Wi-Fi на телефоне на минуту и проверь знакомый сайт через мобильные данные.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если на телефоне сайт открылся, подключи к его точке другое устройство, если оно под рукой. Если второй клиент работает, проблема скорее на первом.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>На первом устройстве переподключись к этой сети и снова проверь две страницы. Не удаляй старый профиль подключения, не зная пароля точки.</span></label></li></ol>
+<p class="connection-avoid"><strong>Чего не делать:</strong> Не переключай служебные VPN и сетевые настройки без администратора.</p>
+<p class="connection-card-links"><a href="guide-96.html" aria-label="Открыть подробную инструкцию: Точка доступа Android подключается, но интернета нет">Открыть подробную инструкцию</a><a href="guide-77.html" aria-label="Открыть подробную инструкцию: Android подключён к Wi-Fi, но интернета нет">Ещё одна инструкция</a> <a href="https://support.google.com/android/answer/9059108">Официальная справка</a></p>
+<div class="prep-actions" data-connection-card-actions hidden>
+<button type="button" data-connection-answer-back>Вернуться к симптомам</button>
+<button type="button" data-connection-copy>Скопировать план</button>
+<button type="button" data-connection-share>Скопировать ссылку</button>
+<button type="button" data-connection-journal hidden>В журнал отмеченные шаги</button>
+</div>
+<p role="status" data-connection-card-status></p>
+<textarea data-connection-output readonly hidden rows="4" spellcheck="false" aria-label="План для копирования"></textarea>
+</article><article class="prep-card connection-card" id="hotspot-carrier" data-connection-card="hotspot-carrier" data-device="android">
+<h3 tabindex="-1" data-connection-title>Проверь линию и условия раздачи</h3>
+<p data-connection-reason>Когда два клиента не выходят в интернет, причина чаще общая. Отдели мобильную связь от самой раздачи.</p>
+
+<p data-connection-check-label hidden>Отметь то, что уже проверил</p>
+<ol><li><label><input type="checkbox" data-connection-step disabled hidden><span>Проверь два знакомых сайта на телефоне с выключенным Wi-Fi. Если оба не открываются, проверь мобильные данные, SIM и покрытие.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если телефон сам в интернете, проверь ограничения раздачи или остаток трафика у оператора. Разрешение Wi-Fi-подключения не гарантирует, что тариф разрешает раздачу.</span></label></li><li><label><input type="checkbox" data-connection-step disabled hidden><span>Если оператор подтверждает, что раздача разрешена, а проблема есть у нескольких клиентов, сравни с USB-модемом на совместимом компьютере. Кабель должен передавать данные.</span></label></li></ol>
+<p class="connection-avoid"><strong>Чего не делать:</strong> Не меняй параметры APN по случайной инструкции и не отключай защиту точки доступа.</p>
+<p class="connection-card-links"><a href="guide-96.html" aria-label="Открыть подробную инструкцию: Точка доступа Android подключается, но интернета нет">Открыть подробную инструкцию</a><a href="guide-14.html" aria-label="Открыть подробную инструкцию: Мобильный интернет не работает">Ещё одна инструкция</a> <a href="https://support.google.com/android/answer/9059108">Официальная справка</a></p>
 <div class="prep-actions" data-connection-card-actions hidden>
 <button type="button" data-connection-answer-back>Вернуться к симптомам</button>
 <button type="button" data-connection-copy>Скопировать план</button>

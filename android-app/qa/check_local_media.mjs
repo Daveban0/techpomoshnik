@@ -69,15 +69,30 @@ async function touch(selector){
     point=await evalWeb(`(()=>{
       const el=document.querySelector(${JSON.stringify(selector)}),r=el.getBoundingClientRect();
       const x=r.left+r.width/2,y=r.top+r.height/2;
-      return {x,y,target:el.contains(document.elementFromPoint(x,y)),width:r.width,height:r.height,viewport:innerHeight,
+      const v=window.visualViewport,left=v?.offsetLeft||0,top=v?.offsetTop||0;
+      return {x:x-left,y:y-top,target:el.contains(document.elementFromPoint(x,y)),width:r.width,height:r.height,
+        w:v?.width||innerWidth,viewport:v?.height||innerHeight,visualLeft:left,visualTop:top,
         scroll:scrollY,body:document.body.scrollTop,main:document.querySelector("main")?.scrollTop};
     })()`);
-    if(point.target&&point.y>=0&&point.y<point.viewport-64) break;
+    if(point.target&&point.x>=0&&point.x<point.w&&point.y>=0&&point.y<point.viewport-64) break;
   }
-  assert.ok(point.target&&point.width>=44&&point.height>=36 && point.y<point.viewport-64,selector+" is not a reachable foreground button: "+JSON.stringify(point));
+  assert.ok(point.target&&point.width>=44&&point.height>=36&&point.x>=0&&point.x<point.w&&point.y>=0&&point.y<point.viewport-64,
+    selector+" is not a reachable foreground button: "+JSON.stringify(point));
   await send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:point.x,y:point.y}]});
   await send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+  return point;
 }
+async function trustedStop(selector,label){
+  await evalWeb(`(()=>{
+    window.qaTrustedSensorStop=false;
+    const stop=document.querySelector(${JSON.stringify(selector)});
+    stop.addEventListener("click",ev=>{window.qaTrustedSensorStop=ev.isTrusted;},{once:true});
+    return null;
+  })()`);
+  const point=await touch(selector);
+  await expectWeb("window.qaTrustedSensorStop===true",label+" did not receive a trusted Stop tap: "+JSON.stringify(point));
+}
+
 async function choosePermission(resource,allow){
   const button = allow ? "permission_allow_foreground_only_button" : "permission_deny_button";
   const xml = await until(()=>{
@@ -124,23 +139,100 @@ try {
     }
     await move(prefix+"index.html#new-guides","document.querySelectorAll('#new-guides li').length===4");
     assert.deepEqual(await evalWeb("Array.from(document.querySelectorAll('#new-guides li a'), a=>a.getAttribute('href'))"),
-      ["guide-86.html","guide-85.html","guide-84.html","guide-83.html"]);
-    const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi"]
-      : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi"];
+      ["guide-101.html","guide-100.html","guide-99.html","guide-98.html"]);
+    await move(prefix+"connection-help.html#mobile","document.querySelector('[data-connection-question=mobile]')?.hidden===false");
+    for(const id of ["hotspot-invisible","hotspot-client","hotspot-carrier"]){
+      await evalWeb(`document.querySelector('[data-connection-result=${id}]').click();null`);
+      const check=`document.querySelector('[data-connection-card=${id}]')`;
+      await expectWeb(`${check}?.hidden===false && ${check}.querySelector('h3')===document.activeElement && ${check}.querySelectorAll('input:not([disabled])').length===3`,"Offline hotspot troubleshooting could not open "+id);
+      assert.equal(await evalWeb(`${check}.querySelector('a[href^=guide]').getAttribute('href')`),"guide-96.html");
+      await evalWeb(`${check}.querySelector('[data-connection-answer-back]').click();null`);
+      await expectWeb(`document.querySelector('[data-connection-question=mobile]')?.hidden===false &&
+        document.activeElement?.dataset.connectionResult==='${id}'`,"Returning from hotspot plan should focus its symptom: "+id);
+    }
+    proof.local.push(lang+"-hotspot-three-plans-offline");
+    await move(prefix+"index.html","document.readyState==='complete'");
+    await move(prefix+"connection-help.html#usb","document.querySelector('[data-connection-question=usb]')?.hidden===false");
+    assert.equal(await evalWeb("document.querySelectorAll('[data-connection-question=usb] [data-connection-result]').length"),4);
+    await evalWeb("document.querySelector('[data-connection-result=usb-drive]').click();null");
+    await expectWeb("history.state?.techpomoshnikConnection?.result==='usb-drive' && document.querySelector('[data-connection-card=usb-drive]')?.hidden===false && document.querySelector('[data-connection-card=usb-drive] h3')===document.activeElement","Offline USB drive result must receive focus");
+    assert.equal(await evalWeb("document.querySelector('[data-connection-card=usb-drive] a[href^=guide]').getAttribute('href')"),"guide-54.html");
+    const usbDiagram=await evalWeb(`(()=>{
+      const view=document.querySelector('[data-connection-card=usb-drive] [data-usb-route]');
+      const rect=view.getBoundingClientRect();
+      return {labels:view.querySelectorAll('.usb-labels span').length,active:view.classList.contains('usb-route-active'),
+        accessible:view.querySelector('figcaption').textContent.length>12,right:rect.right,screen:document.documentElement.clientWidth};
+    })()`);
+    assert.equal(usbDiagram.labels,3);assert.equal(usbDiagram.active,true);assert.equal(usbDiagram.accessible,true);
+    assert.ok(usbDiagram.right<=usbDiagram.screen,"USB connection diagram fits the screen");
+    proof.local.push(lang+"-usb-drive-plan-offline");
+    const queries=lang==="ru" ? ["Cannot configure port COM3","wrong chip argument esp32","на андроиде не работает автоповорот","часы wear os не подключаются к Wi-Fi","телефон завис на логотипе","windows 11 не загружается","виндовс просит ключ битлокер","апк не устанавливается конфликт пакета","на мониторе windows 60 гц вместо 144 гц","влага в usb порту телефон не заряжается","windows сам просыпается из сна ночью","на андроид не отправляются смс","как проверить износ батареи ноутбука windows","раздача интернета android подключено но нет интернета", "черный экран windows после входа курсор", "часы wear os не работает диктовка", "приложение андроид не видит фото","в windows сбивается время", "не появляется клавиатура gboard на андроид"]
+      : ["Arduino cannot configure port COM3","This chip is ESP32, not ESP32-S2","Android phone screen wont rotate","Wear OS watch wont connect to Wi-Fi","android stuck on its boot logo","windows 11 wont boot","windows bitlocker recovery key","apk wont install package conflict","windows monitor stuck at 60 hz","android liquid or debris in usb port","windows wakes up by itself at night","android wont send sms","windows laptop battery health","android hotspot connected no internet", "windows black screen with cursor after login", "wear os watch microphone not working", "android app cant see photos","windows wrong time after shutdown", "android gboard keyboard wont appear"];
     for(const [i,query] of queries.entries()){
-      await move(prefix+"index.html","document.querySelector('#searchForm input')");
+      await move(prefix+"index.html","document.readyState==='complete' && document.querySelector('#searchForm input') && document.querySelector('#grid article a')");
       const dest="guide-"+(i+83)+".html";
-      const top=await evalWeb(`(()=>{
+      await evalWeb(`(()=>{
         const field=document.querySelector('#searchForm input');
         field.value=${JSON.stringify(query)};
         field.dispatchEvent(new Event('input',{bubbles:true}));
-        return document.querySelector('#grid article a')?.getAttribute('href');
+        return null;
       })()`);
-      assert.equal(top,dest);
+      await expectWeb("document.querySelector('#grid article a')?.getAttribute('href')==="+JSON.stringify(dest),
+        "The first offline search result should be "+dest+" in "+lang);
       await evalWeb("document.querySelector('#grid article a').click();null");
       await expectWeb("location.pathname.endsWith('/"+dest+"') && document.querySelectorAll('article .step').length===4",
         "New guide was not searchable and accessible offline: "+dest);
     }
+    await expectWeb("location.pathname.endsWith('/guide-101.html') && document.body.classList.contains('app-guide')","Three-digit guide must use the Android guide layout");
+    proof.local.push(lang+"-three-digit-guides-offline");
+    await move(prefix+"index.html","document.readyState==='complete' && document.querySelector('#searchForm input')");
+    const dockQuery=lang==="ru"?"док-станция USB-C для ноутбука":"USB-C dock laptop monitor";
+    await evalWeb(`(()=>{const f=document.querySelector('#searchForm input');f.value=${JSON.stringify(dockQuery)};f.dispatchEvent(new Event('input',{bubbles:true}));return null})()`);
+    await expectWeb(`!!document.querySelector('#toolSearchList a[href="devices.html#usb-c-dock"]')`,"The dock chooser must be searchable from the bundled homepage");
+    await evalWeb(`document.querySelector('#toolSearchList a[href="devices.html#usb-c-dock"]').click();null`);
+    await expectWeb("location.hash==='#usb-c-dock' && document.querySelector('#usb-c-dock')?.hidden===false && document.querySelector('#usb-c-dock ol')?.children.length===3","The matching dock checklist must open offline");
+    await evalWeb("document.querySelector('#usb-c-dock .port-related a').click();null");
+    await expectWeb("location.hash==='#usb-drops' && document.querySelector('[data-connection-card=usb-drops]')?.hidden===false","The offline dock checklist must link to the USB disconnection checks");
+    proof.local.push(lang+"-usb-dock-capabilities-offline");
+    await move(prefix+"guide-95.html","!!document.querySelector('a[href=\"battery-tools.html#battery-capacity\"]')");
+    await evalWeb(`document.querySelector('a[href="battery-tools.html#battery-capacity"]').click();null`);
+    await expectWeb("location.hash==='#battery-capacity' && document.querySelector('[data-battery-capacity]')?.hidden===false","Windows guide must open the local calculator");
+    await evalWeb("document.querySelector('#battery-capacity [data-capacity-example]').click();null");
+    await expectWeb(String.raw`/80\s*%/.test(document.querySelector('[data-capacity-result]').textContent)`,"The capacity example must give 80% offline");
+    await evalWeb("document.querySelector('#battery-capacity button[type=reset]').click();null");
+    await expectWeb("document.querySelector('[data-capacity-result]').textContent==='' && document.querySelector('[data-capacity-design]').value===''", "Clearing the calculator removes values");
+    proof.local.push(lang+"-battery-capacity-offline");
+    await move(prefix+"tools.html#tools-utility","document.querySelector('a[href=\"board-help.html\"]')");
+    await evalWeb("document.querySelector('a[href=\"board-help.html\"]').click();null");
+    await expectWeb("location.pathname.endsWith('/board-help.html') && document.querySelector('[data-board-input]')?.hidden===false",
+      "Board upload helper was not reachable from the bundled tools directory");
+    const board=await evalWeb(`(()=>{
+      const sample=document.querySelector('[data-board-example="Wrong chip argument"]');
+      const input=document.querySelector('[data-board-line]');
+      const form=document.querySelector('[data-board-form]');
+      const act=(line)=>{
+        input.value=line;
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+        form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+      };
+      const visible=()=>Array.from(document.querySelectorAll('[data-board-answer]:not([hidden])'),e=>e.dataset.boardAnswer);
+      sample.click();
+      const chip=visible(),focus=document.activeElement.id;
+      const marker="PRIVATE_TEST_NOT_A_PATH";
+      act("Cannot configure port COM3 "+marker);
+      const port=visible(),noEcho=!document.body.textContent.includes(marker);
+      act("exit status 2");
+      const unknown=input.getAttribute("aria-invalid");
+      document.querySelector('[data-board-choose="sync"]').click();
+      const manual=visible();
+      document.querySelector('[data-board-clear]').click();
+      const clean=input.value===""&&visible().length===0;
+      const layout=document.documentElement.scrollWidth===innerWidth && sample.offsetHeight>=44;
+      const noPersist=!Object.values(localStorage).some(x=>x.includes(marker));
+      return {chip,focus,port,noEcho,unknown,manual,clean,layout,noPersist};
+    })()`);
+    assert.deepEqual(board,{chip:["chip"],focus:"board-chip-title",port:["port"],noEcho:true,unknown:"true",manual:["sync"],clean:true,layout:true,noPersist:true});
+    proof.local.push(lang+"-board-helper-offline");
     await move(prefix+"tools.html#tools-utility","document.querySelector('[data-tools-filter]')?.hidden===false");
     await evalWeb("document.querySelector('a[href=\"file-tools.html#file-capacity\"]').click();null");
     await expectWeb("location.hash==='#file-capacity' && document.querySelector('[data-file-capacity-form]')?.hidden===false",
@@ -264,7 +356,7 @@ try {
   proof.media.camera={resolution:await evalWeb("document.querySelector('[data-camera-size]').textContent"),
     withAudio:await evalWeb("document.querySelector('[data-camera-video]').srcObject.getAudioTracks().length")};
   assert.equal(proof.media.camera.withAudio,0,"Camera did not open the microphone");
-  await touch("[data-camera-stop]");
+  await trustedStop("[data-camera-stop]","Camera");
   const cameraClosed="document.querySelector('[data-camera-video]').srcObject===null&&document.querySelector('[data-camera-timer]').hidden";
   await expectWeb(cameraClosed,"Stop did not release the camera");
   await touch(cameraButton);
@@ -295,7 +387,7 @@ try {
   }))()`),{audio:1,video:0,ready:"live"},"The native microphone opens one real audio track and no video");
   proof.media.microphone={timer:await evalWeb("document.querySelector('[data-mic-timer]').textContent"),nativeAudioStream:true};
   assert.match(proof.media.microphone.timer,/^(?:[1-9]|1[0-9]|20) s$/);
-  await touch("[data-mic-stop]");
+  await trustedStop("[data-mic-stop]","Microphone");
   await expectWeb("document.querySelector('[data-mic-timer]').hidden&&!document.querySelector('[data-mic-start]').hidden","Stop did not close the microphone meter");
   await expectWeb("window.qaMicrophoneStream?.getAudioTracks()[0]?.readyState==='ended'","Stop did not release the actual audio track");
   proof.media.microphone.trackReleased=true;

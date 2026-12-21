@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сбиваются дата, время или часовой пояс в Windows — ТехПомощник</title><meta name="description" content="Отличи неверный часовой пояс от сбоя синхронизации и сброса часов после выключения.">
+<link rel="canonical" href="https://daveban0.github.io/techpomoshnik/guide-100.html"><link rel="alternate" hreflang="ru" href="https://daveban0.github.io/techpomoshnik/guide-100.html"><link rel="alternate" hreflang="en" href="https://daveban0.github.io/techpomoshnik/en/guide-100.html"><link rel="alternate" hreflang="x-default" href="https://daveban0.github.io/techpomoshnik/en/guide-100.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Сбиваются дата, время или часовой пояс в Windows — ТехПомощник"><meta property="og:description" content="Отличи неверный часовой пояс от сбоя синхронизации и сброса часов после выключения."><meta property="og:url" content="https://daveban0.github.io/techpomoshnik/guide-100.html">
+<link rel="icon" href="/techpomoshnik/favicon.ico" type="image/x-icon"><link rel="stylesheet" href="site.css">
+<style>
+body{margin:0;background:#f4f7fb;color:#172033;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#10234c,#2563eb);color:white;padding:18px 0}
+.wrap{max-width:900px;margin:auto;padding:0 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{color:white;text-decoration:none;font-weight:800;font-size:20px}.top nav a{color:#e5edff;text-decoration:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 11px;font-size:13px}
+main{padding:28px 0 50px}.crumb{font-size:14px;color:#64748b}.crumb a{color:#1d4ed8}
+article{background:white;border:1px solid #e4eaf2;border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 5px 18px #1c31500a}
+.category{font-size:12px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.15;margin:8px 0 12px}.lead{color:#52627a;font-size:17px;margin:0 0 26px}
+h2{font-size:19px;margin:22px 0 6px}.step p{margin:0;color:#334155}
+.notice{margin-top:25px;padding:15px 17px;border-radius:13px;background:#fff7e6;border:1px solid #f5dfad;color:#684b10}
+.resource{margin-top:18px}.resource a{color:#1d4ed8}.back{display:inline-block;margin-top:22px;color:#1d4ed8;font-weight:700;text-decoration:none}
+</style><script src="site-theme.js"></script>
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="icons/app-192.png"><meta name="theme-color" content="#10234c">
+<script src="pwa.js" defer></script></head><body>
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+<header><div class="wrap top"><a class="logo" href="index.html">⚡ ТехПомощник</a><nav aria-label="Язык страницы"><a href="en/guide-100.html" lang="en" hreflang="en">English</a></nav></div></header>
+<nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-inner"><form class="site-nav-search" action="index.html" method="get" role="search"><label class="sr-only" for="globalSearch">Поиск по всем инструкциям</label><input id="globalSearch" data-local-guide-search type="search" maxlength="180" placeholder="Искать инструкции…" autocomplete="off"><button type="submit">Найти</button></form><button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Тёмная тема" data-dark-label="Тёмная тема" data-dark-aria-label="Тёмная тема">Тёмная тема</button><a href="index.html">Главная</a><a href="index.html#topics">Инструкции</a><a href="index.html#saved-guides">Сохранённые</a><a href="diagnostics.html">Диагностика</a><a href="apps.html">Приложения</a><a href="devices.html">Устройства</a><a href="about.html">О проекте</a></div></nav>
+<main id="main-content" tabindex="-1" class="wrap"><p class="crumb"><a href="index.html">Главная</a> / <a href="windows-guides.html">Windows</a></p><article>
+<div class="category">Windows · Инструкция 100</div>
+<h1>Сбиваются дата, время или часовой пояс в Windows</h1><p class="lead">Сравни дату и минуты с исправным телефоном. Если разница ровно несколько часов, чаще дело в часовом поясе; если неверна дата или постепенно уходят минуты, проверь синхронизацию.</p>
+<p class="version-note">Пункты меню могут отличаться. Для личного ПК с Windows 11.</p>
+<h2>Что нужно сделать</h2>
+<section class="step"><h2>1. Проверь часовой пояс отдельно от времени</h2><p>Открой Пуск → Параметры → Время и язык → Дата и время. Выбери часовой пояс текущего города, если автоматическое определение выбирает не то. Не компенсируй неверный пояс ручным сдвигом часов.</p></section>
+<section class="step"><h2>2. Проверь синхронизацию</h2><p>Проверь подключение к интернету и включи автоматическую установку времени. Если есть кнопка «Синхронизировать сейчас», попробуй её один раз. На рабочем компьютере настройки могут задаваться администратором.</p></section>
+<section class="step"><h2>3. Сравни после двух обычных запусков</h2><p>Запиши отклонение после обычной перезагрузки и после штатного выключения. Если после выключения дата снова уходит далеко назад, а после синхронизации исправляется, сообщи этот сценарий производителю или сервису.</p></section>
+<section class="step"><h2>4. Повтори действие, которое раньше не работало</h2><p>После исправления часов перепроверь сайт или приложение. Неверное время может мешать обычным HTTPS-подключениям. Если предупреждение о сертификате осталось, не игнорируй его.</p></section>
+<div class="notice"><strong>Важно:</strong> Не отключай проверку сертификатов, не меняй серверы времени на случайные и не разбирай устройство ради первой проверки.</div>
+<section class="guide-details" id="more-checks" aria-labelledby="guide-details-title"><h2 id="guide-details-title">Что ещё проверить</h2>
+<ul><li><strong>Ошибка ровно на час.</strong> Сравни выбранный часовой пояс и переход на летнее время, если он предусмотрен в твоём регионе.</li>
+<li><strong>Время верное, но формат неудобный.</strong> Формат 12/24 часа и вид даты меняются отдельно в региональных параметрах.</li>
+<li><strong>Синхронизация недоступна на служебном устройстве.</strong> Проверь, управляет ли параметром организация, и обратись к администратору.</li></ul><p class="guide-details-source"><a href="https://support.microsoft.com/en-us/windows/experience/personalization/set-time-date-and-time-zone-settings-in-windows">Официальная справка</a> · <a href="guide-36.html">Подходящие проверки в Техпомощнике</a></p></section>
+<button class="guide-favorite" type="button" data-guide-favorite data-guide-id="100" data-ru-title="Сбиваются дата, время или часовой пояс в Windows" data-en-title="Windows shows the wrong time, date or time zone" aria-pressed="false">☆ Сохранить инструкцию</button>
+<a class="back" href="windows-guides.html">← К инструкциям по устройству</a>
+</article></main>
+<script src="related-guides.js" defer></script><script src="site-favorites.js" defer></script>
+</body></html>

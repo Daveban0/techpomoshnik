@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDE_TOTAL = max(int(p.stem[-2:]) for p in ROOT.glob("guide-[0-9][0-9].html"))
+GUIDE_TOTAL = max(int(p.stem.removeprefix("guide-")) for p in ROOT.glob("guide-*.html") if re.fullmatch(r"guide-(?:[0-9]{2}|[1-9][0-9]{2})",p.stem))
 BASE_URL = "https://daveban0.github.io/techpomoshnik/"
 SITE_HOST = "daveban0.github.io"
 BASE_PATH = "/techpomoshnik/"
@@ -242,10 +242,15 @@ def check_primary_navigation() -> None:
             continue
         nav = nav_match.group(1)
         search_label = "Search all guides" if language == "en" else "Поиск по всем инструкциям"
-        if 'class="site-nav-search"' not in nav or 'data-local-guide-search' not in nav or 'name="q"' in nav or 'action="index.html"' not in nav:
-            fail(f"{relative}: global guide search form is missing or misconfigured")
-        if search_label not in nav or 'id="globalSearch"' not in nav:
-            fail(f"{relative}: global guide search needs a localized accessible label")
+        if relative in ("index.html", "en/index.html"):
+            search_id = "q" if language == "en" else "search"
+            if f'class="site-nav-search-jump" href="#{search_id}"' not in nav or 'class="site-nav-search"' in nav:
+                fail(f"{relative}: homepage should link to its single main search")
+        else:
+            if 'class="site-nav-search"' not in nav or 'data-local-guide-search' not in nav or 'name="q"' in nav or 'action="index.html"' not in nav:
+                fail(f"{relative}: global guide search form is missing or misconfigured")
+            if search_label not in nav or 'id="globalSearch"' not in nav:
+                fail(f"{relative}: global guide search needs a localized accessible label")
         saved_label = "Saved" if language == "en" else "Сохранённые"
         if f'href="index.html#saved-guides">{saved_label}</a>' not in nav:
             fail(f"{relative}: localized saved-guides shortcut is missing")
@@ -425,8 +430,23 @@ def check_sitemap() -> None:
     if not text_sitemap.is_file() or text_sitemap.read_text(encoding="utf-8").splitlines() != locs:
         fail("sitemap.txt must list the same URLs as sitemap.xml, one per line")
 
-    if len(locs) != 32 + 2 * GUIDE_TOTAL:
-        fail(f"sitemap.xml should contain {32 + 2 * GUIDE_TOTAL} URLs, found {len(locs)}")
+    # Verify actual canonical routes rather than only a total that can hide
+    # a missing tool in one locale and an unrelated extra URL in the other.
+    standalone_pages = (
+        "", "apps.html", "diagnostics.html", "about.html", "contact.html",
+        "privacy.html", "devices.html", "android-guides.html",
+        "windows-guides.html", "smartwatch-guides.html", "file-tools.html",
+        "prep.html", "windows-errors.html", "battery-tools.html", "tools.html",
+        "connection-help.html", "board-help.html",
+    )
+    expected_standalone = {
+        BASE_URL + prefix + page for prefix in ("", "en/") for page in standalone_pages
+    }
+    actual_standalone = {url for url in locs if not re.search(r"/guide-\d+\.html$", url)}
+    for url in sorted(expected_standalone - actual_standalone):
+        fail(f"sitemap.xml is missing the canonical page {url}")
+    for url in sorted(actual_standalone - expected_standalone):
+        fail(f"sitemap.xml contains an unlisted non-guide page {url}")
     if len(locs) != len(set(locs)):
         fail("sitemap.xml contains duplicate URLs")
 

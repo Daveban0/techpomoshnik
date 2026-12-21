@@ -28,7 +28,7 @@ for (const file of ["privacy.html", "en/privacy.html"]) {
   a.storage.setItem("other", "private unbacked data");
   a.storage.setItem(checkKey(1), "[true,false]");
   a.storage.setItem(checkKey(2), "[false,true]");
-  a.storage.setItem(checkKey(99), "[true]");
+  a.storage.setItem(checkKey(999), "[true]");
   a.get("create").click();
   assert.deepEqual(JSON.parse(a.get("output").value).checklists, []);
   a.get("include-checklists").checked = true;
@@ -53,9 +53,9 @@ for (const file of ["privacy.html", "en/privacy.html"]) {
   b.storage.setItem(noteKey(2), "Keep this local edit");
   b.storage.setItem(savedKey, JSON.stringify([{...favorite(2), savedAt: 777}, favorite(3)]));
   b.storage.setItem("other", "untouched");
-  for (const bad of ["{", "x".repeat(400001), JSON.stringify({...obj, notes:[{id:99,text:"bad"}]}),
+  for (const bad of ["{", "x".repeat(400001), JSON.stringify({...obj, notes:[{id:999,text:"bad"}]}),
     ...[[{id:1,checks:[1]}],[{id:1,checks:[]}],[{id:1,checks:Array(51).fill(false)}],
-      [{id:99,checks:[true]}],[obj.checklists[0],obj.checklists[0]]].map(checklists => JSON.stringify({...obj, checklists})),
+      [{id:999,checks:[true]}],[obj.checklists[0],obj.checklists[0]]].map(checklists => JSON.stringify({...obj, checklists})),
     JSON.stringify({...obj, notes:[obj.notes[0],obj.notes[0]]}), JSON.stringify({...obj, settings:{}})]) {
     b.edit(bad);
     b.get("check").click();
@@ -120,3 +120,21 @@ for (const file of ["apps.html", "en/apps.html"]) {
   assert.deepEqual(allowedApps, names, "backup keys match both catalogs");
 }
 console.log("Bilingual backup v1–v3 round trips, rejection, preview, conflict and shortlist whitelist passed.");
+
+for (const file of ["privacy.html","en/privacy.html"]) {
+  const origin=setup(file), target=setup(file);
+  origin.storage.setItem(noteKey(100),"A synthetic three-digit note");
+  origin.storage.setItem(checkKey(101),"[true,false]");
+  origin.storage.setItem(savedKey,JSON.stringify([favorite(100)]));
+  origin.get("include-checklists").checked=true;
+  origin.get("create").click();
+  target.edit(origin.get("output").value);
+  target.get("check").click();
+  assert.equal(target.get("restore").disabled,false);
+  target.get("restore").click();
+  assert.equal(target.storage.getItem(noteKey(100)),"A synthetic three-digit note");
+  assert.equal(target.storage.getItem(checkKey(101)),"[true,false]");
+  assert.equal(JSON.parse(target.storage.getItem(savedKey))[0].id,100);
+  origin.w.close();target.w.close();
+}
+console.log("Synthetic notes, checklists and favorites for guides 100–101 survive export and import.");

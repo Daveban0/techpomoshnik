@@ -4,7 +4,7 @@
     "platform": "android",
     "icon": "🔌",
     "source": "https://support.google.com/android/answer/9064445",
-    "diagnostic": "devices.html#usb-c-data",
+    "diagnostic": "connection-help.html#usb-android",
     "related": [
       22,
       4,
@@ -94,7 +94,7 @@
     "platform": "windows",
     "icon": "🖥️",
     "source": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/how-to-use-multiple-monitors-in-windows",
-    "diagnostic": "diagnostics.html?device=Windows&issue=external-display",
+    "diagnostic": "connection-help.html#usb-monitor",
     "related": [
       18,
       38,
@@ -274,7 +274,7 @@
     "platform": "windows",
     "icon": "💾",
     "source": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/troubleshooting-disk-management",
-    "diagnostic": "devices.html#usb-c-data",
+    "diagnostic": "connection-help.html#usb-drive",
     "related": [
       37,
       31,
@@ -719,6 +719,10 @@
         ]
       ],
       "safe": "A browser test sees only events delivered to the browser. It cannot diagnose the hardware, and a reset is not a first check."
+    },
+    "source_labels": {
+      "ru": "Google Pixel: проверка сенсора",
+      "en": "Google Pixel: touchscreen help"
     }
   },
   {
@@ -2159,6 +2163,10 @@
         ]
       ],
       "safe": "Keep screen locking enabled and avoid choosing an unlimited timeout for this test. If the screen goes dark during active touches in every app, timeout may not be the cause."
+    },
+    "source_labels": {
+      "ru": "Google Pixel: настройки экрана",
+      "en": "Google Pixel: display settings"
     }
   },
   {
@@ -2339,6 +2347,10 @@
         ]
       ],
       "safe": "Do not reset your watch for this test. Change one setting at a time so you can tell what affects gestures and battery use."
+    },
+    "source_labels": {
+      "ru": "Google Pixel Watch: питание и настройки экрана",
+      "en": "Google Pixel Watch: power and display settings"
     }
   },
   {
@@ -2429,6 +2441,10 @@
         ]
       ],
       "safe": "Do not reset network settings or forget the network until you have compared other devices and know its password. Do not bypass browser security warnings."
+    },
+    "source_labels": {
+      "ru": "Google Pixel: подключение к Wi-Fi",
+      "en": "Google Pixel: Wi-Fi connection"
     }
   },
   {
@@ -2699,6 +2715,10 @@
           "If calls drop or sound breaks up in one location, repeat where the signal is stable. Poor coverage does not mean the speaker is faulty."
         ]
       ]
+    },
+    "source_labels": {
+      "ru": "Google Pixel: звук в звонке",
+      "en": "Google Pixel: sound during calls"
     }
   },
   {
@@ -2879,6 +2899,10 @@
           "Check power and screen wake first. A blank display does not tell you whether the touch sensor works."
         ]
       ]
+    },
+    "source_labels": {
+      "ru": "Google Pixel Watch: проверка зависшего экрана",
+      "en": "Google Pixel Watch: frozen display help"
     }
   },
   {
@@ -2886,7 +2910,7 @@
     "platform": "windows",
     "icon": "🔌",
     "source": "https://docs.espressif.com/projects/esptool/en/latest/esp32/troubleshooting.html",
-    "diagnostic": "devices.html#usb-c-check",
+    "diagnostic": "board-help.html#board-port",
     "related": [
       84,
       51,
@@ -2969,14 +2993,21 @@
         ]
       ],
       "safe": "Do not erase flash, turn off Windows protections or install random driver packs. Unplug power if a board or cable gets unusually hot."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE",
+        "ru": "Arduino: выбор порта",
+        "en": "Arduino: select a port"
+      }
+    ]
   },
   {
     "id": 84,
     "platform": "windows",
     "icon": "🧩",
     "source": "https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE",
-    "diagnostic": "guide-83.html",
+    "diagnostic": "board-help.html#board-chip",
     "related": [
       83,
       18,
@@ -3059,7 +3090,14 @@
         ]
       ],
       "safe": "Uploading a sketch replaces the running application. If you need the original firmware and do not have its source, do not upload. There is no need to erase flash for this mismatch."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/troubleshooting.html",
+        "ru": "Espressif: разбор ошибок esptool",
+        "en": "Espressif: troubleshoot esptool"
+      }
+    ]
   },
   {
     "id": 85,
@@ -3149,7 +3187,14 @@
         ]
       ],
       "safe": "Do not factory-reset the phone or install random calibration apps. Write down which of the two test apps fail."
-    }
+    },
+    "further_reading": [
+      {
+        "url": "https://support.google.com/pixelphone/answer/6111557",
+        "ru": "Google Pixel: настройки экрана и поворота",
+        "en": "Google Pixel: display and rotation settings"
+      }
+    ]
   },
   {
     "id": 86,
@@ -3239,6 +3284,1429 @@
         ]
       ],
       "safe": "Do not unpair or reset the watch just for this check. Do not weaken router security to make it connect."
+    },
+    "further_reading": [
+      {
+        "url": "https://support.google.com/wearos/answer/6056862",
+        "ru": "Wear OS: функции без телефона",
+        "en": "Wear OS: what works without a phone"
+      }
+    ]
+  },
+  {
+    "id": 87,
+    "platform": "android",
+    "icon": "📱",
+    "source": "https://support.google.com/android/answer/7664448?hl=en",
+    "diagnostic": "guide-31.html",
+    "related": [
+      11,
+      4,
+      63
+    ],
+    "ru": {
+      "title": "Android перезагружается сам или застрял на логотипе",
+      "description": "Отличи сбой приложения, зажатую кнопку и цикл на логотипе. Начни с действий, которые не стирают файлы.",
+      "intro": "Сначала отметь, успевает ли телефон открыть рабочий стол. Если он не проходит логотип, проверка приложений и свободного места пока невозможна.",
+      "version": "Безопасный режим и названия пунктов зависят от марки. Используй руководство к точной модели.",
+      "steps": [
+        [
+          "Проверь, нет ли проблемы с кнопкой или питанием",
+          "Сними чехол и отсоедини обычные внешние аксессуары. Проверь, свободно ли возвращается кнопка питания. Если телефон перегрет, повреждён или батарея вздулась, не заряжай его и обратись в сервис."
+        ],
+        [
+          "Если рабочий стол открывается, сначала сохрани важное",
+          "Скопируй важные фото и файлы, пока телефон доступен. Затем в настройках хранилища проверь, не заполнена ли память. Не удаляй данные приложений вслепую."
+        ],
+        [
+          "Проверь безопасный режим только по инструкции производителя",
+          "Если телефон загружается достаточно далеко, проверь, исчезают ли перезапуски в безопасном режиме. Если там всё стабильно, причиной может быть скачанное приложение. В обычном режиме убирай недавно установленные приложения по одному и наблюдай результат."
+        ],
+        [
+          "Если остаётся только логотип, не сбрасывай наугад",
+          "Запиши точную модель и видимый текст на экране. Если прошла обычная попытка перезапуска по инструкции производителя, а рабочий стол не появляется, обратись в поддержку и скажи, что важна сохранность данных."
+        ]
+      ],
+      "checks": [
+        [
+          "Сбой только в одном приложении",
+          "Если закрывается только приложение, а телефон не показывает логотип заново, начни с инструкции по сбою приложения."
+        ],
+        [
+          "Телефон выключается и не показывает логотип",
+          "Проверь зарядку отдельно. Это не то же самое, что повторный старт с логотипом."
+        ],
+        [
+          "Проблема началась сразу после изменения",
+          "Отметь, что было перед этим: новое приложение, обновление, падение или контакт с жидкостью. Эта информация полезнее перебора способов сброса."
+        ]
+      ],
+      "safe": "Не выбирай Wipe data или Factory reset без проверенной копии. Не прошивай случайные файлы и не пытайся разобрать повреждённую батарею."
+    },
+    "en": {
+      "title": "Android keeps restarting or stays on the boot logo",
+      "description": "Distinguish an app crash from a stuck button or a boot loop. Start without erasing any files.",
+      "intro": "First check whether the phone reaches its home screen. If it never gets past the logo, you cannot yet test storage or individual apps.",
+      "version": "Settings can vary. Safe mode and menu labels vary by manufacturer. Use the instructions for your exact model.",
+      "steps": [
+        [
+          "Check the power button and accessories",
+          "Take the case off and disconnect ordinary accessories. Check that the power button can move freely. Do not charge a damaged phone or a swollen battery; contact a qualified repair service."
+        ],
+        [
+          "If you can open the home screen, back up important files",
+          "Copy important photos and files while the phone is available. Then check free space in storage settings. Do not clear an app’s stored data without knowing what it contains."
+        ],
+        [
+          "Use the manufacturer’s safe-mode steps",
+          "If the phone starts far enough, see if the restarting stops in safe mode. If it does, a downloaded app may be involved. Back in normal mode, remove recently added apps one at a time and retest."
+        ],
+        [
+          "If the logo is all you see, do not reset at random",
+          "Write down the precise model and any message on screen. If the manufacturer’s normal restart attempt does not reach the home screen, contact support and say that preserving files matters."
+        ]
+      ],
+      "checks": [
+        [
+          "Only one app closes",
+          "If the phone never returns to its boot logo, start with the app crash guide instead."
+        ],
+        [
+          "The phone goes dark without a logo",
+          "Check charging separately. That is not the same symptom as a repeated startup logo."
+        ],
+        [
+          "The issue followed a specific change",
+          "Note whether it started after a new app, an update, a drop or contact with liquid. That is more useful than trying a series of resets."
+        ]
+      ],
+      "safe": "Do not choose Wipe data or Factory reset without a verified backup. Do not flash untrusted files or open a damaged battery."
+    },
+    "further_reading": [
+      {
+        "url": "https://support.google.com/android/answer/7665064",
+        "ru": "Android: безопасный режим",
+        "en": "Android: safe mode"
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "platform": "windows",
+    "icon": "🖥️",
+    "source": "https://support.microsoft.com/en-us/windows/experience/startup-boot/startup-repair",
+    "diagnostic": "guide-31.html",
+    "related": [
+      89,
+      33,
+      81
+    ],
+    "ru": {
+      "title": "Windows 11 не загружается: «Автоматическое восстановление»",
+      "description": "Узнай, когда уместно «Восстановление при загрузке» и что делать, если Windows просит ключ BitLocker.",
+      "intro": "Если компьютер показывает логотип Windows или экран автоматического восстановления, Windows уже начала загрузку. Отсутствие питания или сигнала на мониторе проверяют отдельно.",
+      "version": "Маршрут рассчитан на Windows 11 и встроенную среду восстановления Windows (WinRE). Названия могут немного различаться.",
+      "steps": [
+        [
+          "Запиши точный экран, не запускай сброс",
+          "Отметь, появляется ли логотип Windows, надпись «Автоматическое восстановление» или запрос ключа. Если видишь процесс обновления с признаками работы, не прерывай его."
+        ],
+        [
+          "Если среда восстановления уже открыта, выбери нужный пункт",
+          "Из «Дополнительных параметров» перейди в «Поиск и устранение неисправностей → Дополнительные параметры → Восстановление при загрузке». Оставь ноутбук подключённым к исправному питанию."
+        ],
+        [
+          "Если нужен BitLocker, остановись на этом экране",
+          "Возьми ключ восстановления только из своего доверенного источника или у администратора. Сверь ID ключа. Не отправляй ключ в сообщения и не сбрасывай компьютер, пока важные данные не защищены."
+        ],
+        [
+          "Проверь результат один раз",
+          "Если Windows открылась, сразу сохрани важные файлы. Если встроенное средство не смогло помочь, запиши сообщение и сверь дальнейшие варианты восстановления с документацией Microsoft, особенно если копии нет."
+        ]
+      ],
+      "checks": [
+        [
+          "Нет изображения ещё до логотипа Windows",
+          "Проверь питание и монитор; средство восстановления Windows не чинит отсутствие сигнала."
+        ],
+        [
+          "Диск не определяется",
+          "Если накопитель перестал определяться или издаёт необычные звуки, прекрати эксперименты с перезапусками. При важных данных разумнее обратиться к специалисту."
+        ],
+        [
+          "Восстановление просит выбрать учётную запись",
+          "Убедись, что это твой компьютер. Для устройства организации свяжись с администратором вместо обхода запроса."
+        ]
+      ],
+      "safe": "Не выбирай «Сбросить этот ПК», переустановку, форматирование или изменение разметки диска без проверенной резервной копии."
+    },
+    "en": {
+      "title": "Windows 11 will not start: Automatic Repair",
+      "description": "Find Startup Repair and know when to stop for a BitLocker recovery key rather than resetting.",
+      "intro": "If the Windows logo or Automatic Repair appears, startup has already begun. A computer without power or a display without a signal needs a different check.",
+      "version": "Settings can vary. These steps are for Windows 11 and its built-in Windows Recovery Environment (WinRE). Labels may vary slightly.",
+      "steps": [
+        [
+          "Write down the exact screen before choosing anything",
+          "Note whether you see a Windows logo, Automatic Repair, or a request for a key. Do not interrupt an update that is still visibly progressing."
+        ],
+        [
+          "If recovery is already open, select Startup Repair",
+          "From Advanced options, choose Troubleshoot → Advanced options → Startup Repair. Keep a laptop connected to working power."
+        ],
+        [
+          "Stop at a BitLocker prompt if you do not have the key",
+          "Use only a trusted source you control or your administrator. Match the recovery key ID. Do not message the key or reset the PC before protecting important files."
+        ],
+        [
+          "Check the result once",
+          "If Windows starts, back up important files right away. If the built-in tool cannot repair startup, record the error and review Microsoft’s recovery options, especially if you have no backup."
+        ]
+      ],
+      "checks": [
+        [
+          "No picture even before the Windows logo",
+          "Check power and display first. Startup Repair cannot fix a missing monitor signal."
+        ],
+        [
+          "The drive is no longer detected",
+          "If the drive is missing or making unusual noises, stop repeatedly restarting. If files matter, get professional advice."
+        ],
+        [
+          "The repair tool requests an account",
+          "Make sure this is your own PC. On an organization’s device, contact its administrator instead of trying to bypass the prompt."
+        ]
+      ],
+      "safe": "Do not choose Reset this PC, reinstall, format or repartition without a verified backup."
+    },
+    "further_reading": [
+      {
+        "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment",
+        "ru": "Microsoft: среда восстановления Windows",
+        "en": "Microsoft: Windows Recovery Environment"
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key",
+        "ru": "Microsoft: поиск ключа BitLocker",
+        "en": "Microsoft: find a BitLocker recovery key"
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "platform": "windows",
+    "icon": "🔑",
+    "source": "https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key",
+    "diagnostic": "guide-88.html",
+    "related": [
+      88,
+      31,
+      50
+    ],
+    "ru": {
+      "title": "Windows просит ключ восстановления BitLocker",
+      "description": "Отличи идентификатор от 48-значного ключа, найди свою копию и не рискуй зашифрованными файлами.",
+      "intro": "Запрос BitLocker не означает, что данные удалены. Для доступа нужен подходящий ключ восстановления. Пароль Windows или PIN его не заменяет.",
+      "version": "Где хранится ключ, зависит от владельца компьютера и способа настройки шифрования; на рабочем или школьном ПК сначала обратись к администратору.",
+      "steps": [
+        [
+          "Запиши ID с экрана, а не секретный ключ",
+          "ID помогает выбрать правильную запись, если ключей несколько. Сам ключ восстановления обычно содержит 48 цифр; его вводят на экране восстановления своего устройства."
+        ],
+        [
+          "На другом своём устройстве открой официальную справку Microsoft",
+          "Следуй официальной ссылке к ключам и войди в аккаунт, использованный для настройки компьютера. Если ПК настраивал другой человек, попроси владельца проверить свой аккаунт. Не отдавай никому пароль."
+        ],
+        [
+          "Сверь ID и проверь другие места хранения",
+          "Если в аккаунте несколько ключей, сравни первые восемь символов ID. Проверь свою распечатку или сохранённый файл, а для устройства организации спроси администратора. Не загружай ключ в сторонние сервисы."
+        ],
+        [
+          "Если ключа нет, остановись до сброса",
+          "Не выбирай форматирование или сброс ради эксперимента: это не откроет старые зашифрованные файлы. При успешном входе создай проверенную копию важных файлов и держи копию ключа в безопасном месте отдельно от ПК."
+        ]
+      ],
+      "checks": [
+        [
+          "Аккаунт показывает ключ от другого устройства",
+          "Ищи совпадающий ID, а не просто похожее имя компьютера. Ключ от другой записи не подойдёт."
+        ],
+        [
+          "Телефон сфотографировал экран",
+          "Если делишься фото для поддержки, закрой ключ, адрес аккаунта и другую лишнюю информацию."
+        ],
+        [
+          "Неизвестный сайт обещает вычислить ключ",
+          "Microsoft не может восстановить потерянный ключ. Не загружай файлы и не доверяй инструментам, обещающим обойти шифрование."
+        ]
+      ],
+      "safe": "Не публикуй 48 цифр, не отключай защиту и не меняй TPM или настройки прошивки наугад."
+    },
+    "en": {
+      "title": "Windows asks for a BitLocker recovery key",
+      "description": "Distinguish the key ID from the 48-digit recovery key, look for your copy, and protect encrypted files.",
+      "intro": "A BitLocker prompt does not mean your files were erased. You need the matching recovery key. Your Windows password or PIN is not a substitute.",
+      "version": "Settings can vary. Where the key was stored depends on how the computer was set up. Start with your administrator for a work or school device.",
+      "steps": [
+        [
+          "Record the key ID, not the secret itself",
+          "The ID helps distinguish entries when there are several. The recovery key normally has 48 digits; enter it on your own device’s recovery screen."
+        ],
+        [
+          "Open official Microsoft support on another trusted device",
+          "Follow Microsoft’s link to recovery keys and sign in to the account that configured the PC. If someone else set it up, ask the owner to check their account. Never hand over your password."
+        ],
+        [
+          "Match the ID and check where else a copy could be",
+          "If several entries appear, compare the first eight characters of the ID. Check your own printout, saved backup file or your organization’s administrator. Do not upload a key to another website."
+        ],
+        [
+          "If you cannot find the key, stop before a reset",
+          "Formatting or resetting will not unlock old encrypted files. If you regain access, check your backups and keep a copy of the key somewhere secure and separate from the PC."
+        ]
+      ],
+      "checks": [
+        [
+          "The account lists a different computer",
+          "Match the key ID rather than relying on a similar-looking computer name. A different key will not work."
+        ],
+        [
+          "You took a photo of the screen",
+          "Before sharing a screenshot with support, cover the key, account details and any other information that is not needed."
+        ],
+        [
+          "A website offers to calculate the key",
+          "Microsoft cannot recreate a lost recovery key. Do not upload your files or trust tools that promise to bypass encryption."
+        ]
+      ],
+      "safe": "Do not publish the 48 digits, turn off protection, or change TPM or firmware settings at random."
+    },
+    "further_reading": [
+      {
+        "url": "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment",
+        "ru": "Microsoft: когда нужен ключ в среде восстановления",
+        "en": "Microsoft: when recovery tools need a key"
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "platform": "android",
+    "icon": "📦",
+    "source": "https://developer.android.com/google/play/app-updates",
+    "diagnostic": "privacy.html#app-migration",
+    "related": [
+      17,
+      49,
+      60
+    ],
+    "ru": {
+      "title": "APK не устанавливается: конфликт пакета или ошибка обновления",
+      "description": "Отличи несовместимую подпись, старую версию и повреждённую загрузку. Сохрани данные до удаления.",
+      "intro": "Общая надпись «Приложение не установлено» не всегда говорит о причине. Сначала выясни, есть ли это приложение на телефоне и откуда взят новый файл.",
+      "version": "Названия меню зависят от Android и производителя. Эта инструкция для своего устройства и APK от известного издателя.",
+      "steps": [
+        [
+          "Проверь, что скачан правильный файл",
+          "Открой официальную страницу издателя и сравни название и версию. Если издатель публикует SHA-256, сверь его со скачанным файлом. ZIP и Android App Bundle не являются обычным устанавливаемым APK."
+        ],
+        [
+          "Если приложение уже стоит, проверь способ обновления",
+          "Android проверяет тот же идентификатор приложения, совместимую подпись и номер версии. Например, APK с другой подписью не установится поверх прежней копии. Если приложение из магазина, обновляй его там, если издатель не объяснил другой поддерживаемый путь."
+        ],
+        [
+          "Перед удалением проверь резервную копию",
+          "Удаление может стереть данные внутри приложения. В «Техпомощнике» сначала открой «Ещё → Резервная копия» и сохрани файл отдельно от приложения. Если нужен журнал проблем, включи его в копию. Проверь, что файл появился в «Загрузках»."
+        ],
+        [
+          "Только потом реши, нужна ли новая установка",
+          "Если официальный выпуск требует чистой установки, а копия сохранена и читается, действуй по инструкции издателя. Если важные данные нельзя экспортировать, оставь старое приложение и не удаляй его ради проверки."
+        ]
+      ],
+      "checks": [
+        [
+          "Файл ни разу не установился",
+          "Уточни у издателя минимальную версию Android и тип файла. При обрыве загрузки скачай заново с того же официального адреса."
+        ],
+        [
+          "Не хватает места",
+          "Проверь свободное место во внутреннем хранилище. Не стирай данные нужного приложения, чтобы освободить место вслепую."
+        ],
+        [
+          "Телефон принадлежит школе или работодателю",
+          "Устройство может запрещать установку вне магазина. Обратись к администратору и не пытайся обойти запрет."
+        ]
+      ],
+      "safe": "Не отключай Play Protect, не меняй подпись чужого APK и не удаляй старую копию, пока не защитил данные."
+    },
+    "en": {
+      "title": "Android APK will not install: package conflict or failed update",
+      "description": "Distinguish a signing mismatch, older version or bad download. Keep your data before removing any app.",
+      "intro": "An App not installed message does not always identify the cause. Check whether the app is already on the device and where the new file came from.",
+      "version": "Settings can vary. These steps are for your own Android device and an APK from a trusted publisher.",
+      "steps": [
+        [
+          "Check the file and publisher",
+          "Open the publisher’s official release page and compare the file name and version. If the publisher gives a SHA-256 checksum, compare it with your download. A ZIP or Android App Bundle is not an ordinary installable APK."
+        ],
+        [
+          "Check the supported update path if the app is already installed",
+          "Android checks the application ID, compatible signing certificate and version. A differently signed APK cannot simply replace an installed copy. If the app came from a store, update there unless its publisher documents another supported path."
+        ],
+        [
+          "Verify a backup before uninstalling",
+          "Uninstalling can erase the app’s local data. In Tech Helper, use More → Backup to save a file outside the app. Include the problem journal if you need it, and verify that the file appears in Downloads."
+        ],
+        [
+          "Only then decide whether a fresh install is needed",
+          "If the official release requires a fresh install and your backup is present and readable, follow the publisher’s directions. If important data cannot be exported, leave the old copy installed."
+        ]
+      ],
+      "checks": [
+        [
+          "The file has never installed",
+          "Look up the required Android version and file type in the official release information. If the download was interrupted, try the same trusted source again."
+        ],
+        [
+          "Internal storage is low",
+          "Check available device space before retrying. Do not clear an important app’s data blindly."
+        ],
+        [
+          "It is a work or school device",
+          "An administrator may block installs outside the store. Contact the administrator rather than trying to bypass the restriction."
+        ]
+      ],
+      "safe": "Do not disable Play Protect, re-sign someone else’s APK or remove the installed copy before protecting your data."
+    },
+    "further_reading": [
+      {
+        "url": "https://support.google.com/android/answer/2812853",
+        "ru": "Android: как работает Play Protect",
+        "en": "Android: how Play Protect works"
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "platform": "windows",
+    "icon": "🖥️",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-the-refresh-rate-on-your-monitor-in-windows",
+    "diagnostic": "diagnostics.html#frame-test",
+    "related": [
+      52,
+      72,
+      75
+    ],
+    "ru": {
+      "title": "Монитор в Windows 11 работает на 60 Гц вместо 120 или 144 Гц",
+      "description": "Проверь частоту выбранного экрана в Windows. Отличи настройку монитора от FPS игры или браузера.",
+      "intro": "Частота обновления экрана и количество кадров приложения не одно и то же. Игра или браузер могут показывать меньше кадров даже при правильно настроенном мониторе.",
+      "version": "Маршрут для Windows 11. Доступные режимы зависят от конкретного экрана, разрешения, порта, кабеля и адаптера.",
+      "steps": [
+        [
+          "Открой параметры нужного монитора",
+          "В Windows открой «Параметры → Система → Дисплей → Расширенный дисплей». Если экранов несколько, сначала выбери нужный в списке."
+        ],
+        [
+          "Сравни выбранный режим и доступные частоты",
+          "Найди список частоты обновления. Если подходящая частота есть, выбери поддерживаемый режим. Некоторые варианты меняют разрешение; сравни изображение и верни прежний режим, если новый нестабилен."
+        ],
+        [
+          "Если частоты нет, проверь всю цепочку",
+          "Сверь по документации, какая частота поддерживается при нужном разрешении. Сравни прямое подключение и подключение через док или адаптер, не меняя несколько вещей сразу."
+        ],
+        [
+          "Отдели проблему конкретного приложения",
+          "Если в Windows указана нужная частота, а браузер или игра показывает меньше кадров, проверь другую программу и её ограничения FPS. Браузерный тест показывает частоту отрисовки страницы, а не физически замеренную частоту монитора."
+        ]
+      ],
+      "checks": [
+        [
+          "Высокая частота доступна только при меньшем разрешении",
+          "Это может быть ограничение режима, источника или соединения. Сравни таблицы поддерживаемых режимов у производителя экрана, компьютера и дока."
+        ],
+        [
+          "Частота меняется во время работы",
+          "Некоторые устройства поддерживают динамическую частоту. Проверь, включена ли она, и сравни с фиксированным поддерживаемым режимом."
+        ],
+        [
+          "Второго экрана нет в списке",
+          "Сначала реши проблему его обнаружения. Менять частоту для неактивного экрана пока бессмысленно."
+        ]
+      ],
+      "safe": "Не принуждай монитор к режимам вне списка и не ставь случайные драйверы. При мерцании верни исходную настройку."
+    },
+    "en": {
+      "title": "A Windows 11 monitor is stuck at 60 Hz instead of 120 or 144 Hz",
+      "description": "Check the selected display in Windows and distinguish refresh rate from a game or browser frame rate.",
+      "intro": "Display refresh and an app’s frames per second are not the same. A game or browser can render fewer frames even with the monitor set correctly.",
+      "version": "Settings can vary. These steps are for Windows 11. Available modes depend on the display, resolution, port, cable and adapter.",
+      "steps": [
+        [
+          "Open advanced settings for the intended display",
+          "Use Settings → System → Display → Advanced display. If there are multiple screens, select the correct one before reading the setting."
+        ],
+        [
+          "Compare the active and available rates",
+          "Use the refresh-rate list to select a supported mode if the desired one is present. Some modes also change resolution. Check the picture and restore the old setting if it becomes unstable."
+        ],
+        [
+          "If the rate is absent, check the whole connection",
+          "Confirm support for the desired resolution and refresh rate in the maker’s documentation. Compare a direct connection with a dock or adapter, changing only one part at a time."
+        ],
+        [
+          "Separate an app-specific frame-rate limit",
+          "If Windows shows the intended refresh rate but one game or browser reports fewer frames, compare another application and check its FPS settings. A browser frame test measures page rendering, not the physical refresh of the panel."
+        ]
+      ],
+      "checks": [
+        [
+          "The higher rate needs a lower resolution",
+          "The display mode, computer output or connection can be the limit. Compare the supported mode tables for your hardware."
+        ],
+        [
+          "The rate changes while you work",
+          "Some devices support a dynamic refresh rate. Check whether it is on and compare a supported fixed setting."
+        ],
+        [
+          "A second display is missing from the list",
+          "Fix display detection first. There is no active refresh setting to change for a monitor Windows does not see."
+        ]
+      ],
+      "safe": "Do not force unlisted display modes or install untrusted drivers. Restore the earlier setting if the screen flickers."
+    },
+    "further_reading": [
+      {
+        "url": "https://support.microsoft.com/en-gb/windows/hardware/display-graphics/troubleshoot-external-monitor-connections-in-windows",
+        "ru": "Microsoft: подключение внешнего монитора",
+        "en": "Microsoft: troubleshoot an external monitor connection"
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "platform": "android",
+    "icon": "💧",
+    "source": "https://support.google.com/pixelphone/answer/9280079",
+    "source_labels": {
+      "ru": "Google Pixel: влага, мусор или перегрев USB-C",
+      "en": "Google Pixel: USB-C liquid, debris or overheating"
+    },
+    "further_reading": [
+      {
+        "url": "https://www.samsung.com/uk/support/mobile-devices/my-device-displays-a-water-drop-icon-and-will-not-charge/",
+        "ru": "Samsung Galaxy: значок капли и блокировка зарядки",
+        "en": "Samsung Galaxy: water drop icon and blocked charging"
+      }
+    ],
+    "related": [
+      2,
+      4,
+      54
+    ],
+    "ru": {
+      "title": "Android обнаружил влагу в USB-C и не заряжается",
+      "description": "Что делать при значке капли или сообщении «Жидкость или мусор в USB-порту». Не пытайся обойти блокировку.",
+      "intro": "Предупреждение может появиться из-за влаги, загрязнения, высокой влажности или, на некоторых моделях, из-за перегрева разъёма или кабеля. Одинаковое сообщение не доказывает, что телефон был залит.",
+      "version": "Шаги подходят для первичной проверки; ниже отдельные инструкции Pixel и Galaxy.",
+      "steps": [
+        [
+          "Прекрати проводную зарядку",
+          "Если адаптер доступен и сухой, отключи его от розетки, затем отсоедини провод от телефона. Если штекер горячий, дай ему остыть и не берись за него сразу. Отключи и другие USB-устройства."
+        ],
+        [
+          "Дай телефону и кабелю высохнуть",
+          "При подозрении на влагу выключи телефон и положи его на сухую поверхность с обычной вентиляцией. Осмотри разъём и концы кабеля при хорошем свете, ничего внутрь не вставляя. Не ориентируйся на таймер: дождись полного высыхания и исчезновения предупреждения."
+        ],
+        [
+          "Проверь, исчезло ли предупреждение",
+          "Только когда порт и кабель сухие, не повреждены и телефон больше не предупреждает, попробуй исправный сухой кабель. Если проблема возникает с одним проводом, прекрати пользоваться им. Если предупреждение возвращается с разными кабелями, нужна проверка порта."
+        ],
+        [
+          "Знай, когда остановиться",
+          "Если телефон слишком горячий, порт потемнел, оплавился или покрылся коррозией, не заряжай устройство и не экспериментируй. Если сообщение держится на полностью сухом телефоне, открой справку своей модели или обратись в сервис."
+        ]
+      ],
+      "checks": [
+        [
+          "Появилось после ванной или улицы",
+          "Даже без прямого попадания воды срабатывание возможно. Оставь телефон в сухом помещении и не подключай провод до исчезновения предупреждения."
+        ],
+        [
+          "Модель поддерживает беспроводную зарядку",
+          "Её можно рассмотреть, только если корпус и площадка сухие, телефон не перегревается и производитель это допускает."
+        ],
+        [
+          "Телефон или кабель заметно греется",
+          "Не считай такое предупреждение обычной влагой. Прекрати зарядку; повреждённый провод больше не используй."
+        ]
+      ],
+      "safe": "Не суши порт феном или на батарее, не вставляй иглы и салфетки в разъём, не сыпь в него рис и не отключай защиту."
+    },
+    "en": {
+      "title": "Android detects liquid in the USB-C port and will not charge",
+      "description": "Respond safely to a water drop icon or a USB liquid or debris alert. Do not override the warning.",
+      "intro": "An alert can indicate moisture, debris, high humidity or, on some models, a hot port or cable. An alert alone does not prove the phone was submerged.",
+      "version": "Settings can vary. Use these initial checks, then refer to the separate Pixel or Galaxy instructions below.",
+      "steps": [
+        [
+          "Stop wired charging",
+          "If the power adapter is accessible and dry, unplug it from the wall and then remove the cable from the phone. If a connector is hot, let it cool before touching it. Disconnect other USB accessories."
+        ],
+        [
+          "Let the phone and cable dry",
+          "Turn off the phone if you suspect moisture. Leave it on a dry surface at room temperature with ventilation. Look at the port and cable ends in good light without inserting anything. Wait until everything is dry and the warning has cleared; a timer is not proof."
+        ],
+        [
+          "Verify the warning has cleared",
+          "Only try a known-good dry cable when the port and cable are dry and undamaged and the alert is gone. Stop using any cable that reliably triggers the warning. Repeated warnings with different cables point to checking the port."
+        ],
+        [
+          "Know when to stop",
+          "Do not charge or experiment if the phone is too hot or the port looks discolored, melted or corroded. If the warning persists on a dry phone, consult your model’s support instructions or arrange a repair."
+        ]
+      ],
+      "checks": [
+        [
+          "The alert appeared after a humid room or outdoor trip",
+          "It can trigger without direct exposure to water. Move the phone to a dry room and wait until the warning clears before reconnecting."
+        ],
+        [
+          "The phone supports wireless charging",
+          "Consider it only when the outside and charger are dry, the phone is not overheated and your manufacturer recommends it."
+        ],
+        [
+          "The device or cable becomes unusually hot",
+          "Do not treat it as an ordinary moisture alert. Stop charging; do not reuse a damaged cable."
+        ]
+      ],
+      "safe": "Do not use a heater or hair dryer, insert pins or paper into the connector, pack it with rice, or override the warning."
+    },
+    "diagnostic": "diagnostics.html?device=Android&issue=charging"
+  },
+  {
+    "id": 93,
+    "platform": "windows",
+    "icon": "🌙",
+    "source": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options",
+    "further_reading": [
+      {
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/sleep-settings-automatically-wake-for-tasks",
+        "ru": "Microsoft: пробуждение по таймеру",
+        "en": "Microsoft: automatic wake timers"
+      }
+    ],
+    "related": [
+      5,
+      75,
+      81
+    ],
+    "ru": {
+      "title": "Windows сам выходит из сна: как найти причину пробуждения",
+      "description": "Отличи пробуждение от мыши, док-станции или таймера обслуживания. Сначала собери факты, потом меняй одну настройку.",
+      "intro": "Если компьютер уже уснул и затем проснулся, источник обычно нужно искать отдельно от сценария, когда он вообще не засыпает.",
+      "version": "Для Windows 10 и 11 на собственном компьютере. Доступные настройки зависят от модели и драйверов.",
+      "steps": [
+        [
+          "Запиши, когда это происходит",
+          "Сохрани работу и вручную выбери «Сон» из меню питания. Запомни время. Пробуждение сразу после засыпания и пробуждение по ночному расписанию проверяют по-разному."
+        ],
+        [
+          "Посмотри сведения, ничего не меняя",
+          "Сразу после пробуждения открой Терминал или командную строку от имени администратора. Выполни powercfg /lastwake, затем powercfg /waketimers и powercfg /devicequery wake_armed. Первая команда показывает последнее известное пробуждение, вторая — активные таймеры, третья — устройства с разрешением будить ПК. Таймер или устройство в списке ещё не доказывает причину."
+        ],
+        [
+          "Если подозреваешь устройство, подтверди это",
+          "Отключи на одну проверку только необязательный USB-приёмник мыши или док. Не отключай подключённый диск, пока он используется. Если совпадение повторяется, в свойствах конкретного устройства в диспетчере устройств посмотри, есть ли разрешение на пробуждение, и запиши исходное состояние. Оставь рабочий способ разбудить компьютер."
+        ],
+        [
+          "Если подозреваешь таймер, уточни его владельца",
+          "Сравни указанные время и задачу с реальным пробуждением. Для своей задачи можно скорректировать расписание. Если это обслуживание Windows или рабочая задача, не отключай её вслепую. На управляемом компьютере обратись к администратору."
+        ]
+      ],
+      "checks": [
+        [
+          "История показывает Unknown или записей нет",
+          "Это не доказывает, что ничего не произошло. Сравни два повторения: сначала без необязательной периферии, потом с ней. Сверь время с системным журналом, если там есть событие Power-Troubleshooter."
+        ],
+        [
+          "Компьютер не засыпает вообще",
+          "Команда powercfg /requests показывает текущие запросы, которые могут мешать сну. Это другой симптом; не применяй параметры пробуждения наугад."
+        ],
+        [
+          "Ноутбук нагревается в сумке",
+          "Полностью выключай его перед переноской, пока не выяснишь причину. Не закрывай горячее устройство в сумке."
+        ]
+      ],
+      "safe": "Не выключай все таймеры или обновления и не меняй BIOS вслепую. Меняй одну обратимую настройку за раз."
+    },
+    "en": {
+      "title": "Windows wakes from sleep on its own: find the wake source",
+      "description": "Distinguish a mouse, dock or scheduled wake timer. Collect evidence before changing one setting at a time.",
+      "intro": "A PC that enters sleep and wakes again is a different problem from a PC that never goes to sleep.",
+      "version": "Settings can vary. For your own Windows 10 or 11 PC. Available controls depend on the device and its drivers.",
+      "steps": [
+        [
+          "Record when it happens",
+          "Save your work and choose Sleep from the power menu. Note the time. An immediate wake and a wake at a regular overnight time merit different checks."
+        ],
+        [
+          "Read the available evidence without changing anything",
+          "Just after a wake, open an administrator terminal or command prompt. Run powercfg /lastwake, then powercfg /waketimers and powercfg /devicequery wake_armed. These report the last reported wake, active timers and devices allowed to wake the PC. The timer and device lists alone do not show which one actually woke it."
+        ],
+        [
+          "Test a suspected peripheral",
+          "For one sleep test, disconnect only a nonessential mouse receiver or dock. Do not disconnect a drive while it is in use. If it repeatedly makes a difference, look for that device’s wake permission in Device Manager and note its original setting. Keep a working way to wake the PC."
+        ],
+        [
+          "Identify a suspected timer before changing it",
+          "Compare the listed time and task with the wake you observed. Reschedule your own task if appropriate. Do not disable Windows maintenance or a work task indiscriminately. On a managed computer, contact the administrator."
+        ]
+      ],
+      "checks": [
+        [
+          "The last wake is unknown or empty",
+          "It does not mean nothing happened. Compare two otherwise identical tests with and without a nonessential peripheral. If the System log has a Power-Troubleshooter event, compare its timestamp."
+        ],
+        [
+          "The computer never goes to sleep",
+          "Use powercfg /requests to see current sleep-prevention requests. This is a different symptom; do not change wake settings at random."
+        ],
+        [
+          "Your laptop is warm in a bag",
+          "Shut it down fully before carrying it until you find the cause. Do not enclose a hot computer."
+        ]
+      ],
+      "safe": "Do not disable all wake timers or updates or change BIOS settings blindly. Change one reversible setting at a time."
+    },
+    "diagnostic": "windows-guides.html"
+  },
+  {
+    "id": 94,
+    "platform": "android",
+    "icon": "💬",
+    "source": "https://support.google.com/messages/answer/9077245",
+    "related": [
+      14,
+      21,
+      48
+    ],
+    "diagnostic": "connection-help.html#mobile",
+    "ru": {
+      "title": "На Android не отправляются SMS или зависают RCS-сообщения",
+      "description": "Отличи отказ обычных SMS от проблемы RCS и не потеряй переписку при проверке.",
+      "intro": "Сначала проверь, не отправляется ли простое сообщение одному человеку или сбой касается всех. SMS и интернет-чат RCS могут вести себя по-разному, даже в одном приложении.",
+      "version": "Для Google Сообщений и обычных SMS на своём телефоне. Названия меню и доступность RCS зависят от телефона и оператора.",
+      "steps": [
+        [
+          "Сделай один контрольный тест",
+          "Попробуй отправить знакомому короткий текст без вложений в обычном SMS, если приложение явно предлагает такой способ. Не проверяй на коротких платных номерах и не рассылай много повторов. Сравни, можно ли сделать обычный звонок с этой SIM."
+        ],
+        [
+          "Если обычные SMS не работают, проверь линию",
+          "Проверь сигнал и авиарежим, активность SIM и условия тарифа. На телефоне с двумя SIM проверь, с какой линии отправляется сообщение. Убедись, что нужное приложение выбрано по умолчанию для SMS. Если и связь, и обычные SMS не работают, сначала уточни возможный сбой у оператора."
+        ],
+        [
+          "Если SMS проходят, а RCS нет, проверь интернет и статус",
+          "Открой известную страницу в браузере. В Google Сообщениях открой настройки RCS и посмотри состояние подключения нужного номера. Сохрани точный текст ошибки. Если написано, что оператор не поддерживает RCS, переустановка приложения не добавит поддержку."
+        ],
+        [
+          "Проверь масштаб сбоя",
+          "Если проблема только с одним человеком, сначала проверь номер, код страны и блокировки. Если она началась после переноса номера или перехода с iPhone, опиши это оператору; для старой привязки iMessage используй официальную помощь Apple. Не удаляй переписку ради диагностики."
+        ]
+      ],
+      "checks": [
+        [
+          "Текст уходит, а фото или группа нет",
+          "Это может быть другая служба: MMS, групповые настройки или RCS. Сначала сравни ровно один простой текст без файлов."
+        ],
+        [
+          "RCS не подтверждает номер",
+          "Проверь, работает ли входящее SMS на нужной SIM, и следуй подсказке приложения. Не делись проверочными кодами с другими людьми."
+        ],
+        [
+          "SMS нужно отправить сегодня",
+          "Если приложение предлагает отправку как SMS, проверь получателя и тариф. SMS через оператора не равно защищённому интернет-чату."
+        ]
+      ],
+      "safe": "Не очищай данные «Сообщений», не сбрасывай телефон и не меняй случайные настройки центра SMS. Не публикуй номера и коды подтверждения."
+    },
+    "en": {
+      "title": "Android cannot send SMS or RCS messages are stuck",
+      "description": "Tell an ordinary SMS failure from an RCS problem without deleting conversations.",
+      "intro": "First check whether a short message fails for one person or all contacts. Carrier SMS and internet-based RCS can behave differently inside the same app.",
+      "version": "Settings can vary. This guide covers Google Messages and carrier SMS on your own phone; RCS availability depends on the operator.",
+      "steps": [
+        [
+          "Try one controlled message",
+          "If the app explicitly offers SMS, send one short text with no attachment to someone you trust. Do not use premium short codes or send repeated tests. Check whether you can make an ordinary call from the same SIM."
+        ],
+        [
+          "If plain SMS fails, check the line",
+          "Check signal, airplane mode, the active SIM and plan or balance. On a dual-SIM phone, verify which line sends the message. Confirm the intended app is set as the default for SMS. If regular calls and SMS are both failing, check with your operator before changing unrelated settings."
+        ],
+        [
+          "If SMS works but RCS does not, check connection and status",
+          "Open a familiar web page to confirm internet access. In Google Messages, open RCS settings and check the status of the intended number. Take note of the exact error. Reinstalling the app will not add operator support if the settings say RCS is unsupported."
+        ],
+        [
+          "Find out who is affected",
+          "For one recipient, check their number, country code and blocked contacts first. For a problem after porting a number or switching from iPhone, tell your operator; use Apple’s official help for any old iMessage registration. Keep existing conversations."
+        ]
+      ],
+      "checks": [
+        [
+          "Text works but a photo or group message fails",
+          "MMS, group settings and RCS have separate requirements. Test one plain text without attachments first."
+        ],
+        [
+          "RCS cannot verify the number",
+          "Check that the intended SIM receives ordinary SMS and follow the app’s directions. Never share a verification code with someone else."
+        ],
+        [
+          "The message is urgent",
+          "If the app offers sending as SMS, confirm the recipient and plan. Carrier SMS is not the same as a protected internet chat."
+        ]
+      ],
+      "safe": "Do not clear Messages storage, reset the phone or change SMS center settings at random. Do not share phone numbers or verification codes."
+    }
+  },
+  {
+    "id": 95,
+    "platform": "windows",
+    "icon": "🔋",
+    "source": "https://support.microsoft.com/en-us/windows/experience/power-battery/caring-for-your-battery-in-windows",
+    "further_reading": [
+      {
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options",
+        "ru": "Microsoft: параметры команды powercfg /batteryreport",
+        "en": "Microsoft: powercfg /batteryreport options"
+      }
+    ],
+    "related": [
+      5,
+      81,
+      93
+    ],
+    "diagnostic": "guide-81.html",
+    "ru": {
+      "title": "Как проверить износ батареи ноутбука Windows 11",
+      "description": "Создай локальный battery report и отличи уменьшение ёмкости от высокого расхода энергии.",
+      "intro": "Одинаковое время работы бывает и у изношенной батареи, и у исправной батареи под большой нагрузкой. Встроенный отчёт Windows позволяет сравнить ёмкость и историю использования.",
+      "version": "Для собственного ноутбука с Windows 11. Значения зависят от того, какие данные сообщает аккумулятор.",
+      "steps": [
+        [
+          "Создай отчёт штатной командой",
+          "Открой командную строку от имени администратора, введи powercfg /batteryreport и нажми Enter. Команда создаёт локальный HTML-файл и показывает путь к нему; она не меняет настройки питания. Открой файл из Проводника."
+        ],
+        [
+          "Сравни ёмкость одной и той же батареи",
+          "В Installed batteries найди Design Capacity (проектная ёмкость) и Full Charge Capacity (оценка доступной ёмкости при полном заряде). Для оценки остаточной ёмкости раздели второе число на первое и умножь на 100. Например, 40 000 из 50 000 мВт·ч дают около 80%. Это не текущий процент зарядки."
+        ],
+        [
+          "Сравни нагрузку и историю",
+          "Если ёмкость близка к исходной, а ноутбук быстро садится, посмотри, когда начался расход в Battery usage. Сравни два обычных сеанса с похожей яркостью и задачами. Не сравнивай чтение текста с игрой и не делай вывод по одному сеансу."
+        ],
+        [
+          "Проверь признаки неисправности",
+          "Если ёмкость резко изменилась или ноутбук выключается при заметном оставшемся заряде, проверь его штатной диагностикой производителя. При вздутии, деформации корпуса или необычно сильном нагреве прекрати пользоваться устройством и обратись в сервис."
+        ]
+      ],
+      "checks": [
+        [
+          "В отчёте две батареи",
+          "Сравни каждую только с её собственной проектной ёмкостью. Показания разных батарей не нужно смешивать."
+        ],
+        [
+          "Строки ёмкости пусты или равны нулю",
+          "Вывод об износе сделать нельзя. Используй штатную диагностику производителя. Отсутствие числа циклов само по себе не является поломкой."
+        ],
+        [
+          "Хочешь показать результат мастеру",
+          "Локальный HTML может содержать сведения о компьютере и историю питания. Лучше выписать только два значения ёмкости и симптом, без публикации полного файла."
+        ]
+      ],
+      "safe": "Не прокалывай и не прижимай вздувшуюся батарею. Не разряжай ноутбук до отключения ради этой проверки."
+    },
+    "en": {
+      "title": "How to check laptop battery wear in Windows 11",
+      "description": "Generate a local battery report and separate lost capacity from heavy power use.",
+      "intro": "A worn battery and a healthy battery under heavy load can both have short runtime. The Windows battery report lets you compare estimated capacity with usage history.",
+      "version": "Settings can vary. Use your own Windows 11 laptop; available figures depend on what its battery reports.",
+      "steps": [
+        [
+          "Generate the built-in battery report",
+          "Open Command Prompt as administrator, type powercfg /batteryreport and press Enter. The command writes a local HTML file and shows its path without changing your power settings. Open the file from File Explorer."
+        ],
+        [
+          "Compare figures from the same battery",
+          "Under Installed batteries, find Design Capacity and Full Charge Capacity. To estimate remaining capacity, divide Full Charge Capacity by Design Capacity and multiply by 100. For example, 40,000 out of 50,000 mWh is about 80%. This is not the current level of charge."
+        ],
+        [
+          "Compare load and history",
+          "If capacity remains near the original but runtime is short, look at when the charge dropped in Battery usage. Compare ordinary sessions with similar brightness and activity. Do not compare a reading session with a game or rely on one sample."
+        ],
+        [
+          "Look for signs of a fault",
+          "If reported capacity changes sharply or the laptop switches off with charge still showing, use the manufacturer’s built-in diagnosis. If the battery swells, the case deforms or the device becomes unusually hot, stop using it and contact a repair provider."
+        ]
+      ],
+      "checks": [
+        [
+          "Two batteries are listed",
+          "Compare each full-charge capacity with its own design capacity. Do not mix figures from different batteries."
+        ],
+        [
+          "Capacity figures are missing or zero",
+          "The report cannot establish wear. Try the maker’s own diagnostics. An absent cycle count alone does not indicate a fault."
+        ],
+        [
+          "You need to show someone the result",
+          "The local HTML can include device and power history. Share only the two capacity figures and the symptom instead of posting the whole report."
+        ]
+      ],
+      "safe": "Do not puncture or press on a swollen battery. Do not drain the laptop until it shuts off just to run this check."
+    },
+    "battery_calculator": true
+  },
+  {
+    "id": 96,
+    "platform": "android",
+    "icon": "📡",
+    "source": "https://support.google.com/android/answer/9059108",
+    "related": [
+      14,
+      77,
+      56
+    ],
+    "diagnostic": "connection-help.html#hotspot-client",
+    "ru": {
+      "title": "Точка доступа Android подключается, но интернета нет",
+      "description": "Проверь мобильные данные, ограничения оператора и настройки ноутбука без сброса сети.",
+      "intro": "Надпись «Подключено» подтверждает связь с телефоном, но не интернет у телефона. Сначала выясни, на каком участке пропадает связь.",
+      "version": "Для раздачи мобильного интернета со своего телефона.",
+      "steps": [
+        [
+          "Проверь интернет на телефоне",
+          "Отключи Wi-Fi на самом телефоне и открой две разные знакомые страницы через мобильные данные. Если не открываются, проверь SIM для интернета, покрытие и остаток трафика. Пока у телефона нет интернета, ноутбуку нечего раздавать."
+        ],
+        [
+          "Проверь точку доступа",
+          "Включи «Точка доступа Wi-Fi». Подключи ноутбук по имени сети и проверь, видит ли телефон подключённое устройство. Если сеть вообще не видна, попробуй 2,4 ГГц или режим совместимости, если он предусмотрен."
+        ],
+        [
+          "Сравни с другим устройством",
+          "Если оба клиента подключаются, но интернета нет, проверь у оператора, разрешена ли раздача на тарифе. Если второй клиент работает, на первом можно переподключиться к этой сети; перед удалением профиля Wi-Fi убедись, что помнишь пароль."
+        ],
+        [
+          "Если Wi-Fi нестабилен, сравни USB",
+          "На совместимом компьютере подключи телефон кабелем с передачей данных и включи USB-модем в настройках. Если USB работает, а Wi-Fi нет, ищи проблему в беспроводном подключении. Если оба не работают, проверь условия тарифа и мобильную сеть."
+        ]
+      ],
+      "checks": [
+        [
+          "Работает только рядом с телефоном",
+          "Сравни сигнал в одной комнате и в обычном месте использования; для дальности проверь 2,4 ГГц."
+        ],
+        [
+          "Открывается только часть сайтов",
+          "Проверь, повторяется ли это на телефоне через мобильные данные, и не мешает ли личный VPN. Служебные настройки не меняй без администратора."
+        ],
+        [
+          "Точка отключается",
+          "Посмотри, включено ли автоотключение точки доступа при отсутствии клиентов. После проверки выключи её, чтобы не расходовать батарею."
+        ]
+      ],
+      "safe": "Не делай точку доступа открытой. Не отправляй пароль сети или номер SIM в публичный чат."
+    },
+    "en": {
+      "title": "Android hotspot connects but has no internet",
+      "description": "Separate a mobile data or plan problem from a hotspot or computer problem without resetting the network.",
+      "intro": "A connected laptop has joined the phone’s Wi-Fi. That does not prove that the phone can reach the internet.",
+      "version": "Settings can vary. For sharing mobile data from your own Android phone.",
+      "steps": [
+        [
+          "Check internet access on the phone",
+          "Turn off Wi-Fi on the phone and open two familiar websites over mobile data. If neither opens, check the selected data SIM, signal and plan balance. Fix mobile data before troubleshooting the laptop."
+        ],
+        [
+          "Check the hotspot",
+          "Turn on your Wi-Fi hotspot and connect by its network name. Check whether the phone lists the connected device. If the network does not appear at all, try the 2.4 GHz band or compatibility option if available."
+        ],
+        [
+          "Compare another client",
+          "If two clients connect but neither can browse, ask your carrier whether hotspot sharing is included in your plan. If only one client fails, reconnect that device; make sure you know the Wi-Fi password before forgetting the network."
+        ],
+        [
+          "Compare USB tethering if Wi-Fi is unstable",
+          "On a compatible computer, connect with a data-capable USB cable and turn on USB tethering. If USB works but Wi-Fi does not, focus on the wireless connection. If both fail, check mobile data and plan restrictions."
+        ]
+      ],
+      "checks": [
+        [
+          "It works only near the phone",
+          "Compare the signal in the same room and where you normally sit. Try 2.4 GHz if distance seems to matter."
+        ],
+        [
+          "Only some websites are affected",
+          "Check those same websites on mobile data and whether a personal VPN affects them. Leave work network settings to your administrator."
+        ],
+        [
+          "The hotspot shuts off",
+          "Check whether it is configured to turn off when there are no clients. Turn it off after testing to save power."
+        ]
+      ],
+      "safe": "Keep the hotspot password-protected. Do not post its password or SIM number."
+    }
+  },
+  {
+    "id": 97,
+    "platform": "windows",
+    "icon": "🖥️",
+    "source": "https://support.microsoft.com/en-us/windows/hardware/display-graphics/troubleshooting-blank-screens-in-windows",
+    "related": [
+      52,
+      88,
+      91
+    ],
+    "diagnostic": "guide-52.html",
+    "ru": {
+      "title": "После входа в Windows чёрный экран и виден курсор",
+      "description": "Отличи зависший рабочий стол от проблемы дисплея до сбросов и переустановки.",
+      "intro": "Эта инструкция подходит, если экран входа виден, но после ввода пароля пропадают рабочий стол и панель задач.",
+      "version": "Для Windows 11 на личном компьютере.",
+      "steps": [
+        [
+          "Отметь, когда пропало изображение",
+          "Если логотип производителя и экран входа тоже не видны, сначала проверяй монитор, его вход и кабель. Если вход виден, а чёрный экран появляется после пароля, не начинай со сброса Windows."
+        ],
+        [
+          "Проверь, отвечает ли сеанс",
+          "Нажми Ctrl + Alt + Delete. Если открылся системный экран, выбери «Диспетчер задач». Если используешь док-станцию или внешний экран, сравни с одним встроенным или заведомо рабочим дисплеем."
+        ],
+        [
+          "Перезапусти рабочий стол",
+          "В Диспетчере задач найди «Проводник Windows» и выбери «Перезапустить». Если процесса нет, выбери «Запустить новую задачу», введи explorer.exe, не ставя галочку для прав администратора, и нажми Enter."
+        ],
+        [
+          "Проверь, разовый ли это сбой",
+          "Если рабочий стол появился, сохрани открытые документы. При повторении запиши, после какого обновления или подключения это началось, и проверь официальную помощь по графике. На рабочем компьютере сообщи администратору."
+        ]
+      ],
+      "checks": [
+        [
+          "Системный экран не открылся",
+          "Попробуй Win + Ctrl + Shift + B один раз. Экран может мигнуть, а компьютер коротко подать звук. Это не переустановка драйвера."
+        ],
+        [
+          "Изображение видно только на втором экране",
+          "Проверь режим проекции и вход дисплея, затем подключай устройства по одному."
+        ],
+        [
+          "Проводник появляется и сразу закрывается",
+          "Не запускай его снова десятки раз. Запиши время ошибки и обстоятельства; для следующих шагов используй официальную справку."
+        ]
+      ],
+      "safe": "Не редактируй реестр, не отключай защиту и не переустанавливай Windows, пока не проверены экран и сеанс."
+    },
+    "en": {
+      "title": "Windows shows a black screen with a cursor after sign-in",
+      "description": "Separate a stalled desktop from a display problem before considering a reset.",
+      "intro": "Use these checks if the sign-in screen is visible but the desktop and taskbar disappear after entering your password.",
+      "version": "Settings can vary. For your own Windows 11 PC.",
+      "steps": [
+        [
+          "Check when the display goes blank",
+          "If you never see the manufacturer logo or sign-in screen, start with the monitor, selected input and cable. If the screen goes blank only after signing in, do not start by resetting Windows."
+        ],
+        [
+          "Check whether the session responds",
+          "Press Ctrl + Alt + Delete. If the security screen opens, choose Task Manager. If using a dock or an external monitor, compare with just the built-in display or one known working screen."
+        ],
+        [
+          "Restart the desktop",
+          "In Task Manager, select Windows Explorer and Restart. If it is not listed, choose Run new task, type explorer.exe without selecting administrative privileges, and press Enter."
+        ],
+        [
+          "See whether the problem repeats",
+          "If the desktop returns, save any open work. If it happens again, note whether an update or a new connection preceded it and use official graphics troubleshooting. Contact IT for a managed computer."
+        ]
+      ],
+      "checks": [
+        [
+          "The security screen does not open",
+          "Try Win + Ctrl + Shift + B once. You may hear a tone or see the screen flicker. This does not reinstall the driver."
+        ],
+        [
+          "It only appears on a second screen",
+          "Check projection mode and the monitor input, then reconnect displays one at a time."
+        ],
+        [
+          "Explorer opens and closes again",
+          "Do not restart it repeatedly. Note the time and what preceded the failure, then use official support for follow-up checks."
+        ]
+      ],
+      "safe": "Do not edit the registry, disable protection or reinstall Windows before checking the display and session."
+    }
+  },
+  {
+    "id": 98,
+    "platform": "smartwatch",
+    "icon": "🎙️",
+    "source": "https://support.google.com/wearos/answer/6056785",
+    "related": [
+      79,
+      86,
+      8
+    ],
+    "diagnostic": "smartwatch-guides.html",
+    "ru": {
+      "title": "На Wear OS не работает голосовой ввод или микрофон",
+      "description": "Сравни диктовку, голосового помощника и звонки, не сбрасывая часы.",
+      "intro": "Если часы понимают голос только в одном приложении, микрофон скорее всего исправен. Сбой может быть в разрешении, сети или настройках конкретной функции.",
+      "version": "Названия меню зависят от модели и версии часов.",
+      "steps": [
+        [
+          "Проверь две голосовые функции",
+          "В тихой комнате попробуй короткую нейтральную фразу через кнопку микрофона в клавиатуре и через голосового помощника, если эти функции есть. Если у часов есть диктофон, сравни его, не записывая личных разговоров."
+        ],
+        [
+          "Если не слышит одно приложение, проверь разрешение",
+          "В настройках часов открой список приложений и найди разрешение на микрофон у нужного приложения. Разрешай его только доверенному приложению и только на время использования, если такой вариант предложен."
+        ],
+        [
+          "Если запись есть, но помощник не отвечает, проверь связь",
+          "Сравни работу рядом с подключённым телефоном и через Wi-Fi. Если распознаётся фраза, но сервис не выдаёт ответ, это не обязательно поломка микрофона: важны сеть, язык и доступность функции на модели."
+        ],
+        [
+          "Если звука нет нигде, проверь сами часы",
+          "Сними чехол, если он закрывает отверстие микрофона. После намокания следуй инструкции производителя по сушке. Перезапусти часы штатно; если тесты по-прежнему молчат, обратись в сервис."
+        ]
+      ],
+      "checks": [
+        [
+          "Проблема только в звонках",
+          "Проверь, выбраны ли часы как устройство для разговора, и отключён ли звук именно на микрофоне часов."
+        ],
+        [
+          "Ручной запуск работает, голосовая команда нет",
+          "Не делай вывод о микрофоне. Проверь доступность голосовой активации и язык помощника."
+        ],
+        [
+          "В шумной комнате понимает хуже",
+          "Повтори ту же фразу в тишине, держа часы ближе, но не закрывая отверстие микрофона."
+        ]
+      ],
+      "safe": "Не вставляй предметы в отверстие микрофона и не суши часы феном. Сброс не нужен для этих проверок."
+    },
+    "en": {
+      "title": "Wear OS voice typing or microphone does not work",
+      "description": "Compare dictation, the assistant and calls without resetting the watch.",
+      "intro": "If one app reliably hears you, the microphone is probably working. Other features can still fail because of permission, network or service settings.",
+      "version": "Settings can vary. Menus and available voice features vary by version and watch.",
+      "steps": [
+        [
+          "Test two voice features",
+          "In a quiet room, try a short neutral phrase using the keyboard microphone and the voice assistant, if present. If the watch has a recorder, compare it without recording anyone’s private conversation."
+        ],
+        [
+          "If only one app fails, check its permission",
+          "In the watch’s app settings, find the microphone permission for the affected app. Grant it only to an app you trust and only while using it if that option is available."
+        ],
+        [
+          "If audio is captured but the assistant does not answer, check connection",
+          "Compare while near the paired phone and over Wi-Fi. If your words are recognized but no answer arrives, the microphone may be fine: network, language and model support matter."
+        ],
+        [
+          "If nothing records sound, check the watch itself",
+          "Remove a case that covers the microphone opening. If the watch got wet, follow the maker’s drying instructions. Restart normally; if all voice tests still fail, contact the maker."
+        ]
+      ],
+      "checks": [
+        [
+          "Only calls are affected",
+          "Check the call’s selected audio device and whether the watch microphone is muted."
+        ],
+        [
+          "Manual activation works but the wake phrase does not",
+          "Check language and support for hands-free activation before blaming the microphone."
+        ],
+        [
+          "It is worse in a loud room",
+          "Repeat the same phrase in a quieter place, without covering the watch microphone."
+        ]
+      ],
+      "safe": "Do not poke the microphone opening or dry the watch with a hair dryer. A reset is not needed for these checks."
+    }
+  },
+  {
+    "id": 99,
+    "platform": "android",
+    "icon": "🖼️",
+    "source": "https://support.google.com/android/answer/9431959",
+    "related": [
+      21,
+      22,
+      68
+    ],
+    "diagnostic": "guide-21.html",
+    "ru": {
+      "title": "Приложение Android не видит фото: доступ только к выбранным",
+      "description": "Открой нужное фото через системный выбор, не выдавая доступ ко всей галерее.",
+      "intro": "В одном приложении могут быть видны только выбранные фото. Это не значит, что остальные файлы удалились или сломалась Галерея.",
+      "version": "Для Android; названия и наличие ограниченного доступа зависят от версии системы и приложения.",
+      "steps": [
+        [
+          "Убедись, что файл реально доступен",
+          "Открой нужное фото в Галерее или Файлах. Если оно хранится только в облаке, при необходимости сохрани локальную копию обычной кнопкой скачивания. Не удаляй оригинал."
+        ],
+        [
+          "Выбери одно фото через системное окно",
+          "В приложении нажми кнопку добавления фото и проверь, можно ли выбрать его через системный выбор фотографий или файлов. Для проверки используй несекретное изображение; широкий доступ к галерее обычно не нужен."
+        ],
+        [
+          "Проверь ограниченный доступ",
+          "Если приложение показывает только ранее выбранные снимки, открой Настройки → Приложения → нужное приложение → Разрешения → Фото и видео. Если система предлагает изменить выбранные фото, добавь нужное вместо выдачи полного доступа."
+        ],
+        [
+          "Сравни с другим файлом",
+          "Если одно фото не отправляется, но другие работают, проверь поддерживаемый формат и размер в приложении. Если не работает ни одно, обнови доверенное приложение и попробуй штатную команду «Поделиться» из Галереи."
+        ]
+      ],
+      "checks": [
+        [
+          "Фото видно только в облачной галерее",
+          "Проверь интернет либо сделай локальную копию. Этот симптом не доказывает ошибку разрешения."
+        ],
+        [
+          "Нет пункта «Фото и видео»",
+          "Приложение может пользоваться системным выбором без такого разрешения. Ищи «Выбрать файл» или «Поделиться»."
+        ],
+        [
+          "Фото появляется, но не загружается",
+          "Разрешение уже позволило его прочитать. Проверь сеть, ограничение размера или неподдерживаемый тип файла."
+        ]
+      ],
+      "safe": "Не очищай данные Галереи и не выдавай полный доступ незнакомым приложениям. Не используй личные документы как тестовые изображения."
+    },
+    "en": {
+      "title": "Android app cannot see photos with selected access",
+      "description": "Choose the photo through the system picker without giving an app your whole gallery.",
+      "intro": "An app may only see the photos you selected earlier. That does not mean other photos were deleted or the gallery is broken.",
+      "version": "Settings can vary. For Android; permission names and selected access depend on the Android and app versions.",
+      "steps": [
+        [
+          "Make sure the file is available",
+          "Open the photo in Gallery or Files. If it is cloud-only and the app needs a local copy, use the gallery’s normal download option. Keep the original."
+        ],
+        [
+          "Pick one photo in the system dialog",
+          "Tap the app’s attachment button and check whether Android’s photo or file picker can open it. Test with a non-sensitive image. Avoid granting the full library if you only need one photo."
+        ],
+        [
+          "Check selected-photo access",
+          "If the app sees only earlier selections, open Settings → Apps → the app → Permissions → Photos and videos. If offered, change the selected photos instead of granting full access."
+        ],
+        [
+          "Compare another file",
+          "If other photos work, check the app’s supported formats and size limit. If all photos fail, update the trusted app and try Android’s ordinary Share action from Gallery."
+        ]
+      ],
+      "checks": [
+        [
+          "It appears only in the cloud gallery",
+          "Check internet access or save a local copy. This alone does not point to a permission problem."
+        ],
+        [
+          "There is no Photos and videos permission",
+          "The app may use the picker without that permission. Look for Choose file or Share instead."
+        ],
+        [
+          "You see the photo but it will not upload",
+          "The app could already read the file. Check the network and any upload size or format limits."
+        ]
+      ],
+      "safe": "Do not clear Gallery data or give unfamiliar apps full library access. Do not use personal documents when testing."
+    }
+  },
+  {
+    "id": 100,
+    "platform": "windows",
+    "icon": "🕒",
+    "source": "https://support.microsoft.com/en-us/windows/experience/personalization/set-time-date-and-time-zone-settings-in-windows",
+    "related": [
+      36,
+      70,
+      93
+    ],
+    "diagnostic": "guide-36.html",
+    "ru": {
+      "title": "Сбиваются дата, время или часовой пояс в Windows",
+      "description": "Отличи неверный часовой пояс от сбоя синхронизации и сброса часов после выключения.",
+      "intro": "Сравни дату и минуты с исправным телефоном. Если разница ровно несколько часов, чаще дело в часовом поясе; если неверна дата или постепенно уходят минуты, проверь синхронизацию.",
+      "version": "Для личного ПК с Windows 11.",
+      "steps": [
+        [
+          "Проверь часовой пояс отдельно от времени",
+          "Открой Пуск → Параметры → Время и язык → Дата и время. Выбери часовой пояс текущего города, если автоматическое определение выбирает не то. Не компенсируй неверный пояс ручным сдвигом часов."
+        ],
+        [
+          "Проверь синхронизацию",
+          "Проверь подключение к интернету и включи автоматическую установку времени. Если есть кнопка «Синхронизировать сейчас», попробуй её один раз. На рабочем компьютере настройки могут задаваться администратором."
+        ],
+        [
+          "Сравни после двух обычных запусков",
+          "Запиши отклонение после обычной перезагрузки и после штатного выключения. Если после выключения дата снова уходит далеко назад, а после синхронизации исправляется, сообщи этот сценарий производителю или сервису."
+        ],
+        [
+          "Повтори действие, которое раньше не работало",
+          "После исправления часов перепроверь сайт или приложение. Неверное время может мешать обычным HTTPS-подключениям. Если предупреждение о сертификате осталось, не игнорируй его."
+        ]
+      ],
+      "checks": [
+        [
+          "Ошибка ровно на час",
+          "Сравни выбранный часовой пояс и переход на летнее время, если он предусмотрен в твоём регионе."
+        ],
+        [
+          "Время верное, но формат неудобный",
+          "Формат 12/24 часа и вид даты меняются отдельно в региональных параметрах."
+        ],
+        [
+          "Синхронизация недоступна на служебном устройстве",
+          "Проверь, управляет ли параметром организация, и обратись к администратору."
+        ]
+      ],
+      "safe": "Не отключай проверку сертификатов, не меняй серверы времени на случайные и не разбирай устройство ради первой проверки."
+    },
+    "en": {
+      "title": "Windows shows the wrong time, date or time zone",
+      "description": "Distinguish a wrong time zone from failed syncing and a clock that resets after shutdown.",
+      "intro": "Compare the date and minutes with a trusted phone. A clean whole-hour difference often points to the time zone; a wrong date or drifting minutes calls for a sync check.",
+      "version": "Settings can vary. This guide is for your own Windows 11 PC.",
+      "steps": [
+        [
+          "Check the time zone independently",
+          "Open Start → Settings → Time & language → Date & time. If automatic detection picks the wrong zone, select the correct one. Do not compensate for a wrong zone by manually changing the clock."
+        ],
+        [
+          "Check synchronization",
+          "Confirm internet access and turn on automatic time. Try Sync now once if the option is available. IT may manage these settings on a work device."
+        ],
+        [
+          "Compare two normal starts",
+          "Note the difference after a normal restart and a later normal shutdown and startup. If the date repeatedly jumps back after shutdown and syncing fixes it, describe that pattern to the manufacturer or repair provider."
+        ],
+        [
+          "Repeat the task that was failing",
+          "After correcting the clock, retry the relevant site or app. A wrong clock can interfere with ordinary HTTPS connections. Do not dismiss a certificate warning that remains."
+        ]
+      ],
+      "checks": [
+        [
+          "It is exactly one hour off",
+          "Check the selected zone and daylight-saving setting where applicable."
+        ],
+        [
+          "The time is right but the display format is not",
+          "Regional settings control the date layout and 12/24-hour formatting separately."
+        ],
+        [
+          "Sync is unavailable on a work device",
+          "Check whether it is managed and ask IT rather than overriding organizational settings."
+        ]
+      ],
+      "safe": "Do not disable certificate checks or switch to random time servers. Do not open the computer as a first step."
+    }
+  },
+  {
+    "id": 101,
+    "platform": "android",
+    "icon": "⌨️",
+    "source": "https://support.google.com/gboard/answer/9058584",
+    "related": [
+      11,
+      38,
+      61
+    ],
+    "diagnostic": "guide-38.html",
+    "ru": {
+      "title": "На Android не появляется экранная клавиатура Gboard",
+      "description": "Восстанови ввод без сброса телефона и не перепутай ошибку одного приложения с общей.",
+      "intro": "Сначала открой обычное текстовое поле в двух разных приложениях. Проверяй на коротком бессмысленном тексте, не на пароле.",
+      "version": "Для своего телефона с Android и Gboard.",
+      "steps": [
+        [
+          "Проверь масштаб проблемы",
+          "Попробуй открыть клавиатуру в поиске настроек и в другом приложении. Если клавиатура не появляется только в одном приложении, начни с его закрытия и повторного запуска."
+        ],
+        [
+          "Отсоедини внешнюю клавиатуру",
+          "Если к телефону подключена Bluetooth-клавиатура или чехол с клавиатурой, отключи её на время. На некоторых устройствах экранная клавиатура скрыта, когда включён внешний ввод."
+        ],
+        [
+          "Проверь выбранный способ ввода",
+          "Найди в настройках «Экранная клавиатура» или «Способ ввода». Убедись, что Gboard включена и выбрана. Если доступна другая уже установленная доверенная клавиатура, можно временно переключиться на неё."
+        ],
+        [
+          "Обнови и перезапусти штатно",
+          "Открой страницу Gboard в Google Play, если она доступна, и проверь обновление. Перезапусти телефон обычным способом. Если проблема сохранилась, запиши версию Android, Gboard и список приложений, где сбой повторяется."
+        ]
+      ],
+      "checks": [
+        [
+          "На экране входа ввод работает",
+          "Проблема может касаться отдельных приложений, а не всего телефона."
+        ],
+        [
+          "Gboard пропала из списка после обновления",
+          "Проверь, включена ли она снова в списке экранных клавиатур, как рекомендует справка Google."
+        ],
+        [
+          "Клавиши есть, но символы не те",
+          "Открой выбор языка или раскладки. Это другой симптом, чем исчезновение клавиатуры."
+        ]
+      ],
+      "safe": "Не удаляй единственный доступный способ ввода и не очищай все данные клавиатуры без необходимости. Не ставь клавиатуру с незнакомого сайта."
+    },
+    "en": {
+      "title": "Gboard or the on-screen keyboard does not appear on Android",
+      "description": "Recover typing without resetting the phone and separate one app’s failure from a system-wide one.",
+      "intro": "First try an ordinary text field in two different apps. Enter a short test phrase, not your password.",
+      "version": "Settings can vary. For your own Android phone using Gboard.",
+      "steps": [
+        [
+          "Find how widespread the issue is",
+          "Try opening the keyboard in Settings search and one other app. If only one app is affected, close and reopen that app first."
+        ],
+        [
+          "Disconnect a physical keyboard temporarily",
+          "Disconnect a Bluetooth keyboard or keyboard case to compare. Some devices hide the on-screen keyboard when a physical one is connected."
+        ],
+        [
+          "Check the selected input method",
+          "Look for On-screen keyboard or Input method in Settings. Confirm that Gboard is enabled and selected. If you already have another trusted keyboard installed, switch to it temporarily if needed."
+        ],
+        [
+          "Update and restart normally",
+          "Check the official Gboard listing in Google Play for an update if available. Restart the phone normally. If the problem persists, record the Android and Gboard versions and which apps are affected."
+        ]
+      ],
+      "checks": [
+        [
+          "Typing works at sign-in",
+          "The issue may be specific to certain apps rather than the whole phone."
+        ],
+        [
+          "Gboard disappeared after an update",
+          "Check whether it is enabled in the on-screen keyboard list again, as described in Google’s help."
+        ],
+        [
+          "Keys are visible but type the wrong characters",
+          "Check the selected language or layout. That is a different symptom from a missing keyboard."
+        ]
+      ],
+      "safe": "Do not remove your only working keyboard or clear all keyboard data as a first step. Do not install an unknown keyboard."
     }
   }
 ]

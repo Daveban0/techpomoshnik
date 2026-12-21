@@ -35,6 +35,17 @@ for (const type of ["pageswap", "pagereveal"]) {
     return url;
   };
   window.localGuideSearch = { read, write, isSearch };
+  // Move focus without creating another fragment navigation while a user types.
+  document.addEventListener("click", event => {
+    const link = event.target.closest?.(".site-nav-search-jump");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const href = link.getAttribute("href") || "";
+    const field = href.startsWith("#") && document.getElementById(href.slice(1));
+    if (!field) return;
+    event.preventDefault();
+    field.focus();
+  });
   document.addEventListener("submit", event => {
     const form = event.target;
     if (!form.matches?.("form.site-nav-search")) return;
@@ -230,7 +241,7 @@ for (const type of ["pageswap", "pagereveal"]) {
     if (typeof window.matchMedia !== "function" || !document.querySelector || nativeBridge ||
         document.querySelector('meta[name="techpomoshnik-native-app"]')) return;
     const nav = document.querySelector(".site-nav-inner");
-    const search = nav?.querySelector(".site-nav-search");
+    const search = nav?.querySelector(".site-nav-search,.site-nav-search-jump");
     if (!search || nav.querySelector(".mobile-nav-toggle")) return;
     const items = [...nav.children].filter(element => element !== search);
     if (!items.length) return;
@@ -264,7 +275,7 @@ for (const type of ["pageswap", "pagereveal"]) {
         const restore = panel.contains(focused);
         nav.append(...items);
         if (restore) focused.focus();
-        else if (focused === button) search.querySelector("input")?.focus();
+        else if (focused === button) (search.querySelector("input") || search).focus();
         button.remove();
         panel.remove();
       }

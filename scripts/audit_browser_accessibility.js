@@ -123,7 +123,7 @@ async function main() {
         const loaded = await loadPage(pageUrl(server, job.file));
         dom = loaded.dom;
         if (loaded.errors.length) runtimeErrors.push(`${job.name}/${path.relative(job.name === "website" ? ROOT : ANDROID_SITE, job.file)}: ${loaded.errors.join("; ")}`);
-        if (/^guide-[0-9]{2}[.]html$/i.test(path.basename(job.file))) {
+        if (/^guide-(?:[0-9]{2}|[1-9][0-9]{2})[.]html$/i.test(path.basename(job.file))) {
           const audio = dom.window.document.querySelector(".guide-audio");
           assert.ok(audio, `${job.name} guide should expose read-aloud controls when speech is supported`);
           assert.ok(audio.querySelector("button[aria-label]"), "read-aloud actions need accessible names");

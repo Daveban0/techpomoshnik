@@ -11,7 +11,7 @@ for (const prefix of ["", "en/"]) {
   const home = new JSDOM(fs.readFileSync(path.join(root, prefix, "index.html"), "utf8"));
   const catalog = new Map([...home.window.document.querySelectorAll("#grid .card")].map(card =>
     [card.querySelector("a[href]").getAttribute("href"), [card.querySelector("h3").textContent, card.querySelector("p").textContent]]));
-  const available = fs.readdirSync(path.join(root, prefix)).filter(name => /^guide-\d{2}\.html$/.test(name)).sort();
+  const available = fs.readdirSync(path.join(root, prefix)).filter(name => /^guide-(?:\d{2}|[1-9]\d{2})\.html$/.test(name)).sort();
   assert.deepEqual([...catalog.keys()].sort(), available, "every authored guide appears exactly once in the catalog");
   home.window.close();
 

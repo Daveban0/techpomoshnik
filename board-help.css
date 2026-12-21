@@ -1,0 +1,31 @@
+.board-page{margin:0}
+.board-page .prep-wrap{min-inline-size:0;overflow-wrap:anywhere}
+.board-page .prep-hero{padding-block-end:23px}
+.board-page .board-input{margin-block:1rem}
+.board-page .board-input h2,.board-page .board-stage-picker h2{margin-block:.1rem .7rem}
+.board-page [hidden]{display:none!important}
+.board-input textarea{display:block;width:100%;min-height:6rem;box-sizing:border-box;resize:vertical;border-radius:.7rem;border:1px solid var(--prep-stroke);padding:.6rem;background:var(--prep-panel);color:var(--prep-ink);font:inherit;line-height:1.55;overflow-wrap:anywhere}
+.board-input label{font-weight:680}
+.board-input [aria-invalid=true]{border:2px solid currentColor}
+.board-actions,.board-examples div{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.65rem}
+.board-page button,.board-page .board-stage-picker a{box-sizing:border-box;border:1px solid var(--prep-stroke);border-radius:.65rem;min-height:44px;background:var(--prep-panel);color:var(--prep-accent);padding:.42rem .7rem;font:inherit;font-weight:650;cursor:pointer;overflow-wrap:anywhere;max-width:100%}
+.board-page button[type=submit],.board-page .board-stage-picker a[aria-current=true]{background:var(--prep-accent);border-color:var(--prep-accent);color:var(--prep-panel)!important}
+.board-page button:focus,.board-page textarea:focus,.board-page a:focus-visible,.board-page .board-result h2:focus{outline:2px solid var(--prep-accent);outline-offset:3px}
+.board-page .board-example{font-size:.875rem}
+.board-page [role=status]{min-height:1.5em;margin:.55rem 0}
+.board-page .board-examples h3{margin:.65rem 0 .1rem;font-size:1rem}
+.board-page .board-stage-picker ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem;padding:0;list-style:none;margin:0 0 .9rem}
+.board-page .board-stage-picker a{display:flex;align-items:center;text-decoration:none}
+.board-page .board-result{margin-bottom:1rem;scroll-margin-top:5rem}
+.board-page .board-result h2{scroll-margin-top:5rem}
+.board-page .board-result li+li{margin-top:.5rem}
+.board-page .board-result h2,.board-page .board-result p,.board-page .board-stage-picker a{overflow-wrap:anywhere}
+
+@media (forced-colors:active) {
+  .board-page .board-stage-picker a[aria-current="true"] {
+    border-color:LinkText;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em
+  }
+  .board-page :is(button,textarea):focus,.board-page a:focus-visible,.board-page .board-result h2:focus {
+    outline-color:Highlight
+  }
+}

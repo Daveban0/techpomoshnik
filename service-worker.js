@@ -1,14 +1,28 @@
 /* Offline shell for TechПомощник / Tech Helper on GitHub Pages. */
 "use strict";
-const GUIDE_TOTAL = 86; // synced with guide inventory
+const GUIDE_TOTAL = 101; // synced with guide inventory
 const CACHE_PREFIX = "techpomoshnik-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v107`;
+const CACHE_NAME = `${CACHE_PREFIX}v127`;
 const OFFLINE_CACHE_NAME = `${CACHE_PREFIX}offline-v1`;
 const OFFLINE_STARTER_CACHE = `${CACHE_PREFIX}starter-v1`;
 const STARTER_FILES = ["guide-02.html", "guide-03.html", "guide-04.html", "guide-06.html", "guide-38.html", "guide-77.html", "guide-78.html", "guide-79.html"];
+const DEVICE_PACKS = {
+  android: [2,3,4,51,63,77,85,87],
+  windows: [6,33,52,54,56,81,88,89],
+  watches: [8,9,42,45,53,59,79,86]
+};
+const DEVICE_CACHE_PREFIX = CACHE_PREFIX + "device-v1-";
+const devicePackKeys = Object.keys(DEVICE_PACKS).flatMap(device=>["ru","en"].map(locale=>device+"-"+locale));
+const DEVICE_OFFLINE_CACHES = new Set(devicePackKeys.map(key=>DEVICE_CACHE_PREFIX+key));
+function devicePack(key){
+  if(typeof key!=="string"||!devicePackKeys.includes(key))return null;
+  const [device,locale]=key.split("-");
+  return DEVICE_PACKS[device].map(id=>(locale==="en"?"en/":"")+
+    "guide-"+String(id).padStart(2,"0")+".html");
+}
 const PINNED_GUIDE_CACHE = `${CACHE_PREFIX}pinned-guides-v1`;
 function isGuideFile(path) {
-  const match = /^(?:en\/)?guide-(\d{2})\.html$/.exec(path);
+  const match = /^(?:en\/)?guide-(\d{2}|[1-9]\d{2})\.html$/.exec(path);
   return Boolean(match && Number(match[1]) >= 1 && Number(match[1]) <= GUIDE_TOTAL);
 }
 const SCOPE_URL = new URL(self.registration.scope);
@@ -32,6 +46,7 @@ const VISITED_PAGE_ASSETS = {
   "prep.html": ["prep.js"],
   "battery-tools.html": ["battery-tools.css", "battery-tools.js"],
   "file-tools.html": ["file-tools.css", "file-tools.js"],
+  "board-help.html": ["board-help.css", "board-help.js"],
   "android-guides.html": ["platform-search.js"],
   "windows-guides.html": ["platform-search.js"],
   "smartwatch-guides.html": ["platform-search.js"],
@@ -40,31 +55,35 @@ const VISITED_PAGE_ASSETS = {
 };
 // BEGIN OPTIONAL OFFLINE REVISIONS
 const OPTIONAL_OFFLINE_REVISIONS = {
-  "android-guides.html": [15681, "125f1c96929328fc5a2a421c222c77cdaa7bc1af3e151832bbb48d030bde8057"],
+  "android-guides.html": [18235, "864df5297988a185738f700e1b1e2b27406280214eff54c52b1bbd89c48a8dc9"],
   "app-search.js": [5668, "f1bad7290f803ebf117e35531a9a429390351e8de1b999c501b6d8a07ad9a340"],
-  "apps.html": [29863, "678591571dcf8eb37656b63ece4cb5c367610547ceef1afbc347cfe6fe82ca5b"],
-  "battery-tools.css": [1541, "8b33d646cfbe72967b69e74e4c903607374d93871c6be82c41f7d8ed94e4b02b"],
-  "battery-tools.html": [6965, "1d574e618b02f95c3c71ce8f6ad8a8cd6809b8361a9ba455a24c2f889e2d2c05"],
-  "battery-tools.js": [6238, "dc197d5a2d791c3012b25873758e9c9361f63b5417b461a429d4a59b0dd6f42d"],
+  "apps.html": [30242, "14af442c172400afd57cc55dcddd5da84ec1e208eecefc5b493a2d77e89612e1"],
+  "battery-tools.css": [2080, "91d83fba3148a80d1c6d8e5cfbce0c5ee2598ef3a9bbde201f31127a8cfb8a4e"],
+  "battery-tools.html": [9205, "0799e663eea84333917700b8d636c768dc900544d6d392384b2cd45baf6c4afe"],
+  "battery-tools.js": [9666, "3303fbd5076b6c94a62b11ca58a41c52633a5a6c0cd5be69552671f528f18f22"],
+  "board-help.css": [2506, "f73a9013dc5d0f202b4b2bc488bcf8bc53dda6dc1a316bd699104cc0d0c4a374"],
+  "board-help.html": [12890, "699583dac8ba5e83f1538b3d1ce0093ee8a6e71b9c277dfc28095d5e248bfebd"],
+  "board-help.js": [4374, "f6a122bb8ab1a1e8ecbfd90e54cf9ece929677f5e563aa50423adb88fd24a769"],
   "device-compare-link.js": [820, "3a89adee9d423a4f7032ac1b4caca37987f1428d359ec3b88a5eb305d7f33882"],
-  "devices.html": [38760, "f794cb0c9cad7cb0b780b4a33fe5d4728bbf92de2bd2a7fcc9a428e02865c5ba"],
-  "en/android-guides.html": [11247, "abbf7ab470036b09d7f152727d72db85bc58b12c30999939a8c2de01b091e3da"],
-  "en/apps.html": [24917, "169d60d4d735d6cad07c3ad40bc92bc65d74dfcfa6fd3d7d7e210d9c63a03d31"],
-  "en/battery-tools.html": [5947, "278a79726cee7e590f7913e64ccf1c199f275d6aabd50979f31d611c84e8e53f"],
-  "en/devices.html": [29382, "448df044123351cbd2c6cf25a9140c7999faa0b0f70662c3d797fe55da8b9b1e"],
-  "en/file-tools.html": [15025, "0f636aa918b2a54376cbb033e4782bb98a93cfc68886be23651790f354bef429"],
-  "en/prep.html": [10556, "1e029a70929dac4e90d33b5a088ab5bf1830ca5e15be4cf47646a7642b03c797"],
-  "en/smartwatch-guides.html": [9037, "b645db53a5262235596006731b0a471cd07d03b301d4c496cc15298145e2f7f7"],
-  "en/windows-guides.html": [11749, "b89a6058fbcebf9960b8c98152f2369bf7693baa2894cccb65b37ca29c883c3a"],
+  "devices.html": [42445, "50e413b9f8a4c7fc14fc57d3156da52e6cc5a36980e5a258b99e946d533e3e2f"],
+  "en/android-guides.html": [13029, "da2bb9e3d71348ba9808a0d39b23abfb4eafcc663b887cbe9a4d40b42406258b"],
+  "en/apps.html": [25296, "0cdb4f3c2a85ff3b1744c8a014814be5d0230fcf0746e68e5381616c9d664c19"],
+  "en/battery-tools.html": [7812, "50b2af54dc9119442ab6f23f2c4d8dfaa7697a324800f8a227dc054a1d761686"],
+  "en/board-help.html": [9861, "33d8326e5e4b3dded40e22a63d3d7d94f382c922010346773bf8f892b975503f"],
+  "en/devices.html": [31996, "498cd5aef47a6bd495bbe6c8ac84c21d83cba203d816d933287bcb58421c2ecb"],
+  "en/file-tools.html": [15129, "7c85444635c313309738b84270b365be4f28be536210ae42ec2e0d2b80a5dde9"],
+  "en/prep.html": [10881, "a82f0880d33b383364a29bf78c23a4c38f8a1b00e8570265055018677270c29d"],
+  "en/smartwatch-guides.html": [9505, "559fca937264adb0fb6afbe8f51c1fe464183d0863d18715b7665496230ab172"],
+  "en/windows-guides.html": [13558, "96f7a526688403bdd987fa24a46eb2944fa35c8e6f1343cb45d6eb905c38db9b"],
   "file-tools.css": [8376, "324fa81a86073964b9f99878794a733144ccd38b74b800ff108b6eba2b61ed8a"],
-  "file-tools.html": [18246, "eb86b2b1cd0604bcf455841c5b934ccbd2014529716d72667bba2e2feef18188"],
+  "file-tools.html": [18350, "a14283704cfd8212bed97d7fbb2ce3ff1f31a7091fc0a0301e47ff02bfd9c694"],
   "file-tools.js": [24813, "23ee9e7f83eca28c5679697c0616a156522a0769883f606950b561b369f7beb9"],
   "platform-search.js": [2789, "1e9386c8d0f4ee75c1238ddaf7535520ab077bc59691d9217e6c01292d951217"],
   "port-chooser.js": [1739, "8d70a5f8eaddc7df02b39980bcd49638b433c4e28e654bc8f733ad72cffe37c1"],
-  "prep.html": [13416, "efea7dd0180648db811d3b073c0d59ff2c7d1778771fbc783f458e69d95432f5"],
+  "prep.html": [13741, "6972d504f6e34437cf4b06f4eb3cec26c214c0e16f720d6157b368ea7e9b42c0"],
   "prep.js": [4166, "8fc11e46d568dd6b6f1722a13a072b3ce93f1b4f05ff266284bb4609c5dab037"],
-  "smartwatch-guides.html": [12467, "c2f0f5e039d464aa09478f8d21ebf65d6b618c52f5804bc54e9b544b35292931"],
-  "windows-guides.html": [16249, "51d9c08475a5ef24cd3aa3bfbf51e12c14767225ebadf4bcb9a197ccf5f7ac87"]
+  "smartwatch-guides.html": [13023, "f69f8534589930dfb68b82817f50cb4d96b55cbb05f7e264a1a9b7d0fb841651"],
+  "windows-guides.html": [18859, "45720b2b206bb7044f359a20d319fc21c246f71f8bc4a3c68e845c12c76b8c70"]
 };
 // END OPTIONAL OFFLINE REVISIONS
 const PRECACHE_CONCURRENCY = 6;
@@ -80,18 +99,30 @@ function offlinePack(language) {
   if (language === undefined || language === "all") return OFFLINE_GUIDE_FILES;
   if (language === "starter-ru" || language === "starter-en") return STARTER_FILES.map(file => language === "starter-en" ? "en/" + file : file);
   if (language === "en" || language === "ru") return OFFLINE_GUIDE_FILES.filter(file => file.startsWith("en/") === (language === "en"));
-  return null;
+  return devicePack(language);
 }
 
 
 // A host under strain or a slow link must not hold an entire installation
 // hostage. Each request is bounded, and a transient status stops warming early.
-async function fetchWithDeadline(request, options, deadline) {
+async function fetchWithDeadline(request, options, deadline, localFallback) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), deadline);
+  // Start the origin immediately. Once a slower connection has had the normal
+  // short window, fall back only if a downloaded copy is actually readable.
+  let finished = false;
+  const warmTimer = localFallback && setTimeout(() => {
+    void localFallback.then(response => {
+      if (!finished && response) controller.abort();
+    }).catch(() => {});
+  }, 3200);
   try {
     return await fetch(request, {...options, signal:controller.signal});
-  } finally { clearTimeout(timer); }
+  } finally {
+    finished = true;
+    clearTimeout(timer);
+    if (warmTimer) clearTimeout(warmTimer);
+  }
 }
 async function fillShell(cache, files, limit, refresh) {
   let next = 0, overloaded = false;
@@ -172,7 +203,7 @@ self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
     await carryForwardOptionalPages(names).catch(()=>{});
-    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME && name !== OFFLINE_STARTER_CACHE && name !== PINNED_GUIDE_CACHE)
+    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME && name !== OFFLINE_CACHE_NAME && name !== OFFLINE_STARTER_CACHE && name !== PINNED_GUIDE_CACHE && !DEVICE_OFFLINE_CACHES.has(name))
       .map(name => caches.delete(name)));
     // Refresh legal pages in an existing offline library as well as in the shell.
     if (names.includes(OFFLINE_CACHE_NAME)) {
@@ -195,7 +226,7 @@ async function cacheOfflineLibrary(port, files, cacheName) {
   busyOfflinePacks.add(cacheName);
   let failed = 0, done = 0, overloaded = false;
   const controller = new AbortController();
-  const marker = file => absolute((cacheName === OFFLINE_STARTER_CACHE ? ".starter-saved/" : ".offline-saved/") + file);
+  const marker = file => absolute(".saved/" + cacheName + "/" + file);
   if (port) port.onmessage = event => {
     if (event.data?.type === "CANCEL_OFFLINE_GUIDES") controller.abort();
   };
@@ -256,12 +287,16 @@ async function managePinnedGuide(type, file, port) {
   if (!port) return;
   if (type === "LIST_PINNED_GUIDES") {
     try {
-      const cache = await caches.open(PINNED_GUIDE_CACHE);
-      const files = (await cache.keys()).map(request => request.url)
-        .filter(url => url.startsWith(SCOPE_URL.href))
-        .map(url => url.slice(SCOPE_URL.href.length))
-        .filter(path => isGuideFile(path));
-      port.postMessage({ type: "guide-pin-list", files: [...new Set(files)].sort() });
+      const paths = keys => keys.map(request=>request.url)
+        .filter(url=>url.startsWith(SCOPE_URL.href))
+        .map(url=>url.slice(SCOPE_URL.href.length))
+        .filter(isGuideFile);
+      const cache=await caches.open(PINNED_GUIDE_CACHE);
+      const files=paths(await cache.keys());
+      const approved=new Set([OFFLINE_CACHE_NAME,OFFLINE_STARTER_CACHE,...DEVICE_OFFLINE_CACHES]);
+      const packed=(await Promise.all((await caches.keys()).filter(name=>approved.has(name))
+        .map(async name=>paths(await (await caches.open(name)).keys())))).flat();
+      port.postMessage({type:"guide-pin-list",files:[...new Set(files)].sort(),packed:[...new Set(packed)].sort()});
     } catch (_) { port.postMessage({ type: "guide-pin-error" }); }
     return;
   }
@@ -313,7 +348,8 @@ self.addEventListener("message", event => {
   event.waitUntil((async () => {
     const language = event.data?.language;
     const files = offlinePack(language);
-    const cacheName = language === "starter-ru" || language === "starter-en" ? OFFLINE_STARTER_CACHE : OFFLINE_CACHE_NAME;
+    const cacheName = devicePackKeys.includes(language) ? DEVICE_CACHE_PREFIX+language :
+      language === "starter-ru" || language === "starter-en" ? OFFLINE_STARTER_CACHE : OFFLINE_CACHE_NAME;
     if (!files) { port?.postMessage({ type: "offline-guides-error" }); return; }
     if (type !== "GET_OFFLINE_GUIDES_STATUS" && busyOfflinePacks.size > 0) {
       port?.postMessage({ type:"offline-guides-busy" });
@@ -321,6 +357,13 @@ self.addEventListener("message", event => {
     }
     if (type === "CACHE_OFFLINE_GUIDES") return cacheOfflineLibrary(port, files, cacheName);
     try {
+      const deviceOnly=DEVICE_OFFLINE_CACHES.has(cacheName);
+      if(deviceOnly&&!(await caches.keys()).includes(cacheName)){
+        port?.postMessage(type==="GET_OFFLINE_GUIDES_STATUS"
+          ?{type:"offline-guides-status",cached:0,total:files.length}
+          :{type:"offline-guides-cleared",removed:0});
+        return;
+      }
       const cache = await caches.open(cacheName);
       if (type === "GET_OFFLINE_GUIDES_STATUS") {
         const cached = await countOfflineLibrary(cache, files);
@@ -328,7 +371,8 @@ self.addEventListener("message", event => {
         return;
       }
       const cached = await countOfflineLibrary(cache, files);
-      await Promise.all(files.map(file => cache.delete(cacheKey(absolute(file)))));
+      if(deviceOnly)await caches.delete(cacheName);
+      else await Promise.all(files.map(file => cache.delete(cacheKey(absolute(file)))));
       port?.postMessage({ type: "offline-guides-cleared", removed: cached });
     } catch (_) {
       port?.postMessage({ type: "offline-guides-error" });
@@ -346,6 +390,28 @@ function cacheKey(url) {
   clean.search = "";
   clean.hash = "";
   return clean.href;
+}
+
+async function downloadedPage(guideFile, key) {
+  const isGuide = isGuideFile(guideFile);
+  const files = isGuide ? [PINNED_GUIDE_CACHE, OFFLINE_CACHE_NAME] : [OFFLINE_CACHE_NAME];
+  if (isGuide && STARTER_FILES.includes(guideFile.replace(/^en\//,""))) {
+    files.push(OFFLINE_STARTER_CACHE);
+  }
+  if (isGuide) {
+    const locale = guideFile.startsWith("en/") ? "en" : "ru";
+    for (const device of Object.keys(DEVICE_PACKS)) {
+      const name = device + "-" + locale;
+      if (devicePack(name).includes(guideFile)) files.push(DEVICE_CACHE_PREFIX + name);
+    }
+  }
+  // CacheStorage.match scoped to a name reads existing downloads without
+  // creating empty stores for languages/packs the user never installed.
+  const matches = await Promise.all(files.map(async cacheName => {
+    try { return await caches.match(key, {cacheName}); }
+    catch (_) { return null; }
+  }));
+  return matches.find(Boolean) || null;
 }
 
 self.addEventListener("fetch", event => {
@@ -374,30 +440,35 @@ self.addEventListener("fetch", event => {
     }
     const saved=await cache?.match(key).catch(()=>null);
     const guideFile=url.pathname.slice(SCOPE_URL.pathname.length);
+    const localFallback = !saved ? downloadedPage(guideFile, key) : null;
     let networkError;
     try{
-      const response=await fetchWithDeadline(request,{},saved?3200:8000);
+      const response=await fetchWithDeadline(request,{},saved?3200:8000,localFallback);
       if(!TEMPORARY_STATUSES.has(response.status))return remember(response);
       networkError=response;
     }catch (_) { /* Continue with a cached page after the origin times out. */ }
     if(saved)return {response:saved};
-    const find=async cacheName=>{
-      try{return await (await caches.open(cacheName)).match(key);}catch(_){return null;}
-    };
-    if(isGuideFile(guideFile)){
-      const pinned=await find(PINNED_GUIDE_CACHE);
-      if(pinned)return {response:pinned};
-    }
-    const libraryPage=await find(OFFLINE_CACHE_NAME);
-    if(libraryPage)return {response:libraryPage};
-    if(isGuideFile(guideFile)&&STARTER_FILES.includes(guideFile.replace(/^en\//,""))){
-      const starter=await find(OFFLINE_STARTER_CACHE);
-      if(starter)return {response:starter};
-    }
+    const downloaded = await localFallback;
+    if(downloaded)return {response:downloaded};
     if(networkError)return {response:networkError}; // Never answer an uncached HTTP failure with status 200.
-    const english=/\/en(?:\/|$)/.test(url.pathname);
-    const fallback=await cache?.match(absolute(english?"en/offline.html":"offline.html")).catch(()=>null);
-    if(fallback)return {response:fallback};
+    const english=guideFile==="en"||guideFile.startsWith("en/");
+    const folder=absolute(english?"en/":"");
+    const fallback=await cache?.match(new URL("offline.html",folder).href).catch(()=>null);
+    if(fallback){
+      // The browser keeps the requested URL for a navigation response. An
+      // older deep link needs the language folder as its base for recovery
+      // CSS, scripts and links without sending away the original retry target.
+      if(new URL(".",url).href!==folder){
+        try{
+          const base=folder.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+          const html=(await fallback.clone().text()).replace(/<head>/i,`<head><base href="${base}">`);
+          return {response:new Response(html,{status:fallback.status,headers:{
+            "Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store","X-Robots-Tag":"noindex"
+          }})};
+        }catch(_){ /* The original cached recovery fallback can still be read. */ }
+      }
+      return {response:fallback};
+    }
     return {response:new Response("Offline — reconnect to open this page.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}})};
   })();
   event.waitUntil?.(job.then(result=>result.write,()=>{}));

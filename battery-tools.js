@@ -100,3 +100,60 @@
   });
   form.hidden=false;
 })();
+
+/* Read two manually entered report values; never open a report or persist input. */
+(() => {
+  "use strict";
+  const form=document.querySelector("[data-battery-capacity]");
+  if(!form)return;
+  const en=document.documentElement.lang==="en";
+  const words=en?{
+    invalid:"Enter two positive whole mWh values such as 50000 or 50,000. Use the same battery for both.",
+    result:"Estimated full-charge capacity relative to design:",
+    high:"Above 100% is a reported estimate, not proof of extra battery life. Check that both values are for the same battery.",
+    veryLow:"If the value seems unusually low, recheck the report and the manufacturer’s diagnosis. This estimate alone does not establish a fault.",
+    ordinary:"This estimates capacity, not the current charge or how long the laptop will run."
+  }:{
+    invalid:"Введи два положительных целых числа в мВт·ч, например 50000 или 50 000. Оба числа должны быть для одной батареи.",
+    result:"Остаточная ёмкость относительно проектной:",
+    high:"Выше 100% — это оценка из отчёта, а не подтверждение более долгой работы. Проверь, что числа относятся к одной батарее.",
+    veryLow:"Если число кажется необычно низким, перепроверь отчёт и диагностику производителя. Одна эта оценка не доказывает поломку.",
+    ordinary:"Это оценка ёмкости, а не текущий заряд или время работы ноутбука."
+  };
+  const fields=[form.querySelector("[data-capacity-design]"),form.querySelector("[data-capacity-full]")];
+  const result=form.querySelector("[data-capacity-result]");
+  const format=new Intl.NumberFormat(en?"en":"ru",{style:"percent",maximumFractionDigits:1});
+  function read(raw){
+    const s=raw.trim();
+    // Require consistent grouping, so e.g. 40,5 is never read as 405.
+    if(!/^\d{1,8}$/.test(s)&&!/^\d{1,3}(?:[ \u00a0\u202f]\d{3}){1,2}$/.test(s)&&!/^\d{1,3}(?:,\d{3}){1,2}$/.test(s))return null;
+    const number=Number(s.replace(/[ ,\u00a0\u202f]/g,""));
+    return number>=1&&number<=99999999?number:null;
+  }
+  function clear(){
+    result.textContent="";
+    for(const field of fields)field.removeAttribute("aria-invalid");
+  }
+  function calculate(){
+    clear();
+    const amounts=fields.map(field=>read(field.value));
+    const invalid=amounts.indexOf(null);
+    if(invalid!==-1){
+      fields.forEach((field,i)=>{if(amounts[i]===null)field.setAttribute("aria-invalid","true");});
+      result.textContent=words.invalid;fields[invalid].focus();return;
+    }
+    const ratio=amounts[1]/amounts[0];
+    const value=ratio<0.001?"< "+format.format(0.001):format.format(ratio);
+    result.textContent=words.result+" "+value+"\n"+(ratio>1?words.high:ratio<0.3?words.veryLow:words.ordinary);
+  }
+  form.addEventListener("submit",e=>{e.preventDefault();calculate();});
+  form.addEventListener("input",clear);
+  form.addEventListener("reset",clear);
+  form.querySelector("[data-capacity-example]").addEventListener("click",()=>{
+    fields[0].value="50000";fields[1].value="40000";calculate();
+  });
+  window.addEventListener("pagehide",()=>{
+    form.reset();
+  });
+  form.hidden=false;
+})();

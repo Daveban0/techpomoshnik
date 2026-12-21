@@ -6,12 +6,14 @@ import json
 from pathlib import Path
 import re
 
+from sync_content_security_policy import secure_html
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://daveban0.github.io/techpomoshnik/"
 TEXT = {
     "ru": {
         "title":"Где пропала связь?",
-        "description":"Выбери симптом и получи безопасные первые проверки Wi‑Fi, мобильного интернета или Bluetooth. Помощник работает офлайн.",
+        "description":"Выбери симптом и получи безопасные первые проверки Wi‑Fi, мобильного интернета, Bluetooth или USB. Помощник работает офлайн.",
         "badge":"Офлайн-помощник",
         "intro":"Не сбрасывай настройки наугад. Сравни симптомы и получи короткий план, с которого стоит начать.",
         "privacy":"Помощник не измеряет скорость и не сканирует сеть. Он работает по твоим ответам, не отправляет их и не сохраняет отметки после закрытия страницы.",
@@ -34,12 +36,13 @@ TEXT = {
         "preference_note":"Хочешь сохранить результат? Это можно сделать вручную в журнале.",
         "offline_note":"План доступен без сети после загрузки страницы. Для подробных инструкций в браузере заранее сохрани библиотеку; официальная справка открывается с интернетом.",
         "offline_link":"Настроить офлайн-доступ",
+        "usb_capabilities":"Не уверен, что поддерживают порт и кабель? Подобрать подключение USB-C",
         "back_tools":"Все проверки",
         "back_home":"Главная",
     },
     "en": {
         "title":"Where did the connection fail?",
-        "description":"Pick a symptom to get safe first checks for Wi‑Fi, mobile data or Bluetooth. This helper works offline.",
+        "description":"Pick a symptom to get safe first checks for Wi‑Fi, mobile data, Bluetooth or USB. This helper works offline.",
         "badge":"Offline helper",
         "intro":"Don’t reset settings at random. Compare symptoms and get a short plan of checks to start with.",
         "privacy":"This helper does not measure speed or scan networks. It uses your choices locally and does not send them or keep checkmarks after the page closes.",
@@ -62,10 +65,34 @@ TEXT = {
         "preference_note":"To keep what you checked, you can explicitly open a journal draft.",
         "offline_note":"The plan works offline after the page loads. Download the library to read the full guides offline in your browser. Official support pages need internet.",
         "offline_link":"Set up offline access",
+        "usb_capabilities":"Not sure what the port and cable support? Choose a USB-C connection",
         "back_tools":"All tools",
         "back_home":"Home",
     },
 }
+
+USB_ROUTE = {
+    "usb-android": (264, ("Компьютер", "USB-кабель", "Телефон"), ("Computer", "USB cable", "Phone")),
+    "usb-drive": (264, ("Компьютер", "USB-порт", "Накопитель"), ("Computer", "USB port", "Drive")),
+    "usb-monitor": (150, ("Видеовыход", "Кабель / док", "Монитор"), ("Video port", "Cable / dock", "Monitor")),
+    "usb-drops": (150, ("Компьютер", "Кабель / хаб", "Устройство"), ("Computer", "Cable / hub", "Device")),
+}
+
+
+def usb_figure(key, en):
+    if key not in USB_ROUTE:
+        return ""
+    stop, ru, english = USB_ROUTE[key]
+    labels = "".join(f"<span>{h(name)}</span>" for name in (english if en else ru))
+    caption = ("Connection diagram, not a measured test result." if en
+               else "Схема подключения, а не результат измерения.")
+    dots = "".join(f'<circle cx="{x}" cy="23" r="6"/>' for x in (36, 150, 264))
+    return (f'<figure class="usb-route" data-usb-route>'
+            f'<svg viewBox="0 0 300 48" aria-hidden="true" focusable="false">'
+            f'<path class="usb-track" d="M36 23H264"/><path class="usb-trace" pathLength="100" d="M36 23H{stop}"/>'
+            f'<g class="usb-dots">{dots}</g><circle class="usb-target" cx="{stop}" cy="23" r="11"/></svg>'
+            f'<div class="usb-labels" aria-hidden="true">{labels}</div><figcaption>{h(caption)}</figcaption></figure>')
+
 
 def render(lang, data):
     en = lang == "en"
@@ -84,6 +111,7 @@ def render(lang, data):
         groups.append(f'<a href="#{key}" data-connection-group="{key}" class="connection-choice"><span aria-hidden="true">0{group_index}</span>{h(group[lang])}<b aria-hidden="true">→</b></a>')
         buttons = ''.join(f'<li><button type="button" class="connection-choice" data-connection-result="{id_}">{h(heads[id_][lang]["label"])} <b aria-hidden="true">→</b></button></li>' for id_ in group["ids"])
         sections.append(f'<section id="{key}" data-connection-question="{key}" aria-labelledby="question-{key}" hidden><h2 tabindex="-1" id="question-{key}">{h(group["prompt"][lang])}</h2><ul class="connection-answers">{buttons}</ul></section>')
+    usb_shortcut = f'<p class="connection-usb-shortcut"><a href="devices.html#usb-c-check">{h(label["usb_capabilities"])} →</a></p>'
     cards = []
     for item in data["items"]:
         id_ = item["id"]
@@ -99,6 +127,7 @@ def render(lang, data):
         cards.append(f'''<article class="prep-card connection-card" id="{h(id_)}" data-connection-card="{h(id_)}" data-device="{h(item["device"])}">
 <h3 tabindex="-1" data-connection-title>{h(item_text["title"])}</h3>
 <p data-connection-reason>{h(item_text["reason"])}</p>
+{usb_figure(id_, en)}
 <p data-connection-check-label hidden>{h(label["check"])}</p>
 <ol>{checks}</ol>
 <p class="connection-avoid"><strong>{h(label["avoid"])}:</strong> {h(item_text["avoid"])}</p>
@@ -128,6 +157,7 @@ def render(lang, data):
 {nav}
 <main class="prep-wrap" id="main-content" tabindex="-1" data-connection-help>
 <p class="prep-privacy">{h(label["privacy"])}</p>
+{usb_shortcut}
 <section class="prep-card connection-wizard" data-connection-wizard hidden aria-labelledby="connection-choose">
 <div data-connection-start><h2 id="connection-choose" tabindex="-1">{h(label["choose"])}</h2><div class="connection-type-grid">{''.join(groups)}</div></div>
 {''.join(sections)}
@@ -157,7 +187,7 @@ if __name__ == "__main__":
         raise SystemExit("Connection routes must match the bilingual result catalogue.")
     for lang in TEXT:
         file=ROOT/("en/connection-help.html" if lang=="en" else "connection-help.html")
-        content=render(lang,data)
+        content=secure_html(render(lang,data),str(file))
         if args.check:
             if file.read_text()!=content:
                 raise SystemExit("Regenerate "+str(file))
